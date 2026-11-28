@@ -262,6 +262,31 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 - **Pré-mortem** : `cursus_ids` jamais relevé dans les vraies données (absent : 49 anomalies visibles, jamais un compte silencieux) ; liste contenant `"21"` en texte ou `True` ; projet validé dans deux cursus (`[9, 21]`) compté une fois ; cache de version 1 refusé, donc nouveau consentement à la prochaine synchronisation ; `data/state.js` inchangé tant que `sync` n'est pas rejoué.
 - **Niveau** : tester sonnet/medium, builder sonnet/medium, revue sonnet/medium. Changement de 20 lignes dont le brief porte tout le contexte.
 
+### T14 : table des noms en anglais (A27, déplacée après T10 le 28/11/2026)
+
+- **Entrées** : A27, `sync.py` (`_notions_entity`, `_card_entity`, `_anomalies`, l'entité `names` écrite `{"en": {}}`), `output.py` (entité `names` : `en` est une table plate identifiant vers texte ; anomalie `{file, line, kind, detail}`), les cartes de `/professor` (`cartes/*.md`, colonnes Id et Notion) et `notions.md` (titre des notions suivies).
+- **Sortie**
+  - `config/names-en.toml`, versionné, à quatre tables optionnelles : `[notions]` (identifiant de notion), `[cards]` (identifiant de carte, nom du fichier sans `.md`), `[tiers]` (nom de palier tel que la carte l'expose : `"débutant"`, `"intermédiaire"`, `"avancé"`, `"transcendée"`, entre guillemets), `[certifications]` (code, par exemple `PCEP` ; une valeur identique à la clé est une traduction valide). Valeur : texte de 1 à 200 caractères, sans retour à la ligne ni caractère de contrôle ni tiret cadratin, qui traduit fidèlement le libellé français (termes techniques usuels conservés). Une table inconnue, une valeur invalide ou un même identifiant dans deux tables rend le fichier invalide.
+  - `source/system_sync/names.py` : `load_names(path)` lit le fichier (1 Mo au plus) avec `tomllib` et rend un résultat `status` (`ok` ou `unavailable`), `table` (identifiant vers libellé, plate) et `error` (une cause qui nomme le fichier, la ligne quand elle est connue, la table et la clé) ; `names_entity(table, notions, cards)` prend l'entité `notions` et la liste des entités de carte déjà construites et rend `{"en": {identifiant: libellé}}` limité aux identifiants du jour (notions, cartes, paliers des cartes, codes de certification des cartes, sans doublon) et la liste des anomalies.
+  - Anomalies : `missing_translation` (fichier `config/names-en.toml`, ligne 1, détail « notion x sans libellé anglais », « carte », « palier » ou « certification » selon le cas), une par identifiant absent, dans l'ordre notions, cartes, paliers, certifications ; fichier absent, illisible ou invalide : `en` vide, une seule anomalie `names_unavailable` (même fichier et ligne 1, détail = cause), journal `WARNING`, la synchronisation continue (la page affiche alors les libellés français, A27). Une clé que `/professor` ne connaît plus est ignorée, son compte va au journal (`INFO`).
+  - `sync.py` appelle `names.py` (chemin `config/names-en.toml`, à côté de `rules.toml`), remplace `"names": {"en": {}}` et ajoute les anomalies de `names.py` après celles des autres groupes de `_anomalies` (sans doublon).
+  - Table remplie : 929 entrées au 28/11/2026 (891 notions, 19 cartes, 4 paliers, 15 certifications), relevées par script dans `data/state.js` puis traduites d'après la colonne Notion de chaque carte et le titre de `notions.md`.
+- **Fichiers**
+  - Créés : `config/names-en.toml`, `source/system_sync/names.py`.
+  - Modifié : `source/system_sync/sync.py` (689 lignes, seuil de 750 : l'ajout reste sous 720) ; `README.md` seulement si son texte décrit `config/`.
+
+| # | Critère | Commande exacte | Résultat attendu | Source |
+|---|---|---|---|---|
+| 1 | Aucun identifiant du jour sans traduction (au prochain `sync` réel, consentement de Louis) | `PYTHONPATH=source python3 -m system_sync sync` puis `grep -c '"kind": "missing_translation"' data/state.js` | `0` | A27 |
+| 2 | Aucun libellé vide | `grep -nE '= *""' config/names-en.toml` | aucune ligne (code 1) | A27 |
+| 3 | Libellés en anglais | `grep -nP '=\s*".*[àâäçéèêëîïôöûùüÿœ]' config/names-en.toml` | aucune ligne (code 1) | A27 |
+| 4 | Aucun tiret cadratin | `grep -nP '\x{2014}' config/names-en.toml source/system_sync/names.py` | aucune ligne (code 1) | redaction |
+| 5 | Taille de `sync.py` | `wc -l source/system_sync/sync.py` | au plus 750 | PARTIE B |
+| 6 | Entrées de la table | `grep -cE '^("[^"]+"\|[A-Za-z0-9_+.-]+) *= *"' config/names-en.toml` | au moins 929 | A27 |
+
+- **Pré-mortem** : les cartes gagnent des notions chaque jour, donc `missing_translation` réapparaît dès la prochaine notion (attendu : l'anomalie la rend visible, T13 et PM la rejouent) ; carte renommée ou notion renommée (clé orpheline ignorée, identifiant neuf manquant) ; clé à caractères spéciaux (accent, `+`, `.`) sans guillemets ; identifiant de carte égal à un identifiant de notion ou à un code (collision entre tables) ; palier ou certification porté par plusieurs cartes (une seule entrée) ; libellé à guillemets, balise ou `\` (gardé tel quel, la page l'échappe) ; BOM ou octets non UTF-8 ; fichier de plusieurs mégaoctets ; cartes illisibles (aucun identifiant du jour, `en` vide sans anomalie) ; libellés anglais de 698 notions jamais relus par Louis (la revue en échantillonne).
+- **Niveau** : tester sonnet/low (cahier des charges explicite), builder sonnet/low (le brief porte tout le contexte), remplissage de la table haiku/medium par carte (fragments dans le scratchpad, fusion et contrôle par le moniteur), revue sonnet/medium.
+
 ### T6 : rangs
 
 - **Entrées** : T3 (cartes, notions suivies, événements), T1 (conditions de rang en données), `c:43-56, c:88-92, c:146, c:150-152`, `m:156-167` (états), `m:262-274` (niveaux), `m:253` (un niveau validé ne retombe pas).

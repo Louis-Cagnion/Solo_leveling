@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : T14 (table de noms anglais ; seul l'amendement A27 de `implementation.md` la décrit : écrire sa fiche d'abord ; `sync.py` fait 689 lignes pour un seuil de 750) (table de noms anglais), T11 (opus/high, les libellés des 698 notions d'abord), T12, T13, T15, PM
+Prochaine feuille prête : T14.a (tester, fiche écrite le 28/11/2026 ; `sync.py` fait 689 lignes pour un seuil de 750), puis T14.b à T14.e, T11 (opus/high, les libellés des 698 notions d'abord), T12, T13, T15, PM
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -135,7 +135,12 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
   - [x] T2.a2 tester (fait par sonnet/medium le 22/11/2026, `fdde9eb`) : contrat amendé (A17 à A25 et entité `names` de A27, 14 entités) ; niveau pressenti : sonnet/medium ; puis T2.b (sonnet/high), c, d
   - [x] T1.e tester puis builder (faite le 22/11/2026 : tests par sonnet/low, `5624fe3` ; code par sonnet/low, `242caac`) : `cert_ready_at_least` dans `config/rules.toml` et `config.py` (A22) ; avant T6 ; niveau pressenti : sonnet/low
   - [ ] T13 (après T10) : synchronisation lancée à la clôture d'une session `/professor` et formats de T0 (A29) ; dépôt des commandes, commit isolé ; niveau pressenti : sonnet/medium
-  - [ ] T14 (après T3 ; déplacée après T10 le 28/11/2026, `sync` n'en dépend pas) : table `config/names-en.toml` des noms de `/professor` en anglais, lue par `sync` (aucun identifiant sans traduction, A27) ; niveau pressenti : sonnet/medium pour le lecteur, haiku/medium pour remplir la table par carte
+  - [~] T14 (après T3 ; déplacée après T10 le 28/11/2026, `sync` n'en dépend pas ; fiche `implementation.md` section T14, écrite le 28/11/2026) : table `config/names-en.toml` des noms de `/professor` en anglais, lue par `sync` (aucun identifiant sans traduction, A27)
+    - [ ] T14.a tester : tests rouges de `names.py` et de son branchement dans `sync` ; niveau pressenti : sonnet/medium
+    - [ ] T14.b builder : `source/system_sync/names.py` et branchement dans `sync.py` ; niveau pressenti : sonnet/medium
+    - [ ] T14.c remplissage de la table : un agent par carte et un pour les notions hors carte, les paliers, les cartes et les certifications ; niveau pressenti : haiku/medium ; fusion et contrôle par le moniteur
+    - [ ] T14.d revue : analyst, lecture seule, échantillon de traductions compris ; niveau pressenti : sonnet/medium
+    - [ ] T14.e correction des points de la revue ; niveau pressenti : sonnet/low
   - T11 se découpe au lancement (A26 à A28) : adaptateur et fonctions pures, page `index.html`, page `network.html`, textes en deux langues ; opus/high pour les deux pages
   - [ ] T15 (après T12) : publication de la V1 sur GitHub Pages à la place de l'instantané (A31) ; niveau pressenti : sonnet/high
   - [>] T0 : formats de `/professor`, fondue dans T13 (A29)
