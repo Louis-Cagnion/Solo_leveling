@@ -85,6 +85,15 @@ level = 12.44
 xp_system = 133834
 xp_42 = 133834
 
+# Catalogue des projets 42 de 42calculator (GPL-3.0), lu à distance et jamais copié.
+# Épinglé sur le dernier commit touchant `data/projects_21.json` (26/10/2026).
+[projects_catalogue]
+url = """\
+    https://raw.githubusercontent.com/lucas-ht/42calculator/\
+    459eab1b634988167ec2e027ab0e301dde6ac6cd/data/projects_21.json"""
+commit = "459eab1b634988167ec2e027ab0e301dde6ac6cd"
+sha256 = "9b378628afe07ae3efed624b7bb57b17e540f5c81ab88086ead765fdd1dbf045"
+
 # « I AM THE ANSWER » : version 42 au niveau officiel 25, version Système avec
 # le rang S sur toutes les cartes (P1, point 7).
 [titles.answer_42]

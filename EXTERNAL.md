@@ -74,3 +74,29 @@ L'adresse, le commit et le sha256 sont épinglés dans la section `[xp_table]` d
 ### Code concerné
 
 - `source/system_sync/sources/xp_table.py` : `load_xp_table`, `XpTable`, `XpTableResult`, `xp_for_level`, `level_for_xp`.
+- `source/system_sync/sources/pinned_file.py` : `load_pinned`, téléchargement, hash, cache et repli partagés avec le catalogue des projets 42.
+
+## Catalogue des projets 42 de 42calculator
+
+### Source
+
+Le catalogue des projets du cursus 42 (`slug`, `name`, `difficulty`) vient du même dépôt GPL-3.0 `lucas-ht/42calculator`, lu à distance et jamais copié dans le dépôt. L'hôte est `raw.githubusercontent.com`, en HTTPS vérifié par le magasin de certificats du système, sans identifiant ni jeton.
+
+L'adresse, le commit et le sha256 sont épinglés dans la section `[projects_catalogue]` de `config/rules.toml` (`url`, `commit`, `sha256`) : changer de version du catalogue se fait en changeant ces trois valeurs ensemble.
+
+### Requête type
+
+| Requête | Contenu | Usage |
+|---|---|---|
+| `GET /lucas-ht/42calculator/<commit>/data/projects_21.json` | aucun en-tête particulier | catalogue `{meta, projects: [{slug, name, difficulty, ...}]}` |
+
+### Limites et repli
+
+- Les limites de la table XP s'appliquent à l'identique : aucune redirection suivie, délai de 10 s par opération du socket, corps de 1 Mio au plus, sha256 des octets bruts égal à l'épingle, cache écrit atomiquement en 0600 puis relu avec les mêmes contrôles après un échec (statut `cache`).
+- Après le hash, la forme est validée et refusée en bloc au premier défaut : `projects` est une liste non vide d'objets, `slug` et `name` sont des textes non vides, `difficulty` est un entier non négatif, aucun `slug` n'est en double.
+- Sans cache valide, la source est `unavailable` et l'XP de base de chaque projet reste `unmeasurable` (code `equivalent_unknown`) ; l'état s'écrit quand même.
+
+### Code concerné
+
+- `source/system_sync/sources/project_catalogue.py` : `load_catalogue`, `CatalogueResult`.
+- `source/system_sync/sources/pinned_file.py` : mécanisme partagé avec la table XP.

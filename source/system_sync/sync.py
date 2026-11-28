@@ -1,11 +1,12 @@
 """Commande `sync` (T10) : lit `/professor` et l'API 42, applique les règles, écrit l'état.
 
 Ordre : règles, `.env`, dossier de sortie, six sources de `/professor`, API 42, table XP,
-construction de l'état, écriture atomique validée (`output.write`), puis ligne de
-trajectoire. Le cache de l'API 42 (`cache/api42.json`), celui de la table XP
-(`cache/xp_table.json`) et la trajectoire (`history/trajectory.jsonl`) vivent dans le
-dossier de la sortie. Le journal (horodatage, niveau) va sur l'erreur standard, avec le
-secret et les chemins des caches masqués.
+catalogue des projets 42, construction de l'état, écriture atomique validée
+(`output.write`), puis ligne de trajectoire. Les caches de l'API 42 (`cache/api42.json`),
+de la table XP (`cache/xp_table.json`) et du catalogue (`cache/project_catalogue.json`) et
+la trajectoire (`history/trajectory.jsonl`) vivent dans le dossier de la sortie. Le
+journal (horodatage, niveau) va sur l'erreur standard, avec le secret et les chemins des
+caches masqués.
 """
 
 import argparse
@@ -30,7 +31,7 @@ from system_sync.config import (
 from system_sync.model import Anomaly, StatedValue, observed, unmeasurable
 from system_sync.rules import calibration, network, ranks, titles
 from system_sync.rules import xp as xp_rules
-from system_sync.sources import api42, professor, xp_table
+from system_sync.sources import api42, professor, project_catalogue, xp_table
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RULES = ROOT / "config" / "rules.toml"
@@ -41,6 +42,8 @@ LOG_ROOT = "system_sync"
 LOG_FORMAT = "%(asctime)s %(levelname)s %(message)s"
 LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 MASK = "<masqué>"
+XP_CACHE = "xp_table.json"
+CATALOGUE_CACHE = "project_catalogue.json"
 INTERRUPTED = 130
 TRAJECTORY_FILE = "trajectory.jsonl"
 TRAJECTORY_KEYS = frozenset({"date", "level42", "system_level"})
@@ -77,6 +80,7 @@ class _Run:
     open_browser: object
     api_base: str
     xp_loader: object
+    catalogue_loader: object
 
     @property
     def cache_dir(self):
@@ -96,6 +100,7 @@ class _Inputs:
     found: dict
     api: object
     table: object
+    catalogue: object
     now: datetime
     trajectory: tuple
     trajectory_anomalies: tuple
@@ -208,18 +213,28 @@ def _read_api(run, env):
     return result
 
 
-def _read_table(run, rules):
-    """Charge la table XP épinglée ; une erreur d'un résultat `ok` est un avertissement."""
-    pinned = rules["xp_table"]
-    result = run.xp_loader(
+def _read_pinned(run, loader, pinned, label, cache_name):
+    """Charge un fichier épinglé ; une erreur d'un résultat `ok` est un avertissement.
+
+    Args:
+        run: `_Run` du lancement.
+        loader: chargeur de la signature de `load_xp_table` ou de `load_catalogue`.
+        pinned: section de `rules.toml` (`url`, `commit`, `sha256`).
+        label: nom du fichier pour le journal, texte.
+        cache_name: nom du cache dans le dossier `cache/` de la sortie.
+
+    Returns:
+        Le résultat du chargeur.
+    """
+    result = loader(
         pinned["url"],
         pinned["commit"],
         pinned["sha256"],
-        run.cache_dir / "xp_table.json",
+        run.cache_dir / cache_name,
     )
-    LOGGER.info("table XP : %s", result.status)
+    LOGGER.info("%s : %s", label, result.status)
     if result.error:
-        LOGGER.warning("table XP : %s", result.error)
+        LOGGER.warning("%s : %s", label, result.error)
     return result
 
 
@@ -472,7 +487,7 @@ def _anomalies(inputs):
         xp_rules.project_anomalies(
             projects,
             history,
-            None,
+            inputs.catalogue.projects,
             _validated(api),
             rules,
             inputs.day,
@@ -491,7 +506,7 @@ def _level42(inputs):
         xp_table.xp_for_level(table, api.level.value),
         xp_table.xp_for_level(table, target),
         _validated(api),
-        None,
+        inputs.catalogue.projects,
     )
 
 
@@ -502,7 +517,7 @@ def _system(inputs, level42):
     entries = xp_rules.project_entries(
         projects,
         history,
-        None,
+        inputs.catalogue.projects,
         _validated(inputs.api),
         rules,
         inputs.day,
@@ -585,13 +600,21 @@ def _synchronise(run, redactor):
     redactor.hide(
         env["API42_CLIENT_SECRET"],
         run.cache_dir / "api42.json",
-        run.cache_dir / "xp_table.json",
+        run.cache_dir / XP_CACHE,
+        run.cache_dir / CATALOGUE_CACHE,
     )
     if not _prepare_output(run):
         return 1
     found = _read_professor(env)
     api = _read_api(run, env)
-    table = _read_table(run, rules)
+    table = _read_pinned(run, run.xp_loader, rules["xp_table"], "table XP", XP_CACHE)
+    catalogue = _read_pinned(
+        run,
+        run.catalogue_loader,
+        rules["projects_catalogue"],
+        "catalogue des projets 42",
+        CATALOGUE_CACHE,
+    )
     trajectory, malformed = _read_trajectory(run.trajectory_file)
     inputs = _Inputs(
         rules,
@@ -599,6 +622,7 @@ def _synchronise(run, redactor):
         found,
         api,
         table,
+        catalogue,
         datetime.now(timezone.utc),
         trajectory,
         malformed,
@@ -618,6 +642,7 @@ def run_sync(
     api_base=None,
     rules_path=None,
     xp_loader=None,
+    catalogue_loader=None,
 ):
     """Lance une synchronisation.
 
@@ -627,6 +652,8 @@ def run_sync(
         api_base: base de l'API 42 ; `None` pour l'API réelle.
         rules_path: chemin de `rules.toml` ; `None` pour celui du dépôt.
         xp_loader: de la signature de `xp_table.load_xp_table` ; `None` pour elle.
+        catalogue_loader: de la signature de `project_catalogue.load_catalogue` ; `None`
+            pour elle.
 
     Returns:
         0 si l'état est écrit ; 2 pour une option inconnue ; 130 si interrompue ;
@@ -643,6 +670,7 @@ def run_sync(
         open_browser or webbrowser.open,
         api_base or api42.API_BASE,
         xp_loader or xp_table.load_xp_table,
+        catalogue_loader or project_catalogue.load_catalogue,
     )
     with _journal() as redactor:
         try:

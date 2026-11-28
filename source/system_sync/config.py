@@ -20,6 +20,7 @@ ENV_VARIABLES = (
 )
 REQUIRED_PATHS = ("PROFESSOR_SUIVI_DIR", "IA_HISTORY_CSV")
 IA_RATES = ("louis", "mixte", "ia")
+PINNED_SECTIONS = ("xp_table", "projects_catalogue")
 PORTS = range(1024, 65536)
 MAX_INT_DIGITS = 4300
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40}")
@@ -181,19 +182,20 @@ class _Rules:
             if not 0 <= rate <= 1:
                 self.fail("ia", name, "doit être un taux entre 0 et 1", rate)
 
-    def check_xp_table(self):
-        table = self.table("xp_table")
-        url = self.text("xp_table", "url", table)
-        commit = self.text("xp_table", "commit", table)
-        sha256 = self.text("xp_table", "sha256", table)
+    def check_pinned(self, section):
+        """Contrôle une section de fichier distant épinglé : `url`, `commit`, `sha256`."""
+        table = self.table(section)
+        url = self.text(section, "url", table)
+        commit = self.text(section, "commit", table)
+        sha256 = self.text(section, "sha256", table)
         if not url.startswith("https://"):
-            self.fail("xp_table", "url", "doit commencer par `https://`", url)
+            self.fail(section, "url", "doit commencer par `https://`", url)
         if not COMMIT_PATTERN.fullmatch(commit):
-            self.fail("xp_table", "commit", "doit avoir 40 hexadécimaux", commit)
+            self.fail(section, "commit", "doit avoir 40 hexadécimaux", commit)
         if commit not in url:
-            self.fail("xp_table", "url", "doit contenir le commit épinglé", url)
+            self.fail(section, "url", "doit contenir le commit épinglé", url)
         if not SHA256_PATTERN.fullmatch(sha256):
-            self.fail("xp_table", "sha256", "doit avoir 64 hexadécimaux", sha256)
+            self.fail(section, "sha256", "doit avoir 64 hexadécimaux", sha256)
 
     def check_calibration(self):
         calibration = self.table("calibration")
@@ -216,13 +218,14 @@ def _toml_error(path, error):
 
 
 def load_rules(path):
-    """Charge `rules.toml`, le valide et renvoie le dictionnaire des six familles.
+    """Charge `rules.toml`, le valide et renvoie le dictionnaire des sept familles.
 
     Args:
         path: chemin du fichier de règles.
 
     Returns:
-        dict : états, rangs, taux d'IA, table XP, calibration et titres.
+        dict : états, rangs, taux d'IA, table XP, catalogue des projets, calibration et
+        titres.
 
     Raises:
         ConfigError: fichier absent, vide, non UTF-8 ou mal formé, ou règle
@@ -242,7 +245,8 @@ def load_rules(path):
     rules.check_titles()
     rules.check_ia()
     rules.check_calibration()
-    rules.check_xp_table()
+    for section in PINNED_SECTIONS:
+        rules.check_pinned(section)
     return data
 
 
