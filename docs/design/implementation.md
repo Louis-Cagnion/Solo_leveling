@@ -135,7 +135,7 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 | # | Critère | Commande exacte | Résultat attendu | Source |
 |---|---|---|---|---|
 | 2 | Paquet importable | `PYTHONPATH=source python3 -c "import system_sync, system_sync.sources, system_sync.rules"` | code 0, aucune sortie | c:99-110 |
-| 3 | Familles de règles | `python3 -c "import tomllib; print(sorted(tomllib.load(open('config/rules.toml','rb'))))"` | `['calibration', 'ia', 'ranks', 'states', 'titles', 'xp_table']` (ordre trié par la commande) | c:39 |
+| 3 | Familles de règles | `python3 -c "import tomllib; print(sorted(tomllib.load(open('config/rules.toml','rb'))))"` | `['calibration', 'ia', 'projects_catalogue', 'ranks', 'states', 'titles', 'xp_table']` (ordre trié par la commande ; `projects_catalogue` ajoutée par T16) | c:39 |
 | 4 | Taux d'IA | `python3 -c "import tomllib; print(tomllib.load(open('config/rules.toml','rb'))['ia'])"` | `{'louis': 1.0, 'mixte': 0.5, 'ia': 0.0}` | c:39 |
 | 5 | Épingle de la table XP | `grep -c "7b98ff202015868ed400f339589e6ca00dc009d436a599c3f2272b5c0e258771" config/rules.toml` | `1` | c:115, c:150 |
 | 6 | Git | `grep -cE '^(\.env\|data/\|__pycache__/)$' .gitignore` | `3` | c:143 |

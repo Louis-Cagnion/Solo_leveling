@@ -100,7 +100,7 @@ Ce dépôt ne crée aucun suivi propre (§9). Ces ajouts se font dans une sessio
 config/rules.toml      règles (versionné)
 .env.example           chemins et identifiants OAuth à remplir (versionné)
 source/system_sync/    package Python 3.12, bibliothèque standard seulement
-  sources/             professor.py, api42.py, xp_table.py
+  sources/             professor*.py, api42*.py, xp_table.py, pinned_file.py, project_catalogue.py
   model.py             valeur statuée, anomalies
   rules/               ranks, xp, calibration, titles, network (fonctions pures)
   output.py            validation du schéma, écriture atomique
