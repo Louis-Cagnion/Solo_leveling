@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : T14.b (builder ; `sync.py` fait 689 lignes pour un seuil de 750), puis T14.c à T14.e, T11 (opus/high, les libellés des 698 notions d'abord), T12, T13, T15, PM
+Prochaine feuille prête : T14.c (remplissage de la table par 20 agents haiku/medium ; `sync.py` fait 698 lignes pour un seuil de 750), puis T14.d, T14.e, T11 (opus/high, les libellés des 698 notions d'abord), T12, T13, T15, PM
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -137,7 +137,7 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
   - [ ] T13 (après T10) : synchronisation lancée à la clôture d'une session `/professor` et formats de T0 (A29) ; dépôt des commandes, commit isolé ; niveau pressenti : sonnet/medium
   - [~] T14 (après T3 ; déplacée après T10 le 28/11/2026, `sync` n'en dépend pas ; fiche `implementation.md` section T14, écrite le 28/11/2026) : table `config/names-en.toml` des noms de `/professor` en anglais, lue par `sync` (aucun identifiant sans traduction, A27)
     - [x] T14.a tester (faite par sonnet/low le 28/11/2026 : 29 tests rouges, 654 au total, 625 anciens verts ; tests locaux) ; niveau pressenti : sonnet/medium
-    - [ ] T14.b builder : `source/system_sync/names.py` et branchement dans `sync.py` ; niveau pressenti : sonnet/medium
+    - [x] T14.b builder (fait par sonnet/low le 28/11/2026 : `names.py` 176 lignes, `sync.py` 698 lignes ; 654 tests verts, 6 ignorés ; une fixture de T14.a corrigée par le moniteur : `ALPHA-2` oublié, la fiche exige tous les codes de certification des cartes) ; niveau pressenti : sonnet/medium
     - [ ] T14.c remplissage de la table : un agent par carte et un pour les notions hors carte, les paliers, les cartes et les certifications ; niveau pressenti : haiku/medium ; fusion et contrôle par le moniteur
     - [ ] T14.d revue : analyst, lecture seule, échantillon de traductions compris ; niveau pressenti : sonnet/medium
     - [ ] T14.e correction des points de la revue ; niveau pressenti : sonnet/low

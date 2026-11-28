@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from system_sync import output
+from system_sync import names, output
 from system_sync.config import (
     ConfigError,
     check_env,
@@ -104,6 +104,7 @@ class _Inputs:
     now: datetime
     trajectory: tuple
     trajectory_anomalies: tuple
+    names: object
 
     @property
     def day(self):
@@ -470,8 +471,8 @@ def _sources_entity(inputs):
     return entity
 
 
-def _anomalies(inputs):
-    """Rassemble sans doublon les anomalies des sources et des règles, dans l'ordre."""
+def _anomalies(inputs, names_anomalies):
+    """Rassemble sans doublon les anomalies des sources, des règles et des noms."""
     found, api, rules = inputs.found, inputs.api, inputs.rules
     cards, notions = found["cards"].records, found["notions"].records
     relations = found["relations"].records
@@ -493,6 +494,7 @@ def _anomalies(inputs):
             inputs.day,
         ),
         titles.achievement_anomalies(api.achievements, api.complete),
+        names_anomalies,
     ]
     return tuple(dict.fromkeys(anomaly for group in groups for anomaly in group))
 
@@ -558,6 +560,12 @@ def _build_state(inputs):
         system["level"],
     )
     achievements = _achievements_entity(api)
+    notions_entity = _notions_entity(notions, cards, rules)
+    names_state, names_anomalies = names.names_entity(
+        inputs.names,
+        notions_entity,
+        card_entities,
+    )
     state = {
         "meta": {
             "schema_version": 1,
@@ -569,14 +577,14 @@ def _build_state(inputs):
         "system": system,
         "trajectory": trajectory,
         "cards": card_entities,
-        "notions": _notions_entity(notions, cards, rules),
+        "notions": notions_entity,
         "relations": _relations_entity(kept),
         "projects": entries,
         "titles": _titles_entity(inputs, level42["level"], card_ranks),
-        "anomalies": _anomalies(inputs),
+        "anomalies": _anomalies(inputs, names_anomalies),
         "rules": _rules_entity(rules),
         "achievements": achievements,
-        "names": {"en": {}},
+        "names": names_state,
     }
     return _plain(state), trajectory[len(inputs.trajectory):]
 
@@ -626,6 +634,7 @@ def _synchronise(run, redactor):
         datetime.now(timezone.utc),
         trajectory,
         malformed,
+        names.load_names(run.rules_path.parent / "names-en.toml"),
     )
     state, new_lines = _build_state(inputs)
     output.write(state, run.output)
