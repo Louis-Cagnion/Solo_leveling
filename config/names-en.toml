@@ -120,8 +120,8 @@
   distribution; relative link: `bash` is read from `$LFS/bin`, leading to `usr/bin`)"""
 "linux-shell-pushd-popd" = """\
   `pushd` and `popd` (Bash directory stack: `pushd D` saves the current directory and enters \
-  D, `popd` returns to it; error if the directory is missing or the stack is empty; absent \
-  from dash)"""
+  D, `popd` returns to it; error if the directory is missing or the stack is empty; \
+  absent from `sh`/dash)"""
 "linux-fichiers-caches" = """\
   Hidden files (name starting with a dot, ordinary file the listing omits: `ls -a`, `ls -A` \
   without `.` and `..`, designated by name; `*` glob skips them, `.*` matches them; not a \
@@ -359,8 +359,8 @@
 "c-assembleur-en-ligne" = "Inline assembly (constraints, clobbered registers)"
 "c-precision-arbitraire" = "Arbitrary-precision arithmetic"
 "cpp-types-litteraux" = """\
-  Built-in types, ranges, literals (decimal, octal, hexadecimal, binary, `char`, `bool`) and \
-  `sizeof`"""
+  Built-in types, value ranges, literals (decimal, octal, hexadecimal, binary, `char`, \
+  `bool`) and `sizeof`"""
 "cpp-classes-objets" = "Classes and objects (members, `public`, `private`)"
 "cpp-constructeurs-destructeur" = "Constructors, initializer list, destructor"
 "cpp-references" = "References versus pointers"
@@ -375,7 +375,7 @@
 "cpp-classes-abstraites" = "Abstract classes and interfaces"
 "cpp-heritage-multiple" = "Multiple and virtual inheritance (diamond)"
 "cpp-exceptions-try-catch" = "Exceptions (`throw`, `catch` handlers ordered by type)"
-"cpp-conversion-stricte-stoi" = "Strict conversion of text to a number (`stoi`)"
+"cpp-conversion-stricte-stoi" = "Strict conversion of text to a number"
 "cpp-templates" = "Function and class templates, nested templates"
 "cpp-casts" = "Named casts (`static_cast`, `dynamic_cast`, `reinterpret_cast`, `const_cast`)"
 "cpp-raii" = "RAII (resource tied to the lifetime of an object)"
@@ -505,7 +505,7 @@
   Transformation matrices (translation, rotation, scaling, camera, perspective)"""
 "c-pipeline-opengl" = "OpenGL pipeline (shaders, VBO, EBO, VAO, render loop)"
 "infographie-glsl" = "GLSL (vertex and fragment shaders, uniforms, attributes)"
-"c-eclairage-textures" = "Per-face lighting and textures (UV coordinates)"
+"c-eclairage-textures" = "Flat shading (per-face lighting) and textures (UV coordinates)"
 "infographie-tampon-profondeur" = "Depth buffer and back-face culling"
 "c-triangulation-ear-clipping" = "Ear clipping triangulation"
 "infographie-modele-hierarchique" = "Hierarchical model (matrix stack)"
@@ -535,7 +535,7 @@
 "js-conditions-boucles" = "Conditionals and loops (`for…of`, `for…in`, `switch`)"
 "js-fonctions" = "Functions (declaration, expression, arrow, default and rest parameters)"
 "js-tableaux" = "Arrays and their methods (`map`, `filter`, `reduce`, `sort`)"
-"js-objets-litteraux" = "Object literals (properties, methods, traversal)"
+"js-objets-litteraux" = "Object literals (properties, methods, iteration)"
 "js-chaines-gabarits" = "Strings and template literals"
 "js-exceptions-debogage" = "Exceptions (`try`, `catch`, `finally`, `throw`) and debugging"
 "js-dom-evenements" = "DOM and browser events"
@@ -778,7 +778,7 @@
 "noyau-compilation-autonome" = """\
   Freestanding build (`-ffreestanding`, `-nostdlib`, i386 cross-compiler)"""
 "noyau-memoire-video-texte" = "Text mode display (`0xB8000` memory, character and attribute)"
-"noyau-ports-entree-sortie" = "I/O ports (`in`, `out`) and PS/2 keyboard (key codes)"
+"noyau-ports-entree-sortie" = "I/O ports (`in`, `out`) and PS/2 keyboard (scancodes)"
 "noyau-gdt-segmentation" = "Segmentation and GDT (descriptors, selectors, `lgdt`)"
 "noyau-interruptions-idt" = "Interrupts and IDT (exceptions, IRQs, PIC, `iret`)"
 "noyau-pagination" = "Paging (page directory and tables, `cr3`, virtual and physical address)"
