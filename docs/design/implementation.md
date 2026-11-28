@@ -245,6 +245,23 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 - **Pré-mortem** : slug renommé en amont ; commit supprimé ; limite de débit de `raw.githubusercontent.com` ; hash sur octets bruts contre texte (CRLF, BOM) ; les 17 projets de la Piscine, absents du catalogue, laissent l'écart non expliqué `unmeasurable` tant que Louis n'a pas tranché leur traitement (todo.md) ; `sources[]` ne liste pas le catalogue (ni la table XP) ; les XP de base citent `catalogue_42` sans URL ni commit.
 - **Niveau** : builder sonnet/medium ; revue sonnet/high. Mécanisme déjà écrit en T5, mais une extraction partagée.
 
+### T17 : projets du cursus 21 seulement (insérée après T16 le 28/11/2026)
+
+- **Entrées** : décision de Louis du 28/11/2026 (ses projets de la Piscine ne comptent pas dans son niveau du 42cursus), `api42_profile.py` (`project_key`, `build_result`), `api42_cache.py` (`CACHE_VERSION`), T4 (la liste blanche retire `cursus_ids`), T16 (le catalogue ne porte que les 32 projets du cursus 21 de Louis).
+- **Sortie** : parmi les projets validés de `/v2/me`, `build_result` ne garde que ceux dont `cursus_ids` (liste d'entiers de l'entrée de `projects_users`) contient `CURSUS_ID` ; `project_key` refuse (`malformed_project`, même ligne que l'entrée) toute entrée validée dont `cursus_ids` est absent, n'est pas une liste ou contient autre chose que des entiers (booléen refusé), et ne compte jamais ce projet ; un projet validé hors du cursus 21 est écarté sans anomalie, son compte va au journal (`INFO`) ; `project_record` et `Api42Result` gardent `{id, slug, name, final_mark}` (`cursus_ids` ne sort pas, liste blanche `conception.md:33`) ; `CACHE_VERSION` passe à 2 (un cache de version 1 garde la Piscine : il est refusé comme tout cache de version inconnue).
+- **Fichiers**
+  - Modifiés : `source/system_sync/sources/api42_profile.py` (dont la mention « (L17) » de la docstring de `build_result`, qui cite un cas de test), `source/system_sync/sources/api42_cache.py`, `EXTERNAL.md` seulement si le texte décrit les projets lus.
+  - `sync.py` ne change pas (689 lignes, seuil de 750).
+
+| # | Critère | Commande exacte | Résultat attendu | Source |
+|---|---|---|---|---|
+| 2 | Aucun cursus en dur | `grep -nE "(==\|in) *\(?21\b" source/system_sync/sources/api42_profile.py` | aucune ligne (code 1) | décision de Louis |
+| 3 | Version du cache | `grep -n "^CACHE_VERSION" source/system_sync/sources/api42_cache.py` | `CACHE_VERSION = 2` | décision de Louis |
+| 4 | Réel (à la prochaine synchronisation, consentement de Louis) | `PYTHONPATH=source python3 -m system_sync sync` | projets validés lus : 32 au lieu de 49, aucune anomalie `malformed_project` ; sinon `cursus_ids` n'est pas dans `projects_users` : arrêter et le dire à Louis | décision de Louis |
+
+- **Pré-mortem** : `cursus_ids` jamais relevé dans les vraies données (absent : 49 anomalies visibles, jamais un compte silencieux) ; liste contenant `"21"` en texte ou `True` ; projet validé dans deux cursus (`[9, 21]`) compté une fois ; cache de version 1 refusé, donc nouveau consentement à la prochaine synchronisation ; `data/state.js` inchangé tant que `sync` n'est pas rejoué.
+- **Niveau** : tester sonnet/medium, builder sonnet/medium, revue sonnet/medium. Changement de 20 lignes dont le brief porte tout le contexte.
+
 ### T6 : rangs
 
 - **Entrées** : T3 (cartes, notions suivies, événements), T1 (conditions de rang en données), `c:43-56, c:88-92, c:146, c:150-152`, `m:156-167` (états), `m:262-274` (niveaux), `m:253` (un niveau validé ne retombe pas).
