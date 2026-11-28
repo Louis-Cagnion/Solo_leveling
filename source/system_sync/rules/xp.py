@@ -5,7 +5,7 @@ le catalogue des projets 42 (A4) et les projets validés par leurs sources. Le f
 d'un projet est la moyenne des taux `rules["ia"]` de ses lignes d'historique, `lecture`
 exclue (`c:148`) ; son XP est la base de son équivalent 42 multipliée par ce facteur. Aucune
 fonction publique ne lève : une donnée inutilisable donne une valeur `unmeasurable`, `()`
-ou une entité aux mêmes clés. Contrat : `tests/system_sync/rules/test_xp.py`.
+ou une entité aux mêmes clés.
 """
 
 import math
@@ -30,7 +30,7 @@ ESTIMATED = "estimated"
 MEASURED = ("observed", ESTIMATED)
 # Origines de l'XP Système, dans l'ordre de `system.origins`.
 ORIGINS = ("42", *PROJECT_SETTINGS)
-# Plus ancienne date de projet plausible (fiche T7, cas L8).
+# Plus ancienne date de projet plausible (fiche T7).
 EARLIEST_DATE = date(2020, 1, 1)
 # Ajouté avant `math.floor` : arrondi à l'entier, moitié vers le haut (A6).
 HALF = 0.5

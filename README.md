@@ -9,7 +9,6 @@ Tableau de bord personnel de progression en programmation, dans l'esprit de *Sol
 - [Structure](#structure)
 - [Configuration](#configuration)
 - [Publication](#publication)
-- [Tests](#tests)
 - [Usage de l'IA](#usage-de-lia)
 - [Contributeurs](#contributeurs)
 
@@ -47,7 +46,6 @@ tools/snapshot.py      génère public/data.js depuis le suivi de /professor (le
 tools/snapshot_mask.py masque des chaînes listées dans l'instantané
 tools/sound_partials.py  génère public/js/sound-data.js depuis des enregistrements locaux
 .github/workflows/pages.yml  déploie public/ à chaque push sur main qui le touche
-tests/                 tests et fixtures fictives (system_sync en miroir de `source/`, public, tools)
 docs/                  specification.md, plan.md, design/ (conception, implémentation, vitrine)
 mockups/               maquettes de référence, non versionnées
 ```
@@ -66,19 +64,9 @@ Copier `.env.example` en `.env`, puis renseigner le dossier du suivi de `/profes
 GitHub Actions déploie `public/` à chaque push sur `main` qui le touche (source de Pages : « GitHub Actions »). Le suivi de `/professor` change presque chaque jour : l'instantané se rafraîchit à la demande, jamais de lui-même.
 
 1. `python3 -I tools/snapshot.py` : code 0, comptes affichés et « Masqué : N occurrence(s) » avec N au moins égal à 1. Le fichier local `tools/snapshot-mask.txt` (une chaîne par ligne, ignoré par Git) doit exister : sans lui, l'identifiant 42 de Louis serait publié.
-2. `grep -rnE '/home/|@[a-z0-9-]+\.[a-z]{2,}' public --exclude-dir=vendor` sans ligne, puis `sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/data.js` sans sortie, puis `PYTHONPATH=source python3 -m unittest tests.public.test_site_static -v` vert.
+2. `grep -rnE '/home/|@[a-z0-9-]+\.[a-z]{2,}' public --exclude-dir=vendor` sans ligne, puis `sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/data.js` sans sortie.
 3. Commit de `public/data.js` seul (« Vitrine : instantané des données du JJ/MM/AAAA »), puis push.
 4. État du déploiement : `curl -s 'https://api.github.com/repos/Louis-Cagnion/Solo_leveling/actions/runs?per_page=1'` doit donner `completed` et `success` ; le cache de GitHub Pages peut garder l'ancienne version jusqu'à 10 minutes.
-
-## Tests
-
-Le paquet n'utilise que la bibliothèque standard de Python 3.12.
-
-```
-PYTHONPATH=source python3 -m unittest discover -s tests -t . -v
-```
-
-Les tests de la vitrine (`tests.public`, `tests.tools`) et ceux du squelette (`tests.test_architecture`, `tests.system_sync.test_config`) passent ; les tests de `tests/system_sync/` consacrés au modèle de données sont écrits d'avance et restent rouges jusqu'à leur implémentation.
 
 ## Usage de l'IA
 

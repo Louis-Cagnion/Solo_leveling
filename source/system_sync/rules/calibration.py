@@ -7,7 +7,6 @@ T(a.level) + (X − a.xp_system) × (T(N) − T(a.level)) / (X_fin − a.xp_syst
 T(N). Un recalibrage crée un point à l'XP courante et au niveau affiché : la valeur ne
 change jamais, seule la pente change (`c:69`). Les points viennent de `config/rules.toml`
 (A7) et la trajectoire est rendue, jamais écrite ici. Aucune fonction publique ne lève.
-Contrat : `tests/system_sync/rules/test_calibration.py`.
 """
 
 from dataclasses import dataclass
@@ -429,7 +428,7 @@ def _is_measured_level(state):
 
 
 def extend_trajectory(previous, day, level42, system_level):
-    """Ajoute la ligne de trajectoire d'une synchronisation (A7, cas N17).
+    """Ajoute la ligne de trajectoire d'une synchronisation (A7).
 
     Args:
         previous: lignes `{date, level42, system_level}` déjà connues, ou `None`.

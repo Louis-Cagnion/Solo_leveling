@@ -106,10 +106,10 @@ source/system_sync/    package Python 3.12, bibliothèque standard seulement
   output.py            validation du schéma, écriture atomique
 public/                index.html, css/, js/ : rendu seul, textContent, aucune ressource externe
 data/                  généré, ignoré par Git (state.js, history/, cache/)
-tests/                 fixtures fictives, en miroir de source/
+
 ```
 
-- **Dépendances** : sources, puis modèle, puis règles, puis sortie. Les règles n'importent aucune source : elles se testent sur des fixtures.
+- **Dépendances** : sources, puis modèle, puis règles, puis sortie. Les règles n'importent aucune source.
 - **Python plutôt que Node** : la bibliothèque standard suffit (`csv`, `tomllib`, `http.server`, `urllib`), c'est le langage des outils de `/professor`, et Louis le connaît mieux.
 - **OAuth** : flux authorization code avec `state`, serveur de retour borné sur 127.0.0.1, jeton gardé en mémoire, secret dans `.env`.
 - **Table XP** : lue à distance, épinglée sur un commit avec son sha256, puis mise en cache. Rien n'est redistribué et aucun code sous GPL n'est repris.
@@ -140,7 +140,7 @@ Tranchées par Louis (11/11/2026) :
 - **Rang B** : la moitié des notions avancées au moins « appliquées », affichée comme estimée.
 - **Alternance** : l'XP 42 de l'alternance et celle des projets pro réalisés pendant l'alternance s'additionnent dans le Système.
 - **Titre Système** : une fois obtenu, il reste acquis, même si une carte s'ajoute ensuite.
-- **Tests** : versionnés, avec des fixtures fictives (projet perso en dépôt privé).
+- **Tests** : locaux, ignorés par Git (règle « Livrable propre », Louis, 27/11/2026).
 
 Par défaut, modifiables sur simple demande :
 - Le niveau validé s'enregistre comme fait `niveau` dans `evenements.csv` (session `/professor`).

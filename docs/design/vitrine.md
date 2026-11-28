@@ -54,9 +54,9 @@ Types retenus : interface web, script en ligne de commande. Chaque ligne : état
 
 **Ne doit pas apparaître**
 
-1. Aucune ressource externe ni injection HTML dans `public/` ; constat : tests S2 et S3 verts.
+1. Aucune ressource externe ni injection HTML dans `public/`.
 2. Aucun chemin local, adresse électronique ni terme interne dans `public/` ; constat : `grep -rnE '/home/|@[a-z0-9-]+\.[a-z]{2,}' public --exclude-dir=vendor` sans ligne, puis `sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/data.js` lancé seul, sans sortie.
-3. Aucune donnée fictive hors démonstration : sans marqueur de démonstration dans l'adresse, la page montre les données de `data.js` sans l'avis de démonstration ; avec lui, l'avis est visible ; constat : test S6 vert, puis `index.html` et chaque adresse de démonstration ouvertes dans Chrome (W10).
+3. Aucune donnée fictive hors démonstration : sans marqueur de démonstration dans l'adresse, la page montre les données de `data.js` sans l'avis de démonstration ; avec lui, l'avis est visible ; constat : `index.html` et chaque adresse de démonstration ouvertes dans Chrome (W10).
 4. Console vide en ligne, aucune violation de la politique de sécurité, aucune réponse 4xx ; constat : `index.html` puis `network.html` ouverts sur l'adresse publique dans Chrome, `read_console_messages` et `read_network_requests` : zéro erreur.
 5. Aucune barre de défilement horizontale à 1280, 1536 et 1920 px ; constat : script « Largeurs » de W10, `scrollWidth` au plus égal à `clientWidth` sur les vues roue, domaine, palier, statut et réseau.
 6. Aucun écart de rendu avec la maquette validée ; constat : W10, chaque vue côte à côte avec la maquette à 1536 px (palette, typographie, disposition, effets, sons), puis validation du rendu par Louis.
@@ -68,7 +68,7 @@ Types retenus : interface web, script en ligne de commande. Chaque ligne : état
 9. Clavier seul : roue, domaine, palier, statut, réseau et boîte « Événements » au Tab, focus visible, Échap ferme ; constat : parcours de W10.
 10. Lien direct vers une vue (`#/status`, domaine ouvert) : le rechargement rend le même écran ; constat : W10.
 11. Adresse inconnue : page `404.html` à l'identité du site, avec un lien vers l'accueil ; constat : `curl -s -o /dev/null -w '%{http_code}' https://louis-cagnion.github.io/Solo_leveling/inconnue` donne `404`, puis la page ouverte dans Chrome.
-12. Source du suivi absente ou illisible : `tools/snapshot.py` s'arrête, code 1, message qui nomme le chemin, ancien `public/data.js` intact ; constat : test L1 de `test_snapshot`.
+12. Source du suivi absente ou illisible : `tools/snapshot.py` s'arrête, code 1, message qui nomme le chemin, ancien `public/data.js` intact.
 
 **Secours**
 
@@ -88,26 +88,6 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 
 ### W1 tester : tests rouges
 
-- Fichiers autorisés : `tests/public/__init__.py`, `tests/public/test_site_static.py`, `tests/public/test_workflow.py`, `tests/tools/__init__.py`, `tests/tools/test_snapshot.py`, `tests/fixtures/snapshot/` (suivi fictif : `cartes/alpha.md`, `cartes/beta.md`, `notions.md`, `relations.csv` avec une ligne mal formée, au format des fichiers réels de `~/claude_custom_commands/references/professor/suivi/`, lus en lecture seule).
-- `test_site_static.py` (bibliothèque standard, lit `public/`) :
-  - S1 : `index.html`, `network.html`, `404.html` existent ; chacun a `<html lang="fr">`, un `<title>` non vide, la balise `viewport`, la politique de sécurité de « Architecture », mêmes mots dans le même ordre (la valeur dépasse 95 caractères et se coupe sur plusieurs lignes à cause de S9 : comparaison après normalisation des espaces et des retours à la ligne), `noindex` et un lien vers `favicon.svg`.
-  - S2 : aucune correspondance de `https?://|//[a-z0-9.-]+\.[a-z]{2,}|@import` dans les `.html`, `.css`, `.js` hors `vendor/`, l'espace de noms `http://www.w3.org/2000/svg` excepté.
-  - S3 : aucune correspondance de `innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function` hors `vendor/`.
-  - S4 : aucune correspondance de `type="module"|fetch\(|XMLHttpRequest|^import ` hors `vendor/`.
-  - S5 : chaque `src` et `href` local des pages et chaque `url(...)` des CSS est relatif et désigne un fichier qui existe sous `public/`.
-  - S6 : `js/demo.js` présent, chargé par `index.html` avec `defer` avant `js/app.js` ; `data.js` ne contient aucun identifiant `demo-` ; `app.js` lit toujours `?demo` (au moins une correspondance de `params\.(has|get)\('demo'\)`).
-  - S7 : au moins une occurrence de `prefers-reduced-motion` dans `public/css/`.
-  - S8 : aucun `tabindex="[1-9]`.
-  - S9 : aucune ligne de plus de 95 caractères (comptés en caractères, pas en octets) dans les `.html`, `.css`, `.js`, fichiers exemptés à part.
-  - S10 : au plus 750 lignes par fichier `.css` et `.js`, fichiers exemptés à part.
-  - S11 : aucun tiret cadratin (`chr(0x2014)`) hors `vendor/`.
-  - S12 : chaque `<script src>` porte `defer` et se trouve entre `</head>` et `<body>` (règle « Structure d'un document HTML », `interface.md`).
-  - S13 : `404.html` contient un lien vers `./` ou `index.html`.
-  - S14 : `data.js` commence par `window.SYSTEME = `, son JSON se lit, et il ne contient ni `/home/` ni adresse électronique.
-  - S15 : sha256 de `vendor/three.min.js` = `f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95`, de `vendor/OrbitControls.js` = `b4c6e53f98538535b11fd6655627d47fb5877b3ad972568bff0a7026c4b6d5c4` (relevés sur la maquette le 21/11/2026) ; les deux licences des polices et `vendor/LICENSE` présentes.
-- `test_workflow.py` (lit `.github/workflows/pages.yml` comme texte, sans paquet YAML) : W1 chaque `uses:` épinglé sur 40 caractères hexadécimaux suivis d'un commentaire de version ; W2 `permissions` avec `contents: read`, `pages: write`, `id-token: write` et rien d'autre ; W3 déclencheurs `workflow_dispatch` et `push` sur `main` limité à `public/**` et au fichier lui-même ; W4 `path: public` dans l'étape d'envoi ; W5 `timeout-minutes` présent.
-- `test_snapshot.py` (lance `python3 -I tools/snapshot.py --suivi <dossier> --output <fichier>` en sous-processus, sortie dans un dossier temporaire) : N1 code 0 sur la fixture, JSON lu après `window.SYSTEME = `, 2 cartes ; N2 la sortie ne contient pas le chemin du dossier de la fixture ; N3 deux exécutions donnent la même sortie hors `meta.generatedAt` ; N4 la relation mal formée est comptée dans `rejected` ; L1 suivi absent : code 1, message qui nomme le chemin, fichier de sortie déjà présent identique (sha256) ; L2 dossier de sortie non inscriptible : code 1, message ; Q1 `tools/snapshot.py` a au plus 95 caractères par ligne et 750 lignes.
-- Critère : `PYTHONPATH=source python3 -m unittest tests.public.test_site_static tests.public.test_workflow tests.tools.test_snapshot -v` échoue (rouge) sur chaque cas, aucune erreur d'import ; la suite T1 existante reste verte (`PYTHONPATH=source python3 -m unittest tests.test_architecture tests.system_sync.test_config -v`).
 - Niveau pressenti : sonnet/medium.
 
 ### W2 builder : site porté dans `public/`
@@ -115,7 +95,7 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 - But : copier `mockups/system/` dans `public/`, démonstration comprise, sans changement de rendu.
 - Fichiers autorisés : `public/**` ; lus seulement : `mockups/system/**`.
 - Contenu : copie de `index.html`, `network.html`, `css/`, `js/`, `fonts/`, `vendor/` (copie binaire, `cp -p`). Aucune ligne de démonstration ne change (`?demo` gardé). La mémoire de visite réelle (`progression-system:visit`) et celle de la démonstration (`:demo`) restent séparées.
-- Critères : S6 et S15 verts (S5 lit aussi `404.html`, créée à W5 : il passe alors) ; `diff -rq mockups/system/vendor public/vendor` sans sortie ; servi par le moniteur, les deux pages s'affichent sans erreur de console (contrôle du moniteur à la relecture, sur `public/data.js` copié provisoirement de la maquette, jamais commité avant W3).
+- Critères : `diff -rq mockups/system/vendor public/vendor` sans sortie ; servi par le moniteur, les deux pages s'affichent sans erreur de console (contrôle du moniteur à la relecture, sur `public/data.js` copié provisoirement de la maquette, jamais commité avant W3).
 - Niveau pressenti : sonnet/medium.
 
 ### W3 builder : `tools/snapshot.py`
@@ -123,7 +103,7 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 - But : générateur versionné de `public/data.js`, tiré de `tools/mockup_data.py` (local, ignoré par Git, laissé en place).
 - Fichiers autorisés : `tools/snapshot.py`, `public/data.js`.
 - Interface : `python3 -I tools/snapshot.py [--suivi DOSSIER] [--output FICHIER]` ; défauts : `PROFESSOR_SUIVI_DIR`, sinon `~/claude_custom_commands/references/professor/suivi` ; `public/data.js`. Écriture atomique (fichier temporaire du même dossier, puis `os.replace`) ; code 1 et message qui nomme la cause et le chemin sur toute source illisible ; aucun chemin absolu dans la sortie ; bibliothèque standard seulement.
-- Critères : `python3 -m unittest tests.tools.test_snapshot -v` vert ; `python3 -I tools/snapshot.py` sur le suivi réel, code 0, comptes affichés ; S14 vert ; lignes 2 et 12 de « Restrictions et secours ».
+- Critères : `python3 -I tools/snapshot.py` sur le suivi réel, code 0, comptes affichés ; lignes 2 et 12 de « Restrictions et secours ».
 - Niveau pressenti : sonnet/medium.
 
 ### W4 builder : conformité PARTIE B de `public/`
@@ -131,14 +111,14 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 - But : mettre le code porté aux conventions, rendu inchangé.
 - Fichiers autorisés : `public/css/**`, `public/js/**` sauf `sound-data.js`, `public/*.html` (seulement pour charger les CSS scindées).
 - Contenu : scinder `css/views.css` (756 lignes) en fichiers de 750 lignes au plus, par vue, coupés aux titres de section et gardés dans l'ordre d'origine (la cascade en dépend) ; les lignes de plus de 95 caractères sont déjà au nombre de zéro (relevé du moniteur le 21/11/2026 en caractères : les 33 du premier relevé comptaient des octets avec `awk`) ; relire chaque fichier contre `~/.claude/references/best-practice/code.md` : corrigés seulement les écarts mécaniques sans effet sur le rendu (code mort confirmé sans appelant, commentaire au-delà de son plafond de lignes, accolades superflues, commentaire HTML), les autres rapportés pour le pré-mortem (`todo.md`), sans correction.
-- Critères : S9, S10, S11 verts ; aucune règle CSS perdue (nombre total de sélecteurs avant et après égal, compté par le rapport) ; le moniteur compare les vues à la maquette avant de valider.
+- Critères : aucune règle CSS perdue (nombre total de sélecteurs avant et après égal, compté par le rapport) ; le moniteur compare les vues à la maquette avant de valider.
 - Niveau pressenti : sonnet/high (régression visuelle possible sans navigateur).
 
 ### W5 builder : finitions du site
 
 - Fichiers autorisés : `public/*.html`, `public/404.html`, `public/favicon.svg`, `public/js/dom.js`, `public/js/app.js`, `public/js/network-ui.js`, tout fichier `public/js/` qui lit `localStorage`.
-- Contenu : balises de S1 dans chaque page (politique de sécurité, `noindex`, icône) ; `404.html` dans le style des fenêtres du Système, mêmes polices et CSS, lien « Retour à l'accueil » vers `./` ; `favicon.svg` repris de l'hexagone de l'icône « Événements » (`index.html`), aux couleurs de la charte ; texte de `dataFailureWindow` (`js/dom.js`) qui dit que le fichier de données du site est absent ou illisible, sans commande à taper ; chaque accès à `localStorage` dans un `try`, la page fonctionnant sans mémoire de visite.
-- Critères : S1, S5, S12, S13 verts ; puis, au plafond :
+- Contenu : balises requises dans chaque page (politique de sécurité, `noindex`, icône) ; `404.html` dans le style des fenêtres du Système, mêmes polices et CSS, lien « Retour à l'accueil » vers `./` ; `favicon.svg` repris de l'hexagone de l'icône « Événements » (`index.html`), aux couleurs de la charte ; texte de `dataFailureWindow` (`js/dom.js`) qui dit que le fichier de données du site est absent ou illisible, sans commande à taper ; chaque accès à `localStorage` dans un `try`, la page fonctionnant sans mémoire de visite.
+- Critères, au plafond :
   - « Repli des données » : `d=$(mktemp -d) && cp -r public/. "$d" && rm "$d/data.js"` puis `google-chrome --headless=new --disable-gpu --no-first-run --user-data-dir="$(mktemp -d)" --virtual-time-budget=8000 --dump-dom "file://$d/index.html" | grep -c "Chargement impossible"` : au moins 1 ;
   - « Repli WebGL » : même commande avec `--disable-webgl --disable-3d-apis` sur `file://$PWD/public/network.html`, `grep -c "WebGL"` : au moins 1.
 - Niveau pressenti : sonnet/high.
@@ -153,8 +133,8 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 ### W7 builder : déploiement
 
 - Fichiers autorisés : `.github/workflows/pages.yml`.
-- Contenu : déclencheurs et droits de `test_workflow.py` ; `concurrency` de groupe `pages` sans annulation ; une tâche `deploy` sur `ubuntu-latest`, `timeout-minutes: 10`, environnement `github-pages` ; étapes `actions/checkout`, `actions/configure-pages`, `actions/upload-pages-artifact` (`path: public`), `actions/deploy-pages`. Chaque action épinglée sur le SHA de sa dernière version publiée depuis au moins deux semaines, relevé par `git ls-remote --tags https://github.com/actions/<nom>` (ligne `^{}` du tag), version en commentaire.
-- Critères : `PYTHONPATH=source python3 -m unittest tests.public.test_workflow -v` vert ; rapport qui donne chaque tag, sa date et son SHA.
+- Contenu : déclencheurs `workflow_dispatch` et `push` sur `main` limité à `public/**` et au fichier lui-même, droits `contents: read`, `pages: write` et `id-token: write` seuls ; `concurrency` de groupe `pages` sans annulation ; une tâche `deploy` sur `ubuntu-latest`, `timeout-minutes: 10`, environnement `github-pages` ; étapes `actions/checkout`, `actions/configure-pages`, `actions/upload-pages-artifact` (`path: public`), `actions/deploy-pages`. Chaque action épinglée sur le SHA de sa dernière version publiée depuis au moins deux semaines, relevé par `git ls-remote --tags https://github.com/actions/<nom>` (ligne `^{}` du tag), version en commentaire.
+- Critères : rapport qui donne chaque tag, sa date et son SHA.
 - Niveau pressenti : sonnet/medium.
 
 ### W8 analyst : revue indépendante (étape 6)
@@ -181,7 +161,7 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 
 ### W12 checker : point de contrôle
 
-- Suite complète `PYTHONPATH=source python3 -m unittest discover -s tests -t . -v` : tests de T1 et de la vitrine verts, tests rouges de T2.a déjà présents comptés à part (ils restent rouges jusqu'à T2.b) ; chaque ligne de « Restrictions et secours » reçoit un verdict avec sa preuve, celles déjà jouées par le moniteur reprises de son relevé ; compte des lignes tenues sur 15.
+- Chaque ligne de « Restrictions et secours » reçoit un verdict avec sa preuve, celles déjà jouées par le moniteur reprises de son relevé ; compte des lignes tenues sur 15.
 - Niveau pressenti : sonnet/high.
 
 ### W13 moniteur : clôture de la vitrine
@@ -193,7 +173,7 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 Le suivi de `/professor` change presque chaque jour (commits sur les cartes ou `notions.md` 14 jours sur 15 du 07 au 21/11/2026) : l'instantané se rafraîchit à la demande de Louis, jamais de lui-même, tant que la V1 ne publie pas.
 
 1. `python3 -I tools/snapshot.py` : code 0, comptes affichés, et « Masqué : N occurrence(s) » avec N au moins égal à 1 (le fichier de masquage local `tools/snapshot-mask.txt`, ignoré par Git, doit exister sur la machine : sans lui l'identifiant 42 de Louis serait republié).
-2. Lignes 1 et 2 de « Restrictions et secours », puis `PYTHONPATH=source python3 -m unittest tests.public.test_site_static -v` vert.
+2. Lignes 1 et 2 de « Restrictions et secours ».
 3. Commit `Vitrine : instantané des données du JJ/MM/AAAA` de `public/data.js` seul, puis push.
 4. Ligne 15, puis `index.html` en ligne (le cache de GitHub Pages peut garder l'ancienne version jusqu'à 10 minutes).
 

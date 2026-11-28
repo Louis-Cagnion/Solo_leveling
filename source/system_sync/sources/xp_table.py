@@ -4,8 +4,8 @@ La table `{meta, levels: [{level, experience}]}` est téléchargée sans suivre 
 avec un délai et un plafond de taille. Son sha256, calculé sur les octets bruts, doit égaler
 l'épingle de `config/rules.toml` ; sa forme est validée sans nombre magique. Après un
 succès, les octets reçus sont écrits atomiquement dans le cache ; après un échec, le cache
-est relu avec les mêmes contrôles. Aucune fonction publique ne lève. Contrat :
-`tests/system_sync/sources/test_xp_table.py` ; dépendance décrite dans `EXTERNAL.md`.
+est relu avec les mêmes contrôles. Aucune fonction publique ne lève. Dépendance décrite
+dans `EXTERNAL.md`.
 """
 
 import hashlib

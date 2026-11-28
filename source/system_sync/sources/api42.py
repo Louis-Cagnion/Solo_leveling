@@ -7,8 +7,7 @@ plus quelques fois sur 429 et 5xx. De `/v2/me` ne sortent que le niveau du cursu
 projets validés et les achievements (liste blanche, `conception.md:33` ;
 `api42_profile.py`), écrits ensuite dans un cache atomique (`api42_cache.py`). Aucune
 fonction publique ne lève ; le secret, le code et le jeton ne vont ni au journal, ni au
-cache, ni dans un message. Contrat : `tests/system_sync/sources/test_api42.py` ;
-dépendance décrite dans `EXTERNAL.md`.
+cache, ni dans un message. Dépendance décrite dans `EXTERNAL.md`.
 """
 
 import http.client

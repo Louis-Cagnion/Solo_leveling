@@ -4,7 +4,7 @@ historique et projets.
 Lecture seule, sans réseau. Aucune fonction publique ne lève : une source illisible
 devient un `SourceResult` indisponible, une ligne ou une carte rejetée devient une
 `model.Anomaly`. Le moteur CSV vit dans `professor_csv.py`, les tableaux Markdown dans
-`professor_markdown.py`. Contrat détaillé dans `tests/system_sync/sources/test_professor.py`.
+`professor_markdown.py`.
 """
 
 import os

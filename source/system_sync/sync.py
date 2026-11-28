@@ -5,7 +5,7 @@ construction de l'état, écriture atomique validée (`output.write`), puis lign
 trajectoire. Le cache de l'API 42 (`cache/api42.json`), celui de la table XP
 (`cache/xp_table.json`) et la trajectoire (`history/trajectory.jsonl`) vivent dans le
 dossier de la sortie. Le journal (horodatage, niveau) va sur l'erreur standard, avec le
-secret et les chemins des caches masqués. Contrat : `tests/system_sync/test_sync.py`.
+secret et les chemins des caches masqués.
 """
 
 import argparse

@@ -4,7 +4,7 @@ Chaque connexion est servie dans son propre fil, avec un délai de socket court 
 préconnexion muette du navigateur ne bloque donc pas le vrai retour. À la fin de l'attente,
 le port est fermé, chaque connexion encore ouverte est coupée et son fil attendu. Le journal
 de `http.server` est coupé (la ligne de requête porte le code) ; le `state` est comparé en
-temps constant. Contrat : `tests/system_sync/sources/test_api42.py` et `test_api42_review.py`.
+temps constant.
 """
 
 import contextlib
