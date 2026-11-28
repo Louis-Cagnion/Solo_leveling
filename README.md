@@ -32,11 +32,11 @@ Le détail se trouve dans `docs/design/conception.md`.
 ## Structure
 
 ```
-config/rules.toml      règles : états, rangs, taux d'IA, table XP épinglée, titres
+config/                rules.toml (règles : états, rangs, taux d'IA, table XP, titres), names-en.toml (noms anglais)
 .env.example           variables à renseigner dans `.env` (ignoré par Git)
 EXTERNAL.md            dépendance externe : API 42 (connexion, variables, requêtes, quotas)
 source/system_sync/    paquet Python 3.12, bibliothèque standard seulement
-  config.py            chargement et contrôle de `rules.toml` et de `.env`
+  config.py, names.py  contrôle de `rules.toml` et de `.env` ; lecture de `names-en.toml` (entité `names`)
   model.py, output.py  valeur statuée, anomalie ; schéma fermé et écriture atomique de `data/state.js`
   sources/             lecture des sources : professor*.py (suivi de `/professor`), api42*.py (API 42)
   rules/               règles de calcul, sans accès aux sources

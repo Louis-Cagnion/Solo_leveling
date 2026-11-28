@@ -1,0 +1,1186 @@
+# Noms en anglais des identifiants de /professor (A27). Un libellé par identifiant.
+
+[notions]
+"linux-boot-separee" = """\
+  Separate `/boot` partition (contents, bootloader with minimal read drivers, fixed size)"""
+"linux-hierarchie-liens-usr" = """\
+  Why `bin`, `lib` and `sbin` are links to `usr/` (modern distribution convention, visible \
+  on the host Ubuntu)"""
+"linux-lib64-interpreteur" = """\
+  Why `lib64`: the dynamic loader path is written into every x86_64 program"""
+"linux-hierarchie-limitee-tools" = """\
+  Limited hierarchy under `$LFS` and the `tools` directory (why now: final location of \
+  temporary tools, rewritten in chapter 8)"""
+"linux-utilisateur-non-privilegie" = """\
+  Building as an unprivileged user (`lfs`): protects the host from path mistakes, `chown` \
+  only useful directories, least privilege"""
+"linux-environnement-construction" = """\
+  Build environment of the `lfs` shell (`exec env -i`, `.bash_profile`, `.bashrc`, `export`, \
+  host file set aside, `MAKEFLAGS`)"""
+"linux-chaine-croisee-binutils" = """\
+  Cross toolchain and Binutils pass 1 (`--prefix`, `--target`, `--with-sysroot`, host tools \
+  producing for the target; chapter 5 order: Binutils, GCC pass 1, API headers, Glibc, \
+  Libstdc++)"""
+"linux-prerequis-hote" = """\
+  Host build prerequisites (book check script, packages installed with `apt`, `sh` linked to \
+  `bash`, program name versus package name)"""
+"linux-mesure-sbu-parallelisme" = """\
+  Measuring a build: SBU on one core, `time { ... }`, `make -j`, speedup below core count \
+  (serial steps)"""
+"linux-gcc-passe1" = """\
+  GCC pass 1: reduced cross compiler (`--disable-shared`, `--with-newlib`, \
+  `--without-headers`) that builds Glibc; no `stdio.h`, `-c` only, linking fails without \
+  startup files or `-lc`"""
+"linux-api-headers" = """\
+  Linux API headers (`.h` files from kernel sources telling Glibc what the kernel accepts; \
+  Glibc cannot compile without them; installed in `$LFS/usr/include`)"""
+"linux-glibc-contenu" = """\
+  Glibc: startup files `Scrt1.o`, `crti.o`, `crtn.o`, `libc`, loader; built by pass 1, \
+  installed with `DESTDIR`, checked with an empty program built verbosely and `readelf -l`"""
+"linux-libstdcpp" = """\
+  Libstdc++: C++ standard library, needed to compile C++, installed after the Glibc it \
+  depends on"""
+"linux-tic-natif" = """\
+  Native `tic` of Ncurses (`make install` runs on the Ubuntu VM and calls `tic`; a \
+  host-built `tic` in `$LFS/tools/bin`, found through `PATH`, is built first)"""
+"linux-fichiers-la-libtool" = """\
+  libtool `.la` files (text files with a hard-coded `libdir`; useless on Linux, harmful when \
+  cross-compiling, exact cause unverified; removed after File, Xz, Binutils pass 2 and all \
+  at cleanup 7.13)"""
+"linux-fichiers-essentiels" = """\
+  Chroot essential files (7.6): `/etc/passwd` fields, `/etc/group`, `/etc/hosts`, \
+  `/etc/mtab` link, here-document `<< EOF` with or without quotes, `>>` appends, `exec bash \
+  --login`, login logs"""
+"linux-suite-tests-resultats" = """\
+  Reading test suite results (PASS, FAIL, XFAIL, XPASS, UNSUPPORTED; only FAIL fails the \
+  command; list in `tests.sum` and `<test>.out`; 20 s default timeout times `TIMEOUTFACTOR`; \
+  rerunning one test)"""
+"linux-tests-chronometres-parallelisme" = """\
+  Timed tests and parallelism (a time-dependent test times out when `make -j6` loads the \
+  machine; it passes with `-j1`; read the log to find the real failing test, apart from \
+  intended subtests)"""
+"linux-comparer-journaux-reference" = """\
+  Comparing test results with reference logs (`FAIL`: test run and failed, `ERROR`: test the \
+  harness could not read or run; compare test lists, not totals; plausible hardware cause, \
+  unverified)"""
+"linux-sysv-init" = """\
+  System V: `init` (PID 1) reads `/etc/inittab`, runlevels (0, 1, 3, 5, 6), scripts in \
+  `/etc/rc.d/init.d`, `S10...` and `K80...` links in `rcN.d`"""
+"linux-telechargement-sans-client" = """\
+  Downloading without `curl` or `wget`: Python `urllib` (HTTPS unverified without \
+  certificates), MD5 checksum"""
+"linux-qemu-captures" = """\
+  QEMU snapshots: `savevm`/`loadvm`/`delvm` with memory versus `qemu-img snapshot -c/-d/-a` \
+  disk only; `cont` after a failed `loadvm`; a qcow2 file does not shrink"""
+"linux-demarche-echec-compilation" = """\
+  Approach when a build fails (read the first error: file and line; compare with a command \
+  that already worked; restart from a clean archive; cases met: `c99` not found, then \
+  `falseUL` undeclared)"""
+"linux-noyau-secours" = """\
+  Fallback kernel (second GRUB menu entry, copy of the working one under another title; \
+  guards against a kernel that does not boot; unneeded if the old file is overwritten or \
+  GRUB or `/boot` is damaged)"""
+"linux-qemu-port-serie" = """\
+  VM serial port (`-serial file:NAME`, file emptied at each launch, `stdio` live, \
+  `console=ttyS0` on the kernel side)"""
+"linux-certificats-https" = """\
+  Certificates and HTTPS (certificate authorities, `make-ca`, `p11-kit`, cURL then Git over \
+  https)"""
+"linux-sudo-wheel" = """\
+  `sudo` (runs a command as root, `wheel` group, `sudoers.d` files with mode `0440`, `visudo \
+  -c`)"""
+"linux-tty-terminaux" = """\
+  Terminals (`tty`: teletype, `/dev/tty0` console, `/dev/ttyS0` serial port, `/dev/pts/N` \
+  window; serial frame: idle `1`, start `0`, bits read mid-bit, stop `1`; `console=ttyS0`: \
+  kernel messages)"""
+"linux-bus-usb-hote" = """\
+  Bus and USB (a bus is a shared path, not a wire; `lsusb`; host commands, device answers; \
+  packets and acks, as on the internet (analogy by Louis); USB 2.0: one wire pair in turns, \
+  3.0: two more pairs)"""
+"linux-ecran-virtuel" = """\
+  Virtual screen (`Xvfb`: in-memory display, `DISPLAY` variable: a graphical program runs \
+  without a physical screen)"""
+"linux-32-64-bits" = """\
+  32 or 64 bit (size of numbers the kernel handles, 4 GiB addressing limit on 32 bit, `uname \
+  -m`, `getconf LONG_BIT`, `file`)"""
+"linux-arbre-noyau-stable" = """\
+  Linus's tree versus the stable tree (`torvalds/linux` gets development and `-rc` \
+  candidates; stable is a final version only patched, in repository `linux-X.Y.y`; risk of \
+  not booting, hence a fallback)"""
+"linux-localversion-auto" = """\
+  `CONFIG_LOCALVERSION_AUTO` (suffix: commits since last tag, `-g` and commit hash, by \
+  `scripts/setlocalversion`; `olddefconfig` only completes `.config`; `6.16.1-<login>` has \
+  no suffix, to confirm)"""
+"linux-bzimage-vmlinux" = """\
+  `bzImage` versus `vmlinux` (two forms of one kernel: ELF `vmlinux` with symbols, for \
+  debugging; compressed `bzImage` with x86 boot code, loaded by GRUB; copied to `/boot` \
+  under a free name with `cp`)"""
+"linux-lien-sh-bash" = """\
+  `sh` link to Bash in `$LFS` (`#!/bin/sh` looks for `/bin/sh`, absent from the empty \
+  distribution; relative link: `bash` is read from `$LFS/bin`, leading to `usr/bin`)"""
+"linux-shell-pushd-popd" = """\
+  `pushd` and `popd` (Bash directory stack: `pushd D` saves the current directory and enters \
+  D, `popd` returns to it; error if the directory is missing or the stack is empty; absent \
+  from dash)"""
+"linux-fichiers-caches" = """\
+  Hidden files (name starting with a dot, ordinary file the listing omits: `ls -a`, `ls -A` \
+  without `.` and `..`, designated by name; `*` glob skips them, `.*` matches them; not a \
+  protection)"""
+"reseau-vnc-novnc" = """\
+  Remote graphical access (VNC relays a screen's content, `x11vnc`; noVNC and `websockify` \
+  display it in a browser)"""
+"linux-api-abi" = """\
+  API and ABI (API: contract of the C text, names and types in the `.h`; ABI: contract of \
+  bytes, registers, sizes, field positions, symbol names; ABI change without API change: \
+  silent wrong result)"""
+"c-valeurs-avant-execution" = """\
+  When a value exists (constant global or `static`: bytes in the file, `.data`, `.rodata`; \
+  no value: `.bss`, zeroed at launch; local, even `const`: computed at run time; `static` \
+  from a call: rejected)"""
+"linux-assembleur-registres" = """\
+  Assembly, machine code and registers (assembly: instruction text; machine code: their \
+  bytes, read by `objdump -d`; register: named processor slot, `edi` for the argument, `eax` \
+  for the result)"""
+"linux-compilateur-variable-cc" = """\
+  Compiler and `CC` variable (`cc` generic name, `gcc` and `clang` are two compilers; \
+  `CC=gcc ./configure` sets it for one command; without it, `bc`'s `configure` picks `c99`, \
+  absent from the VM)"""
+"c-hexadecimal-binaire" = """\
+  Hexadecimal and binary (16 symbols from `0` to `F`, one symbol = 4 bits, conversion group \
+  by group, weights 8-4-2-1)"""
+"algorithmique-sat-au-plus-un" = "Forbidding a combination with a clause (\"at most one\")"
+"algorithmique-encodage-sat" = "Encoding a problem in SAT (building block 1 of rush01)"
+"python-argparse" = "`argparse` (command-line option, absent `default` gives `None`, `type`)"
+"python-sous-processus" = """\
+  Child process (argument list: one argument per element, the value specific to each child)"""
+"sql-variable-de-table" = """\
+  Table variable (`DECLARE @t TABLE`, lives for one execution, `@` in `FROM`)"""
+"sql-jointure-left-join" = """\
+  Relating two tables (`JOIN` keeps matching pairs, `LEFT JOIN` keeps all left rows with \
+  `NULL` on the right, matches in `ON`, `WHERE ... IS NULL` for unmatched rows, \
+  `database.schema.table` names)"""
+"sql-coalesce" = """\
+  Fallback value (`COALESCE(a, b)`: first non-NULL value, read left to right; `0` is not \
+  NULL; all NULL gives NULL; used as a column in `SELECT`, `WHERE` and `GROUP BY`)"""
+"sql-sous-requete-table-derivee" = """\
+  Subquery and derived table (`(SELECT COUNT(*) ...)` usable as a number, `FROM (SELECT ...) \
+  AS a` with a mandatory name, a `SELECT` alias not visible in the same `SELECT`, \
+  `a.column`)"""
+"docker-compose-v1-v2" = """\
+  `docker-compose` (v1, separate program) versus `docker compose` (v2, `docker` plugin), \
+  installed by `docker-compose-v2`"""
+"docker-monit-configuration" = """\
+  Monit configuration (`set daemon`, `set httpd` + `allow`, `check host ... with address`, \
+  `if failed port ... then alert`; own language, no shell, no variable substitution; `-I` \
+  foreground, `-c` file)"""
+"docker-modele-envsubst" = """\
+  Configuration template filled at startup (`envsubst` with the variable list in quotes, \
+  file written to `conf.d`, `exec` last, `HTTP_HOST` without port with `$host`)"""
+"drupal-multisite" = """\
+  Drupal multisite, PHP website (one codebase, several sites and databases)"""
+"drupal-module" = "Drupal module (extension adding a feature)"
+"drupal-drush" = "Drush (Drupal command-line tool)"
+"web-pilotage-cdp" = """\
+  Browser control over CDP (debugging port, `connect_over_cdp`, context and tab; Chrome \
+  listens only on `127.0.0.1` and refuses a name in the `Host` header)"""
+"web-api-contrat" = """\
+  Web API and C API (same contract: name, arguments, result, errors; in-process call versus \
+  HTTP request; `GET`, JSON, status code; docs: `man 3`, OpenAPI file; `curl` on \
+  `libcurl.so`: two stacked APIs)"""
+"principes-cycle-jusqu-a-arret" = """\
+  Repeating a cycle until a stop condition (main loop, recursion)"""
+"principes-ordre-non-garanti" = """\
+  An order does not exist until it is requested or built explicitly (relying on arrival \
+  order is an unguaranteed assumption)"""
+"principes-localiser-panne-chaine" = """\
+  Locating a fault in a processing chain (check each link by counting, from upstream to \
+  downstream; isolate one condition at a time)"""
+"principes-verification-integrite" = """\
+  Verifying content integrity with a fingerprint compared to a trusted reference"""
+"principes-moindre-privilege" = """\
+  Least privilege (give an actor only the rights its task needs, no more, no less)"""
+"principes-isolation-environnement" = """\
+  Isolating so the result is independent of context (start from an empty state, add only \
+  what is declared: `env -i`, container, `venv`)"""
+"principes-surface-exposition" = """\
+  Reducing the exposure surface (expose only what is strictly needed, the rest behind a \
+  closed network)"""
+"principes-separer-etat-processus" = """\
+  Separating state from processes (the program is disposable, the data has its own durable \
+  storage)"""
+"principes-idempotence" = """\
+  Idempotence (rerunning an operation gives the same final result as a single run)"""
+"principes-outil-construction-sur-build" = """\
+  A build-time tool runs on the build machine (`build`), not the destination machine \
+  (`host`): a program compiled for `host` cannot run there, so a native version is built \
+  first (`tic` of Ncurses)"""
+"algorithmique-logique-booleenne" = "Boolean logic (AND, OR, NOT, truth tables)"
+"algorithmique-lois-de-morgan" = "De Morgan's laws"
+"algorithmique-complexite" = "Complexity (O notation, best and worst cases)"
+"algorithmique-recherches" = "Linear and binary search"
+"algorithmique-tris-simples" = "Simple sorts (selection, insertion)"
+"algorithmique-recursivite" = "Recursion (base case, call stack)"
+"algorithmique-structures-lineaires" = "Array, linked list, stack, queue"
+"algorithmique-invariant-boucle" = "Loop invariant"
+"algorithmique-tris-efficaces" = "Efficient sorts (merge, quick, heap)"
+"algorithmique-table-hachage" = "Hash table (collisions, load factor)"
+"algorithmique-arbres-binaires" = "Binary trees and search trees"
+"algorithmique-graphes-parcours" = "Graphs and traversal (breadth-first, depth-first)"
+"algorithmique-retour-sur-trace" = "Backtracking and pruning"
+"algorithmique-diviser-regner" = "Divide and conquer"
+"algorithmique-glouton" = "Greedy algorithms"
+"algorithmique-file-priorite" = "Heap and priority queue"
+"algorithmique-sat-clause-litteral" = "Variable, literal, clause and satisfiability (SAT)"
+"algorithmique-masques-bits" = "Bit masks"
+"algorithmique-programmation-dynamique" = "Dynamic programming"
+"algorithmique-plus-courts-chemins" = "Shortest paths (Dijkstra, A*)"
+"algorithmique-arbres-equilibres" = "Balanced trees"
+"algorithmique-contraintes" = "Constraint satisfaction (propagation, MRV heuristic)"
+"algorithmique-automates" = "Finite automata and Turing machine"
+"algorithmique-minimax" = "Minimax and alpha-beta pruning"
+"algorithmique-union-find" = "Union-find and minimum spanning tree"
+"algorithmique-analyse-amortie" = "Amortized analysis"
+"algorithmique-reduction-sat" = "Reducing a problem to SAT"
+"algorithmique-np-completude" = "NP-completeness and reductions"
+"algorithmique-solveurs-sat" = "SAT solvers (DPLL, CDCL)"
+"algorithmique-flots" = "Network flows"
+"algorithmique-chaines" = "String algorithms (KMP, suffix arrays)"
+"algorithmique-probabilistes" = "Randomized algorithms"
+"algorithmique-approximation" = "Approximation algorithms"
+"algorithmique-structures-cache" = "Cache-aware data structures"
+"algorithmique-calculabilite" = "Computability and the halting problem"
+"ml-numpy-vectorisation" = "NumPy arrays and vectorized computation"
+"ml-pandas-nettoyage" = "Tabular data (pandas, cleaning, missing values)"
+"ml-statistiques-descriptives" = "Descriptive statistics (mean, standard deviation, quartiles)"
+"ml-visualisation" = "Visualization (Matplotlib: histogram, scatter plot)"
+"ml-probabilites" = "Basic probability"
+"ml-supervise-principe" = "Supervised learning (features, labels, training, prediction)"
+"ml-regression-lineaire" = "Linear regression"
+"ml-fonction-cout" = "Cost function"
+"ml-descente-gradient" = "Gradient descent"
+"ml-normalisation" = "Normalization and standardization"
+"ml-entrainement-test" = "Training, validation and test sets"
+"ml-surapprentissage" = "Overfitting and underfitting"
+"ml-regression-logistique" = "Logistic regression and multiclass classification"
+"ml-metriques-classification" = """\
+  Metrics (precision, recall, F1, confusion matrix, ROC; explained variance)"""
+"ml-validation-croisee" = "Cross-validation and model comparison"
+"ml-ingenierie-caracteristiques" = "Feature engineering"
+"ml-arbres-forets" = "Decision trees, forests and boosting (XGBoost)"
+"ml-clustering" = "Clustering (k-means)"
+"ml-reduction-dimension" = "Dimensionality reduction (PCA)"
+"ml-perceptron-multicouche" = "Multilayer perceptron (layers, activations)"
+"ml-retropropagation" = "Backpropagation"
+"ml-regularisation" = "Regularization (L1, L2, dropout, early stopping)"
+"ml-optimiseurs" = "Optimizers (SGD, momentum, Adam)"
+"ml-scikit-learn" = "scikit-learn"
+"ml-cnn-images" = "Convolutional networks and image augmentation"
+"ml-ia-responsable" = "Responsible AI (bias, fairness, privacy and consent)"
+"ml-apprentissage-renforcement" = "Reinforcement learning (reward, exploration, Q-learning)"
+"ml-traitement-signal" = "Signal processing (filters, Fourier transform, EEG)"
+"ml-reseaux-recurrents" = "Recurrent neural networks (RNN, LSTM)"
+"ml-pytorch" = "Deep learning frameworks (PyTorch)"
+"ml-entrainement-gpu" = "GPU training (batches, mixed precision)"
+"ml-hyperparametres" = "Hyperparameter search"
+"ml-desequilibre-classes" = "Imbalanced classes"
+"ml-pipelines-mlops" = """\
+  Automated pipelines and continuous training (Kubeflow, Vertex AI Pipelines)"""
+"ml-service-modeles" = "Model serving (online, batch, scaling)"
+"ml-surveillance-derive" = "Production monitoring and data drift"
+"ml-suivi-experiences" = "Experiment tracking, model registry, data versioning"
+"ml-feature-store" = "Feature store"
+"ml-solutions-low-code" = "Low-code cloud solutions (BigQuery ML, AutoML, Vertex AI)"
+"ml-biais-variance" = "Bias-variance tradeoff and learning theory"
+"ml-optimisation-convexe" = "Convex optimization"
+"ml-entrainement-distribue" = "Distributed training (data and model parallelism)"
+"ml-interpretabilite" = "Interpretability (SHAP, attributions)"
+"ml-modeles-generatifs" = "Generative models (VAE, GAN, diffusion)"
+"ml-inference-bayesienne" = "Bayesian inference"
+"ml-auto-supervise" = "Self-supervised learning"
+"ml-robustesse-adversariale" = "Robustness to adversarial examples"
+"c-lexique-identifiants" = """\
+  Lexicon (tokens and separators, identifiers and naming rules, keywords, constants)"""
+"c-types-variables" = "Basic types, declaration and definition, implicit conversions"
+"c-operateurs-expressions" = "Operators, precedence and associativity"
+"c-conditions-boucles" = """\
+  Conditions and loops (`if`, `switch`, `while`, `do`, `for`, `break`, `continue`, `goto`)"""
+"c-fonctions-prototypes" = """\
+  Functions and prototypes (pass by value, pass by address; `main`, `argc`/`argv`, return \
+  code)"""
+"c-tableaux-chaines" = "Arrays and strings terminated by `'\\0'`"
+"c-pointeurs" = "Pointers (address, dereferencing)"
+"c-preprocesseur-entetes" = """\
+  Preprocessor and header files (`#include`, `#define`, `#ifdef`, include guards)"""
+"cpp-compilation-edition-liens" = "Compilation and linking (source, object, executable)"
+"c-allocation-dynamique" = "Dynamic allocation (`malloc`, `calloc`, `realloc`, `free`, leak)"
+"c-gestion-memoire-echec" = "Memory release on every failure path"
+"c-structures-unions-enum" = "Structures, unions and enumerations (initialization)"
+"c-pointeurs-fonction" = "Function pointers"
+"c-arithmetique-pointeurs" = "Pointer arithmetic, array versus pointer, 2D arrays"
+"c-entrees-sorties" = """\
+  Input and output (`stdio`: `printf` and its formats, `fopen`, `fprintf`, `fscanf`; `open`, \
+  `read`, `write` calls; POSIX, API, ABI and WINAPI interfaces)"""
+"c-parseur-fichiers" = "File parser and rejection of malformed input"
+"c-classes-stockage" = "Storage classes, scope, linkage and storage duration"
+"c-makefile" = "Makefile (rules, dependencies, variables, avoid relinking needlessly)"
+"c-makefile-cibles-factices" = "Phony targets (`.PHONY`)"
+"c-debogage-outils" = "Debugging tools (`gdb`, Valgrind, sanitizers)"
+"linux-bibliotheque-partagee" = "Shared library versus static library"
+"c-debordements-tampon" = "Buffer overflows and bounded functions"
+"c-tri-recherche-stdlib" = "String and memory functions, `qsort` and `bsearch`"
+"c-versions-norme" = """\
+  Language standard versions (C89 to C23, obsolete constructs, trigraphs, C11 keywords)"""
+"c-comportement-indefini" = "Undefined, unspecified and implementation-defined behavior"
+"c-alignement-remplissage" = "Structure alignment and padding (`sizeof`)"
+"c-qualificateurs" = "Qualifiers `const`, `volatile`, `restrict`"
+"c-operations-bits" = "Bitwise operations and masks"
+"c-macros-avancees" = "Advanced macros (`#`, `##`, variadic, double evaluation)"
+"c-fonctions-variadiques" = "Variadic functions (`stdarg.h`, `vprintf` family)"
+"linux-chargeur-dynamique" = "Dynamic loader (`ld.so`, resolution at program launch)"
+"c-symboles-sections" = "Symbols, visibility and sections (`.text`, `.data`, `.bss`)"
+"c-memoire-processus" = "Process memory layout (stack, heap, segments)"
+"c-controle-descripteurs" = "File descriptor control (`fcntl`, `dup`, non-blocking modes)"
+"c-caracteres-larges" = "Wide characters and Unicode (`wchar_t`, UTF-8)"
+"c-processus-threads" = """\
+  Processes and threads (Unix and Windows models, C11 `threads.h`, function thread safety)"""
+"c-flottants-ieee754" = """\
+  IEEE 754 floating-point numbers (representation, precision, comparisons)"""
+"c-sauts-non-locaux" = "Non-local jumps (`setjmp`, `longjmp`)"
+"c-declarations-complexes" = """\
+  Complex declarations (function pointer that returns an array, ...)"""
+"c-aliasing-strict" = "Strict aliasing rule"
+"c-atomiques-modele-memoire" = "Atomics and the C11 memory model"
+"c-promotions-entieres" = "Integer promotions, arithmetic conversions, signed overflow"
+"c-points-sequence" = "Sequence points and evaluation order"
+"c-optimiseur" = "What the optimizer assumes (undefined behavior exploited, inlining, LTO)"
+"c-allocateur-maison" = "Writing an allocator (free lists, fragmentation)"
+"c-performance-cache" = "Performance and cache (locality, measurement)"
+"c-durcissement" = "Hardening (`_FORTIFY_SOURCE`, canaries, PIE, RELRO)"
+"c-assembleur-en-ligne" = "Inline assembly (constraints, clobbered registers)"
+"c-precision-arbitraire" = "Arbitrary-precision arithmetic"
+"cpp-types-litteraux" = """\
+  Built-in types, ranges, literals (decimal, octal, hexadecimal, binary, `char`, `bool`) and \
+  `sizeof`"""
+"cpp-classes-objets" = "Classes and objects (members, `public`, `private`)"
+"cpp-constructeurs-destructeur" = "Constructors, initializer list, destructor"
+"cpp-references" = "References versus pointers"
+"cpp-surcharge" = "Function and operator overloading, default arguments"
+"cpp-flux-iostream" = "Streams (`std::cout`, `std::cin`, `std::fstream`)"
+"cpp-constexpr-portee" = "`constexpr`, scope, namespaces and `::`"
+"cpp-new-delete" = "`new` and `delete` (arrays included)"
+"cpp-string" = "`std::string`"
+"cpp-membres-const-amis" = "`const` and `static` members, friend functions and friend classes"
+"cpp-forme-canonique" = "Canonical form (copy, assignment, rule of three and of five)"
+"cpp-heritage-polymorphisme" = "Inheritance and polymorphism (`virtual`, dynamic binding)"
+"cpp-classes-abstraites" = "Abstract classes and interfaces"
+"cpp-heritage-multiple" = "Multiple and virtual inheritance (diamond)"
+"cpp-exceptions-try-catch" = "Exceptions (`throw`, `catch` handlers ordered by type)"
+"cpp-conversion-stricte-stoi" = "Strict conversion of text to a number (`stoi`)"
+"cpp-templates" = "Function and class templates, nested templates"
+"cpp-casts" = "Named casts (`static_cast`, `dynamic_cast`, `reinterpret_cast`, `const_cast`)"
+"cpp-raii" = "RAII (resource tied to the lifetime of an object)"
+"cpp-conteneurs-sequence" = """\
+  Sequence containers (`vector`, `deque`, `list`) and container adaptors (`stack`, `queue`, \
+  `priority_queue`)"""
+"cpp-conteneurs-associatifs" = "Associative containers (`set`, `multiset`, `map`, `multimap`)"
+"cpp-iterateurs" = "Iterators (categories, ranges)"
+"cpp-algorithmes-non-modifiants" = """\
+  Non-modifying algorithms (traverse, search, count, compare)"""
+"cpp-algorithmes-modifiants" = """\
+  Modifying algorithms (copy, transform, replace, remove, reorder)"""
+"cpp-algorithmes-tri-recherche" = "Sorting and binary search in the STL"
+"cpp-algorithmes-fusion-tas" = "STL merging, set operations, heaps, minimum and maximum"
+"cpp-foncteurs-adaptateurs" = "Function objects and function adapters"
+"cpp-flux-formatage" = "Advanced streams (format flags, manipulators)"
+"cpp-pointeurs-intelligents" = "Smart pointers (`unique_ptr`, `shared_ptr`, `weak_ptr`)"
+"cpp-semantique-deplacement" = "Move semantics"
+"cpp-lambdas" = "Lambdas and captures"
+"cpp-auto-inference" = "`auto` and type deduction"
+"cpp-specialisation-templates" = "Template specialization"
+"cpp-garanties-exceptions" = "Exception guarantees and `noexcept`"
+"cpp-complexite-invalidation" = "Container complexity and iterator invalidation"
+"cpp-threads" = "Standard concurrency (`std::thread`, `std::mutex`)"
+"cpp-calcul-compilation" = "Compile-time computation (`constexpr`, `consteval`)"
+"cpp-sfinae-concepts" = "SFINAE and concepts"
+"cpp-templates-variadiques" = "Variadic templates and metaprogramming"
+"cpp-categories-valeurs" = "Value categories and perfect forwarding"
+"cpp-modele-objet" = "Object model (vtable, memory layout, cost of virtual)"
+"cpp-atomiques" = "Atomics and memory model"
+"cpp-allocateurs" = "Allocators"
+"cpp-odr-liaison" = "One Definition Rule and template linkage"
+"cpp-ranges-coroutines" = "Ranges and coroutines (C++20)"
+"web-client-serveur" = "Web application: server-side request cycle, processing and response"
+"web-routage" = "Routing (URL to controller, route parameters)"
+"web-mvc" = "Model, view, controller (MVC)"
+"web-structure-framework" = "Anatomy of a framework project (Django, Rails, Symfony)"
+"web-gabarits" = "Templates and automatic escaping"
+"web-formulaires-validation" = "Forms and server-side validation"
+"web-configuration" = """\
+  Configuration and environments (environment variables, development vs production)"""
+"web-json-api" = "JSON responses and first APIs"
+"web-gestion-erreurs" = "Error handling and application error pages"
+"web-fichiers-statiques" = "Static files and assets"
+"web-orm" = "ORM (models, relations, queries, N+1 problem)"
+"web-migrations" = "Schema migrations"
+"web-sessions-authentification" = "Session or token-based authentication"
+"web-mots-de-passe" = "Password storage (slow hashing, salt)"
+"web-autorisation" = "Authorization (roles, permissions, access control)"
+"web-api-rest" = "REST API design (resources, verbs, status codes, pagination, versions)"
+"web-intergiciels" = "Middleware and request processing pipeline"
+"web-securite-owasp" = "Application security (injection, XSS, CSRF: the OWASP Top 10)"
+"web-cors" = "Cross-origin resource sharing (CORS)"
+"web-televersement" = "File uploads and storage"
+"web-courriels" = "Sending emails and email address verification"
+"web-tests-integration" = "Functional and integration tests"
+"web-commandes-console" = "Framework console commands"
+"web-oauth-oidc" = "Third-party sign-in (OAuth 2.0, OpenID Connect)"
+"web-jwt" = "JWT tokens (signature, expiration, revocation)"
+"web-temps-reel" = "Real-time communication (WebSockets, server-sent events)"
+"web-taches-fond" = "Background jobs and message queues"
+"web-cache" = "Caching (HTTP, application, Redis)"
+"web-streaming-media" = "Media streaming (range requests, video streams)"
+"web-limitation-debit" = "Rate limiting and abuse protection"
+"web-graphql" = "GraphQL"
+"web-rendu-serveur-spa" = "Server-side rendering vs single-page applications (SPA)"
+"web-deploiement" = "Deployment (twelve-factor app, reverse proxy, containers)"
+"web-observabilite" = "Application logs and metrics"
+"web-tests-bout-en-bout" = "End-to-end tests"
+"web-architecture-distribuee" = "Distributed architecture (services, message queues)"
+"web-idempotence-sagas" = "Idempotence and distributed transactions (sagas)"
+"web-montee-charge" = "Horizontal scaling (shared sessions, load balancing)"
+"web-securite-avancee" = "Advanced security (SSRF, deserialization, supply chain)"
+"web-performance-serveur" = "Server performance (profiling, connection pools)"
+"web-cqrs-evenements" = "CQRS and event sourcing"
+"web-pubsub-distribue" = "Distributed publish/subscribe for real-time features"
+"web-evolution-api" = "API evolution (compatibility, deprecation)"
+"docker-image-conteneur" = "Image and container"
+"docker-conteneur-processus-isole" = "Container: isolated process sharing the host kernel"
+"docker-dockerfile" = "Dockerfile (`FROM`, `RUN`, `COPY`, `CMD`, `ENTRYPOINT`)"
+"docker-cycle-vie" = "Container lifecycle (`run`, `ps`, `stop`, `rm`, `logs`, `exec`)"
+"docker-publication-ports" = "Port publishing"
+"docker-bind-mount" = "Bind mount"
+"docker-volume-nomme-vs-bind" = "Named volume and bind mount"
+"docker-variables-environnement" = "Environment variables (`ENV`, `.env`)"
+"docker-reseau-isole" = "Docker network (DNS by name, isolated networks)"
+"docker-service-reseau-volume" = "Adding a service to the compose file"
+"docker-compose-dependances" = "Dependencies and restart in compose (`depends_on`, `restart`)"
+"docker-pid1-init" = "PID 1 and stop signals"
+"docker-idempotence-demarrage" = "Re-runnable startup script (idempotent)"
+"docker-couches-cache" = "Image layers and build cache"
+"docker-conteneur-root-defaut" = "Container runs as root by default"
+"docker-secrets" = "Secrets (never in the image)"
+"docker-healthcheck" = "Health check (`HEALTHCHECK`)"
+"docker-registre-etiquettes" = "Registry and tags (`login`, `push`, `pull`, `tag`, deletion)"
+"docker-installation-demon" = """\
+  Installing and configuring the engine (`daemon.json`, logging drivers, backup)"""
+"docker-multi-etapes" = "Multi-stage build"
+"docker-image-minimale" = "Minimal image (Alpine, distroless, attack surface)"
+"docker-pilotes-reseau" = "Network drivers (bridge, host, overlay, ingress load balancing)"
+"docker-pilotes-stockage" = "Storage drivers (overlayfs, writable layer)"
+"docker-limites-ressources" = "Resource limits (CPU, memory)"
+"docker-rootless-capacites" = "Rootless mode, capabilities and user namespaces"
+"docker-journalisation" = "Logging and monitoring"
+"docker-construction-reproductible" = "Reproducible builds (pinned versions, BuildKit)"
+"docker-swarm" = "Swarm (services, stacks, nodes, scaling)"
+"docker-kubernetes-bases" = """\
+  Kubernetes basics (pods, deployments, services, persistent volumes, ConfigMap)"""
+"docker-oci-runtime" = "OCI standard and runtime (runc, containerd)"
+"docker-plateforme-entreprise" = """\
+  Enterprise platform (MKE, MSR, role-based access control, mutual TLS)"""
+"docker-seccomp-apparmor" = "seccomp and AppArmor profiles"
+"docker-chaine-approvisionnement" = "Supply chain (signing and Content Trust, SBOM, scanning)"
+"docker-reseau-internes" = "Docker internal networking (NAT, iptables, embedded DNS)"
+"docker-demon-socket" = "Daemon API and `docker.sock` risks"
+"docker-multi-architecture" = "Multi-architecture images"
+"docker-debogage" = "Container debugging (`nsenter`, images without shell)"
+"infographie-pixels-couleurs" = "Pixel, image, RGBA color and image buffer"
+"infographie-vecteurs" = "Vectors (sum, dot product, norm)"
+"infographie-reperes" = "Coordinate frames and coordinates in 2D and 3D"
+"infographie-maillage" = "Mesh (vertices, faces, triangles)"
+"cpp-boucle-de-jeu" = "Game loop (events, update, render)"
+"cpp-double-tampon" = "Double buffering"
+"cpp-vitesse-deltatime-diagonale" = "Frame-rate-independent speed and normalization"
+"c-entrees-clavier-souris" = "Keyboard and mouse input"
+"c-matrices-transformation" = """\
+  Transformation matrices (translation, rotation, scaling, camera, perspective)"""
+"c-pipeline-opengl" = "OpenGL pipeline (shaders, VBO, EBO, VAO, render loop)"
+"infographie-glsl" = "GLSL (vertex and fragment shaders, uniforms, attributes)"
+"c-eclairage-textures" = "Per-face lighting and textures (UV coordinates)"
+"infographie-tampon-profondeur" = "Depth buffer and back-face culling"
+"c-triangulation-ear-clipping" = "Ear clipping triangulation"
+"infographie-modele-hierarchique" = "Hierarchical model (matrix stack)"
+"infographie-images-cles" = "Keyframe animation and interpolation"
+"infographie-collisions" = "Collisions (axis-aligned bounding boxes, response)"
+"infographie-quaternions" = "Quaternions"
+"infographie-phong" = "Phong and Blinn lighting (ambient, diffuse, specular)"
+"infographie-matrice-normales" = "Normal matrix"
+"infographie-filtrage-textures" = "Texture filtering and mipmaps"
+"infographie-graphe-scene" = "Scene graph and entity-component system"
+"infographie-squelette" = "Skeletal animation"
+"infographie-instanciation" = "Instancing and reduction of draw calls"
+"infographie-transparence" = "Transparency and blending"
+"infographie-ombres" = "Shadows using depth maps (shadow mapping)"
+"infographie-pbr" = "Physically based rendering (PBR)"
+"infographie-rendu-differe" = "Deferred rendering"
+"infographie-gpu-internes" = "GPU internals and CPU-GPU synchronization"
+"infographie-precision-profondeur" = "Floating-point precision (z-fighting, reversed depth)"
+"infographie-gamma" = "Color spaces and gamma correction"
+"infographie-elimination-lod" = "Frustum culling and levels of detail (LOD)"
+"infographie-api-bas-niveau" = "Low-level APIs (Vulkan: commands, explicit synchronization)"
+"infographie-pas-fixe" = "Fixed simulation timestep and render interpolation"
+"js-types-valeurs" = "Primitive types, objects and values (`typeof`, `null`, `undefined`)"
+"js-portee-declarations" = "`let`, `const`, `var`, block scope and hoisting"
+"js-coercition-egalite" = "Implicit conversions and equality: `==` versus `===`"
+"js-operateurs-interaction" = "Operators and user interaction (`console`, `prompt`, `alert`)"
+"js-conditions-boucles" = "Conditionals and loops (`for…of`, `for…in`, `switch`)"
+"js-fonctions" = "Functions (declaration, expression, arrow, default and rest parameters)"
+"js-tableaux" = "Arrays and their methods (`map`, `filter`, `reduce`, `sort`)"
+"js-objets-litteraux" = "Object literals (properties, methods, traversal)"
+"js-chaines-gabarits" = "Strings and template literals"
+"js-exceptions-debogage" = "Exceptions (`try`, `catch`, `finally`, `throw`) and debugging"
+"js-dom-evenements" = "DOM and browser events"
+"js-modules-es" = "ES modules (`import`, `export`)"
+"js-fermetures" = "Closures and function factories"
+"js-this-liaison" = "`this` and its binding (`call`, `apply`, `bind`, arrow functions)"
+"js-prototypes" = "Prototypes, prototype chain and `Object.create`"
+"js-classes" = "Classes (constructor, inheritance, accessors, private fields, static members)"
+"js-destructuration" = "Destructuring, spread and computed properties"
+"js-objets-natifs" = "Built-in objects (`Date`, `Math`, `Map`, `Set`, `RegExp`, `JSON`)"
+"js-iterateurs-generateurs" = "Iterators and generators"
+"js-promesses" = "Promises"
+"js-async-await" = "`async` and `await`"
+"js-boucle-evenements" = "Event loop (call stack, task queue, microtasks)"
+"js-fetch" = "`fetch` and HTTP requests from the browser"
+"js-node-npm" = "Node.js, npm and `package.json`"
+"ts-types-interfaces" = "TypeScript: type annotations, interfaces, unions and narrowing"
+"ts-generiques" = "TypeScript: generics"
+"js-fonctionnel" = "Functional style (pure functions, immutability, composition)"
+"js-composants-interface" = "Component-based UI (React: components, props, state, hooks)"
+"js-etat-application" = "Application state (Redux: store, actions, pure reducers)"
+"js-tests" = "Testing (Jest or Vitest, mocks, coverage)"
+"js-outils-construction" = "Build tools (Vite or webpack, transpilation, source maps)"
+"ts-types-avances" = "TypeScript: conditional and mapped types, inference, type guards"
+"ts-configuration" = "TypeScript: `tsconfig` and strict mode"
+"js-securite-navigateur" = "Browser security (DOM-based XSS, CSP, token storage)"
+"js-canvas-animation" = "Canvas 2D and animation (`requestAnimationFrame`)"
+"js-erreurs-asynchrones" = """\
+  Asynchronous errors (unhandled rejections, cancellation with `AbortController`)"""
+"js-mobile-multiplateforme" = "Cross-platform mobile apps (React Native)"
+"js-proxy-reflect" = "`Proxy`, `Reflect` and metaprogramming"
+"js-moteur-jit" = "Engine and just-in-time compilation (V8: hidden classes, inline caches)"
+"js-specification" = "ECMAScript specification (abstract operations)"
+"js-node-libuv" = "Node.js event loop (libuv, phases)"
+"js-workers-memoire-partagee" = "Workers, shared memory (`SharedArrayBuffer` and `Atomics`)"
+"js-ramasse-miettes" = "Garbage collection and memory leaks"
+"js-interop-modules" = "Interoperability between CommonJS and ES modules"
+"ts-compilateur" = "TypeScript: compiler API and transformations"
+"js-webassembly" = "WebAssembly from JavaScript"
+"linux-noyau-distribution" = "Kernel and distribution (role of each, system call)"
+"linux-hierarchie-fichiers" = """\
+  Standard directory layout (FHS) and file search (`find`, `locate`, `which`)"""
+"linux-utilisateur-droits" = "Users and permissions (owner, group, r/w/x, root)"
+"linux-processus" = "Processes (running program, PID, private memory)"
+"linux-variable-environnement" = """\
+  Environment variable (`export`, inheritance by child processes)"""
+"linux-path" = "`PATH` (directories where the shell looks for a program, first match wins)"
+"linux-liens-physiques-symboliques" = "Hard and symbolic links (same inode versus path)"
+"linux-partition" = "Partition and mounting (mount point)"
+"linux-gestion-paquets" = """\
+  Package management (repositories, dependencies; `apt` and `dpkg`, `dnf` and `rpm`, \
+  Flatpak)"""
+"linux-somme-de-controle" = "Checksum (fingerprint compared to a trusted reference)"
+"linux-archives-compression" = "Archives and compression (`tar`, `gzip`, `bzip2`, `xz`)"
+"linux-editeur-texte" = "Editing a file in the console (`vi`)"
+"linux-peripheriques-detection" = """\
+  Detected hardware (`lspci`, `lsusb`, `lsmod`, `/proc`, `/sys`)"""
+"linux-montage-ordre-visibilite" = """\
+  Mount order (parent before child, content hidden by a mount)"""
+"linux-fstab" = "`fstab` (six fields, mounting by UUID or label at boot)"
+"linux-systemes-fichiers" = """\
+  File systems (ext4, XFS, vfat; inode, block, journal; `mkfs`, `fsck`, `df`, `du`)"""
+"linux-systemes-fichiers-virtuels" = """\
+  Kernel virtual file systems (`proc`, `sysfs`, `devpts`, `tmpfs`)"""
+"linux-udev-devtmpfs" = "`devtmpfs` and `udev` (device files created on detection)"
+"linux-signaux-processus" = """\
+  Signals and process control (`kill`, `top`, `nice` and `renice` priority)"""
+"linux-demarrage" = "Machine boot (BIOS or UEFI, bootloader, kernel, init)"
+"linux-grub-amorcage" = "GRUB (installing the bootloader, `grub.cfg`, kernel options)"
+"linux-init-systemd" = """\
+  Boot management: systemd (units, targets, default target, enabling at boot) and System V \
+  (`/etc/inittab`, runlevels, `rc` scripts)"""
+"linux-journaux-systeme" = "System logs (`journalctl`, persistent journal, syslog, `dmesg`)"
+"linux-planification-taches" = "Scheduled tasks (`at`, cron, systemd timers)"
+"linux-utilisateurs-groupes" = """\
+  Accounts and groups (`/etc/passwd`, `/etc/shadow`, password aging, `sudo`)"""
+"linux-swap" = "Swap space (partition or file, `mkswap`, `swapon`)"
+"linux-tables-partitions" = "Partition tables MBR and GPT (`fdisk`, `gdisk`, `parted`)"
+"linux-umask-bits-speciaux" = """\
+  Default permissions (`umask`) and special bits (setgid on directory, sticky bit)"""
+"linux-configure-script" = "`configure` script (host detection, generated `Makefile`)"
+"linux-chroot" = "Chroot (changing a process's root directory, partial isolation)"
+"linux-lvm-raid" = """\
+  Logical volumes (LVM: physical volumes, volume groups, extension) and software RAID"""
+"linux-namespaces-cgroups" = "Namespaces and cgroups (basis of containers)"
+"linux-setuid-capacites" = "`setuid` and POSIX capabilities (partial privilege for a program)"
+"linux-diagnostic-performance" = """\
+  Diagnostics (load, `vmstat`, `iostat`, `strace`, `lsof`, `tuned` profiles)"""
+"linux-virtualisation-hote-invite" = """\
+  Virtualization (host, guest, QEMU/KVM, libvirt and `virsh`)"""
+"linux-recuperation-demarrage" = """\
+  Recovering control at boot (rescue mode, forgotten root password, repair)"""
+"linux-selinux-administration" = """\
+  SELinux in practice (modes, contexts, restoring, port labels, booleans)"""
+"linux-limites-ressources" = "Resource limits (`ulimit`, `limits.conf`)"
+"linux-acl" = "Access control lists (`getfacl`, `setfacl`)"
+"linux-git-administration" = """\
+  Git for administration (repository, commit, branch, versioned configuration)"""
+"linux-affichage-x11" = "X server, window manager, desktop environment, accessibility"
+"linux-localisation" = "Localization (locale, time zone, encoding)"
+"linux-gpg-chiffrement" = "Encrypting and signing data (GPG)"
+"linux-securite-mac" = "Custom MAC policies (SELinux module, AppArmor profile)"
+"linux-ordonnanceur-priorites" = """\
+  Scheduler from the administrator's view (CFS, real-time, CPU affinity)"""
+"linux-memoire-virtuelle-admin" = "Memory under load (page cache, overcommit, OOM killer)"
+"linux-tracage-ebpf" = "Kernel tracing in production (`perf`, eBPF)"
+"linux-sysctl-reglages" = "Kernel parameters, persistent or not (`sysctl`, `/proc/sys`)"
+"linux-initramfs" = "Initramfs (encrypted root, LVM or network at boot)"
+"linux-chiffrement-disque" = "Disk encryption (LUKS, dm-crypt)"
+"linux-builds-reproductibles" = "Reproducible builds and bootstrapping a toolchain"
+"linux-impression-cups" = "Printing (CUPS)"
+"linux-compilation-croisee" = "Cross-compilation (why the host toolchain is not enough)"
+"linux-build-host" = "Machines in a cross-compilation (`--build`, `--host`, `--target`)"
+"linux-destdir" = "Installation into an alternate root (`DESTDIR`)"
+"linux-alignement-partition" = "Partition alignment (start at a multiple of 2048 sectors)"
+"linux-pam-authentification" = "Pluggable authentication (PAM)"
+"linux-qcow2-snapshot" = "qcow2 virtual disk and snapshot (disk only versus disk + RAM)"
+"llm-prediction-jeton" = "Language model: predicting the next token"
+"llm-tokenisation" = "Tokenization and vocabulary"
+"llm-prompt-bases" = "Prompt (role, instructions, context)"
+"llm-api-parametres" = "Calling a model via API (temperature, top-p, maximum length)"
+"llm-fenetre-contexte" = "Context window"
+"llm-hallucinations" = "Hallucinations and limitations"
+"llm-embeddings" = "Text embeddings and similarity"
+"llm-few-shot" = "Zero-shot, one-shot and few-shot prompting"
+"llm-sorties-structurees" = "Controlling output (format, JSON)"
+"llm-cas-usage" = "Use cases (conversational assistant, summarization, extraction)"
+"llm-chaine-pensee" = "Chain of thought"
+"llm-rag" = "Retrieval-augmented generation (RAG)"
+"llm-bases-vectorielles" = "Vector databases"
+"llm-decoupage-curation" = "Preparing a corpus for RAG (curation, chunking, indexing)"
+"llm-appel-outils" = "Tool calling"
+"llm-agents" = "Agents (loop, planning, memory)"
+"llm-evaluation" = "Evaluation (quantitative and qualitative metrics, benchmarks, judge model)"
+"llm-transformeur" = "Transformer architecture (encoder, decoder)"
+"llm-attention" = "Attention mechanism (self-attention, heads, positions)"
+"llm-preparation-donnees" = "Preparing training data (cleaning, deduplication, collection)"
+"llm-garde-fous" = "Guardrails and prompt injection"
+"llm-bibliotheques-nlp" = """\
+  NLP libraries in Python (Hugging Face `transformers`, `tokenizers`, spaCy)"""
+"llm-cout-latence" = "Cost per token, latency and prompt caching"
+"llm-pre-entrainement" = "Pretraining"
+"llm-fine-tuning" = "Supervised fine-tuning"
+"llm-peft-lora" = "Parameter-efficient fine-tuning (LoRA)"
+"llm-alignement-rlhf" = "Alignment (RLHF, DPO, human preference collection)"
+"llm-adaptation-domaine" = "Adapting to a domain or to a new distribution"
+"llm-echantillonnage" = "Advanced sampling (top-k, beam search, constrained decoding)"
+"llm-quantification" = "Quantization"
+"llm-service-inference" = """\
+  Serving a model (inference server, Triton, vLLM, containers, Kubernetes)"""
+"llm-batching-cache-kv" = "Throughput and latency (continuous batching, KV cache)"
+"llm-surveillance-production" = """\
+  Production monitoring (dashboards, anomalies, versions, retraining)"""
+"llm-cadre-evaluation" = """\
+  Designing an evaluation framework (error analysis, scale, agent comparison)"""
+"llm-securite-adversariale" = """\
+  Adversarial attacks (jailbreaking, indirect injection, exfiltration)"""
+"llm-audit-biais" = "Bias and fairness audit"
+"llm-multimodal" = "Multimodal models"
+"llm-parallelisme-distribue" = "Distributed parallelism (data, tensor, pipeline, ZeRO)"
+"llm-optimisation-gpu" = "GPU optimization (profiling, memory, optimized attention kernels)"
+"llm-lois-echelle" = "Scaling laws"
+"llm-melange-experts" = "Mixture of experts"
+"llm-contextes-longs" = "Positions and long contexts (RoPE, extension)"
+"llm-decodage-speculatif" = "Speculative decoding"
+"llm-distillation" = "Distillation"
+"llm-interpretabilite-mecaniste" = "Mechanistic interpretability"
+"llm-compilation-inference" = "Compiling for inference (TensorRT-LLM)"
+"llm-modeles-raisonnement" = "Reasoning models (reinforcement learning, test-time compute)"
+"maths-notations" = "Notation: Σ, Π, subscripts and functions"
+"maths-vecteurs" = "Vectors (components, addition, scalar multiplication)"
+"maths-matrices" = "Matrices (dimensions, addition, transpose)"
+"maths-produit-scalaire" = "Dot product, norm and angle"
+"maths-fonctions-usuelles" = "Common functions (affine, polynomial, exponential, logarithm)"
+"maths-derivee" = "Derivative of a single-variable function (slope, differentiation rules)"
+"maths-pourcentages-erreurs" = "Errors and deviations (absolute, relative, squared, mean)"
+"maths-esperance-variance" = """\
+  Expectation, variance and standard deviation of a random variable"""
+"maths-logique-booleenne" = "Boolean logic (truth tables, De Morgan's laws, normal forms)"
+"maths-ensembles" = "Sets (union, intersection, complement, Cartesian product)"
+"maths-produit-matriciel" = "Matrix product and composition of linear maps"
+"maths-systemes-lineaires" = "Linear systems and Gaussian elimination"
+"maths-determinant-inverse" = "Determinant, rank and inverse of a matrix"
+"maths-derivees-partielles" = "Partial derivatives and gradient of a multivariable function"
+"maths-regle-chaine" = "Chain rule (composite functions)"
+"maths-lois-probabilite" = "Probability distributions (Bernoulli, binomial, uniform, normal)"
+"maths-probabilites-conditionnelles" = "Conditional probability and Bayes' theorem"
+"maths-covariance-correlation" = "Covariance and correlation"
+"maths-vraisemblance" = "Likelihood and maximum likelihood estimation"
+"maths-sigmoide-softmax" = "Sigmoid, softmax and their derivatives"
+"maths-entropie-croisee" = "Entropy and cross-entropy (log loss)"
+"maths-projections" = "Projections and projection matrices (perspective included)"
+"maths-espaces-vectoriels" = "Vector spaces, bases and change of basis"
+"maths-valeurs-propres" = "Eigenvalues and eigenvectors, diagonalization"
+"maths-svd" = "Singular value decomposition (SVD)"
+"maths-jacobienne-hessienne" = "Jacobian matrix and Hessian matrix"
+"maths-convexite" = "Convex functions, local and global minima"
+"maths-series-fourier" = "Fourier series and Fourier transform (signal frequencies)"
+"maths-tests-statistiques" = "Hypothesis testing, p-value and confidence intervals"
+"maths-nombres-complexes" = "Complex numbers (algebraic and exponential forms)"
+"maths-interpolation-lineaire" = "Interpolation and linear combinations"
+"maths-normes-matricielles" = "Matrix norms and conditioning"
+"maths-algebre-ensembles" = """\
+  Boolean algebra, sets and their correspondence (space-filling curve included)"""
+"maths-calcul-tensoriel" = "Tensors and differentiation of tensor-valued functions"
+"maths-theorie-information" = """\
+  Information theory (Kullback-Leibler divergence, mutual information)"""
+"maths-chaines-markov" = "Markov chains and Markov decision processes"
+"maths-optimisation-contrainte" = "Constrained optimization (Lagrange multipliers, duality)"
+"maths-stabilite-numerique" = "Numerical stability (floating point, cancellation, log-sum-exp)"
+"maths-convergence" = "Rate of convergence of iterative methods"
+"maths-noyaux" = "Kernels and feature spaces (kernel trick)"
+"maths-geometrie-grande-dimension" = """\
+  High-dimensional geometry (curse of dimensionality, concentration of measure)"""
+"maths-differentiation-automatique" = """\
+  Automatic differentiation (forward and reverse modes, computational graph)"""
+"maths-transformee-discrete" = "Discrete and fast Fourier transform (FFT), complexity"
+"maths-matrices-aleatoires" = """\
+  Random matrices and weight initialization (variance preserved across layers)"""
+"linux-materiel-composants" = """\
+  Computer components (motherboard, processor, RAM, storage, BIOS)"""
+"linux-chaine-disque-reseau" = "From disk to network (bits, bytes, RAM, network card)"
+"noyau-binaire-hexadecimal" = "Binary, hexadecimal, bytes and endianness"
+"noyau-registres-pile-x86" = "x86 registers and stack (`eip`, `esp`, `ebp`, `push`, `pop`)"
+"noyau-instructions-base" = """\
+  Basic instructions (`mov`, `add`, `cmp`, conditional jumps, `call`, `ret`)"""
+"noyau-espace-noyau-utilisateur" = "Kernel space and user space (protection rings)"
+"linux-modules-noyau" = "Built-in or loadable module (`y`, `m`, `.ko` file)"
+"linux-noyau-configuration" = "Configuring, compiling and installing a kernel"
+"noyau-module-premier" = """\
+  Writing a module (`init` and `exit`, `printk`, Kbuild, `insmod`, `rmmod`)"""
+"noyau-module-kbuild" = """\
+  Out-of-tree module Makefile (`obj-m`, `make -C … M=`, kernel version read, `vermagic`)"""
+"noyau-version-noyau" = """\
+  Kernel version (`VERSION`, `EXTRAVERSION`, `LOCALVERSION`, repository suffix)"""
+"noyau-convention-appel" = """\
+  Calling conventions and stack frame (arguments, saved registers, ABI)"""
+"noyau-multiboot-grub" = "Multiboot boot (header, GRUB loads the kernel, assembly entry point)"
+"noyau-script-edition-liens" = "Linker script (sections, load address)"
+"noyau-compilation-autonome" = """\
+  Freestanding build (`-ffreestanding`, `-nostdlib`, i386 cross-compiler)"""
+"noyau-memoire-video-texte" = "Text mode display (`0xB8000` memory, character and attribute)"
+"noyau-ports-entree-sortie" = "I/O ports (`in`, `out`) and PS/2 keyboard (key codes)"
+"noyau-gdt-segmentation" = "Segmentation and GDT (descriptors, selectors, `lgdt`)"
+"noyau-interruptions-idt" = "Interrupts and IDT (exceptions, IRQs, PIC, `iret`)"
+"noyau-pagination" = "Paging (page directory and tables, `cr3`, virtual and physical address)"
+"noyau-allocateur-memoire" = """\
+  Physical and virtual allocation (page frames, `kmalloc`, `kfree`)"""
+"noyau-appels-systeme" = """\
+  System calls (interrupt or `syscall`, number, register arguments, table)"""
+"noyau-pilote-caractere" = """\
+  Character device driver (misc device, `file_operations`, `copy_to_user`)"""
+"noyau-interfaces-utilisateur" = "Kernel-user interfaces (debugfs, sysfs, procfs, `ioctl`)"
+"noyau-style-code" = "Kernel coding style (`coding-style.rst`, `checkpatch`)"
+"noyau-patch" = "Kernel patch and commit message (format, sign-off, `git format-patch`)"
+"noyau-processus-structure" = """\
+  Process structure on the kernel side (PID, state, parent and children, stack, heap)"""
+"noyau-ordonnancement-contexte" = "Scheduling and context switch (clock tick, saved registers)"
+"noyau-fork-exec-wait" = """\
+  `fork`, `exec`, `wait`, `exit` on the kernel side (address space copy)"""
+"noyau-signaux" = "Signals on the kernel side (queue, delivery at next tick)"
+"noyau-ata-ide" = "Reading and writing an ATA disk in PIO mode"
+"noyau-ext2" = "ext2 (superblock, block groups, inodes, blocks)"
+"noyau-vfs" = "VFS layer (generic inode, mounts, per-process current directory)"
+"noyau-ipc-sockets" = "Interprocess communication (sockets, shared file descriptors)"
+"noyau-elf-chargeur" = "ELF format and loader (headers, segments, `execve`)"
+"noyau-api-modules" = "Kernel module API (registration, callbacks, exported symbols)"
+"noyau-chargement-automatique" = "Automatic module loading (`MODULE_DEVICE_TABLE`, hotplug)"
+"noyau-concurrence" = "Concurrency in the kernel (spinlock, mutex, interrupt context)"
+"noyau-copie-sur-ecriture" = "Copy-on-write and page fault"
+"noyau-tlb-caches" = "TLB, caches and their invalidation"
+"noyau-mode-long" = "Switching to protected mode then long mode (x86-64, 4-level paging)"
+"noyau-smp-apic" = "Multiprocessing (APIC, inter-processor interrupts)"
+"noyau-rcu-barrieres" = "RCU and memory barriers"
+"noyau-dma-pilotes-bloc" = "DMA, block drivers and I/O scheduler"
+"noyau-debogage" = "Kernel debugging (oops, panic, QEMU and `gdb`)"
+"noyau-protections" = "Kernel protections (KASLR, SMEP, SMAP)"
+"php-variables-types" = "Syntax, variables and types"
+"php-tableaux" = "Indexed and associative arrays, array functions"
+"php-fonctions" = "Functions"
+"php-conditions-boucles" = "Conditions and loops"
+"php-chaines" = "Strings, interpolation and formatting"
+"php-requete-reponse" = "Request-response cycle and superglobals (`$_GET`, `$_POST`)"
+"php-inclusion" = "Including files (`include`, `require`)"
+"php-erreurs" = "Errors, warnings and logs"
+"php-classes-objets" = "Classes and objects"
+"php-espaces-noms-autoload" = "Namespaces and autoloading (PSR-4)"
+"php-composer" = "Composer and dependencies"
+"php-pdo-requetes-preparees" = "PDO, prepared statements and transactions"
+"php-sessions-cookies" = "Sessions and cookies"
+"php-exceptions" = "Exceptions"
+"php-xss-csrf" = "Output escaping, CSRF protection, SQL injection"
+"php-typage-strict" = "Type declarations and `strict_types`"
+"php-framework-cms" = "Framework and CMS (routing, modules, hooks)"
+"php-tests-phpunit" = "Testing with PHPUnit"
+"php-formats-donnees" = "Data formats (JSON, XML, dates with `DateTime`)"
+"php-formulaires-en-tetes" = "Forms, HTTP headers and file uploads"
+"php-expressions-regulieres" = "Regular expressions (PCRE)"
+"php-mots-de-passe" = "Password hashing (`password_hash`, `password_verify`)"
+"php-interfaces-traits" = "Interfaces, abstract classes and traits"
+"php-injection-dependances" = "Dependency injection"
+"php-generateurs" = "Generators and iterators"
+"php-psr" = "PSR recommendations (HTTP, logging, style)"
+"php-opcache" = "OPcache and application caching"
+"php-closures" = "Closures and callables"
+"php-nouveautes-8" = "PHP 8 features (`enum`, `readonly`, `match`, named arguments)"
+"php-api-rest" = "REST API in PHP"
+"php-flux-fichiers" = "Files, streams and stream contexts"
+"php-spl" = "Standard library (SPL: data structures, iterators, exceptions)"
+"php-moteur-zend" = "Zend engine (zval, reference counting, garbage collector)"
+"php-fpm" = "PHP-FPM and the process model"
+"php-profilage" = "Profiling (Xdebug, Blackfire)"
+"php-reflexion-attributs" = "Reflection and attributes"
+"php-analyse-statique" = "Static analysis (PHPStan, Psalm)"
+"php-asynchrone" = "Asynchronous programming (Fibers, event loop)"
+"php-deserialisation" = "Unsafe deserialization and object injection"
+"php-jit" = "JIT compiler"
+"fonctionnel-expressions-liaisons" = """\
+  Everything is an expression: `let` bindings and immutability"""
+"fonctionnel-types-inference" = "Basic types and type inference"
+"fonctionnel-fonctions-valeurs" = "Functions as values, currying, partial application"
+"fonctionnel-recursivite-terminale" = "Recursion and tail calls"
+"fonctionnel-listes" = "Lists (construction, head and tail)"
+"fonctionnel-filtrage-motif" = "Pattern matching (`match`, exhaustiveness)"
+"fonctionnel-variants-records" = "Sum types (variants) and product types (records)"
+"fonctionnel-option-result" = "Absence and errors as values (`option`, `result`)"
+"fonctionnel-compilation-dune" = "Compiling (`ocamlc`, `ocamlopt`, `dune`, toplevel)"
+"fonctionnel-ordre-superieur" = "Higher-order functions (`map`, `filter`, `fold`)"
+"fonctionnel-polymorphisme" = "Parametric polymorphism (`'a`)"
+"fonctionnel-modules-signatures" = "Modules and signatures (`.mli` interface, abstract type)"
+"fonctionnel-exceptions" = "Exceptions"
+"fonctionnel-references-mutables" = """\
+  Side effects and mutability (`ref`, arrays, `mutable` fields)"""
+"fonctionnel-purete-transparence" = "Pure functions and referential transparency"
+"fonctionnel-json-parsing" = "Parsing JSON into your own types"
+"fonctionnel-collections-stdlib" = "Standard library collections (`Map`, `Set`, `Hashtbl`)"
+"fonctionnel-types-recursifs" = "Recursive types and trees"
+"fonctionnel-opam-bibliotheques" = "Packages and libraries (opam)"
+"fonctionnel-sequences-paresse" = "Sequences and lazy evaluation (`Seq`, `lazy`)"
+"fonctionnel-foncteurs" = "Functors (parameterized modules)"
+"fonctionnel-concurrence-lwt" = "Cooperative concurrency (Lwt promises and threads)"
+"fonctionnel-eliom-client-serveur" = "Client-server application with Ocsigen and Eliom"
+"fonctionnel-js-of-ocaml" = "Compiling to JavaScript and typed DOM (js_of_ocaml, TyXML)"
+"fonctionnel-variants-polymorphes" = "Polymorphic variants"
+"fonctionnel-objets" = "OCaml objects and classes"
+"fonctionnel-monades" = "Monads and `let*` binding operators"
+"fonctionnel-modules-premiere-classe" = "First-class modules"
+"fonctionnel-continuations" = "Continuation-passing style"
+"fonctionnel-types-fantomes" = "Phantom types and abstract types to enforce invariants"
+"fonctionnel-gadt" = "Generalized algebraic data types (GADTs)"
+"fonctionnel-hindley-milner" = "Hindley-Milner type inference algorithm"
+"fonctionnel-effets-ocaml5" = "Effect handlers and OCaml 5 domains"
+"fonctionnel-representation-gc" = "Value representation and generational garbage collector"
+"fonctionnel-ppx" = "Metaprogramming with PPX"
+"fonctionnel-lambda-calcul" = "Lambda calculus"
+"fonctionnel-optimisation-flambda" = "Compiler optimization (flambda, inlining)"
+"fonctionnel-structures-persistantes" = "Persistent data structures and sharing"
+"python-types-variables" = "Types, variables and references"
+"python-operateurs-entrees-sorties" = """\
+  Program structure, operators and expressions, console input and output (`print`, `input`) \
+  and type conversions"""
+"python-conditions-boucles" = "Conditions and loops (loop `else`, `match`)"
+"python-fonctions" = "Functions (default arguments, `*args`, `**kwargs`, scope)"
+"python-listes-tuples" = "Lists and tuples"
+"python-dictionnaires-ensembles" = "Dictionaries and sets"
+"python-chaines" = "Strings (Unicode, UTF-8, immutability, methods, `f-strings`)"
+"python-fichiers-flux" = """\
+  Files and streams, text or binary (`pathlib`, `bytearray`, `csv` module)"""
+"python-modules-paquets" = """\
+  Modules and packages (import, search paths, `pip`, `math` and `random` modules)"""
+"python-exceptions" = """\
+  Exceptions (order of `except` clauses, `else`, `finally`, custom exceptions)"""
+"python-comprehensions" = "Comprehensions"
+"python-environnements-virtuels" = "Virtual environments (`venv`)"
+"python-tests-debogage" = "Testing and debugging (`unittest`, `assert`, call trace)"
+"python-developpement-collaboratif" = """\
+  Collaborative development (repository, branch, review, continuous integration, AI-assisted \
+  code validated separately)"""
+"python-classes-objets" = """\
+  Classes and objects (attributes, `__init__`, introspection, name mangling)"""
+"python-heritage-mro" = "Multiple inheritance, method resolution order (MRO) and polymorphism"
+"python-lambda-fermetures" = "`lambda`, `map`, `filter` and closures"
+"python-methodes-speciales" = "Special methods and extending built-in types"
+"python-decorateurs" = "Decorators"
+"python-methodes-classe" = "Class and static methods, callable objects"
+"python-gestionnaires-contexte" = "Context managers (`with`)"
+"python-dataclasses-annotations" = "Type annotations and `dataclasses`"
+"python-serialisation" = "Identity, copying and serialization (JSON, CSV, XML, `pickle`)"
+"python-expressions-regulieres" = "Regular expressions"
+"python-formatage" = "String formatting and interpolation risks"
+"python-conventions-qualite" = """\
+  Conventions and code quality (PEP 8, 20, 257; Ruff, Pylint, Black; coverage)"""
+"python-http-rest" = "HTTP and REST APIs"
+"python-sqlite" = "SQLite from Python"
+"python-journalisation" = "Logging (`logging`, handlers, propagation, JSON)"
+"python-descripteurs" = "Descriptors and attribute lookup rules"
+"python-abc-metaclasses" = """\
+  Abstract base classes, metaclasses, `__init_subclass__`, registries"""
+"python-groupes-exceptions" = "Chained exceptions, notes, `ExceptionGroup` and `except*`"
+"python-protocoles-variance" = "Protocols, structural typing and variance"
+"python-generateurs-pipelines" = """\
+  Generators and processing pipelines (`yield from`, `itertools`, `functools`)"""
+"python-memoisation" = "Memoization and cache policies"
+"python-packaging" = """\
+  Building and distributing (wheels, `pyproject.toml`, Poetry, `uv`, lock files, Conda)"""
+"python-profilage" = "Debugging and profiling (`pdb`, post-mortem, `cProfile`, `tracemalloc`)"
+"python-slots-modele-donnees" = "`__slots__`, `__format__`, `__bytes__` and memory layout"
+"python-architecture-modules" = "Module architecture (lazy imports, explicit public API)"
+"python-threads-processus" = """\
+  Threads, processes, queues and worker pools (GIL, CPU-bound versus I/O-bound)"""
+"python-asyncio" = "`asyncio` (event loop, tasks)"
+"python-securite" = """\
+  Security (deserialization, SQL injection, constant-time comparison, passwords, Bandit)"""
+"python-fastapi-pydantic" = "Web services (WSGI, ASGI, middleware, FastAPI, Pydantic)"
+"python-observabilite" = "Observability (OpenTelemetry, request context)"
+"python-cpython-internes" = "CPython internals (bytecode, evaluation loop)"
+"python-sans-gil" = "Free-threaded execution without the GIL (CPython 3.13 and later)"
+"python-memoire-gc" = "Reference counting and garbage collection"
+"python-extensions-c" = "C extensions (C API, ctypes, Cython)"
+"python-machinerie-import" = "Import machinery (`importlib`, finders, loaders)"
+"python-ast-metaprogrammation" = "AST metaprogramming and `inspect`"
+"python-typage-avance" = "Advanced typing (generics, `TypeVar`, `ParamSpec`, mypy)"
+"python-strategies-livraison" = """\
+  Release strategies (rebase, cherry-pick, versions, feature flags, decision tracking)"""
+"reseau-modele-couches" = "Layered model (link, network, transport, application)"
+"reseau-adresses-ip" = "IPv4 and IPv6 addresses, masks and subnets"
+"reseau-tcp-udp-ports" = "TCP, UDP and ports"
+"reseau-dns-resolution" = "Name resolution (DNS, `/etc/hosts`, `nsswitch.conf`)"
+"reseau-configuration-ip" = """\
+  Network configuration (interface, address, gateway, route; persistent)"""
+"reseau-http-bases" = "HTTP basics (request, response, methods, status codes, headers)"
+"reseau-outils-diagnostic" = "Diagnostic tools (`ping`, `ip`, `ss`, `traceroute`, `dig`)"
+"reseau-client-serveur" = "Client-server model (listening service, connecting client)"
+"linux-ssh-serveur" = """\
+  SSH (server and client, keys, `scp` and `sftp` transfer, port forwarding)"""
+"reseau-pare-feu" = "Firewall (nftables, iptables, firewalld: filtering, default policy)"
+"reseau-nat-redirection" = "Network address translation (NAT) and port redirection"
+"reseau-routage-statique" = "Static routing"
+"reseau-synchronisation-heure" = "Time synchronization (NTP, chrony)"
+"reseau-tls-certificats" = "TLS and certificates (authority, chain, `openssl`)"
+"reseau-dhcp" = "Automatic address assignment (DHCP)"
+"reseau-serveur-web" = "Web server (nginx or Apache, virtual hosts)"
+"reseau-sockets" = """\
+  Socket programming (`socket`, `bind`, `listen`, `accept`, `poll`, network endianness)"""
+"reseau-capture-paquets" = "Packet capture (`tcpdump`, Wireshark)"
+"reseau-proxy-inverse" = "Reverse proxy and load balancing"
+"reseau-pont-agregation" = "Bridge and link aggregation (bridge, bonding)"
+"reseau-partages-nfs-autofs" = """\
+  Remote file systems and automounting (NFS, autofs, network block devices)"""
+"reseau-mta-courrier" = "Mail (mail transfer agent, SMTP)"
+"reseau-vpn-tunnels" = "VPN and tunnels (WireGuard, SSH tunnels)"
+"reseau-annuaire-ldap" = "Accounts from an LDAP directory"
+"reseau-http-securise" = "HTTPS, HTTP/2, cookies and security headers"
+"reseau-vlan" = "VLAN"
+"reseau-espaces-noms" = "Network namespaces (`veth`, `netns`)"
+"reseau-congestion-tcp" = "TCP congestion control"
+"reseau-ipv6-avance" = "Advanced IPv6 (autoconfiguration, neighbor discovery)"
+"reseau-routage-dynamique" = "Dynamic routing (BGP, OSPF)"
+"reseau-performance-pile" = "Network stack performance (tuning, hardware offload)"
+"reseau-dns-internes" = "In-depth DNS (recursive, authoritative, DNSSEC)"
+"reseau-quic-http3" = "QUIC and HTTP/3"
+"reseau-ebpf-xdp" = "Packet processing with eBPF and XDP"
+"reseau-attaques" = "Network attacks (man-in-the-middle, ARP spoofing, SYN flood)"
+"secu-outils-inspection" = """\
+  Inspecting a binary (`file`, `strings`, `readelf`, `ltrace`, `strace`)"""
+"secu-desassemblage-lecture" = "Reading disassembly (`objdump`, functions, jumps, calls)"
+"secu-debogueur-analyse" = """\
+  Dynamic analysis with a debugger (`gdb`, WinDbg: breakpoints, memory, crash)"""
+"secu-pile-appels-exploitation" = """\
+  Call stack from an attacker's view (local variables, saved frame, return address)"""
+"secu-debordement-pile" = "Stack buffer overflow"
+"secu-memoire-shellcode-bases" = """\
+  Executable memory and the shellcode principle (injected code run by the process)"""
+"secu-escalade-suid" = "Privilege escalation through a SUID program"
+"secu-injection-commande" = """\
+  Command injection (unvalidated input passed to a shell, hijacked `PATH`)"""
+"secu-encodages-hachage" = """\
+  Encodings, hashing and weak encryption (recognizing and reversing them)"""
+"secu-conditions-course" = "Race condition between check and use (TOCTOU)"
+"secu-controle-flot" = "Hijacking control flow (return address, hidden function)"
+"secu-shellcode-ecriture" = "Writing a shellcode from scratch (system calls, forbidden bytes)"
+"secu-format-string" = "Format string (arbitrary read and write)"
+"secu-debordement-entier" = "Integer overflow and truncation"
+"secu-off-by-one" = "One-byte overflow (off-by-one)"
+"secu-ret2libc" = "Return-to-libc (ret2libc)"
+"secu-rop-chaines" = "Return-oriented programming (gadgets, chains, payload decoders)"
+"secu-nx-dep" = "Non-executable stack (NX, DEP)"
+"secu-canari" = "Stack canary and how to bypass it"
+"secu-aslr-pie" = "Address randomization (ASLR, PIE)"
+"secu-plt-got" = "PLT and GOT (dynamic resolution, GOT overwrite)"
+"secu-scripts-offensifs" = "Exploit scripts (pwntools, Python)"
+"secu-reverse-desassembleur" = """\
+  Reverse engineering with a disassembler (Ghidra, IDA, stripped binary)"""
+"secu-recherche-bugs" = "Finding a vulnerability by reading a binary"
+"secu-fuite-adresse" = "Address leak and base address calculation"
+"secu-stack-pivot" = "Stack pivot (moving the stack)"
+"secu-tas-agencement" = "Heap layout (chunks, glibc free lists)"
+"secu-use-after-free" = "Use-after-free"
+"secu-tcache-fastbin" = "tcache and fastbin attacks"
+"secu-exploitation-distance" = "Blind remote exploitation of a service"
+"secu-ret2dlresolve" = "Hijacking the dynamic resolver (ret2dlresolve)"
+"secu-one-gadget-relro" = "One-gadget and RELRO"
+"secu-windows-execution-memoire" = """\
+  Execution and memory on Windows (PE format, processes, modules)"""
+"secu-seh" = "Windows exception handler overflow (SEH)"
+"secu-egghunter" = "Payload too large for the available space: egghunter"
+"secu-windows-dep-aslr" = "Bypassing DEP and ASLR on Windows"
+"secu-fuzzing" = "Fuzzing, with and without source code"
+"secu-environnements-restreints" = """\
+  Escaping a restricted environment (restricted shell, kiosk)"""
+"secu-house-of" = "House-of techniques (heap metadata corruption)"
+"secu-fsop" = "Hijacking `FILE` structures (FSOP)"
+"secu-srop" = "Return via `sigreturn` (SROP)"
+"secu-exploitation-noyau" = "Privilege escalation through a kernel vulnerability"
+"secu-protections-modernes" = "Modern control-flow protections (CFI, shadow stack, CET)"
+"secu-execution-symbolique" = "Automated binary analysis (symbolic execution)"
+"secu-attaques-crypto" = "Applied cryptography attacks (padding oracle, keystream reuse)"
+"secu-evasion-poste" = "Evading host controls and escalating privileges on the machine"
+"secu-acces-reseau" = """\
+  Gaining network access and manipulating infrastructure (network access control, routing)"""
+"secu-allocateurs-durcis" = "Hardened allocators and their limits"
+"shell-commandes-base" = """\
+  Working with files from the command line (`cd`, `ls`, `cp`, `mv`, `rm`, `mkdir`, `cat`)"""
+"shell-commande-options" = "Commands, options and arguments; getting help (`man`, `--help`)"
+"linux-redirections-shell" = """\
+  Redirections `<`, `>`, `>>`, `2>` (file given to `>` emptied before the command runs)"""
+"shell-tubes-filtres" = """\
+  Pipes and filters (`grep`, `sort`, `uniq`, `wc`, `head`, `cut`, `tr`, `tee`)"""
+"shell-code-retour" = "Exit status, `&&`, `||`, `$?`"
+"shell-variables-guillemets" = "Shell variables and quoting (single and double quotes)"
+"shell-jokers" = "Filename wildcards (`*`, `?`, `[...]`)"
+"linux-script-shell" = "Executable script (shebang, execute bit, `./` versus `PATH`)"
+"linux-shell-test-substitution" = "Test `[ ... ]` (`[` command, spaces, quotes)"
+"linux-shell-case" = "`case ... in` (patterns, `;;`, `esac`)"
+"shell-boucles" = "Loops `for`, `while` and `read`"
+"shell-fonctions" = "Functions (`$1`, `$@`, `local`, `return`)"
+"shell-substitution-commande" = "Command substitution `$(...)` and arithmetic `$(( ))`"
+"linux-shell-set-eu" = "`set -e` and `set -u` options"
+"linux-sed-adresses" = "`sed`: substitution and addresses by line number or pattern"
+"shell-expressions-regulieres" = "Regular expressions (BRE and ERE, `grep -E`)"
+"shell-find-xargs" = "`find` and `xargs`"
+"shell-awk" = "`awk` (fields, patterns, actions)"
+"shell-controle-taches" = "Job control (`&`, `jobs`, `fg`, `bg`, `nohup`)"
+"shell-environnement-alias" = "Shell environment (aliases, `~/.bashrc`, `/etc/profile`)"
+"shell-expansions-parametres" = "Parameter expansions (`${v:-x}`, `${v#pattern}`, `${#v}`)"
+"shell-tableaux-bash" = "Bash arrays (indexed and associative)"
+"shell-trap" = "`trap` (cleanup on exit, signals)"
+"shell-here-doc-sous-shell" = "Here-doc, subshell `( )` versus command group `{ }`"
+"shell-getopts" = "Reading script options (`getopts`)"
+"shell-portabilite-posix" = "POSIX sh versus Bash (bashisms, `dash`)"
+"shell-sed-avance" = "Advanced `sed` (hold space, multiline, `-i`)"
+"shell-decoupage-mots" = "Word splitting and quoting pitfalls (`IFS`, `\"$@\"`)"
+"shell-ordre-expansions" = """\
+  Order of expansions (braces, tilde, parameters, command, splitting, globbing)"""
+"shell-descripteurs-avances" = "Advanced file descriptors (`exec 3>`, order of `2>&1`, `<( )`)"
+"shell-fifo-coproc" = "Named FIFOs and `coproc`"
+"shell-cout-processus" = "Cost of spawned processes (builtins versus external commands)"
+"shell-debogage" = "Debugging scripts (`set -x`, `PS4`, `shellcheck`)"
+"shell-awk-programmes" = "`awk` programs (associative arrays, functions)"
+"shell-groupes-sessions" = "Process groups, sessions and controlling terminal"
+"shell-securite-scripts" = "Script security (`eval`, untrusted input, `mktemp`)"
+"sql-tables-cle-primaire" = """\
+  Table, row, column, primary key: link with an entity-relationship diagram"""
+"sql-select-from-where" = "Reading rows (`SELECT`, `FROM`, `WHERE`)"
+"sql-order-by-top" = "Sorting and limiting results (`ORDER BY`, `TOP`, `FETCH FIRST`)"
+"sql-filtres-courants" = "Common filters (`LIKE`, `IN`, `BETWEEN`, `DISTINCT`, aliases)"
+"sql-valeurs-absentes" = "Missing values (`NULL`, `IS NULL`, replacement functions)"
+"sql-types-valeurs" = "Column types and consistent values"
+"sql-agregation-group-by" = "Aggregating and grouping (`GROUP BY`)"
+"sql-insert-update-delete" = "Writing data (`INSERT`, `UPDATE`, `DELETE`)"
+"sql-jointures" = "Joins (inner, outer, cross, self-join)"
+"sql-having" = "Filtering groups (`HAVING`)"
+"sql-sous-requetes" = "Subqueries (correlated or not, `EXISTS`)"
+"sql-contraintes" = "Constraints (foreign key, `UNIQUE`, `CHECK`)"
+"sql-normalisation" = "Normalization (first to third normal form)"
+"sql-transactions-acid" = "Transactions and ACID (`COMMIT`, `ROLLBACK`, `SAVEPOINT`)"
+"sql-index" = "Indexes (principles, write cost)"
+"sql-vues" = "Views"
+"sql-case-fonctions" = "`CASE`, text, number and date functions, type conversions"
+"sql-ensembles" = "Set operations (`UNION`, `INTERSECT`, `EXCEPT`)"
+"sql-requetes-parametrees" = "Parameterized queries against SQL injection"
+"sql-definition-tables" = "Defining tables (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`)"
+"sql-privileges" = "Access rights (`GRANT`, `REVOKE`, roles)"
+"sql-fenetrage" = "Window functions (`OVER`, `PARTITION BY`)"
+"sql-cte-recursives" = "Common table expressions, including recursive ones"
+"sql-plans-execution" = "Execution plans"
+"sql-niveaux-isolation" = "Isolation levels"
+"sql-procedures-declencheurs" = "Stored procedures, functions and triggers"
+"sql-modelisation" = "Modeling (cardinalities, deliberate denormalization)"
+"sql-optimisation-requetes" = "Query optimization (sargability, covering indexes)"
+"sql-verrous-interblocages" = "Locks and deadlocks"
+"sql-sequences-synonymes" = "Sequences and synonyms"
+"sql-dictionnaire-donnees" = "Data dictionary (catalog views)"
+"sql-fuseaux-horaires" = "Dates and time zones"
+"sql-merge-insertion-multiple" = "`MERGE` and multi-table insertion"
+"sql-flashback" = "Querying past states (`FLASHBACK`, temporal tables)"
+"sql-stockage-interne" = "Internal storage (pages, B-trees, heaps)"
+"sql-optimiseur-statistiques" = "Optimizer and statistics (cardinality estimation)"
+"sql-mvcc" = "Multiversion concurrency control (MVCC)"
+"sql-journal-recuperation" = "Write-ahead log and recovery"
+"sql-partitionnement-replication" = "Partitioning and replication"
+"sql-algebre-relationnelle" = "Relational algebra"
+"sql-analytique-colonnes" = "Analytical databases and column storage"
+"sql-anomalies-concurrence" = "Concurrency anomalies (phantom read, write skew)"
+
+[cards]
+"algorithmique" = "Algorithms"
+"apprentissage-automatique" = "Machine learning"
+"c" = "C"
+"cpp" = "C++"
+"developpement-web" = "Web development (server side)"
+"docker" = "Docker"
+"infographie-3d" = "3D computer graphics"
+"javascript" = "JavaScript and TypeScript"
+"linux-systeme" = "Linux (system)"
+"llm" = "LLM"
+"mathematiques-ia" = "Mathematics for AI"
+"noyau-assembleur" = "Kernel and assembly"
+"php" = "PHP"
+"programmation-fonctionnelle" = "Functional programming"
+"python" = "Python"
+"reseau" = "Networking"
+"securite-binaire" = "Binary security"
+"shell" = "Shell"
+"sql" = "SQL"
+
+[tiers]
+"d\u00e9butant" = "Beginner"
+"interm\u00e9diaire" = "Intermediate"
+"avanc\u00e9" = "Advanced"
+"transcend\u00e9e" = "Transcended"
+
+[certifications]
+"CLA" = "CLA"
+"CPA" = "CPA"
+"CLP" = "CLP"
+"CPP" = "CPP"
+"SYMF" = "SYMF"
+"FCC-BE" = "FCC-BE"
+"JSE" = "JSE"
+"JSA" = "JSA"
+"LPIC-1" = "LPIC-1"
+"RHCSA" = "RHCSA"
+"LFCS" = "LFCS"
+"PCEP" = "PCEP"
+"PCAP" = "PCAP"
+"PCPP2" = "PCPP2"
+"PCPP1" = "PCPP1"
