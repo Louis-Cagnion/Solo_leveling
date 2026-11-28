@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : T14.e (corrections de la revue, liste dans « Faits pour la suite » ; `sync.py` fait 698 lignes pour un seuil de 750), puis T11 (opus/high, les libellés des 698 notions d'abord), T12, T13, T15, PM
+Prochaine feuille prête : libellés français des 698 notions dans l'état (fiche à écrire ; `sync.py` fait 698 lignes pour un seuil de 750), puis T11 (opus/high, les libellés des 698 notions d'abord), T12, T13, T15, PM
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -135,12 +135,12 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
   - [x] T2.a2 tester (fait par sonnet/medium le 22/11/2026, `fdde9eb`) : contrat amendé (A17 à A25 et entité `names` de A27, 14 entités) ; niveau pressenti : sonnet/medium ; puis T2.b (sonnet/high), c, d
   - [x] T1.e tester puis builder (faite le 22/11/2026 : tests par sonnet/low, `5624fe3` ; code par sonnet/low, `242caac`) : `cert_ready_at_least` dans `config/rules.toml` et `config.py` (A22) ; avant T6 ; niveau pressenti : sonnet/low
   - [ ] T13 (après T10) : synchronisation lancée à la clôture d'une session `/professor` et formats de T0 (A29) ; dépôt des commandes, commit isolé ; niveau pressenti : sonnet/medium
-  - [~] T14 (après T3 ; déplacée après T10 le 28/11/2026, `sync` n'en dépend pas ; fiche `implementation.md` section T14, écrite le 28/11/2026) : table `config/names-en.toml` des noms de `/professor` en anglais, lue par `sync` (aucun identifiant sans traduction, A27)
+  - [x] T14 (après T3 ; déplacée après T10 le 28/11/2026, `sync` n'en dépend pas ; fiche `implementation.md` section T14, écrite le 28/11/2026) : table `config/names-en.toml` des noms de `/professor` en anglais, lue par `sync` (aucun identifiant sans traduction, A27)
     - [x] T14.a tester (faite par sonnet/low le 28/11/2026 : 29 tests rouges, 654 au total, 625 anciens verts ; tests locaux) ; niveau pressenti : sonnet/medium
     - [x] T14.b builder (fait par sonnet/low le 28/11/2026 : `names.py` 176 lignes, `sync.py` 698 lignes ; 654 tests verts, 6 ignorés ; une fixture de T14.a corrigée par le moniteur : `ALPHA-2` oublié, la fiche exige tous les codes de certification des cartes) ; niveau pressenti : sonnet/medium
     - [x] T14.c remplissage de la table (fait par 20 agents haiku/medium le 28/11/2026 : un par carte et un pour les notions hors carte, les cartes et les paliers ; fusion et contrôles par script du moniteur : 929 entrées, 0 identifiant du jour sans libellé sur l'état du 28/11, lignes de 95 caractères par chaînes multilignes TOML, 654 tests verts) ; niveau pressenti : haiku/medium
     - [x] T14.d revue (faite par analyst sonnet/medium le 28/11/2026 : À CORRIGER, 0 critique, 1 important (« key codes » pour « scancodes »), 6 mineurs de traduction ; `names.py` et le diff de `sync.py` conformes à la fiche, 654 tests verts, critères 2 à 6 tenus ; échantillon de 132 lignes (80 tirées, 12 douteuses, 38 noms de cartes, paliers et certifications) relu, 0 identifiant du jour sans libellé ; 4 constats vérifiés par le moniteur : libellés, `RecursionError`, U+2028, prénom de la ligne 98) ; niveau pressenti : sonnet/medium
-    - [ ] T14.e correction des points de la revue (7 libellés de `config/names-en.toml`, sans toucher au code) ; niveau pressenti : sonnet/low
+    - [x] T14.e correction des points de la revue (faite par fixer sonnet/low le 28/11/2026, `dcae995` : 6 libellés sur 7, `linux-bus-usb-hote` attend la décision de Louis ; 654 tests verts, diff relu par le moniteur) ; niveau pressenti : sonnet/low
   - T11 se découpe au lancement (A26 à A28) : adaptateur et fonctions pures, page `index.html`, page `network.html`, textes en deux langues ; opus/high pour les deux pages
   - [ ] T15 (après T12) : publication de la V1 sur GitHub Pages à la place de l'instantané (A31) ; niveau pressenti : sonnet/high
   - [>] T0 : formats de `/professor`, fondue dans T13 (A29)
@@ -213,13 +213,7 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
   - Une XP Système sous le dernier point ne produit aucune ligne de trajectoire (niveau Système `insufficient`).
   - Le `\|` du `grep` du critère 3 de T7 vient de l'échappement Markdown du tableau : la commande se lance avec `|`.
 - Rapport de T16.a : interface lue dans `docs/design/tests-local.md` (local)
-- Revue de T14.d (28/11/2026), pour T14.e (texte seulement, lignes de 95 caractères au plus par chaînes multilignes à continuation `\`) :
-  - `noyau-ports-entree-sortie` (IMPORTANT) : `key codes` devient `scancodes` (octets lus sur le port du clavier PS/2).
-  - `c-eclairage-textures` : `Flat shading (per-face lighting) and textures (UV coordinates)`.
-  - `cpp-types-litteraux` : `ranges` devient `value ranges` (la carte a déjà `cpp-ranges-coroutines`).
-  - `cpp-conversion-stricte-stoi` : retirer « (`stoi`) », absent du français.
-  - `js-objets-litteraux` : `traversal` devient `iteration`.
-  - `linux-shell-pushd-popd` : « absent from dash » devient « absent from `sh`/dash » (le français dit `sh`/dash).
+- Revue de T14.d (28/11/2026) :
   - `linux-bus-usb-hote` : `(analogy by Louis)` porte un prénom dans une table d'un dépôt public ; décision de Louis avant de changer (`(own analogy)` serait le plus petit changement).
   - Gardés après vérification : `ranges` (`cpp-iterateurs`), `sargability`, `wildcards`, `globbing`, `RoPE`. Les libellés français des notions se relisent dans `cartes/*.md` et `notions.md`, pas dans `data/state.js`.
 - Le niveau 25 n'est pas un jalon officiel de 42 : le titre reste un objectif personnel, à calibrer sur la table XP de l'API de l'intranet.
