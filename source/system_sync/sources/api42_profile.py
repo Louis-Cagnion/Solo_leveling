@@ -115,6 +115,27 @@ def surrogate_problem(record, names):
     return None
 
 
+def cursus_problem(entry):
+    """Contrôle `cursus_ids` d'une entrée de `projects_users` validée.
+
+    Args:
+        entry: dict de l'entrée, dont `validated?` vaut `True`.
+
+    Returns:
+        `None` si `cursus_ids` est une liste d'entiers (vide admise), sinon la cause.
+    """
+    cursus_ids = entry.get("cursus_ids")
+    if not isinstance(cursus_ids, list):
+        return f"champ cursus_ids {preview(cursus_ids)} : liste d'entiers attendue"
+    for value in cursus_ids:
+        if not is_integer(value):
+            return (
+                f"champ cursus_ids {preview(cursus_ids)} : entier attendu, "
+                f"{preview(value)} reçu"
+            )
+    return None
+
+
 def project_key(entry):
     """Contrôle une entrée de `projects_users` et renvoie l'identifiant du projet.
 
@@ -123,7 +144,8 @@ def project_key(entry):
 
     Returns:
         Couple (identifiant entier, `None`), ou (`None`, cause) si un champ gardé manque,
-        a un autre type ou porte un surrogate isolé.
+        a un autre type ou porte un surrogate isolé, ou si `cursus_ids` d'un projet
+        validé n'est pas une liste d'entiers.
     """
     project = entry.get("project") if isinstance(entry, dict) else None
     if not isinstance(project, dict):
@@ -138,6 +160,8 @@ def project_key(entry):
     if not well_formed:
         return None, MALFORMED_DETAIL
     problem = surrogate_problem(project, ("slug", "name"))
+    if problem is None and entry.get("validated?") is True:
+        problem = cursus_problem(entry)
     return (None, problem) if problem else (project["id"], None)
 
 
@@ -277,6 +301,29 @@ def me_problem(me):
     return None
 
 
+def cursus_projects(projects):
+    """Garde les projets validés du cursus `CURSUS_ID` et journalise les écartés.
+
+    Args:
+        projects: entrées de `projects_users` acceptées par `project_key`.
+
+    Returns:
+        Tuple des `project_record` des projets validés dont `cursus_ids` contient `CURSUS_ID`.
+    """
+    validated = [entry for entry in projects if entry.get("validated?") is True]
+    kept = tuple(
+        project_record(entry)
+        for entry in validated
+        if CURSUS_ID in entry["cursus_ids"]
+    )
+    LOGGER.info(
+        "API 42 : %d projets validés écartés hors du cursus %d",
+        len(validated) - len(kept),
+        CURSUS_ID,
+    )
+    return kept
+
+
 def build_result(me, catalogue):
     """Tire de `/v2/me` et de la liste complète le résultat `ok`, en liste blanche.
 
@@ -285,7 +332,7 @@ def build_result(me, catalogue):
         catalogue: `Fetch` de `/v2/achievements`.
 
     Returns:
-        `Api42Result` `ok` ; sans liste complète, `complete` est `unmeasurable` (L17).
+        `Api42Result` `ok` ; sans liste complète, `complete` est `unmeasurable`.
     """
     projects, anomalies = select(me["projects_users"], ME_PATH, "project", project_key)
     obtained, found = select(me["achievements"], ME_PATH, "achievement", achievement_key)
@@ -316,11 +363,7 @@ def build_result(me, catalogue):
         error=None,
         level=read_level(me["cursus_users"]),
         complete=complete,
-        projects=tuple(
-            project_record(entry)
-            for entry in projects
-            if entry.get("validated?") is True
-        ),
+        projects=cursus_projects(projects),
         achievements=tuple(
             achievement_record(entry, entry["id"] in obtained_ids)
             for entry in entries

@@ -18,7 +18,7 @@ from system_sync.sources.api42_profile import (
 from system_sync.sources.atomic_file import write_atomic
 from system_sync.sources.professor import SourceError, load_text
 
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 UNAVAILABLE_REASON = "API 42 indisponible et aucun cache lisible"
 LOGGER = logging.getLogger(__name__)
 

@@ -38,7 +38,7 @@ Base : `https://api.intra.42.fr`, TLS vérifié par le magasin de certificats du
 
 - Débit : 2 requêtes par seconde au plus (limiteur), pour un quota observé de 1 200 par heure ; une synchronisation en envoie au moins 3 (jeton, profil, puis une page par centaine d'achievements).
 - Chaque requête : délai de 10 s sur chaque opération du socket (connexion, puis chaque lecture), qui ne borne donc pas la durée totale d'une réponse lente ; corps de 5 Mo au plus ; liste complète lue sur 20 pages au plus ; 429 et 5xx repris 2 fois, après `Retry-After` plafonné à 10 s ; 401, 403 et 404 jamais repris.
-- Seuls le niveau, les projets validés (`id`, `slug`, `name`, `final_mark`) et les achievements (`id`, `name`, `description`, obtenu ou non) sont gardés ; aucun champ personnel de `/v2/me`.
+- Seuls le niveau, les projets validés du cursus 21 (`id`, `slug`, `name`, `final_mark`) et les achievements (`id`, `name`, `description`, obtenu ou non) sont gardés ; aucun champ personnel de `/v2/me`.
 - Après une lecture réussie, le résultat est écrit atomiquement dans le cache JSON passé en `cache_path` (le dossier `data/` est ignoré par Git). En cas d'échec, le cache est relu (statut `cache`), sinon la source est `unavailable`.
 - `/v2/achievements` refusé : seuls les achievements obtenus restent, avec la raison `full_list_unavailable` (« liste complète indisponible »).
 
