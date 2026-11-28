@@ -7,3 +7,5 @@ mockups/**/data.js
 tools/mockup_data.py
 __pycache__/
 tools/snapshot-mask.txt
+tests/
+docs/design/tests-local.md
