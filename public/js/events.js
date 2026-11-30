@@ -109,8 +109,8 @@ function snapshotOf(data) {
       obtained: title.obtained?.value === true,
     }])),
     achievements: Object.fromEntries(achievements.filter(item => item?.name).map(item => [
-      item.name,
-      {obtained: Boolean(item.obtained), title: item.title || null},
+      item.id || item.name,
+      {name: item.name, obtained: Boolean(item.obtained), title: item.title || null},
     ])),
   };
 }
@@ -329,10 +329,10 @@ function titleEvents(before, after) {
     return share ? [`${title.name} : ${SHARE_WORDS[share]} du chemin parcouru`] : [];
   });
   const known = Object.keys(before.achievements).length > 0;
-  for (const [name, item] of Object.entries(after.achievements)) {
-    if (!known || !item.obtained || before.achievements[name]?.obtained) continue;
+  for (const [key, item] of Object.entries(after.achievements)) {
+    if (!known || !item.obtained || before.achievements[key]?.obtained) continue;
     const given = item.title ? `, titre « ${item.title} »` : '';
-    events.push(`Achievement de 42 obtenu : ${name}${given}`);
+    events.push(`Achievement de 42 obtenu : ${item.name || key}${given}`);
   }
   return events.map(text => unlockEvent('titles', text, 'gold', STATUS_HREF));
 }

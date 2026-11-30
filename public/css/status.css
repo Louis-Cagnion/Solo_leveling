@@ -90,7 +90,8 @@
   margin-top: var(--s3);
 }
 
-.projects summary {
+.projects summary,
+.school-rest summary {
   padding: var(--s2) 0;
   font-family: var(--font-display);
   color: var(--flux-bright);
@@ -99,10 +100,15 @@
 
 .projects li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--s4);
   padding: var(--s1) 0;
   font-size: var(--fs-sm);
+}
+
+.project-missing {
+  color: var(--text-dim);
 }
 
 .answers {
@@ -191,16 +197,27 @@
 
 .school li {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 var(--s4);
+  align-content: start;
   align-items: baseline;
   padding: var(--s2) 0;
+  overflow-wrap: break-word;
   border-bottom: 1px solid var(--flux-faint);
 }
 
+.school-detail,
 .school-title {
   grid-column: 1 / -1;
   font-size: var(--fs-xs);
+}
+
+.school-detail {
+  white-space: pre-line;
+}
+
+.school-title,
+.school li[data-obtained="yes"] .school-detail {
   color: var(--text-dim);
 }
 
@@ -208,12 +225,22 @@
   color: var(--text);
 }
 
-.school li[data-obtained="no"] {
+.school li:not([data-obtained="yes"]) {
   color: var(--text-faint);
 }
 
 .school li[data-obtained="yes"] .school-state {
   color: var(--gold);
+}
+
+.school-rest {
+  margin-top: var(--s3);
+}
+
+/* Plus de mille lignes une fois ouverte : seules les lignes proches de l'écran se peignent. */
+.school-rest li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 4rem;
 }
 
 .cert-group + .cert-group {

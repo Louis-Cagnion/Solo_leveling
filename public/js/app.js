@@ -102,22 +102,27 @@ function showDemoNotice() {
  *
  * @param {string|null} mode valeur de « ?demo », null hors démonstration
  * @param {Object} snapshot résultat de snapshotOf pour la visite courante
+ * @param {boolean} complete faux pour un état partiel ou vide, jamais conservé
  * @returns {Object} résultat de visitStore ou de memoryStore
  */
-function visitStoreFor(mode, snapshot) {
+function visitStoreFor(mode, snapshot, complete) {
   if (mode === 'events') {
     return memoryStore({snapshot: demoPastVisit(snapshot), events: [], unread: 0});
   }
+  if (!complete) return memoryStore({snapshot, events: [], unread: 0});
   return visitStore(mode === null ? VISIT_KEY : `${VISIT_KEY}:demo`);
 }
 
-/** Démarre la page : données, infobulle, boîte d'événements, routage et touche Échap. */
-function startApp() {
+/**
+ * Démarre la page : données, infobulle, boîte d'événements, routage et touche Échap.
+ *
+ * @param {{data: ?Object, error: ?Object}} loaded résultat de pageData
+ */
+function startApp({data: source, error}) {
   const root = byId('view');
-  const source = window.SYSTEME;
   const tips = initTips(byId('tip'));
   if (!isDataObject(source)) {
-    root.replaceChildren(dataFailureWindow());
+    root.replaceChildren(dataFailureWindow(error));
     return;
   }
   const params = new URLSearchParams(location.search);
@@ -134,7 +139,7 @@ function startApp() {
       layer: byId('unlocks'),
     },
     snapshot,
-    visitStoreFor(params.get('demo'), snapshot),
+    visitStoreFor(params.get('demo'), snapshot, isCompleteData(source)),
   );
   const session = {origin: null, introPlayed: false, started: false, depth: 0, view: null};
   const statusLink = byId('nav-status');
@@ -170,4 +175,4 @@ function startApp() {
   show();
 }
 
-document.addEventListener('DOMContentLoaded', startApp);
+document.addEventListener('DOMContentLoaded', () => loadPageData(startApp));

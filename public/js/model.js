@@ -14,7 +14,12 @@
  */
 
 const STATUSES = ['observed', 'estimated', 'insufficient', 'unmeasurable'];
-const SOURCE_STATES = {ok: 'lue', unavailable: 'indisponible'};
+const SOURCE_STATES = {
+  ok: 'lue',
+  cache: 'lue depuis le cache',
+  absent: 'absente',
+  unavailable: 'indisponible',
+};
 const NO_REASON = 'raison non fournie';
 
 /** true si la valeur statuée value n'a pas de valeur (null ou absente). */
@@ -45,6 +50,21 @@ function levelStatus(level) {
 function rankStatus(rank) {
   const status = statusOf(rank);
   return isMissing(rank) && status !== 'observed' ? 'unmeasurable' : status;
+}
+
+/** true si l'état de la notion notion n'a pas pu être mesuré ; faux sur l'instantané. */
+function isUnreadableNotion(notion) {
+  return notion?.statedState?.status === 'unmeasurable';
+}
+
+/** true si l'état d'au moins une notion de data n'a pas pu être mesuré. */
+function hasUnreadableNotion(data) {
+  return Object.values(data.notions || {}).some(isUnreadableNotion);
+}
+
+/** État à afficher de la notion notion : « non mesurable » s'il est illisible, ou null. */
+function shownState(notion) {
+  return isUnreadableNotion(notion) ? 'non mesurable' : notion?.state || null;
 }
 
 /** true si le seuil d'allumage figure dans l'ordre de preuve de data. */
@@ -372,15 +392,17 @@ function certProgress(data, card, cert) {
 
 /**
  * État d'une certification, clé de CERT_STATES : « crowned » obtenue dans un domaine au
- * rang S ou Nation, « obtained » obtenue sinon, « accessible » si toutes ses notions
- * atteignent certThreshold, « locked » sinon, « unmeasurable » si elle ne liste aucune notion.
+ * rang S ou Nation, « obtained » obtenue sinon ; « unmeasurable » si elle ne liste aucune
+ * notion ou si cert.accessible est non mesurable ; « accessible » si toutes ses notions
+ * atteignent certThreshold, « locked » sinon.
  */
 function certState(data, card, cert) {
   if (cert?.obtained?.value === true) {
     return ['S', 'Nation'].includes(card?.rank?.value) ? 'crowned' : 'obtained';
   }
   const ids = Array.isArray(cert?.notions) ? cert.notions : [];
-  if (!ids.length) return 'unmeasurable';
+  const unknown = cert?.accessible && statusOf(cert.accessible) === 'unmeasurable';
+  if (unknown || !ids.length) return 'unmeasurable';
   const {lit, total} = thresholdProgress(data, ids, certThreshold(data));
   return lit === total ? 'accessible' : 'locked';
 }
@@ -389,6 +411,11 @@ function certState(data, card, cert) {
 function dateKey(date) {
   const parts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(date || '');
   return parts ? Number(`${parts[3]}${parts[2]}${parts[1]}`) : 0;
+}
+
+/** Date « aaaa-mm-jj » au format « jj/mm/aaaa », inchangée sous une autre forme. */
+function frenchDate(date) {
+  return String(date).replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1');
 }
 
 /**
@@ -487,6 +514,9 @@ if (typeof module !== 'undefined') {
     isMeasured,
     levelStatus,
     rankStatus,
+    isUnreadableNotion,
+    hasUnreadableNotion,
+    shownState,
     hasThreshold,
     isLit,
     certThreshold,
@@ -519,6 +549,7 @@ if (typeof module !== 'undefined') {
     certProgress,
     certState,
     dateKey,
+    frenchDate,
     rankedCertifications,
     RANK_LADDER,
     stateGroup,

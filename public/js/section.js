@@ -35,7 +35,7 @@ const PRACTICE_TIP = 'Date de la dernière session où la notion a été travail
 
 /** État d'une notion en toutes lettres ; « non rencontrée » si la notion manque. */
 function notionState(notion) {
-  return notion?.state || 'non rencontrée';
+  return shownState(notion) || 'non rencontrée';
 }
 
 /** Signe d'état de l'état state : forme de son rendu, couleur de son niveau de rareté. */
@@ -85,37 +85,45 @@ function notionRow(data, id) {
 
 /** Fenêtre d'un palier au niveau 2 : progression, lien vers le détail, notions. */
 function tierWindow(data, card, tier, order) {
-  const progress = tierProgress(data, tier);
   const ids = tierNotions(tier);
+  const unknown = lacksSection(data, 'notions');
   const tone = tierTone(data, tier);
   const href = `#/c/${encodeURIComponent(card.id)}/${encodeURIComponent(tier.code)}`;
+  const gap = countGap(data);
+  const progress = tierProgress(data, tier);
   const open = el(
     'a',
     {className: 'tier-open', attrs: {href}},
-    el('span', {className: 'tier-count', text: progressText(progress)}),
+    el('span', {
+      className: 'tier-count',
+      text: gap ? 'Avancement non mesurable' : progressText(progress),
+    }),
     el('span', {className: 'tier-more'}, el('span', {text: 'Détail'}), icon('chevron')),
-    bar(progress.total ? progress.lit / progress.total : 0, tone),
+    !gap && bar(progress.total ? progress.lit / progress.total : 0, tone),
   );
-  const body = ids.length
-    ? el('ul', {className: 'notions'}, ids.map(id => notionRow(data, id)))
-    : el('p', {className: 'empty', text: 'Aucune notion dans ce palier.'});
+  let body = el('p', {className: 'empty', text: 'Aucune notion dans ce palier.'});
+  if (unknown) {
+    body = el('p', {className: 'empty', text: 'Notions non disponibles.'});
+  } else if (ids.length) {
+    body = el('ul', {className: 'notions'}, ids.map(id => notionRow(data, id)));
+  }
   return systemWindow(
     {title: tier.label || tier.code, level: 'h3', className: 'tier-window', order, tone},
-    ids.length ? open : null,
+    ids.length && !unknown ? open : null,
     body,
   );
 }
 
-/** Phrase du prochain rang d'une carte, avec sa condition en infobulle, ou null. */
+/** Phrase du prochain rang d'une carte, ou null ; condition en infobulle si chiffrée. */
 function nextRankLine(card) {
   const next = card.nextRank;
   if (!next?.rank) return null;
-  const done = Number.isFinite(next.progress?.value) ? next.progress.value : 0;
+  const {text, counted} = nextRankText(next);
   return el(
     'p',
     {className: 'section-next'},
-    el('span', {text: `Prochain rang : ${next.rank}, ${done} / ${next.total} notions`}),
-    next.condition && info(`Condition : ${next.condition}.`),
+    el('span', {text}),
+    counted && next.condition && info(`Condition : ${next.condition}.`),
   );
 }
 
@@ -167,7 +175,9 @@ function renderSection(root, data, card, origin, certId) {
     {className: `section-view${origin ? ' from-sector' : ''}`},
     backLink('#/', 'Retour à la roue'),
     head,
-    tiers.length ? stateLegend(data) : null,
+    tiers.length && !['notions', 'rules'].some(name => lacksSection(data, name))
+      ? stateLegend(data)
+      : null,
     body,
     certificationSection(data, card),
     certDialog(),
@@ -230,6 +240,10 @@ function renderTier(root, data, card, tier) {
   const ids = tierNotions(tier);
   const tone = tierTone(data, tier);
   const name = card.name || card.id;
+  const gap = countGap(data);
+  const unknown = lacksSection(data, 'notions');
+  let content = ids.length ? null : 'Aucune notion dans ce palier.';
+  if (unknown) content = 'Notions non disponibles.';
   const column = (label, tip) => el('th', {attrs: {scope: 'col'}}, label, tip && info(tip));
   const table = el(
     'table',
@@ -255,14 +269,15 @@ function renderTier(root, data, card, tier) {
         className: 'section-name',
         text: `${name}, palier ${tier.label || tier.code}`,
       }),
-      el('p', {className: 'tier-count', text: progressText(progress)}),
-      bar(progress.total ? progress.lit / progress.total : 0, tone),
+      el('p', {
+        className: 'tier-count',
+        text: gap ? `Avancement non mesurable : ${gap}.` : progressText(progress),
+      }),
+      !gap && bar(progress.total ? progress.lit / progress.total : 0, tone),
     ),
     systemWindow(
       {title: 'Notions du palier', level: 'h3', className: 'table-window', tone},
-      ids.length
-        ? table
-        : el('p', {className: 'empty', text: 'Aucune notion dans ce palier.'}),
+      content ? el('p', {className: 'empty', text: content}) : table,
     ),
   ));
 }

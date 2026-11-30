@@ -27,6 +27,46 @@ const HEXAGON = [-90, -30, 30, 90, 150, 210]
   .map(angle => polar(25, angle).join(','))
   .join(' ');
 
+const NO_DATA = 'Aucune donnée disponible';
+
+/** true si la section name manque dans data ; l'instantané public n'en manque aucune. */
+function lacksSection(data, name) {
+  return Boolean(data.missingSections?.includes(name));
+}
+
+/** Raison qui interdit de compter les notions au seuil threshold, ou null. */
+function countGap(data, threshold = data.rankDThreshold) {
+  if (lacksSection(data, 'notions')) return 'les notions du suivi ne sont pas disponibles';
+  const order = Array.isArray(data.proofOrder) ? data.proofOrder : [];
+  if (lacksSection(data, 'rules') || !order.includes(threshold)) {
+    return 'les règles du suivi ne sont pas disponibles';
+  }
+  if (hasUnreadableNotion(data)) return 'l’état des notions du suivi n’est pas mesurable';
+  return null;
+}
+
+/**
+ * Texte du prochain rang : son avancement chiffré, sinon sa condition et la raison.
+ *
+ * @param {{rank: string, condition?: string, progress?: Object, total?: number}} next
+ * @returns {{text: string, counted: boolean}} counted : l'avancement est chiffré
+ */
+function nextRankText(next) {
+  const {progress, total, condition} = next;
+  const measured = isMeasured(progress) && Number.isFinite(progress.value);
+  if (measured && total > 0) {
+    const text = `Prochain rang : ${next.rank}, avancement ${progress.value} / ${total}`;
+    return {text, counted: true};
+  }
+  const reason = measured ? progress.reason || 'total inconnu' : reasonText(progress);
+  const parts = [
+    `Prochain rang : ${next.rank}`,
+    condition && `Condition : ${condition}`,
+    `Avancement non chiffré : ${reason}`,
+  ];
+  return {text: `${parts.filter(Boolean).join('. ')}.`, counted: false};
+}
+
 /** Phrase du rang d'une carte : « rang E, observé » ou « aucun rang ». */
 function rankPhrase(card) {
   const status = STATUS_LABELS[rankStatus(card.rank)];
@@ -175,6 +215,9 @@ function buildHub(data) {
 
 /** Ligne du résumé pour un palier : nom, « n / N » et jauge. */
 function readoutTier(data, tier) {
+  if (countGap(data)) {
+    return el('li', {className: 'readout-tier'}, el('span', {text: tier.label || tier.code}));
+  }
   const progress = tierProgress(data, tier);
   return el(
     'li',
@@ -188,6 +231,7 @@ function readoutTier(data, tier) {
 /** Résumé d'une carte, affiché à côté de la roue au survol ou au focus de son secteur. */
 function buildReadout(data, card) {
   const next = card.nextRank;
+  const gap = countGap(data);
   const rank = isMissing(card.rank) ? null : String(card.rank.value);
   const frame = systemWindow(
     {
@@ -207,11 +251,8 @@ function buildReadout(data, card) {
       {className: 'readout-tiers'},
       cardTiers(card).map(tier => readoutTier(data, tier)),
     ),
-    next?.rank && el('p', {
-      className: 'readout-next',
-      text: `Prochain rang : ${next.rank}, ${next.progress?.value ?? 0} / ${next.total} `
-        + 'notions du palier',
-    }),
+    gap && el('p', {className: 'empty', text: `Avancement non mesurable : ${gap}.`}),
+    next?.rank && el('p', {className: 'readout-next', text: nextRankText(next).text}),
   );
   chargeWindow(frame, rank);
   return frame;
@@ -248,10 +289,13 @@ function ladderTip() {
 function renderWheel(root, data, options) {
   const cards = dataCards(data);
   const heading = el('h2', {className: 'visually-hidden', text: 'Roue des domaines'});
-  if (!cards.length) {
+  if (data.empty === true || !cards.length) {
+    const none = lacksSection(data, 'cards')
+      ? 'la section des cartes manque'
+      : 'le suivi ne contient aucune carte';
     root.replaceChildren(heading, el('p', {
       className: 'empty wheel-empty',
-      text: 'Aucun domaine disponible : le suivi ne contient aucune carte.',
+      text: data.empty === true ? NO_DATA : `Aucun domaine disponible : ${none}.`,
     }));
     return;
   }

@@ -14,6 +14,7 @@
 
 const PROOF_TIP = 'Référence de la preuve dans le suivi : session, notion, puis mesure.';
 const LIMIT_TIP = 'Ce qui empêche de transposer telle quelle une notion vers l’autre.';
+const EMPTY_STATE_TEXT = 'Aucune donnée disponible.';
 
 /**
  * Choix lu dans le fragment d'adresse, valeurs absentes à null ; une disposition
@@ -157,7 +158,7 @@ function connectionButton(data, network, link, pressed) {
  * n'y en a pas. Un groupe est ouvert s'il est seul, s'il contient le lien choisi ou si
  * son type figure dans opened ; fermé sinon.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page (pageData)
  * @param {Object} network résultat de buildNetwork
  * @param {Object} view résultat de buildView
  * @param {Set<string>} opened codes des types ouverts à la main
@@ -307,17 +308,43 @@ function scopeText(data, network, choice, view) {
   return count;
 }
 
-/** Démarre la page du réseau : données, scène, panneaux et écouteurs. */
-function startNetwork() {
-  const data = window.SYSTEME;
+/** Texte qui signale une section absente de l'état, à l'emplacement qu'elle occupe. */
+function missingNotice(section) {
+  return el('p', {
+    className: 'empty missing-section',
+    text: `Section « ${section} » absente de l'état : rien à afficher ici.`,
+  });
+}
+
+/**
+ * Contenu d'un panneau tiré de la section relations : le texte d'un état vide, sinon le
+ * signalement de la section absente, sinon le résultat de build.
+ *
+ * @param {Object} data données de la page (pageData)
+ * @param {function(): (HTMLElement|HTMLElement[])} build contenu du panneau rempli
+ * @returns {HTMLElement[]}
+ */
+function relationsPanel(data, build) {
+  if (data.empty) return [el('p', {className: 'empty', text: EMPTY_STATE_TEXT})];
+  if (data.missingSections?.includes('relations')) return [missingNotice('relations')];
+  return [build()].flat();
+}
+
+/**
+ * Démarre la page du réseau : données, scène, panneaux et écouteurs.
+ *
+ * @param {{data: ?Object, error: ?Object}} loaded résultat de pageData
+ */
+function startNetwork({data, error}) {
   const tip = byId('tip');
   const tips = initTips(tip);
   const page = byId('view');
   initSound(byId('sound-toggle'));
   if (!isDataObject(data)) {
-    page.replaceChildren(dataFailureWindow());
+    page.replaceChildren(dataFailureWindow(error));
     return;
   }
+  const missing = new Set(data.missingSections || []);
   const network = buildNetwork(data);
   const inbox = initInbox(
     {
@@ -327,7 +354,9 @@ function startNetwork() {
       layer: byId('unlocks'),
     },
     snapshotOf(data),
-    visitStore(VISIT_KEY),
+    isCompleteData(data)
+      ? visitStore(VISIT_KEY)
+      : memoryStore({snapshot: snapshotOf(data), events: [], unread: 0}),
   );
   const parts = {
     kinds: byId('kinds'),
@@ -369,6 +398,15 @@ function startNetwork() {
     mounted.scene = null;
     const layout = layoutFor(network, choice.layout, choice.root);
     mounted.root = layout.root;
+    const absent = ['notions', 'relations'].filter(section => missing.has(section));
+    if (data.empty || absent.length) {
+      const text = data.empty
+        ? EMPTY_STATE_TEXT
+        : absent.map(section => `Section « ${section} » absente de l'état.`).join(' ');
+      parts.stage.querySelector('.stage-message')?.remove();
+      parts.stage.append(el('p', {className: 'stage-message', text}));
+      return;
+    }
     if (!network.links.length) {
       showStageMessage(parts.stage, 'Aucune relation entre notions dans le suivi.');
       return;
@@ -380,7 +418,12 @@ function startNetwork() {
       showStageMessage(parts.stage, error.message);
     }
   };
-  parts.statuses.replaceChildren(statusLegend(data, network));
+  parts.statuses.replaceChildren(data.empty
+    ? el('p', {className: 'empty', text: EMPTY_STATE_TEXT})
+    : statusLegend(data, network));
+  for (const id of ['layouts', 'layouts-heading', 'root-line', 'reset-view', 'scope']) {
+    byId(id).hidden = Boolean(data.empty);
+  }
 
   const show = () => {
     const choice = readChoice(location.hash);
@@ -392,9 +435,15 @@ function startNetwork() {
       ? frenchSpacing(`Racine : ${shortLabel(network.byId.get(mounted.root).label)}`)
       : 'Sans racine : notions groupées par domaine.';
     parts.center.hidden = !view.selected || !mounted.root || view.selected === mounted.root;
-    parts.kinds.replaceChildren(kindLegend(data, network, choice));
-    parts.scope.textContent = frenchSpacing(scopeText(data, network, choice, view));
-    parts.list.replaceChildren(...connectionList(data, network, view, opened));
+    parts.kinds.replaceChildren(
+      ...relationsPanel(data, () => kindLegend(data, network, choice)),
+    );
+    parts.scope.textContent = missing.has('relations')
+      ? ''
+      : frenchSpacing(scopeText(data, network, choice, view));
+    parts.list.replaceChildren(
+      ...relationsPanel(data, () => connectionList(data, network, view, opened)),
+    );
     const detail = view.link ? [detailWindow(data, network, view.link)] : [];
     parts.detail.replaceChildren(...detail);
     parts.showAll.hidden = !choice.kind && !view.selected && !view.link;
@@ -459,4 +508,4 @@ function showStageMessage(stage, message) {
   }));
 }
 
-document.addEventListener('DOMContentLoaded', startNetwork);
+document.addEventListener('DOMContentLoaded', () => loadPageData(startNetwork));

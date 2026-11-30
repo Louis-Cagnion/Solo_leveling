@@ -228,24 +228,28 @@ function backLink(href, label) {
 }
 
 /**
- * Fenêtre de repli quand window.SYSTEME est absent ou illisible : la cause (le fichier de
- * données du site) et un bouton « Réessayer » qui recharge la page.
+ * Fenêtre de repli quand les données manquent : un fichier absent ou illisible, ou une
+ * version de schéma inconnue, et un bouton « Réessayer » qui recharge la page.
  *
+ * @param {?{code: string, version: *}} error erreur rendue par pageData
  * @returns {HTMLElement}
  */
-function dataFailureWindow() {
+function dataFailureWindow(error) {
   const retry = el('button', {
     className: 'button',
     text: 'Réessayer',
     attrs: {type: 'button'},
   });
   retry.addEventListener('click', () => location.reload());
+  const version = error?.version === undefined ? 'inconnue' : String(error.version);
+  const cause = error?.code === 'unsupported-schema'
+    ? `Le fichier de données utilise une version de schéma inconnue (${version}), la page `
+      + 'ne peut pas l’afficher.'
+    : 'Le fichier de données du site est absent ou illisible, la page ne peut pas '
+      + 's’afficher.';
   return systemWindow(
     {title: 'Chargement impossible', className: 'fatal'},
-    el('p', {
-      text: 'Le fichier de données du site est absent ou illisible, la page ne peut '
-        + 'pas s’afficher. « Réessayer » recharge la page.',
-    }),
+    el('p', {text: `${cause} « Réessayer » recharge la page.`}),
     retry,
   );
 }
@@ -253,6 +257,14 @@ function dataFailureWindow() {
 /** true si data est l'objet de données attendu (ni absent, ni tableau, ni primitive). */
 function isDataObject(data) {
   return Boolean(data) && typeof data === 'object' && !Array.isArray(data);
+}
+
+/**
+ * true si data permet d'enregistrer la visite : aucune section manquante, un état non
+ * vide et aucune notion illisible ; l'instantané public, sans ces champs, l'est toujours.
+ */
+function isCompleteData(data) {
+  return !data.missingSections?.length && data.empty !== true && !hasUnreadableNotion(data);
 }
 
 /** Place l'infobulle tip au-dessus de target, en dessous si la place manque. */

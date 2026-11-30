@@ -40,6 +40,20 @@ function certHref(id) {
 }
 
 /**
+ * Certifications classées (rankedCertifications) ; si les notions ne se comptent pas,
+ * celles non obtenues sont non mesurables, sans avancement.
+ */
+function certEntries(data) {
+  const entries = rankedCertifications(data);
+  if (!countGap(data, certThreshold(data))) return entries;
+  return entries.map(entry => ({
+    ...entry,
+    progress: null,
+    state: entry.cert.obtained?.value === true ? entry.state : 'unmeasurable',
+  }));
+}
+
+/**
  * Contexte de la carte au premier plan sur la vue de statut : toutes les certifications.
  *
  * @param {Object} data objet window.SYSTEME
@@ -49,7 +63,7 @@ function certHref(id) {
  */
 function statusCertContext(data) {
   return {
-    entries: rankedCertifications(data),
+    entries: certEntries(data),
     base: '#/status',
     hrefOf: certHref,
     link: entry => ({
@@ -63,7 +77,7 @@ function statusCertContext(data) {
 function sectionCertContext(data, card) {
   const base = `#/c/${encodeURIComponent(card.id)}`;
   return {
-    entries: rankedCertifications(data).filter(entry => entry.card === card),
+    entries: certEntries(data).filter(entry => entry.card === card),
     base,
     hrefOf: id => `${base}/cert/${id.slice(card.id.length + 1)}`,
     link: entry => ({href: certHref(entry.id), label: 'Voir parmi les titres'}),
@@ -79,14 +93,16 @@ function certStateText(entry) {
 }
 
 /** Ligne d'état d'une certification : état, précision de couleur, explication. */
-function certStateLine(entry) {
+function certStateLine(data, entry) {
   const note = CERT_NOTES[entry.state];
   return el(
     'p',
     {className: 'cert-state'},
     el('span', {text: certStateText(entry)}),
     note && el('span', {className: 'cert-note', text: note}),
-    info(CERT_TIPS[entry.state]),
+    info(entry.state === 'unmeasurable' && countGap(data, certThreshold(data))
+      ? `Accessibilité non mesurable : ${countGap(data, certThreshold(data))}.`
+      : CERT_TIPS[entry.state]),
   );
 }
 
@@ -99,10 +115,9 @@ function litText(data, progress) {
 function certGauge(data, entry) {
   const {progress} = entry;
   if (!progress) {
-    return el('p', {
-      className: 'empty',
-      text: 'Avancement non mesurable : aucune notion du domaine n’est suivie.',
-    });
+    const gap = countGap(data, certThreshold(data))
+      || 'aucune notion du domaine n’est suivie';
+    return el('p', {className: 'empty', text: `Avancement non mesurable : ${gap}.`});
   }
   const scope = progress.scope === 'domain' ? ' dans le domaine' : '';
   return el(
@@ -117,7 +132,7 @@ function certGauge(data, entry) {
 function certCard(data, entry, href, order) {
   const {cert} = entry;
   const ids = Array.isArray(cert.notions) ? cert.notions : [];
-  const titles = ids.map(id => shortLabel(data.notions?.[id]?.label || id));
+  const titles = ids.map(id => data.notions?.[id]?.label).filter(Boolean).map(shortLabel);
   return systemWindow(
     {
       title: cert.label,
@@ -126,7 +141,7 @@ function certCard(data, entry, href, order) {
       order,
       tone: CERT_STATES[entry.state].tone,
     },
-    certStateLine(entry),
+    certStateLine(data, entry),
     entry.state === 'accessible' && cert.conditions && el('p', {
       className: 'cert-conditions',
       text: `Conditions de passage : ${cert.conditions}`,
@@ -145,11 +160,28 @@ function certCard(data, entry, href, order) {
   );
 }
 
+/**
+ * Raison pour laquelle la liste des certifications de card est illisible, ou null :
+ * has_certifications faux, sinon le code de raison porté par le prochain rang.
+ */
+function unreadableCertList(card) {
+  if (card.has_certifications === false) {
+    return 'la carte n’a pas de colonne « Certifications »';
+  }
+  const progress = card.nextRank?.progress;
+  const unreadable = progress?.reason_code === 'certification_list_unreadable';
+  return unreadable ? reasonText(progress) : null;
+}
+
 /** Section « Certification(s) » d'une carte, ou la note qui dit qu'elle n'en a aucune. */
 function certificationSection(data, card) {
   const context = sectionCertContext(data, card);
   if (!context.entries.length) {
-    return el('p', {className: 'section-certs', text: 'Aucune certification reconnue.'});
+    const reason = unreadableCertList(card);
+    const text = reason
+      ? `Certifications non mesurables : ${reason}.`
+      : 'Aucune certification reconnue.';
+    return el('p', {className: 'section-certs', text});
   }
   return el(
     'section',
@@ -191,7 +223,13 @@ function certCell(entry) {
 
 /** Bloc « Titres » : obtenues, puis classées par avancement, puis « Non mesurables ». */
 function titlesWindow(data) {
-  const entries = rankedCertifications(data);
+  const entries = certEntries(data);
+  const gap = countGap(data, certThreshold(data));
+  let none = 'Aucune certification reconnue par les cartes.';
+  if (lacksSection(data, 'cards')) {
+    none = 'Certifications non disponibles : la section des cartes manque.';
+  }
+  if (data.empty === true) none = NO_DATA;
   const obtained = entries.filter(entry => entry.cert.obtained?.value === true);
   const open = entries.filter(entry => !obtained.includes(entry));
   const group = (title, tip, list) => list.length > 0 && el(
@@ -202,7 +240,7 @@ function titlesWindow(data) {
   );
   return systemWindow(
     {title: 'Titres', className: 'titles-window', order: 4},
-    entries.length
+    entries.length && data.empty !== true
       ? [
         group('Obtenues', OBTAINED_TIP, obtained),
         group(
@@ -213,11 +251,13 @@ function titlesWindow(data) {
         ),
         group(
           'Non mesurables',
-          'Aucune notion du domaine n’est suivie : rien ne permet de les classer.',
+          gap
+            ? `Rien ne permet de les classer : ${gap}.`
+            : 'Aucune notion du domaine n’est suivie : rien ne permet de les classer.',
           open.filter(entry => !entry.progress),
         ),
       ]
-      : el('p', {className: 'empty', text: 'Aucune certification reconnue par les cartes.'}),
+      : el('p', {className: 'empty', text: none}),
   );
 }
 
@@ -320,7 +360,7 @@ function certDialogBody(data, context, index) {
       className: 'cert-dialog-window',
       tone: CERT_STATES[entry.state].tone,
     },
-    certStateLine(entry),
+    certStateLine(data, entry),
     el('h4', {className: 'group-title', text: 'Prérequis'}),
     certPrerequisites(data, entry),
     el(

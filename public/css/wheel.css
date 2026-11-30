@@ -401,6 +401,10 @@
   color: var(--text-dim);
 }
 
+.readout-window > .empty {
+  margin-top: var(--s3);
+}
+
 .wheel-legend {
   margin-top: var(--s4);
   font-size: var(--fs-sm);

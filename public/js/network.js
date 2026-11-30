@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Réseau des notions : calculs purs sur window.SYSTEME, sans DOM ni three.js.
+ * Réseau des notions : calculs purs sur les données de la page, sans DOM ni three.js.
  *
  * Construit le graphe des notions reliées par data.relations : une notion absente de
  * data.notions reste un nœud « inconnu », signalé suspect (arbitrage A13). Les nœuds se
@@ -91,7 +91,7 @@ const DEFAULT_STATUS_STYLE = {
 /**
  * Type de lien lu dans data.linkKinds : libellé et sens ; un type absent garde son code.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page (pageData)
  * @param {string} code code du type (prerequis, transfert...)
  * @returns {{code: string, label: string, outgoing: string, incoming: string,
  *   known: boolean, directed: boolean, style: Object}}
@@ -124,7 +124,7 @@ function statusStyle(code) {
  * Amas d'une notion : sa carte, sinon sa section (« hors carte »), sinon l'amas des
  * notions inconnues.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page (pageData)
  * @param {string} id identifiant de notion
  * @returns {{key: string, name: string, card: string|null, section: string|null}}
  */
@@ -162,6 +162,16 @@ function compareClusters(data, left, right) {
   return a[0] - b[0] || a[1] - b[1] || left.name.localeCompare(right.name, 'fr');
 }
 
+/**
+ * Groupe d'une notion connue. Sans la section rules, l'ordre de preuve manque : une notion
+ * rencontrée reste « low » au lieu de passer pour « non rencontrée ».
+ */
+function nodeGroup(data, state) {
+  if (!data.missingSections?.includes('rules')) return stateGroup(data, state);
+  if (!state || state === 'non rencontrée') return 'unmet';
+  return state === 'déclarée' ? 'declared' : 'low';
+}
+
 /** Nœud d'une notion : libellé, état, allumage et amas ; un id inconnu reste un nœud. */
 function makeNode(data, id) {
   const notion = data.notions?.[id];
@@ -169,8 +179,8 @@ function makeNode(data, id) {
     id,
     label: notion?.label || id,
     known: Boolean(notion),
-    state: notion?.state || null,
-    group: notion ? stateGroup(data, notion.state) : 'unknown',
+    state: shownState(notion),
+    group: notion && !isUnreadableNotion(notion) ? nodeGroup(data, notion.state) : 'unknown',
     level: notion ? stateLevel(data, notion.state) : 0,
     cluster: clusterOf(data, id).key,
   };
@@ -180,7 +190,7 @@ function makeNode(data, id) {
  * Graphe des notions reliées. Une relation sans source ou cible textuelle est comptée
  * dans unreadable et ignorée.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page (pageData)
  * @returns {{nodes: Object[], byId: Map<string, Object>, links: Object[],
  *   clusters: Object[], unreadable: number, hasRelations: boolean}} clusters :
  *   {key, name, nodeIds} triés ; links : {index, source, target, kind, status, limit,
@@ -549,7 +559,7 @@ function linkedIds(links) {
  * Liens d'une notion parmi links, vus depuis elle : transferts d'abord, puis dans l'ordre
  * des types de data.linkKinds et des statuts de data.linkStatuses.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page (pageData)
  * @param {Object[]} links liens de buildNetwork
  * @param {string} id identifiant de la notion
  * @returns {{link: Object, otherId: string, phrase: string, kind: Object}[]} phrase : sens
