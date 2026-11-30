@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#030814">
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Adresse introuvable, Système de progression</title>
+  <title data-i18n="notfound.page_title">Solo_leveling</title>
   <link
     rel="preload"
     href="fonts/chakra-petch-latin-600-normal.woff2"
@@ -30,21 +30,36 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/window.css">
 </head>
+<script defer src="js/strings-fr.js"></script>
+<script defer src="js/strings-en.js"></script>
+<script defer src="js/i18n.js"></script>
 <body>
-  <a class="skip-link" href="#view">Aller au contenu</a>
+  <a class="skip-link" href="#view" data-i18n="page.skip_content"></a>
   <header class="topbar">
-    <h1 class="brand"><a href="./">Système de progression</a></h1>
+    <h1 class="brand"><a href="./" data-i18n="app.title"></a></h1>
+    <div class="lang-switch" role="group" data-i18n-label="lang.group" hidden>
+      <button
+        class="button"
+        type="button"
+        data-lang="fr"
+        data-i18n-label="lang.fr"
+      >FR</button>
+      <button
+        class="button"
+        type="button"
+        data-lang="en"
+        data-i18n-label="lang.en"
+      >EN</button>
+    </div>
   </header>
   <main id="view" tabindex="-1">
     <section class="window unfold fatal">
       <header class="window-head">
-        <h2 class="window-title">Adresse introuvable</h2>
+        <h2 class="window-title" data-i18n="notfound.title"></h2>
       </header>
-      <p>
-        Cette adresse n’existe pas sur le site. Elle a peut-être été mal saisie : l’accueil
-        donne accès à toutes les pages.
-      </p>
-      <a class="button" href="./">Retour à l’accueil</a>
+      <p data-i18n="notfound.message"></p>
+      <p class="address">404<br>louis-cagnion.github.io<wbr>/Solo_leveling/</p>
+      <a class="button" href="./" data-i18n="notfound.home"></a>
     </section>
   </main>
 </body>

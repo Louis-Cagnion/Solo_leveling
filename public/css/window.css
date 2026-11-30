@@ -188,13 +188,34 @@
     box-shadow var(--t-fast) var(--ease-out);
 }
 
-.button[aria-current="page"] {
+.button[aria-current="page"],
+.lang-switch .button[aria-pressed="true"] {
   border-color: var(--flux-bright);
   background: rgb(40 100 200 / 0.5);
 }
 
 .button:active {
   scale: 0.97;
+}
+
+/* Choix de la langue, au bout de la barre du haut : la langue active est soulignée. */
+.lang-switch {
+  display: flex;
+  gap: var(--s1);
+  margin-left: auto;
+}
+
+.lang-switch[hidden] {
+  display: none;
+}
+
+.lang-switch .button {
+  padding-inline: var(--s3);
+}
+
+.lang-switch .button[aria-pressed="true"] {
+  text-decoration: underline 2px;
+  text-underline-offset: var(--s1);
 }
 
 .sound-toggle[aria-pressed="false"] {

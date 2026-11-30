@@ -2,9 +2,9 @@
 
 /*
  * Page en deux langues (A27) : choix de la langue, textes des dictionnaires
- * strings-fr.js et strings-en.js, et remplissage des éléments data-i18n et
- * data-i18n-label. Dans la page, pose window.I18N, window.t et window.tn ; sous Node,
- * exporte les fonctions par module.exports.
+ * strings-fr.js et strings-en.js, remplissage des éléments data-i18n et
+ * data-i18n-label, et boutons de choix « .lang-switch ». Dans la page, pose window.I18N,
+ * window.t et window.tn ; sous Node, exporte les fonctions par module.exports.
  */
 
 (() => {
@@ -18,6 +18,15 @@
       return storage?.getItem(STORAGE_KEY) ?? null;
     } catch {
       return null;
+    }
+  }
+
+  /** Mémorise la langue ; sans stockage, « ?lang= » la porte seul. */
+  function rememberLanguage(storage, language) {
+    try {
+      storage?.setItem(STORAGE_KEY, language);
+    } catch {
+      /* Stockage refusé (navigation privée, quota) : le choix reste dans l'adresse. */
     }
   }
 
@@ -79,6 +88,28 @@
     }
   }
 
+  /**
+   * Montre le choix de langue et branche ses boutons data-lang : la langue cliquée est
+   * mémorisée puis, si elle diffère, la même adresse est rechargée avec son « ?lang= ».
+   *
+   * @param {HTMLElement} group élément « .lang-switch », caché dans le HTML
+   * @param {string} current langue de la page
+   */
+  function initLanguageSwitch(group, current) {
+    for (const button of group.querySelectorAll('[data-lang]')) {
+      const chosen = button.dataset.lang;
+      button.setAttribute('aria-pressed', String(chosen === current));
+      button.addEventListener('click', () => {
+        rememberLanguage(pageStorage(), chosen);
+        if (chosen === current) return;
+        const address = new URL(location.href);
+        address.searchParams.set('lang', chosen);
+        location.replace(address.href);
+      });
+    }
+    group.hidden = false;
+  }
+
   /** localStorage, ou null quand le navigateur en refuse l'accès. */
   function pageStorage() {
     try {
@@ -103,5 +134,7 @@
     window.tn = translator.tn;
     document.documentElement.lang = language;
     translatePage(document, translator);
+    const group = document.querySelector('.lang-switch');
+    if (group) initLanguageSwitch(group, language);
   }
 })();

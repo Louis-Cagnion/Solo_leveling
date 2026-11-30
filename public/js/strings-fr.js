@@ -424,6 +424,35 @@ const STRINGS_FR = {
       + 'saturée).',
   'scene.missing_token': 'Jeton CSS {token} absent : css/base.css n’est pas chargé.',
   'scene.no_canvas': 'Le canevas 2D est indisponible pour dessiner les nœuds.',
+  'page.skip_content': 'Aller au contenu',
+  'page.main_nav': 'Navigation principale',
+  'lang.group': 'Langue',
+  'lang.fr': 'FR, français',
+  'lang.en': 'EN, anglais',
+  'network.page.title': 'Réseau des notions, Système de progression',
+  'network.page.name': 'Réseau des notions',
+  'network.page.skip': 'Aller aux connexions',
+  'network.page.links': 'Liens',
+  'network.page.layout': 'Disposition',
+  'network.page.kinds': 'Types, cliquer pour filtrer',
+  'network.page.statuses': 'Statuts',
+  'network.page.show_all': 'Tout afficher',
+  'network.page.reset_view': 'Recadrer la vue',
+  'network.page.hint': 'Glisser pour tourner, molette pour zoomer, clic droit pour déplacer.',
+  'network.page.connections': 'Connexions',
+  'network.page.center_node': 'Centrer l’arbre sur cette notion',
+  'notfound.page_title': 'Adresse introuvable, Système de progression',
+  'notfound.title': 'Adresse introuvable',
+  'notfound.message':
+    'Cette adresse n’existe pas sur le site. Elle a peut-être été mal saisie : '
+      + 'l’accueil donne accès à toutes les pages.',
+  'notfound.home': 'Retour à l’accueil',
+  'unsupported.page_title':
+    'Page indisponible sur téléphone, Système de progression',
+  'unsupported.title': 'Disponible sur ordinateur uniquement',
+  'unsupported.message':
+    'Cette page n’est pas disponible sur téléphone ni sur tablette. Ouvrez cette '
+      + 'adresse sur un ordinateur pour explorer le réseau de compétences :',
 };
 
 /* Sans window sous Node, où les scripts de la page replient sur ce fichier. */

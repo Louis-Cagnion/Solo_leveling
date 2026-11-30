@@ -413,6 +413,35 @@ window.STRINGS_EN = {
     'The WebGL context was lost (graphics driver reset or graphics memory full).',
   'scene.missing_token': 'CSS token {token} missing: css/base.css is not loaded.',
   'scene.no_canvas': 'The 2D canvas is unavailable to draw the nodes.',
+  'page.skip_content': 'Skip to content',
+  'page.main_nav': 'Main navigation',
+  'lang.group': 'Language',
+  'lang.fr': 'FR, French',
+  'lang.en': 'EN, English',
+  'network.page.title': 'Concept network, Progression system',
+  'network.page.name': 'Concept network',
+  'network.page.skip': 'Skip to connections',
+  'network.page.links': 'Links',
+  'network.page.layout': 'Layout',
+  'network.page.kinds': 'Types, click to filter',
+  'network.page.statuses': 'Statuses',
+  'network.page.show_all': 'Show all',
+  'network.page.reset_view': 'Reset the view',
+  'network.page.hint': 'Drag to rotate, scroll to zoom, right-click to pan.',
+  'network.page.connections': 'Connections',
+  'network.page.center_node': 'Center the tree on this concept',
+  'notfound.page_title': 'Address not found, Progression system',
+  'notfound.title': 'Address not found',
+  'notfound.message':
+    'This address does not exist on the site. It may have been mistyped: '
+      + 'the home page gives access to every page.',
+  'notfound.home': 'Back to the home page',
+  'unsupported.page_title':
+    'Page unavailable on phones, Progression system',
+  'unsupported.title': 'Available on computers only',
+  'unsupported.message':
+    'This page is not available on phones or tablets. Open this address on a '
+      + 'computer to explore the skill network:',
 };
 
 if (typeof module !== 'undefined') {

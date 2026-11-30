@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#030814">
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Page indisponible sur téléphone, Système de progression</title>
+  <title data-i18n="unsupported.page_title">Solo_leveling</title>
   <link
     rel="preload"
     href="fonts/chakra-petch-latin-600-normal.woff2"
@@ -30,19 +30,33 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/window.css">
 </head>
+<script defer src="js/strings-fr.js"></script>
+<script defer src="js/strings-en.js"></script>
+<script defer src="js/i18n.js"></script>
 <body>
   <header class="topbar">
-    <h1 class="brand">Système de progression</h1>
+    <h1 class="brand" data-i18n="app.title"></h1>
+    <div class="lang-switch" role="group" data-i18n-label="lang.group" hidden>
+      <button
+        class="button"
+        type="button"
+        data-lang="fr"
+        data-i18n-label="lang.fr"
+      >FR</button>
+      <button
+        class="button"
+        type="button"
+        data-lang="en"
+        data-i18n-label="lang.en"
+      >EN</button>
+    </div>
   </header>
   <main id="view">
     <section class="window unfold fatal">
       <header class="window-head">
-        <h2 class="window-title">Disponible sur ordinateur uniquement</h2>
+        <h2 class="window-title" data-i18n="unsupported.title"></h2>
       </header>
-      <p>
-        Cette page n’est pas disponible sur téléphone ni sur tablette. Ouvrez cette adresse
-        sur un ordinateur pour explorer le réseau de compétences :
-      </p>
+      <p data-i18n="unsupported.message"></p>
       <p class="address">louis-cagnion.github.io<wbr>/Solo_leveling/</p>
     </section>
   </main>

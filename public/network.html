@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#030814">
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Réseau des notions, Système de progression</title>
+  <title data-i18n="network.page.title">Solo_leveling</title>
   <link
     rel="preload"
     href="fonts/chakra-petch-latin-600-normal.woff2"
@@ -52,13 +52,18 @@
 <script defer src="js/data-source.js"></script>
 <script defer src="js/network-ui.js"></script>
 <body class="network-page">
-  <a class="skip-link" href="#connections">Aller aux connexions</a>
+  <a class="skip-link" href="#connections" data-i18n="network.page.skip"></a>
   <header class="topbar">
-    <h1 class="brand"><a href="index.html">Système de progression</a></h1>
-    <nav class="topnav" aria-label="Navigation principale">
-      <a class="button" href="index.html">Roue des domaines</a>
-      <a class="button" href="index.html#/status">Statut</a>
-      <a class="button" href="network.html" aria-current="page">Réseau des notions</a>
+    <h1 class="brand"><a href="index.html" data-i18n="app.title"></a></h1>
+    <nav class="topnav" data-i18n-label="page.main_nav">
+      <a class="button" href="index.html" data-i18n="wheel.heading"></a>
+      <a class="button" href="index.html#/status" data-i18n="status_view.heading"></a>
+      <a
+        class="button"
+        href="network.html"
+        aria-current="page"
+        data-i18n="network.page.name"
+      ></a>
       <button
         class="button inbox-toggle"
         type="button"
@@ -69,7 +74,7 @@
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M8 1.5L13.6 4.75V11.25L8 14.5L2.4 11.25V4.75ZM8 5V8.8M8 10.9V11"/>
         </svg>
-        <span>Événements</span>
+        <span data-i18n="inbox.title"></span>
         <span class="inbox-count" id="inbox-count" hidden></span>
       </button>
       <button class="button sound-toggle" type="button" id="sound-toggle" aria-pressed="true">
@@ -77,49 +82,84 @@
           <path d="M2.5 6.2V9.8H5L8.5 12.5V3.5L5 6.2Z"/>
           <path d="M11 6A3 3 0 0 1 11 10M12.8 4.2A5.6 5.6 0 0 1 12.8 11.8"/>
         </svg>
-        <span class="sound-label">Son activé</span>
+        <span class="sound-label" data-i18n="sound.on"></span>
       </button>
+      <div class="lang-switch" role="group" data-i18n-label="lang.group" hidden>
+        <button
+          class="button"
+          type="button"
+          data-lang="fr"
+          data-i18n-label="lang.fr"
+        >FR</button>
+        <button
+          class="button"
+          type="button"
+          data-lang="en"
+          data-i18n-label="lang.en"
+        >EN</button>
+      </div>
     </nav>
   </header>
   <main class="network" id="view">
-    <h2 class="visually-hidden">Réseau des notions</h2>
+    <h2 class="visually-hidden" data-i18n="network.page.name"></h2>
     <div class="stage" id="stage">
       <div class="labels" id="labels" aria-hidden="true"></div>
     </div>
     <section class="window panel legend-panel" aria-labelledby="legend-title">
       <header class="window-head">
-        <h3 class="window-title" id="legend-title">Liens</h3>
+        <h3 class="window-title" id="legend-title" data-i18n="network.page.links"></h3>
       </header>
       <div class="panel-body">
-        <h4 class="panel-heading" id="layouts-heading">Disposition</h4>
+        <h4
+          class="panel-heading"
+          id="layouts-heading"
+          data-i18n="network.page.layout"
+        ></h4>
         <div id="layouts"></div>
         <p class="root-line" id="root-line"></p>
-        <h4 class="panel-heading">Types, cliquer pour filtrer</h4>
+        <h4 class="panel-heading" data-i18n="network.page.kinds"></h4>
         <div id="kinds"></div>
-        <h4 class="panel-heading">Statuts</h4>
+        <h4 class="panel-heading" data-i18n="network.page.statuses"></h4>
         <div id="statuses"></div>
         <div class="panel-actions">
-          <button class="button" type="button" id="show-all" hidden>Tout afficher</button>
-          <button class="button" type="button" id="reset-view">Recadrer la vue</button>
+          <button
+            class="button"
+            type="button"
+            id="show-all"
+            data-i18n="network.page.show_all"
+            hidden
+          ></button>
+          <button
+            class="button"
+            type="button"
+            id="reset-view"
+            data-i18n="network.page.reset_view"
+          ></button>
         </div>
-        <p class="panel-hint">
-          Glisser pour tourner, molette pour zoomer, clic droit pour déplacer.
-        </p>
+        <p class="panel-hint" data-i18n="network.page.hint"></p>
       </div>
     </section>
     <section class="window panel list-panel" aria-labelledby="list-title">
       <header class="window-head">
-        <h3 class="window-title" id="list-title">Connexions</h3>
+        <h3
+          class="window-title"
+          id="list-title"
+          data-i18n="network.page.connections"
+        ></h3>
       </header>
       <p class="list-scope" id="scope" aria-live="polite"></p>
-      <button class="button center-node" type="button" id="center-node" hidden>
-        Centrer l’arbre sur cette notion
-      </button>
+      <button
+        class="button center-node"
+        type="button"
+        id="center-node"
+        data-i18n="network.page.center_node"
+        hidden
+      ></button>
       <div class="connections" id="connections" tabindex="-1"></div>
     </section>
     <div class="detail" id="detail" aria-live="polite"></div>
   </main>
-  <section class="window inbox" id="inbox" popover aria-label="Événements"></section>
+  <section class="window inbox" id="inbox" popover data-i18n-label="inbox.title"></section>
   <div class="unlocks" id="unlocks" aria-live="polite"></div>
   <div class="tip" id="tip" role="tooltip" hidden></div>
 </body>
