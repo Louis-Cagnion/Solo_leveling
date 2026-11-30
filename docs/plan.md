@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : T11.4.F0, puis le reste de T11.4, T13.4, T12, T15, PM. 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
+Prochaine feuille prête : T12b avec T13.4, puis T15, PM. 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -145,21 +145,24 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T11.3f fixer (fait par sonnet/medium) : les 6 constats de la revue corrigés ; rendu validé par Louis le 30/11/2026 ; commit des pages local, poussé seulement à la publication
     - [x] T11.4a analyst (fait par sonnet/medium) : inventaire des textes et découpage (fiche T11.4 de `implementation.md`)
     - T11.4 textes en français et en anglais (A27), choix de Louis pris le 30/11/2026 ; dépend de : T11.3, T11.4a
-      - [ ] T11.4.F0 tester : `tests/public/test_strings.cjs`
-      - [ ] T11.4.F1 builder : `i18n.js` et les deux dictionnaires, toutes les clés ; dépend de : F0
-      - [ ] T11.4.F2a builder : `model.js`, adaptateur, `dom.js` ; dépend de : F1
-      - [ ] T11.4.F2b builder : roue, domaine, certifications, effets ; dépend de : F2a
-      - [ ] T11.4.F2c builder : statut, application, son, démo ; dépend de : F2a
-      - [ ] T11.4.F2d builder : événements ; dépend de : F2a
-      - [ ] T11.4.F2e builder : réseau et scène ; dépend de : F2a
-      - [ ] T11.4.F3 builder : pages HTML et bouton de langue ; dépend de : F2a à F2e
-      - [ ] T11.4.F4 builder : clés manquantes et orphelines ; dépend de : F3
-      - [ ] T11.4.F5 analyst : revue et critères de la fiche ; dépend de : F4 ; rendu à montrer à Louis
+      - [x] T11.4.F0 tester (fait par sonnet/medium) : 44 tests, 429 textes français relevés
+      - [x] T11.4.F1 builder (fait par sonnet/low) : `i18n.js` et les deux dictionnaires avec les raisons ; chaque feuille F2 ajoute ses clés
+      - [x] T11.4.F2a builder (fait par sonnet/medium) : `model.js`, adaptateur, `dom.js`
+      - [x] T11.4.F2b builder (fait par sonnet/medium) : roue, domaine, certifications, effets
+      - [x] T11.4.F2c builder (fait par sonnet/medium) : statut, application, son (démo gardée en français)
+      - [x] T11.4.F2d builder (fait par sonnet/medium) : événements enregistrés par clé, anciens gardés
+      - [x] T11.4.F2e builder (fait par sonnet/medium) : réseau et scène
+      - [x] T11.4.F3 builder (fait par sonnet/medium, page « indisponible » par fixer sonnet/low) : pages HTML et bouton de langue
+      - [x] T11.4.F4 clés manquantes et orphelines : sans objet, tenu par les tests des feuilles précédentes
+      - [x] T11.4.F5 analyst (fait par sonnet/high) : À CORRIGER, 0 critique, 1 important (page 404 vide sur une adresse à plusieurs segments), 4 mineurs au pré-mortem
+      - [x] T11.4.F6 fixer (fait par sonnet/low) : texte de repli de la page 404 ; 78 tests JavaScript verts ; rendu montré à Louis avant publication
     - [x] T11.5 moniteur : dates d'obtention des achievements lues dans `data/achievement_dates.json` (facultatif, relevé sur l'intranet), achievements triés du plus récent au plus ancien ; XP des projets 42 calculée avec la note finale, listes triées sans les entrées à 0 XP
   - [~] T19 restes de la revue de T10 : source illisible lue comme vide, textes des titres dans `rules.toml` ; libellé `own analogy` (choix de Louis du 30/11/2026) et traduction manquante
     - [x] T19.a tester : tests rouges ; fait par : sonnet/low, 19 tests dont 13 rouges
     - [x] T19.b builder (fait par sonnet/medium, réuni avec T13.2b) : 707 tests verts, `state_builder.py` créé
-  - [ ] T12
+  - T12 : vérification de bout en bout
+    - [x] T12a builder (fait par sonnet/medium) : README, `EXTERNAL.md`, conception et fiche T7 à jour
+    - [ ] T12b checker : critères de T12, comptes datés (16 cartes, 76 relations) à remesurer ; avec T13.4
   - [v] P5.0 analyst : écarts entre la maquette validée `mockups/system/` et le contrat de données du plan ; fait par : opus/high, 17 écarts (E1 à E17), repris par le moniteur dans les amendements A17 à A30
   - [x] T2.a2 tester (fait par sonnet/medium le 22/11/2026, `fdde9eb`) : contrat amendé (A17 à A25 et entité `names` de A27, 14 entités) ; niveau pressenti : sonnet/medium ; puis T2.b (sonnet/high), c, d
   - [x] T1.e tester puis builder (faite le 22/11/2026 : tests par sonnet/low, `5624fe3` ; code par sonnet/low, `242caac`) : `cert_ready_at_least` dans `config/rules.toml` et `config.py` (A22) ; avant T6 ; niveau pressenti : sonnet/low
