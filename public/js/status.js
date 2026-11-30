@@ -335,7 +335,11 @@ function schoolWindow(data) {
     return systemWindow(options, el('p', {className: 'empty', text}), note);
   }
   const states = list.map(schoolObtained);
-  const won = list.filter((item, index) => states[index]);
+  // Les plus récents d'abord (date ISO), les non datés en dernier dans leur ordre.
+  const won = list
+    .filter((item, index) => states[index])
+    .sort((first, second) => (second.obtained_on || '')
+      .localeCompare(first.obtained_on || ''));
   const rest = list.filter((item, index) => !states[index]);
   return systemWindow(
     options,
