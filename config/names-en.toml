@@ -307,7 +307,7 @@
 "c-fonctions-prototypes" = """\
   Functions and prototypes (pass by value, pass by address; `main`, `argc`/`argv`, return \
   code)"""
-"c-tableaux-chaines" = "Arrays and strings terminated by `'\\0'`"
+"c-tableaux-chaines" = "Arrays; strings terminated by `'\\0'`"
 "c-pointeurs" = "Pointers (address, dereferencing)"
 "c-preprocesseur-entetes" = """\
   Preprocessor and header files (`#include`, `#define`, `#ifdef`, include guards)"""
