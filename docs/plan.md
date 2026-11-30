@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : T13.2c (revue de la synchronisation, dates et calcul d'XP compris), puis les choix de T11.4, T11.4, T13.4, T12, T15, PM. 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
+Prochaine feuille prête : T11.4.F0, puis le reste de T11.4, T13.4, T12, T15, PM. 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -143,9 +143,18 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T11.3d builder (fait par opus/medium, 32 tests node et 26 de la vitrine verts) : adaptateur, chargeur `data-source.js`, points d'entrée des deux pages, page réseau ; dépend de : T11.3a
     - [x] T11.3e analyst (fait par sonnet/high) : À CORRIGER, 0 critique, 4 importants ; capture sans interface par le moniteur, rendu à montrer à Louis
     - [x] T11.3f fixer (fait par sonnet/medium) : les 6 constats de la revue corrigés ; rendu validé par Louis le 30/11/2026 ; commit des pages local, poussé seulement à la publication
-    - [ ] T13.2c analyst : revue de la synchronisation ; dépend de : T13.2b
     - [x] T11.4a analyst (fait par sonnet/medium) : inventaire des textes et découpage (fiche T11.4 de `implementation.md`)
-    - [ ] T11.4 textes en français et en anglais (A27) ; dépend de : T11.3, T11.4a
+    - T11.4 textes en français et en anglais (A27), choix de Louis pris le 30/11/2026 ; dépend de : T11.3, T11.4a
+      - [ ] T11.4.F0 tester : `tests/public/test_strings.cjs`
+      - [ ] T11.4.F1 builder : `i18n.js` et les deux dictionnaires, toutes les clés ; dépend de : F0
+      - [ ] T11.4.F2a builder : `model.js`, adaptateur, `dom.js` ; dépend de : F1
+      - [ ] T11.4.F2b builder : roue, domaine, certifications, effets ; dépend de : F2a
+      - [ ] T11.4.F2c builder : statut, application, son, démo ; dépend de : F2a
+      - [ ] T11.4.F2d builder : événements ; dépend de : F2a
+      - [ ] T11.4.F2e builder : réseau et scène ; dépend de : F2a
+      - [ ] T11.4.F3 builder : pages HTML et bouton de langue ; dépend de : F2a à F2e
+      - [ ] T11.4.F4 builder : clés manquantes et orphelines ; dépend de : F3
+      - [ ] T11.4.F5 analyst : revue et critères de la fiche ; dépend de : F4 ; rendu à montrer à Louis
     - [x] T11.5 moniteur : dates d'obtention des achievements lues dans `data/achievement_dates.json` (facultatif, relevé sur l'intranet), achievements triés du plus récent au plus ancien ; XP des projets 42 calculée avec la note finale, listes triées sans les entrées à 0 XP
   - [~] T19 restes de la revue de T10 : source illisible lue comme vide, textes des titres dans `rules.toml` ; libellé `own analogy` (choix de Louis du 30/11/2026) et traduction manquante
     - [x] T19.a tester : tests rouges ; fait par : sonnet/low, 19 tests dont 13 rouges
@@ -158,6 +167,8 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T13.1 analyst : fiche (formats de T0, règle de clôture, lancement sans API) ; fait par : sonnet/high ; décision du moniteur : dans `projets.csv`, la dernière ligne d'un `id` fait foi (amende A5)
     - [x] T13.2a tester : `sync --no-api`, titre acquis sans fait, dernière ligne d'un projet ; fait par : sonnet/low
     - [x] T13.2b builder (fait par sonnet/medium), avec T19.b (même `sync.py`) ; dépend de : T13.2a, T19.a
+    - [x] T13.2c analyst (fait par sonnet/high) : À CORRIGER, 0 critique, 2 importants, 8 mineurs au pré-mortem
+    - [x] T13.2d builder (fait par sonnet/low) : avertissement du titre Système sans fait, XP reçue `estimated` ; 717 tests verts
     - [x] T13.3a builder (fait par sonnet/medium) : `suivi.py` et ses cas d'essai ; dépend de : T13.1
     - [x] T13.3 builder (fait par sonnet/medium) : règle de clôture et formats écrits dans le dépôt des commandes (note 4/5 : reste la clôture de `review-learning` et la liste des valeurs de `metriques.md`) ; cinq projets perso enregistrés
     - [ ] T13.4 checker ; dépend de : T13.3
