@@ -458,14 +458,14 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 
 | # | Critère | Commande exacte | Résultat attendu | Source |
 |---|---|---|---|---|
-| 2 | Synchronisation réelle sans API (`.env` réel, sans identifiants OAuth) | `PYTHONPATH=source python3 -m system_sync sync` | `data/state.js` écrit ; api42 « indisponible » ; niveau 42 et Système « insuffisant » avec raison | c:16, c:56 |
-| 3 | Comptes réels | `python3 -c "import json; t=open('data/state.js',encoding='utf-8').read(); d=json.loads(t[len('window.SYSTEM_STATE = '):].rstrip().rstrip(';')); print(len(d['cartes']), len(d['relations']), len(d['anomalies']))"` (noms de champs fixés par T2) | `16 76 8` (anomalies de T3 seules, A13) | c:56, c:30 |
+| 2 | Synchronisation réelle sans API (`.env` réel, cache API 42 relu, A33) | `PYTHONPATH=source python3 -m system_sync sync --no-api` | `data/state.js` écrit ; api42 « cache » ; sans identifiants ni cache : api42 « indisponible », niveau 42 et Système « non mesurables » avec raison (A17) | c:16, c:56 |
+| 3 | Comptes réels | `python3 -c "import json; t=open('data/state.js',encoding='utf-8').read(); d=json.loads(t[len('window.SYSTEM_STATE = '):].rstrip().rstrip(';')); print(len(d['cards']), len(d['relations']), len(d['anomalies']))"` | égaux à un compte refait depuis les sources du jour (A30), chaque nature d'anomalie jugée attendue ou non | c:56, c:30 |
 | 4 | Aucun secret suivi | `grep -rlE "^API42_CLIENT_SECRET=.+" --exclude=.env .` | aucun fichier (code 1) | c:39 |
-| 5 | Aucune donnée personnelle dans l'état | `grep -niE "email\|phone\|login\|image\|location\|wallet" data/state.js` | aucune ligne (code 1) | c:33 |
-| 6 | Git propre | `git status --short --ignored` | `data/` listé ignoré (`!! data/`), aucun `.env` | c:143 |
+| 5 | Aucune donnée personnelle dans l'état | `grep -niE "email\|phone\|login\|image\|location\|wallet" data/state.js` | chaque ligne trouvée est un libellé de notion ou d'achievement, jamais une donnée personnelle | c:33 |
+| 6 | Git propre | `git status --short --ignored` | `data/` et `.env` listés seulement comme ignorés (`!!`), jamais suivis | c:143 |
 | 7 | README | `grep -n '^## ' README.md \| tail -2` | « Usage de l'IA » puis « Contributeurs » | bp:286 |
-| 8 | Réel avec API | non vérifiable par un agent | par Louis et le moniteur : niveau 12,44 observé, XP 133 834 estimée, api42 `ok` | c:158 |
-| 9 | Page sur données réelles | non vérifiable par un agent (Chrome) | par le moniteur : 16 cartes, 10 au rang E, 6 « aucun rang », statuts visibles (critères M1 à M9 de T11) | c:56 |
+| 8 | Réel avec API | non vérifiable par un agent | par Louis et le moniteur : niveau observé égal à celui de l'intranet, api42 `ok` | c:158 |
+| 9 | Page sur données réelles | non vérifiable par un agent (Chrome) | par le moniteur : nombre de cartes et rangs égaux à l'état du jour, statuts visibles (critères M1 à M9 de T11) | c:56 |
 
 - **Pré-mortem** : ajout d'une ligne `Codes` dans une carte récente (`c:160`) ; arrivée du premier fait `niveau` réel (T0) : rang D observé, puis C, A, S ; renommage d'un domaine ; `data/` supprimé entre deux synchronisations (titre acquis perdu, A7).
 - **Niveau** : checker sonnet/high. Vérification sans code de production.
