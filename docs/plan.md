@@ -209,8 +209,8 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T20.2 tester (fait par sonnet/low) : tests rouges de l'adaptateur et de l'intitulé (les paramètres `{achievement}` des textes restent)
     - [x] T20.3 builder (fait par sonnet/low avec T19.4) : adaptateur, intitulé « Succès », exemptions ; un faux positif du contrôle du français (« Pearson VUE ») corrigé dans le test par le moniteur ; 133 tests JavaScript et 747 tests Python verts
   - T22 [nœud] : pagination de « XP par projet » (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T22 » de `implementation.md`
-    - [ ] T22.1 tester : tests rouges de `pageSlice` ; dépend de : T19.4 ; pressenti : sonnet/low
-    - [ ] T22.2 builder : liste paginée et adresse ; dépend de : T22.1 ; pressenti : sonnet/low
+    - [x] T22.1 tester (fait par sonnet/low) : 19 tests rouges de `pageSlice`
+    - [x] T22.2 builder (fait par sonnet/low) : liste paginée par 5, page dans l'adresse ; 152 tests JavaScript et 747 tests Python verts
 - PM [nœud] : pré-mortem, après T15 : une feuille en lecture seule par axe de « Phases d'un projet destiné à un public » (`~/.claude/references/best-practice/arborescence-taches.md`), ordinateur seulement, puis les constats de `todo.md` triés en arbre de correction
 
 ### P0 Recherche (feuilles validées 4/4) et P1 Décisions (points tranchés 9/9)

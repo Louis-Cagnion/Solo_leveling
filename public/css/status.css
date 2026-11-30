@@ -111,6 +111,37 @@
   color: var(--text-dim);
 }
 
+.project-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.project-pages .button {
+  justify-content: center;
+  min-width: 40px;
+  padding-inline: var(--s3);
+}
+
+/* Aux bornes : ni survol ni pression. */
+.project-pages .button:disabled {
+  border: 1px dashed var(--flux-faint);
+  color: var(--text-faint);
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  scale: 1;
+}
+
+.project-pages p {
+  flex-basis: 100%;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  text-align: center;
+}
+
 .answers {
   display: grid;
   gap: var(--s5);

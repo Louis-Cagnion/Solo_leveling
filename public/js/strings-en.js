@@ -250,6 +250,11 @@ window.STRINGS_EN = {
   'status_view.xp_uncounted': 'not quantified',
   'status_view.xp_missing': '{label}: {reason}',
   'status_view.projects_summary': 'XP per project ({count})',
+  'status_view.pages_label': 'XP per project pages, {title}',
+  'status_view.page_previous': 'Previous',
+  'status_view.page_next': 'Next',
+  'status_view.page_number': 'Page {page}',
+  'status_view.page_range': '{first} to {last} of {total}',
   'status_view.rank_unmeasurable': 'Rank not measurable',
   'status_view.xp_rule_missing':
     'The target level XP is missing from the data: the rank cannot be measured.',

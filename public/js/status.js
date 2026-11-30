@@ -18,6 +18,7 @@ const API_SOURCE = t('source.api42');
 const SCHOOL_TITLE_ID = 'achievements-42';
 /* Sources dont rien n'a été lu : leur nombre de lignes ne s'affiche pas. */
 const UNREAD_SOURCES = ['absent', 'unavailable'];
+const PROJECTS_PER_PAGE = 5;
 
 /**
  * Portée et condition d'un titre : le texte de l'état en français, pour un titre inconnu
@@ -90,32 +91,123 @@ function projectValue(project) {
   });
 }
 
+/** Ligne d'un projet : son nom et son XP. */
+function projectRow(project) {
+  return el('li', {}, el('span', {text: project.name}), projectValue(project));
+}
+
+/** Écrit page dans le paramètre param de l'adresse, retiré à la page 1, sans nouveau rendu. */
+function writePage(param, page) {
+  const address = new URL(location.href);
+  if (page > 1) address.searchParams.set(param, page);
+  else address.searchParams.delete(param);
+  history.replaceState(history.state, '', address.href);
+}
+
+/**
+ * Pagination d'une liste de projets : remplit rows avec la page demandée et la change au
+ * clic, sans recréer les boutons pour que le focus reste en place.
+ *
+ * @param {Object[]} projects projets triés, plus de PROJECTS_PER_PAGE
+ * @param {HTMLElement} rows liste « ul » vide
+ * @param {{title: string, pageParam: string}} block titre du niveau et paramètre
+ *   d'adresse de sa page
+ * @param {string|null} requested valeur de ce paramètre à l'ouverture, null s'il manque
+ * @returns {HTMLElement} le « nav » : « Précédent », les pages, « Suivant » et le compte
+ */
+function projectPages(projects, rows, block, requested) {
+  const sliceOf = page => pageSlice(projects.length, PROJECTS_PER_PAGE, page);
+  let current = sliceOf(requested);
+  const button = (options, target) => {
+    const node = el(
+      'button',
+      {className: 'button', text: options.text, attrs: {type: 'button', ...options.attrs}},
+    );
+    node.addEventListener('click', () => {
+      current = sliceOf(target());
+      writePage(block.pageParam, current.page);
+      show();
+      // Un bouton désactivé perd le focus : la page courante le reprend.
+      if (node.disabled) numbers[current.page - 1].focus();
+    });
+    return node;
+  };
+  const previous = button(
+    {text: t('status_view.page_previous')},
+    () => current.page - 1,
+  );
+  const next = button({text: t('status_view.page_next')}, () => current.page + 1);
+  const numbers = Array.from({length: current.pages}, (unused, index) => button(
+    {
+      text: String(index + 1),
+      attrs: {'aria-label': t('status_view.page_number', {page: index + 1})},
+    },
+    () => index + 1,
+  ));
+  const count = el('p', {attrs: {'aria-live': 'polite'}});
+  function show() {
+    rows.replaceChildren(...projects.slice(current.start, current.end).map(projectRow));
+    previous.disabled = current.page === 1;
+    next.disabled = current.page === current.pages;
+    numbers.forEach((node, index) => {
+      if (index + 1 === current.page) node.setAttribute('aria-current', 'page');
+      else node.removeAttribute('aria-current');
+    });
+    count.textContent = t('status_view.page_range', {
+      first: current.start + 1,
+      last: current.end,
+      total: projects.length,
+    });
+  }
+  show();
+  if (requested !== null) writePage(block.pageParam, current.page);
+  return el(
+    'nav',
+    {
+      className: 'project-pages',
+      attrs: {'aria-label': t('status_view.pages_label', {title: block.title})},
+    },
+    previous,
+    numbers,
+    next,
+    count,
+  );
+}
+
 /**
  * Liste déroulante de l'XP par projet, de la plus forte à la plus faible (les non chiffrés
  * en dernier), ou le texte emptyText si elle est vide ; un projet à 0 XP n'y figure pas.
+ * Au-delà de PROJECTS_PER_PAGE projets, elle se pagine ; le paramètre d'adresse pageParam,
+ * s'il est présent, la déplie à sa page.
  *
- * @param {Object[]|undefined} projects projets ({name, xp, statedXp?})
- * @param {string} emptyText phrase complète
+ * @param {{title: string, projects: Object[]|undefined, emptyText: string,
+ *   pageParam: string}} block projects : projets ({name, xp, statedXp?}) ; emptyText :
+ *   phrase complète
  * @returns {HTMLElement}
  */
-function projectList(projects, emptyText) {
-  const list = Array.isArray(projects)
-    ? projects
+function projectList(block) {
+  const list = Array.isArray(block.projects)
+    ? block.projects
       .filter(project => project.xp !== 0)
       .sort((first, second) => (second.xp ?? -1) - (first.xp ?? -1))
     : [];
-  if (!list.length) return el('p', {className: 'empty', text: emptyText});
-  return el(
+  if (!list.length) return el('p', {className: 'empty', text: block.emptyText});
+  // Lu avant la pagination, qui retire le paramètre d'une page 1.
+  const requested = new URLSearchParams(location.search).get(block.pageParam);
+  const paged = list.length > PROJECTS_PER_PAGE;
+  const rows = el('ul', {}, !paged && list.map(projectRow));
+  const details = el(
     'details',
     {className: 'projects'},
     el('summary', {text: t('status_view.projects_summary', {count: list.length})}),
-    el('ul', {}, list.map(project => el(
-      'li',
-      {},
-      el('span', {text: project.name}),
-      projectValue(project),
-    ))),
+    rows,
+    paged && projectPages(list, rows, block, requested),
   );
+  if (requested !== null) {
+    details.open = true;
+    if (!paged) writePage(block.pageParam, 1);
+  }
+  return details;
 }
 
 /**
@@ -156,8 +248,9 @@ function xpRankRule(levels) {
  * Bloc d'un niveau : rang, valeur, jauge vers la cible, total d'XP, XP par projet.
  *
  * @param {{title: string, level: Object, xp: Object, target: number, projects: Array,
- *   emptyText: string, order: number, rank: string|null, rule: string}} block level
- *   et xp : valeurs statuées ; rank et rule : arguments de blockRank
+ *   emptyText: string, pageParam: string, order: number, rank: string|null,
+ *   rule: string}} block level et xp : valeurs statuées ; rank et rule : arguments de
+ *   blockRank
  * @returns {HTMLElement} cadre rompu si le niveau dépasse target, électrisé sinon ;
  *   noDataWindow sans niveau, XP ni projet
  */
@@ -198,7 +291,7 @@ function levelWindow(block) {
         isMissing(xp) ? '' : t('status_view.xp_amount', {xp: formatNumber(xp.value)}),
       ),
     ),
-    projectList(block.projects, block.emptyText),
+    projectList(block),
   );
   if (over) breakLimit(frame);
   else chargeWindow(frame, block.rank);
@@ -516,6 +609,7 @@ function renderStatus(root, data, certId) {
         emptyText: t('status_view.no_project_42', {
           reason: sourceReason(data.sources, API_SOURCE),
         }),
+        pageParam: 'xp42',
         order: 0,
         rank: xpRank(levels),
         rule: xpRankRule(levels),
@@ -527,6 +621,7 @@ function renderStatus(root, data, certId) {
         target: levels.levelTarget,
         projects: levels.projectsSystem,
         emptyText: systemEmptyText(data, levels),
+        pageParam: 'xpsys',
         order: 1,
         rank: averageRank(dataCards(data)),
         rule: t('status_view.system_rule'),

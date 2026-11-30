@@ -579,6 +579,26 @@ function levelRatio(level, target) {
   return Math.min(1, Math.max(0, level / target));
 }
 
+/**
+ * Page demandée d'une liste, ramenée dans les bornes.
+ *
+ * pageSlice(19, 5, '2') -> {page: 2, pages: 4, start: 5, end: 10}
+ *
+ * @param {number} total nombre d'éléments, entier positif ou nul
+ * @param {number} size éléments par page, entier strictement positif
+ * @param {number|string|null|undefined} requested page à partir de 1 ; la page 1 si ce
+ *   n'est pas un entier écrit en chiffres
+ * @returns {{page: number, pages: number, start: number, end: number}} pages vaut au
+ *   moins 1 ; start (compris, à partir de 0) et end (exclu) : indices de la page
+ */
+function pageSlice(total, size, requested) {
+  const pages = Math.max(1, Math.ceil(total / size));
+  const asked = /^\d+$/.test(requested) ? Number(requested) : 1;
+  const page = Math.min(pages, Math.max(1, asked));
+  const start = (page - 1) * size;
+  return {page, pages, start, end: Math.min(total, start + size)};
+}
+
 /** Point [x, y] à la distance radius du centre, angle en degrés (0 à droite, horaire). */
 function polar(radius, degrees) {
   const angle = (degrees * Math.PI) / 180;
@@ -660,6 +680,7 @@ if (typeof module !== 'undefined') {
     shortLabel,
     splitName,
     levelRatio,
+    pageSlice,
     polar,
     ringPath,
   };

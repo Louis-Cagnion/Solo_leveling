@@ -255,6 +255,11 @@ const STRINGS_FR = {
   'status_view.xp_uncounted': 'non chiffré',
   'status_view.xp_missing': '{label} : {reason}',
   'status_view.projects_summary': 'XP par projet ({count})',
+  'status_view.pages_label': 'Pages de l’XP par projet, {title}',
+  'status_view.page_previous': 'Précédent',
+  'status_view.page_next': 'Suivant',
+  'status_view.page_number': 'Page {page}',
+  'status_view.page_range': '{first} à {last} sur {total}',
   'status_view.rank_unmeasurable': 'Rang non mesurable',
   'status_view.xp_rule_missing':
     'L’XP du niveau cible manque dans les données : le rang ne se mesure pas.',
