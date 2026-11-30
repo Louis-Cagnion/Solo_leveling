@@ -507,3 +507,95 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 - **Critères** : mêmes clés non vides dans les deux dictionnaires ; une clé `reason.<code>` par code ; aucune clé appelée absente ni orpheline ; aucun texte français hors `strings-fr.js` ; pluriels à 0, 1 et 2 ; suites `tests/public` vertes.
 - **Choix de Louis (30/11/2026)** : français par défaut ; bouton FR / EN sur chaque page ; en anglais, la raison traduite d'après le code seule, sans détail français ; textes libres de `/professor` (preuve, limite, détail de certification) et données `?demo` gardés en français ; événements déjà enregistrés gardés en français, les nouveaux dans la langue choisie.
 - **Décidé par le moniteur** : pages HTML sans texte de repli (A27) ; instantané non traduit, T15 le remplace.
+
+
+### T15 : publication de la V1 (A31)
+
+- **Décisions de Louis (30/11/2026)**, à ne pas redemander : tous les achievements de 42 avec leurs dates ; noms des projets 42 et XP reçue ; projets perso sous leur nom, projets pro génériques ; preuves, limites, objectifs et dates publiés, les textes nouveaux montrés avant le push ; comptes des sources publiés ; garde Git contre les chaînes masquées.
+
+- **Entrées** : A27, A29, A31, `docs/design/vitrine.md` (décisions de Louis, masquage), `output.py` (`PREFIX`, `SCHEMA`, `validate`), `sources/atomic_file.py`, `tools/snapshot_mask.py`, `public/js/data-source.js`, `model.js` (`reasonText`), `state-adapter.js`, les décisions de Louis sur le contenu publié. Aucun agent ne lance la publication sur les données réelles ni ne lit le fichier de masquage.
+- **Sortie**
+  - **Commande** : `PYTHONPATH=source python3 -m system_sync publish [--state CHEMIN] [--output CHEMIN] [--mask CHEMIN]`, défauts `data/state.js`, `public/state.js`, `tools/snapshot-mask.txt` sous la racine du dépôt. Fonction `publish.run_publish(argv, *, root=None)` (`root` : `Path` de la racine, `None` pour le dépôt) qui rend 0, 1 (refus ou échec) ou 2 (option inconnue). `sync` ne l'appelle jamais ; elle ne fait ni commit ni push.
+  - **Ordre des contrôles**, chaque refus en code 1 avec un message sur l'erreur standard qui nomme la cause et le chemin, l'ancien fichier de sortie intact : (1) masque ; (2) état : fichier ordinaire, préfixe `PREFIX`, JSON, `output.validate` sans problème ; (3) au moins une carte et aucune source au statut `unavailable` ; (4) projection et masquage ; (5) fichiers suivis ; (6) écriture.
+  - **Masque** (`source/system_sync/mask.py`, repris de `tools/snapshot_mask.py`) : `read_mask(path)` exige un fichier ordinaire en UTF-8 avec au moins une chaîne ; chaque ligne est débarrassée de ses espaces de bord, les lignes vides et celles en `#` sont ignorées, un guillemet ou une barre oblique inverse est refusé avec le numéro de ligne ; `mask_payload(payload, strings)` remplace chaque occurrence, casse ignorée, les plus longues d'abord, par `[masqué]`, revérifie le JSON et rend (texte, nombre) ; erreurs en `MaskError`. Aucun message ne cite une chaîne du masque.
+  - **Fichiers suivis** : chaque fichier de `git -C <racine> ls-files -z`, sortie exclue, est lu et cherché casse ignorée ; une occurrence refuse la publication et nomme `fichier:ligne` seulement ; un fichier suivi absent du disque est ignoré ; `git` absent ou en échec refuse la publication.
+  - **Liste blanche** (constante `PUBLIC` de `publish.py`, parcourue par une seule fonction ; toute clé absente de la liste n'est pas publiée). « V » désigne une valeur statuée réduite à `value`, `status`, `reason_code` :
+    - `meta` : `schema_version` ;
+    - `sources[]` : `name`, `status`, `lines_read`, `observed_at` ;
+    - `level42` : `level` V, `xp` V, `target_xp` V, `projects[]` (`name`, `xp` V), sans les projets dont `xp.value` vaut 0 ;
+    - `system` : `xp` V, `level` V ;
+    - `cards[]` : `id`, `name`, `rank` V, `next_rank` (null, ou `rank`, `condition`, `progress` V, `total`), `tiers[]` (`name`, `notions`), `has_certifications`, `certifications[]` (`code`, `notions`, `obtained` V, `obtained_on`, `accessible` V) ;
+    - `notions{}` : `label`, `section`, `state` V, `goal`, `card`, `last_practice` ;
+    - `relations[]` : `source`, `target`, `kind`, `status`, `limit`, `proof` ;
+    - `projects[]` : seulement les `status` « livré » : `name`, `status`, `xp` V ; le nom d'un projet `pro` devient « Projet pro N » (N à partir de 1, dans l'ordre de l'état) ;
+    - `titles[]` : `id`, `name`, `scope`, `condition`, `obtained` V, `progress` V, `target` ;
+    - `rules` : `proof_order`, `excluded_states`, `rank_d_threshold`, `cert_threshold`, `target_level` ;
+    - `achievements` : `complete` V, `items[]` (`id`, `name`, `description`, `obtained` V, `obtained_on`, `title`) ;
+    - `names` : `en`.
+    - Jamais publiés : `anomalies`, `trajectory`, tout `sources` et `reason` d'une valeur statuée.
+  - **Format** : `window.SYSTEM_STATE = <JSON indent=1, ensure_ascii=False, allow_nan=False>;` et une fin de ligne, écrit par `write_atomic`.
+  - **Sortie standard** : « Masqué : N occurrence(s) », comptes des cartes, notions, relations, projets 42, projets perso et pro, achievements obtenus sur le total, date `generated_at` de l'état publié, « Écrit : chemin ».
+  - **`__main__.py`** : commande `publish` et ligne d'usage.
+  - **`data-source.js`** : `dataScriptFor` rend `../data/state.js` en local (`file:`, `localhost`, `127.0.0.1`, `[::1]`) et `state.js` ailleurs ; `loadPageData` insère dans les deux cas le script, attend son chargement ou son échec, puis appelle `start(adaptState(window.SYSTEM_STATE))` ; `pageData` et la lecture de `window.SYSTEME` disparaissent ; les deux pages ne chargent plus `data.js`. Politique de sécurité inchangée.
+  - **`model.js`** : `reasonText` rend en français `reason` s'il existe, sinon la phrase de `reason_code`, comme en anglais ; sans code connu, « raison non fournie ».
+  - **Procédure** (section « Publication » du `README.md`, sur demande de Louis seulement) : synchroniser ; `publish` ; critères 3 et 4 ; relire les textes nouveaux du diff de `public/state.js` ; contrôle au navigateur (critère 11) ; commit de `public/state.js` seul (« Publication : données du JJ/MM/AAAA ») ; push ; critère 14. La première publication emporte aussi les commits locaux des pages et attend l'accord de Louis sur le rendu.
+- **Fichiers**
+  - Créés : `source/system_sync/publish.py`, `source/system_sync/mask.py`, `public/state.js` (par la commande, moniteur).
+  - Modifiés : `source/system_sync/__main__.py`, `public/js/data-source.js`, `public/js/model.js`, `public/js/dom.js` (commentaire qui cite l'instantané), `public/index.html`, `public/network.html`, `README.md` (aucune ligne ajoutée ni retirée avant la ligne 40), `EXTERNAL.md` (section « GitHub Pages »), `docs/design/vitrine.md`, `docs/design/conception.md` (même nombre de lignes).
+  - Supprimés par le moniteur : `tools/snapshot.py`, `tools/snapshot_mask.py`, `public/data.js`.
+
+| # | Critère | Commande exacte | Résultat attendu | Source |
+|---|---|---|---|---|
+| 1 | Suites vertes (après la première publication) | `PYTHONPATH=source python3 -m unittest discover -s tests -t .` puis `node --test tests/public/*.cjs` | `OK` ; `fail 0` | conventions |
+| 2 | Masque obligatoire | `PYTHONPATH=source python3 -m system_sync publish --mask /nonexistent --output /tmp/t15-absent.js; echo $?; ls /tmp/t15-absent.js` | message qui nomme `/nonexistent`, `1`, fichier absent | vitrine |
+| 3 | Publication réelle (moniteur) | `PYTHONPATH=source python3 -m system_sync publish` | code 0, « Masqué : N occurrence(s) », comptes, « Écrit : …/public/state.js » | A31 |
+| 4 | Ni chemin, ni adresse, ni terme interne | `grep -rnE '/home/\|@[a-z0-9-]+\.[a-z]{2,}' public --exclude-dir=vendor` puis `sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/state.js`, lancé seul | aucune ligne (code 1) ; aucune sortie | vitrine, ligne 2 |
+| 5 | Entités publiées | `python3 -c "import json; t=open('public/state.js',encoding='utf-8').read(); d=json.loads(t[len('window.SYSTEM_STATE = '):].rstrip().rstrip(';')); print(len(d), sorted(set(d)&{'anomalies','trajectory'}))"` | `12 []` | A31 |
+| 6 | Aucun champ interne | `grep -cE '^ *"(reason\|rules_fingerprint\|generated_at\|lines_rejected\|equivalent_42\|ia_factor\|base_xp\|unexplained_gap\|calibration\|origins\|missing\|setting\|conditions\|detail\|tier)": ' public/state.js` puis `grep -c '"sources": ' public/state.js` | `0` ; `1` | A31 |
+| 7 | Instantané retiré | `git ls-files tools/snapshot.py tools/snapshot_mask.py public/data.js` puis `git grep -nE '(^\|[^-_[:alnum:]])data\.js\|snapshot\.py\|snapshot_mask' -- public source tools README.md .github ':!public/state.js' ':!public/vendor'` | aucune ligne ; aucune ligne (code 1) | A31 |
+| 8 | Tailles | `wc -c public/state.js` puis `wc -l source/system_sync/publish.py source/system_sync/mask.py public/js/data-source.js public/js/model.js` | au plus 1 000 000 octets (environ 780 000 au 30/11) ; au plus 750 lignes | PARTIE B |
+| 9 | Forme | `grep -nE '.{96,}' source/system_sync/publish.py source/system_sync/mask.py public/js/data-source.js public/js/model.js` puis `grep -nP '\x{2014}' source/system_sync/publish.py source/system_sync/mask.py README.md EXTERNAL.md` | aucune ligne, deux fois | PARTIE B |
+| 10 | Début du README en place | `grep -n '^### Règles' README.md` | `38:### Règles` | conventions |
+| 11 | Rendu publié avant push (moniteur) | port libre vérifié, `timeout 1800 python3 -m http.server 5621 --bind 127.0.0.2` à la racine ; `http://127.0.0.2:5621/public/index.html` et `network.html`, comparés à `http://127.0.0.1:5621/public/` (port d'un second serveur lié à `127.0.0.1`, 5622) | hôte lu comme « en ligne » : mêmes cartes, rangs, niveaux, comptes ; FR et EN ; console vide ; cinq adresses `?demo` avec l'avis | A27, A31 |
+| 12 | Repli | copie de `public/` sans `state.js`, servie sur `127.0.0.2` | « Chargement impossible » et « Réessayer » sur les deux pages | restrictions |
+| 13 | Local en `file://` (moniteur) | au plafond de `vitrine.md` : `google-chrome --headless=new --disable-gpu --no-first-run --user-data-dir="$(mktemp -d)" --virtual-time-budget=8000 --dump-dom "file://$PWD/public/index.html" \| grep -c "Chargement impossible"` | `0` avec `data/state.js` présent | c:16 |
+| 14 | En ligne (moniteur, après push) | `curl -s 'https://api.github.com/repos/Louis-Cagnion/Solo_leveling/actions/runs?per_page=1'` ; `curl -s https://louis-cagnion.github.io/Solo_leveling/state.js \| sha256sum; sha256sum public/state.js` ; `curl -s -o /dev/null -w '%{http_code}' https://louis-cagnion.github.io/Solo_leveling/data.js` | `completed`, `success` ; empreintes égales (cache jusqu'à 10 minutes) ; `404` ; console vide, aucune requête hors du site | vitrine, lignes 4, 13, 15 |
+
+#### Restrictions et secours de la publication
+
+Types : interface web, script en ligne de commande. Les lignes de la vitrine sur la page publiée (console, largeurs, clavier, ressources externes, WebGL, son, adresse inconnue) restent jouées ; téléphone, zoom et réseau coupé restent écartés.
+
+**Ne doit pas apparaître**
+1. Aucune chaîne du fichier de masquage dans le fichier publié ni dans un fichier suivi ; constat : critère 3 en code 0, qui refuse toute occurrence dans un fichier suivi.
+2. Aucun champ hors de la liste blanche ; constat : critères 5 et 6.
+3. Aucun chemin local, adresse électronique ni terme interne ; constat : critère 4.
+4. Aucune publication sans demande de Louis ; constat : après `sync --no-api` sur une copie, empreinte de `public/state.js` identique et aucun commit.
+5. Aucun code 0 après un échec ; constat : critère 2.
+
+**Cas particuliers**
+6. État absent, mal formé, invalide, sans carte ou avec une source `unavailable` : refus, ancien fichier identique ; constat : `publish --state` sur chaque cas, sha256 avant et après.
+7. Écriture interrompue ou dossier non inscriptible : ancien fichier intact, aucun temporaire ; constat : `publish --output` vers un dossier sans droit d'écriture.
+8. Visiteur de l'ancien instantané : boîte « Événements » lisible, anciens textes gardés ; constat : critère 11 avec une mémoire `progression-system:visit` écrite sous l'ancien site.
+9. Démonstration inchangée ; constat : critère 11.
+
+**Secours**
+10. Fichier de masquage absent ou vide : publication refusée, cause nommée ; constat : critère 2.
+11. `git` indisponible : publication refusée ; constat : lancer avec un `PATH` sans `git`.
+12. `public/state.js` absent ou illisible en ligne : page de repli ; constat : critère 12.
+13. API 42 non consultée : cache publié, page « lue en cache » datée ; constat : source `api42` à `cache` dans le fichier publié.
+14. GitHub Actions ou Pages en échec : la version précédente reste en ligne et se voit ; constat : critère 14.
+
+- **Pré-mortem** : l'historique Git garde l'instantané et chaque publication ; chaîne du masque présente dans l'historique non contrôlée ; variante non listée (autre graphie, fragment) ; chaîne de masque courte ou présente dans un identifiant (clé renommée, collision) ; texte libre sensible hors masque (seule la relecture du diff le voit) ; table XP indisponible publiée en « non mesurable » (elle n'est pas une source de `sources[]`) ; champ nouveau lu par la page mais absent de la liste blanche (visible seulement en ligne) ; progression mesurée sans total et sans `reason` (texte « total inconnu » en ligne) ; cache de 10 minutes mêlant ancien HTML et nouveau `data-source.js` (page de repli) ; temporaire `.state.js.*` laissé après un arrêt brutal ; état ancien publié sans avertissement ; croissance du dépôt d'environ 800 Ko par publication ; terme de 42 sur la republication de son catalogue ; code mort du pseudo-titre `achievements-42` (`status.js`) et docstrings `window.SYSTEME` ; raisons « non fournie » sous `?demo` en anglais ; projets réels affichés sous `?demo`.
+- **Niveau** : tester sonnet/medium, builder sonnet/medium, documentation sonnet/low, revue analyst opus/high (publication de données personnelles), fixer sonnet/medium.
+
+#### Garde Git des chaînes masquées (demande de Louis du 30/11/2026)
+
+- **Commande** : `PYTHONPATH=source python3 -m system_sync check-mask [--mask CHEMIN] (--staged | --message CHEMIN | --push)`, masque par défaut `tools/snapshot-mask.txt` sous la racine du dépôt. Fonction `mask_guard.run_check(argv, *, root=None, stdin=None)` (`root` : `Path`, `None` pour le dépôt ; `stdin` : flux texte, `None` pour l'entrée standard) qui rend 0 (rien trouvé), 1 (occurrence, ou contrôle impossible : masque absent, `git` en échec) ou 2 (options). La lecture du masque et la recherche viennent de `mask.py` (casse ignorée).
+  - `--staged` : contenu et nom de chaque fichier ajouté, copié, modifié ou renommé dans l'index.
+  - `--message` : fichier du message de commit.
+  - `--push` : lit les lignes du hook `pre-push` (référence locale, empreinte locale, référence distante, empreinte distante) et contrôle les messages, noms et contenus de tous les objets envoyés absents du distant, commits intermédiaires compris ; une suppression de branche est ignorée.
+  - Un refus nomme `fichier:ligne` ou le commit sur l'erreur standard, jamais la chaîne.
+- **Hooks versionnés** : `tools/git-hooks/pre-commit`, `commit-msg` et `pre-push`, scripts `sh` exécutables d'une commande, activés par `git config core.hooksPath tools/git-hooks` (étape documentée dans la section « Configuration » du `README.md`).
+- **Restriction 15** : aucun commit ni push portant une chaîne du masque ; constat : sur un dépôt jetable à masque fictif, commit et push refusés, puis acceptés une fois la chaîne retirée de tout l'historique envoyé.
+- **Limites** : `--no-verify`, clone sans `core.hooksPath`, variante absente du masque, historique déjà publié.
+- **Fichiers créés** : `source/system_sync/mask_guard.py`, `tools/git-hooks/pre-commit`, `commit-msg`, `pre-push` ; modifié : `__main__.py`.
