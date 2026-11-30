@@ -111,6 +111,129 @@ window.STRINGS_EN = {
   'failure.unreadable':
     'The site data file is missing or unreadable, so the page cannot be displayed.',
   'failure.message': '{cause} “Retry” reloads the page.',
+  'common.no_data': 'No data available',
+  'progress.unmeasurable': 'Progress not measurable',
+  'progress.unmeasurable_reason': 'Progress not measurable: {reason}.',
+  'wheel.gap.notions': 'the tracked concepts are unavailable',
+  'wheel.gap.rules': 'the tracking rules are unavailable',
+  'wheel.gap.unreadable_states': 'the state of the tracked concepts is not measurable',
+  'wheel.next_rank.counted': 'Next rank: {rank}, progress {value} / {total}',
+  'wheel.next_rank.rank': 'Next rank: {rank}',
+  'wheel.next_rank.condition': 'Condition: {condition}',
+  'wheel.next_rank.uncounted': 'Progress not quantified: {reason}',
+  'wheel.next_rank.unknown_total': 'unknown total',
+  'wheel.rank.none': 'no rank',
+  'wheel.rank.missing': 'rank {status}',
+  'wheel.rank.value': 'rank {rank}, {status}',
+  'wheel.level_42': '42 level',
+  'wheel.system': 'System',
+  'wheel.open_status': 'Open status',
+  'wheel.ladder_step': '{rank}: {condition}.',
+  'wheel.heading': 'Domain wheel',
+  'wheel.cards_section_missing': 'the cards section is missing',
+  'wheel.no_card': 'the tracking contains no card',
+  'wheel.no_domain': 'No domain available: {reason}.',
+  'wheel.legend':
+    'Ranks are observed unless stated otherwise. Edge of each domain: its four tiers.',
+  'section.proof.discovered': 'encountered in a session',
+  'section.proof.in_progress': 'worked on, with no proof of understanding yet',
+  'section.proof.understood': 'explained in one’s own words, scored at least 4 out of 5',
+  'section.proof.applied': 'used with almost no help in a task, an exercise or a project',
+  'section.proof.retained': 'two delayed recalls passed, one of them after 21 days or more',
+  'section.proof.transferred': 'exercise passed outside the learning context',
+  'section.proof.transcended': 'perfect explanation and a recall passed after 60 days or more',
+  'section.proof.declared':
+    'mastery claimed by Louis, without proof, to be checked at the first recall',
+  'section.proof.unmet': 'never encountered in a session',
+  'section.objective_tip':
+    'Where the concept stands in the tracking.\n'
+      + '“core”: general concept, reviewed on the full schedule.\n'
+      + '“project (name)”: serves that project, reviewed before its evaluations.\n'
+      + '“off target”: detail explained once, never reviewed.\n'
+      + '“declared”: mastery claimed, not yet checked.\n'
+      + '“not tracked”: the concept has not entered the tracking yet.',
+  'section.practice_tip': 'Date of the last session in which the concept was worked on.',
+  'section.state_proof': '“{state}”: {proof}.',
+  'section.state_legend': 'Concept states',
+  'section.notion_tip':
+    '{label}.\nState: {state}.',
+  'section.detail': 'Details',
+  'section.empty_tier': 'No concept in this tier.',
+  'section.notions_unavailable': 'Concepts unavailable.',
+  'section.condition_tip': 'Condition: {condition}.',
+  'section.rank': 'Rank {rank}',
+  'section.no_rank': 'No rank',
+  'section.no_tier': 'No tier available for this domain.',
+  'section.back_to_wheel': 'Back to the wheel',
+  'section.never': 'never',
+  'section.column.notion': 'Concept',
+  'section.column.state': 'State',
+  'section.column.objective': 'Goal',
+  'section.column.last_practice': 'Last practice',
+  'section.back_to': 'Back to {name}',
+  'section.tier_heading': '{name}, {tier} tier',
+  'section.tier_notions': 'Tier concepts',
+  'certs.tip.unmeasurable':
+    'The concepts of this certification are not in the data: the System cannot tell '
+      + 'whether it is accessible.',
+  'certs.tip.locked':
+    'Known skills do not cover the certification yet: each of its concepts must reach '
+      + 'the required state.',
+  'certs.tip.accessible':
+    'Known skills cover the certification.\n'
+      + 'Before taking it: a mock exam passed at the official threshold (/professor '
+      + 'method).',
+  'certs.tip.obtained':
+    'Certification obtained.\n'
+      + 'Red: the domain does not meet the rank S conditions yet, certification aside.',
+  'certs.tip.crowned':
+    'Certification obtained.\n'
+      + 'Purple: the domain meets the Nation rank conditions.',
+  'certs.note.obtained': 'domain below rank S',
+  'certs.note.crowned': 'Nation rank conditions met',
+  'certs.obtained_tip':
+    'From the most recent to the oldest.\n'
+      + 'Red: obtained, the domain does not meet the rank S conditions yet.\n'
+      + 'Purple: obtained, the domain meets the Nation rank conditions.',
+  'certs.domain_scope_note':
+    'The concepts specific to this certification are not in the data: domain progress '
+      + 'is shown instead, without the detail of its concepts.',
+  'certs.open_domain': 'Open the {name} domain',
+  'certs.see_in_titles': 'See among the titles',
+  'certs.obtained_on': '{state} on {date}',
+  'certs.obtained_undated': '{state}, date unknown',
+  'certs.access_unmeasurable': 'Accessibility not measurable: {reason}.',
+  'certs.lit.one': '{lit} / {count} concept at least “{threshold}”',
+  'certs.lit.other': '{lit} / {count} concepts at least “{threshold}”',
+  'certs.lit_domain.one': '{lit} / {count} concept at least “{threshold}” in the domain',
+  'certs.lit_domain.other': '{lit} / {count} concepts at least “{threshold}” in the domain',
+  'certs.untracked_domain': 'no concept of the domain is tracked',
+  'certs.conditions': 'Exam conditions: {conditions}',
+  'certs.covered_notions': 'Concepts covered: {titles}.',
+  'certs.prerequisites': 'Prerequisites',
+  'certs.no_column': 'the card has no “Certifications” column',
+  'certs.list_unmeasurable': 'Certifications not measurable: {reason}.',
+  'certs.none': 'No recognized certification.',
+  'certs.section_title.one': 'Certification',
+  'certs.section_title.other': 'Certifications',
+  'certs.none_on_cards': 'No certification recognized by the cards.',
+  'certs.cards_missing': 'Certifications unavailable: the cards section is missing.',
+  'certs.titles': 'Titles',
+  'certs.group.obtained': 'Obtained',
+  'certs.group.ranked': 'From the closest to the farthest',
+  'certs.group.ranked_tip':
+    'Sorted automatically by quantified progress: share of the concepts at least '
+      + '“{threshold}” in the certification, otherwise in its domain.',
+  'certs.group.unmeasurable': 'Not measurable',
+  'certs.group.unranked_reason': 'Nothing allows ranking them: {reason}.',
+  'certs.group.unranked_untracked':
+    'No concept of the domain is tracked: nothing allows ranking them.',
+  'certs.other_domains': 'Other domains',
+  'certs.previous': 'Previous certification: {name}',
+  'certs.next': 'Next certification: {name}',
+  'certs.nav_label': 'Certifications',
+  'certs.close': 'Close',
+  'effects.limit_broken': 'limit of {limit} exceeded',
 };
 
 if (typeof module !== 'undefined') {

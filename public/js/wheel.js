@@ -27,7 +27,7 @@ const HEXAGON = [-90, -30, 30, 90, 150, 210]
   .map(angle => polar(25, angle).join(','))
   .join(' ');
 
-const NO_DATA = 'Aucune donnée disponible';
+const NO_DATA = t('common.no_data');
 
 /** true si la section name manque dans data ; l'instantané public n'en manque aucune. */
 function lacksSection(data, name) {
@@ -36,13 +36,22 @@ function lacksSection(data, name) {
 
 /** Raison qui interdit de compter les notions au seuil threshold, ou null. */
 function countGap(data, threshold = data.rankDThreshold) {
-  if (lacksSection(data, 'notions')) return 'les notions du suivi ne sont pas disponibles';
+  if (lacksSection(data, 'notions')) return t('wheel.gap.notions');
   const order = Array.isArray(data.proofOrder) ? data.proofOrder : [];
   if (lacksSection(data, 'rules') || !order.includes(threshold)) {
-    return 'les règles du suivi ne sont pas disponibles';
+    return t('wheel.gap.rules');
   }
-  if (hasUnreadableNotion(data)) return 'l’état des notions du suivi n’est pas mesurable';
+  if (hasUnreadableNotion(data)) return t('wheel.gap.unreadable_states');
   return null;
+}
+
+/**
+ * Condition du prochain rang next : en français celle de l'état, dans une autre langue
+ * celle de son rang dans RANK_LADDER ; fausse ou absente si l'état n'en donne pas.
+ */
+function nextCondition(next) {
+  if (pageI18n.language === 'fr' || !next.condition) return next.condition;
+  return RANK_LADDER.find(step => step.rank === next.rank)?.condition;
 }
 
 /**
@@ -52,26 +61,32 @@ function countGap(data, threshold = data.rankDThreshold) {
  * @returns {{text: string, counted: boolean}} counted : l'avancement est chiffré
  */
 function nextRankText(next) {
-  const {progress, total, condition} = next;
+  const {rank, progress, total} = next;
   const measured = isMeasured(progress) && Number.isFinite(progress.value);
   if (measured && total > 0) {
-    const text = `Prochain rang : ${next.rank}, avancement ${progress.value} / ${total}`;
+    const text = t('wheel.next_rank.counted', {rank, value: progress.value, total});
     return {text, counted: true};
   }
-  const reason = measured ? progress.reason || 'total inconnu' : reasonText(progress);
+  const reason = measured && !progress.reason
+    ? t('wheel.next_rank.unknown_total')
+    : reasonText(progress);
+  const condition = nextCondition(next);
   const parts = [
-    `Prochain rang : ${next.rank}`,
-    condition && `Condition : ${condition}`,
-    `Avancement non chiffré : ${reason}`,
+    t('wheel.next_rank.rank', {rank}),
+    condition && t('wheel.next_rank.condition', {condition}),
+    t('wheel.next_rank.uncounted', {reason}),
   ];
   return {text: `${parts.filter(Boolean).join('. ')}.`, counted: false};
 }
 
 /** Phrase du rang d'une carte : « rang E, observé » ou « aucun rang ». */
 function rankPhrase(card) {
-  const status = STATUS_LABELS[rankStatus(card.rank)];
-  if (isMissing(card.rank)) return status === 'observé' ? 'aucun rang' : `rang ${status}`;
-  return `rang ${card.rank.value}, ${status}`;
+  const code = rankStatus(card.rank);
+  const status = STATUS_LABELS[code];
+  if (!isMissing(card.rank)) {
+    return t('wheel.rank.value', {rank: card.rank.value, status});
+  }
+  return code === 'observed' ? t('wheel.rank.none') : t('wheel.rank.missing', {status});
 }
 
 /** Arcs des paliers d'un secteur entre start et end : une piste et son remplissage chacun. */
@@ -202,12 +217,12 @@ function buildHub(data) {
   return el(
     'a',
     {className: 'hub', attrs: {href: '#/status'}},
-    hubLevel('Niveau 42', levels.level42, 'hub-official'),
-    hubLevel('Système', levels.systemLevel, 'hub-system'),
+    hubLevel(t('wheel.level_42'), levels.level42, 'hub-official'),
+    hubLevel(t('wheel.system'), levels.systemLevel, 'hub-system'),
     el(
       'span',
       {className: 'hub-action'},
-      el('span', {text: 'Ouvrir le statut'}),
+      el('span', {text: t('wheel.open_status')}),
       icon('chevron'),
     ),
   );
@@ -251,7 +266,10 @@ function buildReadout(data, card) {
       {className: 'readout-tiers'},
       cardTiers(card).map(tier => readoutTier(data, tier)),
     ),
-    gap && el('p', {className: 'empty', text: `Avancement non mesurable : ${gap}.`}),
+    gap && el('p', {
+      className: 'empty',
+      text: t('progress.unmeasurable_reason', {reason: gap}),
+    }),
     next?.rank && el('p', {className: 'readout-next', text: nextRankText(next).text}),
   );
   chargeWindow(frame, rank);
@@ -275,7 +293,7 @@ function buildDomainList(cards) {
 
 /** Texte de l'infobulle de la légende : l'échelle des rangs et leurs conditions. */
 function ladderTip() {
-  return RANK_LADDER.map(step => `${step.rank} : ${step.condition}.`).join('\n');
+  return RANK_LADDER.map(step => t('wheel.ladder_step', step)).join('\n');
 }
 
 /**
@@ -288,14 +306,14 @@ function ladderTip() {
  */
 function renderWheel(root, data, options) {
   const cards = dataCards(data);
-  const heading = el('h2', {className: 'visually-hidden', text: 'Roue des domaines'});
+  const heading = el('h2', {className: 'visually-hidden', text: t('wheel.heading')});
   if (data.empty === true || !cards.length) {
-    const none = lacksSection(data, 'cards')
-      ? 'la section des cartes manque'
-      : 'le suivi ne contient aucune carte';
+    const reason = lacksSection(data, 'cards')
+      ? t('wheel.cards_section_missing')
+      : t('wheel.no_card');
     root.replaceChildren(heading, el('p', {
       className: 'empty wheel-empty',
-      text: data.empty === true ? NO_DATA : `Aucun domaine disponible : ${none}.`,
+      text: data.empty === true ? NO_DATA : t('wheel.no_domain', {reason}),
     }));
     return;
   }
@@ -317,7 +335,7 @@ function renderWheel(root, data, options) {
   const legend = el(
     'p',
     {className: 'wheel-legend'},
-    'Rangs observés, sauf mention. Bord de chaque domaine : ses quatre paliers.',
+    t('wheel.legend'),
     info(ladderTip()),
   );
 

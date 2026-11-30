@@ -345,7 +345,7 @@ function brokenLimit(text) {
     'span',
     {
       className: 'over-limit',
-      attrs: {role: 'img', 'aria-label': `limite de ${text} dépassée`},
+      attrs: {role: 'img', 'aria-label': t('effects.limit_broken', {limit: text})},
     },
     el('span', {className: 'over-limit-was', text, attrs: {'aria-hidden': 'true'}}),
     el('span', {className: 'over-limit-now', text: '???', attrs: {'aria-hidden': 'true'}}),

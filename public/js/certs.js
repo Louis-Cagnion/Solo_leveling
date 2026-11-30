@@ -14,25 +14,18 @@
  */
 
 const CERT_TIPS = {
-  unmeasurable: 'Les notions de cette certification ne sont pas dans les données : le '
-    + 'Système ne peut pas dire si elle est accessible.',
-  locked: 'Les compétences connues ne couvrent pas encore la certification : chacune de '
-    + 'ses notions doit atteindre l’état exigé.',
-  accessible: 'Les compétences connues couvrent la certification.\nAvant de la passer : '
-    + 'un examen blanc réussi au seuil officiel (méthode de /professor).',
-  obtained: 'Certification obtenue.\nRouge : le domaine n’a pas encore les conditions du '
-    + 'rang S, certification exclue.',
-  crowned: 'Certification obtenue.\nViolet : le domaine a les conditions du rang Nation.',
+  unmeasurable: t('certs.tip.unmeasurable'),
+  locked: t('certs.tip.locked'),
+  accessible: t('certs.tip.accessible'),
+  obtained: t('certs.tip.obtained'),
+  crowned: t('certs.tip.crowned'),
 };
 const CERT_NOTES = {
-  obtained: 'domaine sous le rang S',
-  crowned: 'conditions du rang Nation remplies',
+  obtained: t('certs.note.obtained'),
+  crowned: t('certs.note.crowned'),
 };
-const OBTAINED_TIP = 'De la plus récente à la plus ancienne.\nRouge : obtenue, le domaine '
-  + 'n’a pas encore les conditions du rang S.\nViolet : obtenue, le domaine a les '
-  + 'conditions du rang Nation.';
-const DOMAIN_SCOPE_NOTE = 'Les notions propres à cette certification ne sont pas dans les '
-  + 'données : avancement du domaine à la place, sans le détail de ses notions.';
+const OBTAINED_TIP = t('certs.obtained_tip');
+const DOMAIN_SCOPE_NOTE = t('certs.domain_scope_note');
 
 /** Adresse de la carte au premier plan de la certification id, sur la vue de statut. */
 function certHref(id) {
@@ -68,7 +61,7 @@ function statusCertContext(data) {
     hrefOf: certHref,
     link: entry => ({
       href: `#/c/${encodeURIComponent(entry.card.id)}`,
-      label: `Ouvrir le domaine ${entry.card.name || entry.card.id}`,
+      label: t('certs.open_domain', {name: entry.card.name || entry.card.id}),
     }),
   };
 }
@@ -80,50 +73,54 @@ function sectionCertContext(data, card) {
     entries: certEntries(data).filter(entry => entry.card === card),
     base,
     hrefOf: id => `${base}/cert/${id.slice(card.id.length + 1)}`,
-    link: entry => ({href: certHref(entry.id), label: 'Voir parmi les titres'}),
+    link: entry => ({href: certHref(entry.id), label: t('certs.see_in_titles')}),
   };
 }
 
 /** État d'une certification en toutes lettres, avec sa date d'obtention si elle l'est. */
 function certStateText(entry) {
-  const obtained = entry.cert.obtained?.value === true;
-  const date = entry.cert.obtainedOn ? `le ${entry.cert.obtainedOn}` : 'date inconnue';
-  const label = CERT_STATES[entry.state].label;
-  return capitalizeFirst(obtained ? `${label} ${date}` : label);
+  const {obtained, obtainedOn: date} = entry.cert;
+  const state = CERT_STATES[entry.state].label;
+  if (obtained?.value !== true) return capitalizeFirst(state);
+  return capitalizeFirst(date
+    ? t('certs.obtained_on', {state, date})
+    : t('certs.obtained_undated', {state}));
 }
 
 /** Ligne d'état d'une certification : état, précision de couleur, explication. */
 function certStateLine(data, entry) {
   const note = CERT_NOTES[entry.state];
+  const gap = entry.state === 'unmeasurable' && countGap(data, certThreshold(data));
   return el(
     'p',
     {className: 'cert-state'},
     el('span', {text: certStateText(entry)}),
     note && el('span', {className: 'cert-note', text: note}),
-    info(entry.state === 'unmeasurable' && countGap(data, certThreshold(data))
-      ? `Accessibilité non mesurable : ${countGap(data, certThreshold(data))}.`
-      : CERT_TIPS[entry.state]),
+    info(gap ? t('certs.access_unmeasurable', {reason: gap}) : CERT_TIPS[entry.state]),
   );
 }
 
-/** Texte « n / N notions au moins « seuil » » d'un avancement. */
+/** Texte « n / N notions au moins « seuil » » d'un avancement, domaine précisé. */
 function litText(data, progress) {
-  return `${progress.lit} / ${progress.total} notions au moins « ${certThreshold(data)} »`;
+  const {lit, total, scope} = progress;
+  return tn(scope === 'domain' ? 'certs.lit_domain' : 'certs.lit', total, {
+    lit,
+    threshold: identifierLabel(certThreshold(data)),
+  });
 }
 
 /** Jauge et compte de l'avancement d'une certification, ou le texte qui dit qu'il manque. */
 function certGauge(data, entry) {
   const {progress} = entry;
   if (!progress) {
-    const gap = countGap(data, certThreshold(data))
-      || 'aucune notion du domaine n’est suivie';
-    return el('p', {className: 'empty', text: `Avancement non mesurable : ${gap}.`});
+    const reason = countGap(data, certThreshold(data)) || t('certs.untracked_domain');
+    const text = t('progress.unmeasurable_reason', {reason});
+    return el('p', {className: 'empty', text});
   }
-  const scope = progress.scope === 'domain' ? ' dans le domaine' : '';
   return el(
     'div',
     {className: 'cert-gauge'},
-    el('p', {text: `${litText(data, progress)}${scope}`}),
+    el('p', {text: litText(data, progress)}),
     bar(progress.ratio, CERT_STATES[entry.state].tone),
   );
 }
@@ -144,17 +141,17 @@ function certCard(data, entry, href, order) {
     certStateLine(data, entry),
     entry.state === 'accessible' && cert.conditions && el('p', {
       className: 'cert-conditions',
-      text: `Conditions de passage : ${cert.conditions}`,
+      text: t('certs.conditions', {conditions: cert.conditions}),
     }),
     entry.state === 'accessible' && titles.length > 0 && el('p', {
       className: 'cert-conditions',
-      text: `Notions abordées : ${titles.join(', ')}.`,
+      text: t('certs.covered_notions', {titles: titles.join(', ')}),
     }),
     certGauge(data, entry),
     el(
       'p',
       {className: 'cert-links'},
-      el('a', {className: 'button', attrs: {href}}, 'Prérequis'),
+      el('a', {className: 'button', attrs: {href}}, t('certs.prerequisites')),
       cert.detail && info(cert.detail),
     ),
   );
@@ -166,7 +163,7 @@ function certCard(data, entry, href, order) {
  */
 function unreadableCertList(card) {
   if (card.has_certifications === false) {
-    return 'la carte n’a pas de colonne « Certifications »';
+    return t('certs.no_column');
   }
   const progress = card.nextRank?.progress;
   const unreadable = progress?.reason_code === 'certification_list_unreadable';
@@ -179,8 +176,8 @@ function certificationSection(data, card) {
   if (!context.entries.length) {
     const reason = unreadableCertList(card);
     const text = reason
-      ? `Certifications non mesurables : ${reason}.`
-      : 'Aucune certification reconnue.';
+      ? t('certs.list_unmeasurable', {reason})
+      : t('certs.none');
     return el('p', {className: 'section-certs', text});
   }
   return el(
@@ -188,7 +185,7 @@ function certificationSection(data, card) {
     {className: 'section-certs'},
     el('h3', {
       className: 'group-title',
-      text: context.entries.length > 1 ? 'Certifications' : 'Certification',
+      text: tn('certs.section_title', context.entries.length),
     }),
     el(
       'div',
@@ -225,10 +222,8 @@ function certCell(entry) {
 function titlesWindow(data) {
   const entries = certEntries(data);
   const gap = countGap(data, certThreshold(data));
-  let none = 'Aucune certification reconnue par les cartes.';
-  if (lacksSection(data, 'cards')) {
-    none = 'Certifications non disponibles : la section des cartes manque.';
-  }
+  let none = t('certs.none_on_cards');
+  if (lacksSection(data, 'cards')) none = t('certs.cards_missing');
   if (data.empty === true) none = NO_DATA;
   const obtained = entries.filter(entry => entry.cert.obtained?.value === true);
   const open = entries.filter(entry => !obtained.includes(entry));
@@ -239,21 +234,22 @@ function titlesWindow(data) {
     el('ul', {className: 'certs'}, list.map(certCell)),
   );
   return systemWindow(
-    {title: 'Titres', className: 'titles-window', order: 4},
+    {title: t('certs.titles'), className: 'titles-window', order: 4},
     entries.length && data.empty !== true
       ? [
-        group('Obtenues', OBTAINED_TIP, obtained),
+        group(t('certs.group.obtained'), OBTAINED_TIP, obtained),
         group(
-          'De la plus proche à la plus lointaine',
-          'Classement automatique sur l’avancement chiffré : part des notions au moins '
-            + `« ${certThreshold(data)} » de la certification, sinon de son domaine.`,
+          t('certs.group.ranked'),
+          t('certs.group.ranked_tip', {
+            threshold: identifierLabel(certThreshold(data)),
+          }),
           open.filter(entry => entry.progress),
         ),
         group(
-          'Non mesurables',
+          t('certs.group.unmeasurable'),
           gap
-            ? `Rien ne permet de les classer : ${gap}.`
-            : 'Aucune notion du domaine n’est suivie : rien ne permet de les classer.',
+            ? t('certs.group.unranked_reason', {reason: gap})
+            : t('certs.group.unranked_untracked'),
           open.filter(entry => !entry.progress),
         ),
       ]
@@ -275,7 +271,10 @@ function certTiers(card, ids) {
     notions: tierNotions(tier).filter(id => ids.includes(id)),
   }));
   const placed = groups.flatMap(group => group.notions);
-  groups.push({label: 'Autres domaines', notions: ids.filter(id => !placed.includes(id))});
+  groups.push({
+    label: t('certs.other_domains'),
+    notions: ids.filter(id => !placed.includes(id)),
+  });
   return groups.filter(group => group.notions.length);
 }
 
@@ -333,14 +332,14 @@ function certArrow(context, target, nav) {
   if (!target) {
     return el('span', {className, attrs: {'aria-disabled': 'true'}}, icon('chevron'));
   }
-  const label = nav === 'prev' ? 'Certification précédente' : 'Certification suivante';
+  const key = nav === 'prev' ? 'certs.previous' : 'certs.next';
   return el(
     'a',
     {
       className,
       attrs: {
         href: context.hrefOf(target.id),
-        'aria-label': `${label} : ${target.cert.label}`,
+        'aria-label': t(key, {name: target.cert.label}),
         'data-nav': nav,
       },
     },
@@ -361,7 +360,7 @@ function certDialogBody(data, context, index) {
       tone: CERT_STATES[entry.state].tone,
     },
     certStateLine(data, entry),
-    el('h4', {className: 'group-title', text: 'Prérequis'}),
+    el('h4', {className: 'group-title', text: t('certs.prerequisites')}),
     certPrerequisites(data, entry),
     el(
       'p',
@@ -376,7 +375,7 @@ function certDialogBody(data, context, index) {
     ),
     el(
       'nav',
-      {className: 'cert-nav', attrs: {'aria-label': 'Certifications'}},
+      {className: 'cert-nav', attrs: {'aria-label': t('certs.nav_label')}},
       certArrow(context, entries[index - 1], 'prev'),
       el('span', {text: `${index + 1} / ${entries.length}`}),
       certArrow(context, entries[index + 1], 'next'),
@@ -384,7 +383,7 @@ function certDialogBody(data, context, index) {
         'a',
         {className: 'button', attrs: {href: context.base, 'data-nav': 'close'}},
         icon('close'),
-        'Fermer',
+        t('certs.close'),
       ),
     ),
   );

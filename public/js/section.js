@@ -13,29 +13,33 @@
  */
 
 const STATE_PROOFS = {
-  'découverte': 'rencontrée en session',
-  'en cours': 'travaillée, sans preuve de compréhension pour l’instant',
-  'comprise': 'restituée avec ses propres mots, note d’au moins 4 sur 5',
-  'appliquée': 'utilisée presque sans aide dans une tâche, un exercice ou un projet',
-  'retenue': 'deux rappels différés réussis, dont un à 21 jours ou plus',
-  'transférée': 'exercice réussi hors du contexte d’apprentissage',
-  'transcendée': 'restitution parfaite et rappel réussi à 60 jours ou plus',
-  'déclarée': 'maîtrise affirmée par Louis, sans preuve, à vérifier au premier rappel',
-  'non rencontrée': 'jamais rencontrée en session',
+  'découverte': t('section.proof.discovered'),
+  'en cours': t('section.proof.in_progress'),
+  'comprise': t('section.proof.understood'),
+  'appliquée': t('section.proof.applied'),
+  'retenue': t('section.proof.retained'),
+  'transférée': t('section.proof.transferred'),
+  'transcendée': t('section.proof.transcended'),
+  'déclarée': t('section.proof.declared'),
+  'non rencontrée': t('section.proof.unmet'),
 };
-const OBJECTIVE_TIP = [
-  'Place de la notion dans le suivi.',
-  '« socle » : notion générale, révisée selon le calendrier complet.',
-  '« projet (nom) » : sert ce projet, révisée avant ses évaluations.',
-  '« hors objectif » : détail expliqué une fois, sans rappel.',
-  '« déclarée » : maîtrise affirmée, pas encore vérifiée.',
-  '« non suivie » : la notion n’est pas encore entrée dans le suivi.',
-].join('\n');
-const PRACTICE_TIP = 'Date de la dernière session où la notion a été travaillée.';
+const OBJECTIVE_TIP = t('section.objective_tip');
+const PRACTICE_TIP = t('section.practice_tip');
 
-/** État d'une notion en toutes lettres ; « non rencontrée » si la notion manque. */
+/**
+ * État d'une notion, identifiant à afficher par identifierLabel ; « non rencontrée » si
+ * la notion manque.
+ */
 function notionState(notion) {
   return shownState(notion) || 'non rencontrée';
+}
+
+/** Infobulle de l'état state et de la preuve qu'il demande. */
+function proofText(state) {
+  return t('section.state_proof', {
+    state: identifierLabel(state),
+    proof: STATE_PROOFS[state],
+  });
 }
 
 /** Signe d'état de l'état state : forme de son rendu, couleur de son niveau de rareté. */
@@ -51,13 +55,13 @@ function stateLegend(data) {
     .filter(label => typeof label === 'string' && !order.includes(label));
   return el(
     'ul',
-    {className: 'state-legend', attrs: {'aria-label': 'États des notions'}},
+    {className: 'state-legend', attrs: {'aria-label': t('section.state_legend')}},
     [...order].reverse().concat(others).map(state => el(
       'li',
       {},
       glyphOf(data, state),
-      el('span', {text: capitalizeFirst(state)}),
-      STATE_PROOFS[state] && info(`« ${state} » : ${STATE_PROOFS[state]}.`),
+      el('span', {text: capitalizeFirst(identifierLabel(state))}),
+      STATE_PROOFS[state] && info(proofText(state)),
     )),
   );
 }
@@ -68,18 +72,20 @@ function notionRow(data, id) {
   const label = notion?.label || id;
   const state = notionState(notion);
   const group = stateGroup(data, state);
+  const shown = identifierLabel(state);
+  const tip = t('section.notion_tip', {label: label.replace(/`/g, ''), state: shown});
   return el(
     'li',
     {
       className: 'notion',
       attrs: {
         'data-group': group,
-        'data-tip': frenchSpacing(`${label.replace(/`/g, '')}.\nÉtat : ${state}.`),
+        'data-tip': frenchSpacing(tip),
       },
     },
     stateGlyph(group, stateLevel(data, state)),
     el('span', {className: 'notion-title', text: shortLabel(label)}),
-    el('span', {className: 'visually-hidden', text: `, ${state}`}),
+    el('span', {className: 'visually-hidden', text: `, ${shown}`}),
   );
 }
 
@@ -96,14 +102,19 @@ function tierWindow(data, card, tier, order) {
     {className: 'tier-open', attrs: {href}},
     el('span', {
       className: 'tier-count',
-      text: gap ? 'Avancement non mesurable' : progressText(progress),
+      text: gap ? t('progress.unmeasurable') : progressText(progress),
     }),
-    el('span', {className: 'tier-more'}, el('span', {text: 'Détail'}), icon('chevron')),
+    el(
+      'span',
+      {className: 'tier-more'},
+      el('span', {text: t('section.detail')}),
+      icon('chevron'),
+    ),
     !gap && bar(progress.total ? progress.lit / progress.total : 0, tone),
   );
-  let body = el('p', {className: 'empty', text: 'Aucune notion dans ce palier.'});
+  let body = el('p', {className: 'empty', text: t('section.empty_tier')});
   if (unknown) {
-    body = el('p', {className: 'empty', text: 'Notions non disponibles.'});
+    body = el('p', {className: 'empty', text: t('section.notions_unavailable')});
   } else if (ids.length) {
     body = el('ul', {className: 'notions'}, ids.map(id => notionRow(data, id)));
   }
@@ -123,7 +134,8 @@ function nextRankLine(card) {
     'p',
     {className: 'section-next'},
     el('span', {text}),
-    counted && next.condition && info(`Condition : ${next.condition}.`),
+    counted && next.condition
+      && info(t('section.condition_tip', {condition: nextCondition(next)})),
   );
 }
 
@@ -159,7 +171,9 @@ function renderSection(root, data, card, origin, certId) {
       el(
         'p',
         {className: 'section-rank'},
-        el('span', {text: rank ? `Rang ${rank}` : 'Aucun rang'}),
+        el('span', {
+          text: rank ? t('section.rank', {rank}) : t('section.no_rank'),
+        }),
         statusTag(card.rank, rankStatus(card.rank)),
       ),
     ),
@@ -169,11 +183,11 @@ function renderSection(root, data, card, origin, certId) {
     ? el('div', {className: 'tiers'}, tiers.map((tier, index) => (
       tierWindow(data, card, tier, index)
     )))
-    : el('p', {className: 'empty', text: 'Aucun palier disponible pour ce domaine.'});
+    : el('p', {className: 'empty', text: t('section.no_tier')});
   const view = el(
     'div',
     {className: `section-view${origin ? ' from-sector' : ''}`},
-    backLink('#/', 'Retour à la roue'),
+    backLink('#/', t('section.back_to_wheel')),
     head,
     tiers.length && !['notions', 'rules'].some(name => lacksSection(data, name))
       ? stateLegend(data)
@@ -201,9 +215,9 @@ function stateCell(data, notion) {
     {},
     el(
       'span',
-      {className: 'state', attrs: proof ? tipAttrs(`« ${state} » : ${proof}.`) : {}},
+      {className: 'state', attrs: proof ? tipAttrs(proofText(state)) : {}},
       glyphOf(data, state),
-      el('span', {text: state}),
+      el('span', {text: identifierLabel(state)}),
     ),
   );
 }
@@ -223,7 +237,7 @@ function notionDetailRow(data, id) {
     el('th', {attrs: {scope: 'row'}}, richText(notion?.label || id)),
     stateCell(data, notion),
     el('td', {text: objectiveText(notion)}),
-    el('td', {text: notion?.lastPractice || 'jamais'}),
+    el('td', {text: notion?.lastPractice || t('section.never')}),
   );
 }
 
@@ -242,8 +256,8 @@ function renderTier(root, data, card, tier) {
   const name = card.name || card.id;
   const gap = countGap(data);
   const unknown = lacksSection(data, 'notions');
-  let content = ids.length ? null : 'Aucune notion dans ce palier.';
-  if (unknown) content = 'Notions non disponibles.';
+  let content = ids.length ? null : t('section.empty_tier');
+  if (unknown) content = t('section.notions_unavailable');
   const column = (label, tip) => el('th', {attrs: {scope: 'col'}}, label, tip && info(tip));
   const table = el(
     'table',
@@ -251,32 +265,34 @@ function renderTier(root, data, card, tier) {
     el('thead', {}, el(
       'tr',
       {},
-      column('Notion'),
-      column('État'),
-      column('Objectif', OBJECTIVE_TIP),
-      column('Dernière pratique', PRACTICE_TIP),
+      column(t('section.column.notion')),
+      column(t('section.column.state')),
+      column(t('section.column.objective'), OBJECTIVE_TIP),
+      column(t('section.column.last_practice'), PRACTICE_TIP),
     )),
     el('tbody', {}, ids.map(id => notionDetailRow(data, id))),
   );
   root.replaceChildren(el(
     'div',
     {className: 'tier-view'},
-    backLink(`#/c/${encodeURIComponent(card.id)}`, `Retour à ${name}`),
+    backLink(`#/c/${encodeURIComponent(card.id)}`, t('section.back_to', {name})),
     el(
       'header',
       {className: 'tier-head'},
       el('h2', {
         className: 'section-name',
-        text: `${name}, palier ${tier.label || tier.code}`,
+        text: t('section.tier_heading', {name, tier: tier.label || tier.code}),
       }),
       el('p', {
         className: 'tier-count',
-        text: gap ? `Avancement non mesurable : ${gap}.` : progressText(progress),
+        text: gap
+          ? t('progress.unmeasurable_reason', {reason: gap})
+          : progressText(progress),
       }),
       !gap && bar(progress.total ? progress.lit / progress.total : 0, tone),
     ),
     systemWindow(
-      {title: 'Notions du palier', level: 'h3', className: 'table-window', tone},
+      {title: t('section.tier_notions'), level: 'h3', className: 'table-window', tone},
       content ? el('p', {className: 'empty', text: content}) : table,
     ),
   ));

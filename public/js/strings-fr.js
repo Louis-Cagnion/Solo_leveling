@@ -116,6 +116,129 @@ const STRINGS_FR = {
   'failure.unreadable':
     'Le fichier de données du site est absent ou illisible, la page ne peut pas s’afficher.',
   'failure.message': '{cause} « Réessayer » recharge la page.',
+  'common.no_data': 'Aucune donnée disponible',
+  'progress.unmeasurable': 'Avancement non mesurable',
+  'progress.unmeasurable_reason': 'Avancement non mesurable : {reason}.',
+  'wheel.gap.notions': 'les notions du suivi ne sont pas disponibles',
+  'wheel.gap.rules': 'les règles du suivi ne sont pas disponibles',
+  'wheel.gap.unreadable_states': 'l’état des notions du suivi n’est pas mesurable',
+  'wheel.next_rank.counted': 'Prochain rang : {rank}, avancement {value} / {total}',
+  'wheel.next_rank.rank': 'Prochain rang : {rank}',
+  'wheel.next_rank.condition': 'Condition : {condition}',
+  'wheel.next_rank.uncounted': 'Avancement non chiffré : {reason}',
+  'wheel.next_rank.unknown_total': 'total inconnu',
+  'wheel.rank.none': 'aucun rang',
+  'wheel.rank.missing': 'rang {status}',
+  'wheel.rank.value': 'rang {rank}, {status}',
+  'wheel.level_42': 'Niveau 42',
+  'wheel.system': 'Système',
+  'wheel.open_status': 'Ouvrir le statut',
+  'wheel.ladder_step': '{rank} : {condition}.',
+  'wheel.heading': 'Roue des domaines',
+  'wheel.cards_section_missing': 'la section des cartes manque',
+  'wheel.no_card': 'le suivi ne contient aucune carte',
+  'wheel.no_domain': 'Aucun domaine disponible : {reason}.',
+  'wheel.legend': 'Rangs observés, sauf mention. Bord de chaque domaine : ses quatre paliers.',
+  'section.proof.discovered': 'rencontrée en session',
+  'section.proof.in_progress': 'travaillée, sans preuve de compréhension pour l’instant',
+  'section.proof.understood': 'restituée avec ses propres mots, note d’au moins 4 sur 5',
+  'section.proof.applied':
+    'utilisée presque sans aide dans une tâche, un exercice ou un projet',
+  'section.proof.retained': 'deux rappels différés réussis, dont un à 21 jours ou plus',
+  'section.proof.transferred': 'exercice réussi hors du contexte d’apprentissage',
+  'section.proof.transcended': 'restitution parfaite et rappel réussi à 60 jours ou plus',
+  'section.proof.declared':
+    'maîtrise affirmée par Louis, sans preuve, à vérifier au premier rappel',
+  'section.proof.unmet': 'jamais rencontrée en session',
+  'section.objective_tip':
+    'Place de la notion dans le suivi.\n'
+      + '« socle » : notion générale, révisée selon le calendrier complet.\n'
+      + '« projet (nom) » : sert ce projet, révisée avant ses évaluations.\n'
+      + '« hors objectif » : détail expliqué une fois, sans rappel.\n'
+      + '« déclarée » : maîtrise affirmée, pas encore vérifiée.\n'
+      + '« non suivie » : la notion n’est pas encore entrée dans le suivi.',
+  'section.practice_tip': 'Date de la dernière session où la notion a été travaillée.',
+  'section.state_proof': '« {state} » : {proof}.',
+  'section.state_legend': 'États des notions',
+  'section.notion_tip':
+    '{label}.\nÉtat : {state}.',
+  'section.detail': 'Détail',
+  'section.empty_tier': 'Aucune notion dans ce palier.',
+  'section.notions_unavailable': 'Notions non disponibles.',
+  'section.condition_tip': 'Condition : {condition}.',
+  'section.rank': 'Rang {rank}',
+  'section.no_rank': 'Aucun rang',
+  'section.no_tier': 'Aucun palier disponible pour ce domaine.',
+  'section.back_to_wheel': 'Retour à la roue',
+  'section.never': 'jamais',
+  'section.column.notion': 'Notion',
+  'section.column.state': 'État',
+  'section.column.objective': 'Objectif',
+  'section.column.last_practice': 'Dernière pratique',
+  'section.back_to': 'Retour à {name}',
+  'section.tier_heading': '{name}, palier {tier}',
+  'section.tier_notions': 'Notions du palier',
+  'certs.tip.unmeasurable':
+    'Les notions de cette certification ne sont pas dans les données : le Système ne '
+      + 'peut pas dire si elle est accessible.',
+  'certs.tip.locked':
+    'Les compétences connues ne couvrent pas encore la certification : chacune de ses '
+      + 'notions doit atteindre l’état exigé.',
+  'certs.tip.accessible':
+    'Les compétences connues couvrent la certification.\n'
+      + 'Avant de la passer : un examen blanc réussi au seuil officiel (méthode de '
+      + '/professor).',
+  'certs.tip.obtained':
+    'Certification obtenue.\n'
+      + 'Rouge : le domaine n’a pas encore les conditions du rang S, certification exclue.',
+  'certs.tip.crowned':
+    'Certification obtenue.\n'
+      + 'Violet : le domaine a les conditions du rang Nation.',
+  'certs.note.obtained': 'domaine sous le rang S',
+  'certs.note.crowned': 'conditions du rang Nation remplies',
+  'certs.obtained_tip':
+    'De la plus récente à la plus ancienne.\n'
+      + 'Rouge : obtenue, le domaine n’a pas encore les conditions du rang S.\n'
+      + 'Violet : obtenue, le domaine a les conditions du rang Nation.',
+  'certs.domain_scope_note':
+    'Les notions propres à cette certification ne sont pas dans les données : '
+      + 'avancement du domaine à la place, sans le détail de ses notions.',
+  'certs.open_domain': 'Ouvrir le domaine {name}',
+  'certs.see_in_titles': 'Voir parmi les titres',
+  'certs.obtained_on': '{state} le {date}',
+  'certs.obtained_undated': '{state} date inconnue',
+  'certs.access_unmeasurable': 'Accessibilité non mesurable : {reason}.',
+  'certs.lit.one': '{lit} / {count} notions au moins « {threshold} »',
+  'certs.lit.other': '{lit} / {count} notions au moins « {threshold} »',
+  'certs.lit_domain.one': '{lit} / {count} notions au moins « {threshold} » dans le domaine',
+  'certs.lit_domain.other': '{lit} / {count} notions au moins « {threshold} » dans le domaine',
+  'certs.untracked_domain': 'aucune notion du domaine n’est suivie',
+  'certs.conditions': 'Conditions de passage : {conditions}',
+  'certs.covered_notions': 'Notions abordées : {titles}.',
+  'certs.prerequisites': 'Prérequis',
+  'certs.no_column': 'la carte n’a pas de colonne « Certifications »',
+  'certs.list_unmeasurable': 'Certifications non mesurables : {reason}.',
+  'certs.none': 'Aucune certification reconnue.',
+  'certs.section_title.one': 'Certification',
+  'certs.section_title.other': 'Certifications',
+  'certs.none_on_cards': 'Aucune certification reconnue par les cartes.',
+  'certs.cards_missing': 'Certifications non disponibles : la section des cartes manque.',
+  'certs.titles': 'Titres',
+  'certs.group.obtained': 'Obtenues',
+  'certs.group.ranked': 'De la plus proche à la plus lointaine',
+  'certs.group.ranked_tip':
+    'Classement automatique sur l’avancement chiffré : part des notions au moins « '
+      + '{threshold} » de la certification, sinon de son domaine.',
+  'certs.group.unmeasurable': 'Non mesurables',
+  'certs.group.unranked_reason': 'Rien ne permet de les classer : {reason}.',
+  'certs.group.unranked_untracked':
+    'Aucune notion du domaine n’est suivie : rien ne permet de les classer.',
+  'certs.other_domains': 'Autres domaines',
+  'certs.previous': 'Certification précédente : {name}',
+  'certs.next': 'Certification suivante : {name}',
+  'certs.nav_label': 'Certifications',
+  'certs.close': 'Fermer',
+  'effects.limit_broken': 'limite de {limit} dépassée',
 };
 
 /* Sans window sous Node, où les scripts de la page replient sur ce fichier. */
