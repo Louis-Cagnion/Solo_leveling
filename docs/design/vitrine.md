@@ -44,7 +44,7 @@ tools/sound_partials.py  génère public/js/sound-data.js depuis sound effects/ 
 ```
 
 - Scripts classiques avec `defer`, jamais `type="module"` : la page s'ouvre aussi en `file://`, ce que la V1 garde (`c:16`).
-- Toute adresse est relative (pas de `/` en tête) : le site vit sous `/Solo_leveling/`.
+- Toute adresse est relative (pas de `/` en tête) : le site vit sous `/Solo_leveling/`. Seule exception, `404.html`, servie à toute adresse inconnue quelle que soit sa profondeur : ses adresses locales commencent par `/Solo_leveling/` (la politique de sécurité interdit `<base>`).
 - Politique de sécurité en balise `meta` dans chaque page HTML, mot pour mot : `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'`. La maquette n'a aucun style en ligne (relevé le 21/11/2026), donc rien à assouplir.
 - La maquette `mockups/system/` reste en local, non versionnée, comme référence visuelle jusqu'à la fin de T11.
 
