@@ -1,69 +1,161 @@
 # Solo_leveling
 
-Tableau de bord personnel de progression en programmation, dans l'esprit de *Solo Leveling* et de l'école 42 : niveaux, rangs et titres. Il s'appuie sur les données de suivi de `/professor` et sur l'API 42. Il distingue ce qui est observé, ce qui est estimé et ce qui reste insuffisant pour conclure. Une vitrine en ligne, sur GitHub Pages, en montre déjà la roue des domaines, les paliers, le statut et le réseau 3D des notions.
+Tableau de bord personnel de progression en programmation, dans l'esprit de *Solo Leveling* et de l'école 42 : niveaux, rangs, titres et réseau 3D des notions. Il s'appuie sur le suivi d'apprentissage de `/professor` et sur l'API 42, et distingue ce qui est observé, estimé, insuffisant pour conclure ou non mesurable. La page s'ouvre en local sur les données synchronisées, et une [vitrine en ligne](https://louis-cagnion.github.io/Solo_leveling/) en publie un instantané.
 
 ## Sommaire
 
-- [État actuel](#état-actuel)
 - [Fonctionnement](#fonctionnement)
-- [Structure](#structure)
+- [Architecture](#architecture)
 - [Configuration](#configuration)
+- [Lancement](#lancement)
+- [Langues](#langues)
 - [Publication](#publication)
 - [Usage de l'IA](#usage-de-lia)
 - [Contributeurs](#contributeurs)
 
-## État actuel
-
-- La vitrine est en ligne sur https://louis-cagnion.github.io/Solo_leveling/ : pour Louis seul, sur ordinateur, en français ; un téléphone ou une tablette est renvoyé vers `public/unsupported.html`, qui donne l'adresse à ouvrir sur ordinateur. Elle affiche un instantané des données de `/professor` (`public/data.js`), rafraîchi à la demande ; l'adresse `?demo` montre des données fictives pour juger les effets.
-- Les maquettes de référence sont dans `mockups/`, non versionnées.
-- Le paquet `system_sync` lit les sources : le suivi de `/professor` (cartes, notions, relations, événements, historique, en lecture seule) et l'API 42 (niveau, projets, achievements, par OAuth sur 127.0.0.1), avec le modèle de données et le validateur du fichier de sortie.
-- Les règles de calcul, la commande `sync` et la page qu'elle alimente restent à écrire.
-
 ## Fonctionnement
 
-Un script Python lit le suivi de `/professor` et l'API 42, applique les règles de `config/rules.toml`, puis écrit `data/state.js`, que la page affiche en local. L'option `--no-api` de `sync` ne consulte pas l'API 42 : seul son cache est relu, sans être réécrit.
+La commande `sync` lit les sources, applique les règles de `config/rules.toml`, puis écrit `data/state.js`, que la page affiche en local.
 
-- **Sources** : cartes, notions, relations et événements du suivi, historique d'usage de l'IA, profil et projets de l'API 42, table XP épinglée.
-- **Valeurs** : chacune est observée (lue telle quelle), estimée (issue d'une hypothèse) ou insuffisante (donnée manquante ou seuil de prudence non atteint), avec ses sources et sa raison.
-- **Rangs et niveaux** : un rang par domaine (E à S, puis Nation), un niveau 42 et un niveau Système calibré sur le niveau 25.
+### Sources, lues sans être modifiées
 
-Le détail se trouve dans `docs/design/conception.md`.
+- **Suivi de `/professor`** : cartes, notions, relations, événements et projets perso ou pro (`projets.csv`).
+- **Historique d'usage de l'IA** : `historique-ia.csv`.
+- **API 42** : niveau, projets validés et achievements.
+- **Table XP et catalogue des projets 42** : fichiers de `42calculator`, épinglés par commit et sha256 (voir `EXTERNAL.md`).
 
-## Structure
+### Valeurs
+
+Chaque valeur porte un statut, avec ses sources ou la raison de l'absence de mesure.
+
+| Statut | Sens |
+|---|---|
+| observée | lue telle quelle dans une source |
+| estimée | issue d'une règle qui contient une hypothèse |
+| insuffisante | conditions ou seuils de prudence non atteints |
+| non mesurable | donnée ou source absente : aucune valeur |
+
+### Règles
+
+- **Rangs** : un rang par domaine (aucun, E, D, C, B, A, S, puis Nation) et ce qui manque pour le suivant.
+- **Projets 42** : l'XP reçue d'un projet validé est son XP de base multipliée par la note finale sur 100 (estimée).
+- **Niveau Système** : l'XP 42, plus celle des projets perso et pro (XP de base du projet 42 équivalent, réduite selon la part de l'IA), calibrée vers le niveau 25.
+- **Titres** : « I AM THE ANSWER » en version 42 (niveau 25) et Système (rang S sur toutes les cartes), à côté des achievements 42.
+- **Anomalies** : lignes rejetées ou suspectes, prérequis fragiles et traductions manquantes sont listés dans l'état.
+
+### Page
+
+- La roue des domaines, les paliers, les certifications et le statut (`index.html`).
+- Le réseau 3D des notions et de leurs relations (`network.html`).
+- La boîte « Événements », qui compare la visite à la précédente.
+- L'adresse `index.html?demo` montre des données fictives pour juger les effets.
+- Un écran tactile sans souris (téléphone, tablette) est renvoyé vers `unsupported.html` : la page vise l'ordinateur.
+
+En local (`file://`, `localhost`, `127.0.0.1`, `[::1]`), la page lit `data/state.js`, sans repli sur l'instantané : un fichier absent, illisible ou de schéma inconnu affiche un message d'échec et un bouton pour réessayer. Ailleurs, elle lit `public/data.js`.
+
+Le détail des règles se trouve dans `docs/design/conception.md`.
+
+## Architecture
+
+Python 3.12 avec la bibliothèque standard seulement ; pages en HTML, CSS et JavaScript sans paquet npm, avec three.js copié dans `public/vendor/`.
 
 ```
-config/                rules.toml (règles : états, rangs, taux d'IA, table XP, titres), names-en.toml (noms anglais)
-.env.example           variables à renseigner dans `.env` (ignoré par Git)
-EXTERNAL.md            dépendance externe : API 42 (connexion, variables, requêtes, quotas)
-source/system_sync/    paquet Python 3.12, bibliothèque standard seulement
-  config.py, names.py  contrôle de `rules.toml` et de `.env` ; lecture de `names-en.toml` (entité `names`)
-  notion_labels.py     choix des libellés français des notions à partir des cartes et du suivi
-  model.py, output.py  valeur statuée, anomalie ; schéma fermé et écriture atomique de `data/state.js`
-  sync.py, state_builder.py  commande `sync` (lectures, écritures, journal) ; construction de l'état
-  sources/             lecture des sources : professor*.py (suivi de `/professor`), api42*.py (API 42), achievement_dates.py (dates facultatives)
-  rules/               règles de calcul, sans accès aux sources
-public/                site publié tel quel par GitHub Pages : index.html, network.html,
-                       404.html, favicon.svg, css/, js/, fonts/, vendor/, data.js (instantané)
-tools/snapshot.py      génère public/data.js depuis le suivi de /professor (lecture seule)
-tools/snapshot_mask.py masque des chaînes listées dans l'instantané
-tools/sound_partials.py  génère public/js/sound-data.js depuis des enregistrements locaux
-.github/workflows/pages.yml  déploie public/ à chaque push sur main qui le touche
-docs/                  specification.md, plan.md, design/ (conception, implémentation, vitrine)
+config/
+  rules.toml           états, rangs, taux d'IA, calibration, titres, fichiers épinglés
+  names-en.toml        noms anglais des domaines, paliers, notions et certifications
+source/system_sync/
+  __main__.py          point d'entrée de `python3 -m system_sync`
+  sync.py              commande `sync` : lectures, écritures, journal
+  state_builder.py     construction de l'état
+  config.py            contrôle de `rules.toml` et de `.env`
+  model.py, output.py  valeur statuée, anomalie ; schéma et écriture de `state.js`
+  names.py             lecture de `names-en.toml`
+  notion_labels.py     libellés français des notions
+  interpolation.py     interpolation linéaire entre points
+  sources/             professor*.py (suivi), api42*.py (API 42), achievement_dates.py,
+                       xp_table.py, project_catalogue.py, pinned_file.py, atomic_file.py
+  rules/               xp.py, calibration.py, ranks.py, titles.py, network.py, guard.py
+public/                site publié par GitHub Pages
+  *.html               index, network, unsupported, 404
+  data.js              instantané de la vitrine
+  js/, css/            scripts et styles ; textes dans js/strings-fr.js et strings-en.js
+  fonts/, vendor/      polices et three.js, avec leurs licences
+  favicon.svg
+tools/
+  snapshot.py          génère public/data.js depuis le suivi (lecture seule)
+  snapshot_mask.py     masque des chaînes dans l'instantané
+  sound_partials.py    génère public/js/sound-data.js (ffmpeg, enregistrements locaux)
+.github/workflows/pages.yml  déploiement de public/
+docs/                  specification.md, plan.md, design/, research/
+data/                  données générées, ignorées par Git
 mockups/               maquettes de référence, non versionnées
+.env.example           variables à renseigner dans `.env`
+EXTERNAL.md            dépendances externes
+PRODUCT.md             contexte produit
 ```
 
 ## Configuration
 
-Copier `.env.example` en `.env`, puis renseigner le dossier du suivi de `/professor` et le fichier `historique-ia.csv`. L'identifiant, le secret OAuth et le port de retour de l'API 42 sont facultatifs tant que l'API n'est pas utilisée.
+Copier `.env.example` en `.env` à la racine, puis renseigner les variables.
 
-- Le dossier du suivi doit exister.
-- Le port, s'il est renseigné, est un entier de 1024 à 65535.
-- Chaque ligne est `CLE=valeur` : une variable inconnue est refusée, et une valeur garde tout ce qui suit `=`, `#` compris.
-- Le fichier `.env` ne doit jamais être versionné ; `chmod 600 .env` est conseillé.
+| Variable | Contenu |
+|---|---|
+| `PROFESSOR_SUIVI_DIR` | dossier du suivi de `/professor` (obligatoire, doit exister) |
+| `IA_HISTORY_CSV` | fichier `historique-ia.csv` (obligatoire) |
+| `API42_CLIENT_ID` | identifiant de l'application OAuth 42 (facultatif) |
+| `API42_CLIENT_SECRET` | secret de cette application (facultatif) |
+| `API42_CALLBACK_PORT` | port local du retour OAuth, de 1024 à 65535 (facultatif) |
+
+- Chaque ligne s'écrit `CLE=valeur` : une variable inconnue est refusée, et une valeur garde tout ce qui suit `=`, `#` compris.
+- Le fichier `.env` ne se versionne jamais ; `chmod 600 .env` est conseillé.
+- La création de l'application 42 est décrite dans `EXTERNAL.md`.
+
+### Dates des achievements (facultatif)
+
+L'API 42 ne donne pas la date d'obtention d'un achievement. Le fichier `data/achievement_dates.json`, rempli à la main depuis l'intranet, la fournit :
+
+```json
+{"items": [{"id": 1, "obtained_on": "2026-01-31"}]}
+```
+
+Sans ce fichier, les achievements restent sans date. Un fichier mal formé ou une entrée invalide est signalé au journal et ignoré.
+
+## Lancement
+
+Depuis la racine du dépôt :
+
+```sh
+PYTHONPATH=source python3 -m system_sync sync
+```
+
+Avec les identifiants de l'API 42, la commande ouvre la page de consentement dans le navigateur ; elle écrit ensuite `data/state.js`. Sans identifiants ou après un échec de l'API, elle relit le cache ; sans cache, les valeurs de l'API sont non mesurables et le reste de l'état est écrit.
+
+| Option | Effet |
+|---|---|
+| `--no-api` | ne consulte pas l'API 42 : son cache est relu, sans navigateur ni réécriture ; la table XP et le catalogue restent chargés |
+| `--env CHEMIN` | autre fichier que `.env` |
+| `--sortie CHEMIN` | autre fichier que `data/state.js` ; caches, trajectoire et dates des achievements suivent son dossier |
+
+- Les caches vivent dans `data/cache/`, la trajectoire (une ligne par synchronisation) dans `data/history/`.
+- Codes de retour : 0 si l'état est écrit, 2 pour une option inconnue, 130 pour une interruption, 1 pour toute autre erreur.
+
+### Ouvrir la page
+
+Ouvrir `public/index.html` dans un navigateur d'ordinateur (`file://`). Après une nouvelle synchronisation, recharger la page.
+
+### Synchronisation depuis `/professor`
+
+La clôture d'une session `/professor` qui écrit le suivi lance `sync --no-api`, selon une règle du dépôt des commandes. Elle n'écrit que `data/` : aucun commit, push ni publication.
+
+## Langues
+
+La page s'affiche en français par défaut ou en anglais, au choix par le bouton « FR / EN » ou par `?lang=fr` et `?lang=en` dans l'adresse ; le navigateur mémorise le choix du bouton.
+
+En anglais, les noms de domaines, de paliers, de notions et de certifications viennent de `config/names-en.toml`, exportés par `sync` ; un nom sans traduction reste en français. L'instantané en ligne ne porte pas ces noms : ils y restent en français, comme les textes libres de `/professor` et les données de `?demo`.
 
 ## Publication
 
-GitHub Actions déploie `public/` à chaque push sur `main` qui le touche (source de Pages : « GitHub Actions »). Le suivi de `/professor` change presque chaque jour : l'instantané se rafraîchit à la demande, jamais de lui-même.
+La vitrine affiche l'instantané `public/data.js`, rafraîchi à la demande, jamais de lui-même ; `data/state.js` n'est pas publié. GitHub Actions déploie tout `public/`, pages comprises, à chaque push sur `main` qui touche ce dossier ou le workflow (source de Pages : « GitHub Actions »).
 
 1. `python3 -I tools/snapshot.py` : code 0, comptes affichés et « Masqué : N occurrence(s) » avec N au moins égal à 1. Le fichier local `tools/snapshot-mask.txt` (une chaîne par ligne, ignoré par Git) doit exister : sans lui, l'identifiant 42 de Louis serait publié.
 2. `grep -rnE '/home/|@[a-z0-9-]+\.[a-z]{2,}' public --exclude-dir=vendor` sans ligne, puis `sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/data.js` sans sortie.

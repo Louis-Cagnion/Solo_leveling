@@ -6,7 +6,7 @@
 
 ### Connexion
 
-- Flux OAuth 2 « authorization code » : chaque synchronisation ouvre la page de consentement dans le navigateur, puis un serveur local reçoit le code et l'échange contre un jeton.
+- Flux OAuth 2 « authorization code » : chaque synchronisation configurée, sans `--no-api`, ouvre la page de consentement dans le navigateur ; un serveur local reçoit le code, que `sync` échange contre un jeton. `sync --no-api` ne contacte pas l'API et relit son cache.
 - Application à créer sur l'intranet 42, avec l'URI de redirection `http://127.0.0.1:<port>/callback` (127.0.0.1, jamais `localhost`), où `<port>` est la valeur de `API42_CALLBACK_PORT`.
 - Le serveur de retour n'écoute que sur 127.0.0.1 et accepte un seul retour dont le `state` est égal. Il sert chaque connexion dans son propre fil, avec un délai de 5 s par opération du socket : une préconnexion muette du navigateur ne bloque pas le vrai retour. Il attend 120 s au total, qu'aucune connexion lente ne prolonge, puis ferme le port et coupe les connexions encore ouvertes.
 - Le jeton (valable 2 h) reste en mémoire : il n'est jamais écrit, ni journalisé, ni réutilisé d'une synchronisation à l'autre.

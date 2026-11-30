@@ -19,7 +19,7 @@ Le fichier contient `window.SYSTEM_STATE = {...}`, du JSON validé, pour que la 
 |---|---|
 | `meta` | version du schéma, date de génération, empreinte des règles |
 | `sources[]` | état de chaque source (ok, cache, indisponible), lignes lues et rejetées |
-| `level42` | niveau (observé), XP (estimée), projets 42 validés et leur XP de base |
+| `level42` | niveau (observé), XP (estimée), projets 42 validés, leur XP de base et leur XP reçue (base multipliée par la note finale, estimée) |
 | `system` | XP, niveau, détail par origine, calibration |
 | `trajectory[]` | une ligne par synchronisation : date, niveau 42, niveau Système |
 | `cards[]` | paliers, notions, certifications, rang, manques pour le rang suivant |

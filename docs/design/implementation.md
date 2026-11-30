@@ -360,7 +360,7 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 ### T7 : XP Système et calibration
 
 - **Entrées** : T3 (historique, `projets.csv`), T4 (niveau 42, projets 42 validés), T5 (XP du niveau, inverse), `c:58-69, c:93-95, c:141, c:147-149`, `p:64`.
-- **Sortie** : `level42` (niveau observé, XP estimée, écart non expliqué = XP déduite du niveau moins somme des `difficulty` des projets validés) ; `system` (XP, niveau, détail par origine, calibration) ; `projects[]` ; une ligne de trajectoire par synchronisation ; facteur d'IA par projet.
+- **Sortie** : `level42` (niveau observé, XP estimée, écart non expliqué = XP déduite du niveau moins somme des XP reçues des projets validés ; XP reçue = XP de base `difficulty` multipliée par la note finale sur 100, statut `estimated`) ; `system` (XP, niveau, détail par origine, calibration) ; `projects[]` ; une ligne de trajectoire par synchronisation ; facteur d'IA par projet.
 - **Fichiers**
   - Créés : `source/system_sync/rules/xp.py`, `source/system_sync/rules/calibration.py`.
 - **Exemple chiffré fixé** : `demo-perso-a` a un facteur de (1 + 0,5 + 0,5) / 3 = 0,6667 (`lecture` exclue, `c:148`), soit 266,67 XP. `demo-pro-b` a un facteur de 0,0 : valide et compté pour 0. `demo-perso-c` est insuffisant et ne compte pas. `demo-perso-d` est rejeté. XP_sys = XP_42 + 266,67 (arrondi à fixer, A6).
