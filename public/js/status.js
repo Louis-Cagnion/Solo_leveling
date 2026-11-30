@@ -59,14 +59,17 @@ function projectValue(project) {
 }
 
 /**
- * Liste déroulante de l'XP par projet, ou le texte emptyText si elle est vide.
+ * Liste déroulante de l'XP par projet, ou le texte emptyText si elle est vide ; un projet
+ * à 0 XP (examen, module compté avec un autre) n'y figure pas.
  *
  * @param {Object[]|undefined} projects projets ({name, xp, statedXp?})
  * @param {string} emptyText phrase complète
  * @returns {HTMLElement}
  */
 function projectList(projects, emptyText) {
-  const list = Array.isArray(projects) ? projects : [];
+  const list = Array.isArray(projects)
+    ? projects.filter(project => project.xp !== 0)
+    : [];
   if (!list.length) return el('p', {className: 'empty', text: emptyText});
   return el(
     'details',
