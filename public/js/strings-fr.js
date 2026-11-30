@@ -11,7 +11,7 @@ const STRINGS_FR = {
   'reason.below_threshold': 'Seuil minimal non atteint.',
   'reason.certification_list_unreadable': 'Liste des certifications de la carte illisible.',
   'reason.no_certification_notion': 'Aucune notion ne cite le code de cette certification.',
-  'reason.full_list_unavailable': 'Liste complète des achievements indisponible.',
+  'reason.full_list_unavailable': 'Liste complète des succès indisponible.',
   'reason.no_personal_project': 'Aucun projet perso ou pro enregistré.',
   'reason.card_unmeasurable':
     'Données de la carte ou des notions inutilisables : mesure impossible.',
@@ -27,7 +27,7 @@ const STRINGS_FR = {
   'reason.level_fact_missing': 'Aucun fait de niveau enregistré dans les événements.',
   'reason.card_rank_missing': 'Rang d’au moins une carte inutilisable.',
   'reason.no_cards': 'Aucune carte reçue : le titre ne peut pas être jugé.',
-  'reason.no_achievements': 'Aucun achievement à afficher.',
+  'reason.no_achievements': 'Aucun succès à afficher.',
   'reason.ia_history_missing':
     'Historique d’IA absent, illisible ou sans ligne pour ce projet.',
   'reason.ia_no_rated_line': 'Aucune ligne notée dans l’historique d’IA pour ce projet.',
@@ -234,6 +234,12 @@ const STRINGS_FR = {
   'certs.group.unranked_untracked':
     'Aucune notion du domaine n’est suivie : rien ne permet de les classer.',
   'certs.other_domains': 'Autres domaines',
+  'certs.info.attests': 'Atteste',
+  'certs.info.org': 'Organisme',
+  'certs.info.exam': 'Examen',
+  'certs.info.price': 'Prix',
+  'certs.info.missing': 'Aucune fiche pour cette certification.',
+  'certs.no_tier': 'Sans palier',
   'certs.previous': 'Certification précédente : {name}',
   'certs.next': 'Certification suivante : {name}',
   'certs.nav_label': 'Certifications',
@@ -269,18 +275,18 @@ const STRINGS_FR = {
   'status_view.school_won.other': '{count} obtenus sur {known}.',
   'status_view.school_apart.one': '{count} non mesurable, hors de ce compte.',
   'status_view.school_apart.other': '{count} non mesurables, hors de ce compte.',
-  'status_view.school_unmeasurable': 'Aucun achievement mesurable.',
+  'status_view.school_unmeasurable': 'Aucun succès mesurable.',
   'status_view.school_optional': 'Facultatifs : ils ne comptent dans aucun rang.',
   'status_view.rest_not_obtained': 'Non obtenus ({count})',
   'status_view.rest_unmeasurable': 'Non mesurables ({count})',
   'status_view.rest_both': 'Non obtenus et non mesurables ({count})',
   'status_view.incomplete': 'Liste incomplète : {reason}.',
-  'status_view.school_title': 'Achievements de 42',
-  'status_view.school_empty': 'Aucun achievement de 42 listé.',
-  'status_view.achievements_title': 'Achievements',
+  'status_view.school_title': 'Succès de 42',
+  'status_view.school_empty': 'Aucun succès de 42 listé.',
+  'status_view.achievements_title': 'Succès',
   'status_view.achievements_rule':
     'Une tranche par rang sur l’avancement des « I AM THE ANSWER », à parts égales.\n'
-      + 'Les achievements de 42 ne comptent pas dans ce rang.',
+      + 'Les succès de 42 ne comptent pas dans ce rang.',
   'status_view.projects_section_missing':
     'Section « projects » absente de l\'état : aucun projet à lister.',
   'status_view.no_delivered_project': 'Aucun projet livré à lister.',
@@ -339,8 +345,8 @@ const STRINGS_FR = {
   'events.title_share.quarter': '{title} : un quart du chemin parcouru',
   'events.title_share.half': '{title} : la moitié du chemin parcouru',
   'events.title_share.three_quarters': '{title} : les trois quarts du chemin parcouru',
-  'events.achievement': 'Achievement de 42 obtenu : {achievement}',
-  'events.achievement_titled': 'Achievement de 42 obtenu : {achievement}, titre « {title} »',
+  'events.achievement': 'Succès de 42 obtenu : {achievement}',
+  'events.achievement_titled': 'Succès de 42 obtenu : {achievement}, titre « {title} »',
   'inbox.title': 'Événements',
   'inbox.new': 'nouveau',
   'inbox.empty':
@@ -453,6 +459,137 @@ const STRINGS_FR = {
   'unsupported.message':
     'Cette page n’est pas disponible sur téléphone ni sur tablette. Ouvrez cette '
       + 'adresse sur un ordinateur pour explorer le réseau de compétences :',
+  'certinfo.CLA.name': 'C Certified Associate Programmer',
+  'certinfo.CLA.attests':
+    'Atteste la capacité à écrire des programmes C corrects et efficaces : types, '
+      + 'contrôle, pointeurs, fonctions, mémoire dynamique, fichiers et préprocesseur.',
+  'certinfo.CLA.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CLA.exam':
+    'CLA-11-03 : 40 questions à choix unique ou multiple, 65 min (+ environ 10 min '
+      + "d'accueil), seuil 70 %, en anglais, via Pearson VUE.",
+  'certinfo.CLA.price': 'À partir de 325 USD',
+  'certinfo.CLP.name': 'C Certified Professional Programmer',
+  'certinfo.CLP.attests':
+    'Atteste des compétences avancées en C pour des logiciels efficaces, portables et '
+      + 'fiables : C moderne, techniques de bas niveau et opérations système.',
+  'certinfo.CLP.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CLP.exam':
+    'CLP-12-01 : 55 questions à choix unique ou multiple, 65 min (+ environ 10 min '
+      + "d'accueil), seuil 70 %, en anglais, via Pearson VUE.",
+  'certinfo.CLP.price': 'À partir de 325 USD',
+  'certinfo.CPA.name': 'C++ Certified Associate Programmer',
+  'certinfo.CPA.attests':
+    'Atteste la capacité à réaliser des tâches de programmation en C++ avec les '
+      + 'notions de base et les principes de la programmation orientée objet.',
+  'certinfo.CPA.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CPA.exam':
+    'CPA-21-02 : 40 questions à choix unique ou multiple, 65 min (+ environ 10 min '
+      + "d'accueil), seuil 70 %, en anglais, via Pearson VUE ou OnVUE en ligne.",
+  'certinfo.CPA.price': 'À partir de 325 USD',
+  'certinfo.CPP.name': 'C++ Certified Professional Programmer',
+  'certinfo.CPP.attests':
+    'Atteste la maîtrise avancée du C++ moderne : bibliothèque STL, algorithmes, '
+      + 'gestion de la mémoire, templates et entrées-sorties.',
+  'certinfo.CPP.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CPP.exam':
+    'CPP-22-02 : 40 questions à choix unique ou multiple, 65 min (+ environ 10 min '
+      + "d'accueil), seuil 70 %, en anglais, via Pearson VUE.",
+  'certinfo.CPP.price': 'À partir de 325 USD',
+  'certinfo.FCC-BE.name': 'Back-End Development and APIs Certification',
+  'certinfo.FCC-BE.attests':
+    'Atteste les bases du développement côté serveur et des API, avec Node.js et '
+      + 'Express, par des projets obligatoires et un examen.',
+  'certinfo.FCC-BE.org': 'freeCodeCamp',
+  'certinfo.FCC-BE.exam':
+    "Version 9 : 5 projets obligatoires, puis un examen sur l'application de bureau de "
+      + 'freeCodeCamp, en anglais ; une tentative par semaine.',
+  'certinfo.FCC-BE.price': 'Gratuite',
+  'certinfo.SYMF.name': 'Symfony Certification',
+  'certinfo.SYMF.attests':
+    'Atteste la connaissance de Symfony, délivrée par son éditeur, au niveau « '
+      + 'Advanced Developer » ou « Expert Developer » selon le score.',
+  'certinfo.SYMF.org': 'Symfony (Symfony SAS)',
+  'certinfo.SYMF.exam':
+    'Symfony 6, 7 ou 8 : 75 questions sur 14 thèmes, 90 min, en anglais, en ligne avec '
+      + 'surveillance par webcam ; seuil non communiqué.',
+  'certinfo.SYMF.price': '250 €',
+  'certinfo.JSA.name': 'Certified Associate JavaScript Programmer',
+  'certinfo.JSA.attests':
+    'Atteste la maîtrise de la programmation orientée objet en JavaScript, des objets '
+      + "natifs et des fonctions avancées, dont l'asynchrone.",
+  'certinfo.JSA.org': 'JS Institute (OpenEDG)',
+  'certinfo.JSA.exam':
+    "JSA-41-01 : 40 questions à choix unique ou multiple, 60 min (+ 5 min d'accueil), "
+      + 'seuil 70 %, via TestNow, OnVUE en ligne ou centre Pearson VUE.',
+  'certinfo.JSA.price': 'À partir de 295 USD',
+  'certinfo.JSE.name': 'Certified Entry-Level JavaScript Programmer',
+  'certinfo.JSE.attests':
+    'Atteste la compréhension de la syntaxe de base de JavaScript et la capacité à '
+      + 'concevoir, développer et remanier des programmes simples.',
+  'certinfo.JSE.org': 'JS Institute (OpenEDG)',
+  'certinfo.JSE.exam':
+    "JSE-40-01 : 30 questions à choix unique ou multiple, 40 min (+ 5 min d'accueil), "
+      + 'seuil 70 %, en ligne via TestNow.',
+  'certinfo.JSE.price': 'À partir de 69 USD',
+  'certinfo.LFCS.name': 'Linux Foundation Certified System Administrator',
+  'certinfo.LFCS.attests':
+    "Atteste des compétences pratiques d'administration Linux : déploiement, réseau, "
+      + 'stockage, commandes essentielles, utilisateurs et groupes.',
+  'certinfo.LFCS.org': 'The Linux Foundation',
+  'certinfo.LFCS.exam':
+    'Épreuve pratique en ligne de commande, 17 à 20 tâches, 2 h, seuil 67 %, en ligne '
+      + 'avec surveillance à distance.',
+  'certinfo.LFCS.price': '445 USD (examen seul)',
+  'certinfo.LPIC-1.name': 'Linux Professional Institute LPIC-1',
+  'certinfo.LPIC-1.attests':
+    'Atteste la capacité à effectuer la maintenance en ligne de commande, installer et '
+      + 'configurer un ordinateur Linux et configurer un réseau de base.',
+  'certinfo.LPIC-1.org': 'Linux Professional Institute (LPI)',
+  'certinfo.LPIC-1.exam':
+    'Version 5.0, examens 101-500 et 102-500 : 60 questions et 90 min chacun, seuil '
+      + '500 sur 800, en centre Pearson VUE ou en ligne (OnVUE).',
+  'certinfo.LPIC-1.price':
+    'Selon le pays : de 132 à 200 USD par examen ou tarif en monnaie locale ; 2 '
+      + 'examens requis',
+  'certinfo.RHCSA.name': 'Red Hat Certified System Administrator',
+  'certinfo.RHCSA.attests':
+    "Atteste la capacité à effectuer les tâches essentielles d'administration système "
+      + 'dans des environnements Red Hat Enterprise Linux.',
+  'certinfo.RHCSA.org': 'Red Hat',
+  'certinfo.RHCSA.exam':
+    "EX200 : épreuve pratique sur Red Hat Enterprise Linux 10, en centre d'examen ou à "
+      + 'distance.',
+  'certinfo.RHCSA.price': 'Non relevé : à consulter auprès de Red Hat',
+  'certinfo.PCAP.name': 'Certified Associate Python Programmer',
+  'certinfo.PCAP.attests':
+    'Atteste un niveau intermédiaire en Python : modules, exceptions, chaînes, '
+      + 'programmation orientée objet, fichiers, tests et débogage.',
+  'certinfo.PCAP.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCAP.exam': 'PCAP-31-04 : 42 questions, 65 min, seuil 72 %, en ligne via TestNow.',
+  'certinfo.PCAP.price': 'À partir de 295 USD',
+  'certinfo.PCEP.name': 'Certified Entry-Level Python Programmer',
+  'certinfo.PCEP.attests':
+    'Atteste les bases de Python : syntaxe, types de données, contrôle de flux, '
+      + 'collections, fonctions, exceptions et fichiers.',
+  'certinfo.PCEP.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCEP.exam': 'PCEP-30-03 : 35 questions, 50 min, seuil 70 %, en ligne via TestNow.',
+  'certinfo.PCEP.price': 'À partir de 69 USD',
+  'certinfo.PCPP1.name': 'Certified Professional Python Programmer : Software Development',
+  'certinfo.PCPP1.attests':
+    'Atteste la programmation Python avancée et les compétences pour développer, '
+      + 'intégrer, améliorer et maintenir des applications robustes.',
+  'certinfo.PCPP1.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCPP1.exam': 'PCPP1-32-102 : 45 questions, seuil 72 %, via TestNow.',
+  'certinfo.PCPP1.price': 'À partir de 295 USD',
+  'certinfo.PCPP2.name': 'Certified Professional Python Programmer : Systems Engineering',
+  'certinfo.PCPP2.attests':
+    'Atteste des compétences avancées pour construire, optimiser, sécuriser, dépanner '
+      + 'et exploiter des applications et services Python complexes.',
+  'certinfo.PCPP2.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCPP2.exam':
+    'PCPP2-32-202 (essai sur un marché restreint) : 50 questions, 90 min, seuil 72 %, '
+      + 'via TestNow.',
+  'certinfo.PCPP2.price': 'Non confirmé par l’organisme',
 };
 
 /* Sans window sous Node, où les scripts de la page replient sur ce fichier. */

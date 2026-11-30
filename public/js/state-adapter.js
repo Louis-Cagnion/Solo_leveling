@@ -212,9 +212,16 @@ const adaptState = (() => {
     }));
   }
 
+  /* En français, la traduction d'achievements-fr.js si elle existe et n'est pas vide. */
+  function achievementDescription({id, description}) {
+    const text = language === 'fr' ? globalThis.ACHIEVEMENTS_FR?.[id] : undefined;
+    return typeof text === 'string' && text.trim() ? text : description;
+  }
+
   function adaptAchievements(achievements) {
     return records(achievements?.items).map(item => ({
       ...item,
+      description: achievementDescription(item),
       obtained: item.obtained?.value === true,
       statedObtained: item.obtained,
       obtainedOn: displayDate(item.obtained_on),

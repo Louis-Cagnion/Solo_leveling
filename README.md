@@ -82,6 +82,7 @@ public/                site publié par GitHub Pages
   *.html               index, network, unsupported, 404
   state.js             données publiées, écrites par `publish`
   js/, css/            scripts et styles ; textes dans js/strings-fr.js et strings-en.js
+                       succès de 42 en français dans js/achievements-fr.js (généré)
   fonts/, vendor/      polices et three.js, avec leurs licences
   favicon.svg
 tools/

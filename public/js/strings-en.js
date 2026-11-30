@@ -229,6 +229,12 @@ window.STRINGS_EN = {
   'certs.group.unranked_untracked':
     'No concept of the domain is tracked: nothing allows ranking them.',
   'certs.other_domains': 'Other domains',
+  'certs.info.attests': 'Attests',
+  'certs.info.org': 'Organization',
+  'certs.info.exam': 'Exam',
+  'certs.info.price': 'Price',
+  'certs.info.missing': 'No information sheet for this certification.',
+  'certs.no_tier': 'No tier',
   'certs.previous': 'Previous certification: {name}',
   'certs.next': 'Next certification: {name}',
   'certs.nav_label': 'Certifications',
@@ -442,6 +448,135 @@ window.STRINGS_EN = {
   'unsupported.message':
     'This page is not available on phones or tablets. Open this address on a '
       + 'computer to explore the skill network:',
+  'certinfo.CLA.name': 'C Certified Associate Programmer',
+  'certinfo.CLA.attests':
+    'Validates the ability to write correct, efficient C programs: data types, control '
+      + 'flow, pointers, functions, dynamic memory, files and the preprocessor.',
+  'certinfo.CLA.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CLA.exam':
+    'CLA-11-03: 40 single- and multiple-select questions, 65 min (+ about 10 min '
+      + 'tutorial), 70% to pass, in English, via Pearson VUE.',
+  'certinfo.CLA.price': 'From USD 325',
+  'certinfo.CLP.name': 'C Certified Professional Programmer',
+  'certinfo.CLP.attests':
+    'Validates advanced C skills for efficient, portable and reliable software: modern '
+      + 'C features, low-level techniques and system-level operations.',
+  'certinfo.CLP.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CLP.exam':
+    'CLP-12-01: 55 single- and multiple-select questions, 65 min (+ about 10 min '
+      + 'tutorial), 70% to pass, in English, via Pearson VUE.',
+  'certinfo.CLP.price': 'From USD 325',
+  'certinfo.CPA.name': 'C++ Certified Associate Programmer',
+  'certinfo.CPA.attests':
+    'Verifies the ability to complete coding tasks using core C++ programming concepts '
+      + 'and the fundamental principles of object-oriented programming.',
+  'certinfo.CPA.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CPA.exam':
+    'CPA-21-02: 40 single- and multiple-choice questions, 65 min (+ about 10 min '
+      + 'tutorial), 70% to pass, in English, via Pearson VUE or OnVUE online.',
+  'certinfo.CPA.price': 'From USD 325',
+  'certinfo.CPP.name': 'C++ Certified Professional Programmer',
+  'certinfo.CPP.attests':
+    'Validates advanced skills in modern C++: the Standard Template Library, '
+      + 'algorithms, memory management, templates and advanced I/O.',
+  'certinfo.CPP.org': 'C++ Institute (OpenEDG)',
+  'certinfo.CPP.exam':
+    'CPP-22-02: 40 single- and multiple-choice questions, 65 min (+ about 10 min '
+      + 'tutorial), 70% to pass, in English, via Pearson VUE.',
+  'certinfo.CPP.price': 'From USD 325',
+  'certinfo.FCC-BE.name': 'Back-End Development and APIs Certification',
+  'certinfo.FCC-BE.attests':
+    'Shows the fundamentals of back-end development and APIs, with Node.js and '
+      + 'Express, through required projects and an exam.',
+  'certinfo.FCC-BE.org': 'freeCodeCamp',
+  'certinfo.FCC-BE.exam':
+    'Version 9: 5 required projects, then an exam in the freeCodeCamp desktop app, in '
+      + 'English; one attempt per week.',
+  'certinfo.FCC-BE.price': 'Free',
+  'certinfo.SYMF.name': 'Symfony Certification',
+  'certinfo.SYMF.attests':
+    "Certifies Symfony knowledge, awarded by the framework's creator, at Advanced "
+      + 'Developer or Expert Developer level depending on the score.',
+  'certinfo.SYMF.org': 'Symfony (Symfony SAS)',
+  'certinfo.SYMF.exam':
+    'Symfony 6, 7 or 8: 75 questions on 14 topics, 90 min, in English, online with '
+      + 'webcam monitoring; passing score not disclosed.',
+  'certinfo.SYMF.price': '€250',
+  'certinfo.JSA.name': 'Certified Associate JavaScript Programmer',
+  'certinfo.JSA.attests':
+    'Demonstrates proficiency in object-oriented programming in JavaScript, built-in '
+      + 'objects and advanced functions, including asynchronous code.',
+  'certinfo.JSA.org': 'JS Institute (OpenEDG)',
+  'certinfo.JSA.exam':
+    'JSA-41-01: 40 single- and multiple-select questions, 60 min (+ 5 min tutorial), '
+      + '70% to pass, via TestNow, OnVUE online or Pearson VUE centers.',
+  'certinfo.JSA.price': 'From USD 295',
+  'certinfo.JSE.name': 'Certified Entry-Level JavaScript Programmer',
+  'certinfo.JSE.attests':
+    'Demonstrates understanding of core JavaScript syntax and the ability to design, '
+      + 'develop and refactor simple programs.',
+  'certinfo.JSE.org': 'JS Institute (OpenEDG)',
+  'certinfo.JSE.exam':
+    'JSE-40-01: 30 single- and multiple-select questions, 40 min (+ 5 min tutorial), '
+      + '70% to pass, online via TestNow.',
+  'certinfo.JSE.price': 'From USD 69',
+  'certinfo.LFCS.name': 'Linux Foundation Certified System Administrator',
+  'certinfo.LFCS.attests':
+    'Proves hands-on Linux administration skills: operations deployment, networking, '
+      + 'storage, essential commands, users and groups.',
+  'certinfo.LFCS.org': 'The Linux Foundation',
+  'certinfo.LFCS.exam':
+    'Performance-based command-line exam, 17 to 20 tasks, 2 hours, 67% to pass, online '
+      + 'and remotely proctored.',
+  'certinfo.LFCS.price': 'USD 445 (exam only)',
+  'certinfo.LPIC-1.name': 'Linux Professional Institute LPIC-1',
+  'certinfo.LPIC-1.attests':
+    'Validates the ability to do command-line maintenance, install and configure a '
+      + 'Linux computer, and configure basic networking.',
+  'certinfo.LPIC-1.org': 'Linux Professional Institute (LPI)',
+  'certinfo.LPIC-1.exam':
+    'Version 5.0, exams 101-500 and 102-500: 60 questions and 90 min each, 500 out of '
+      + '800 to pass, at Pearson VUE centers or online (OnVUE).',
+  'certinfo.LPIC-1.price':
+    'Varies by country: USD 132 to 200 per exam or local currency pricing; 2 exams required',
+  'certinfo.RHCSA.name': 'Red Hat Certified System Administrator',
+  'certinfo.RHCSA.attests':
+    'Shows the ability to perform core system administration skills required in Red '
+      + 'Hat Enterprise Linux environments.',
+  'certinfo.RHCSA.org': 'Red Hat',
+  'certinfo.RHCSA.exam':
+    'EX200: performance-based exam on Red Hat Enterprise Linux 10, at a testing center '
+      + 'or remotely.',
+  'certinfo.RHCSA.price': 'Not recorded: check with Red Hat',
+  'certinfo.PCAP.name': 'Certified Associate Python Programmer',
+  'certinfo.PCAP.attests':
+    'Demonstrates associate-level Python skills: modules, exceptions, strings, '
+      + 'object-oriented programming, files, testing and debugging.',
+  'certinfo.PCAP.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCAP.exam': 'PCAP-31-04: 42 questions, 65 min, 72% to pass, online via TestNow.',
+  'certinfo.PCAP.price': 'From USD 295',
+  'certinfo.PCEP.name': 'Certified Entry-Level Python Programmer',
+  'certinfo.PCEP.attests':
+    'Validates Python fundamentals: syntax, data types, control flow, collections, '
+      + 'functions, exceptions and file operations.',
+  'certinfo.PCEP.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCEP.exam': 'PCEP-30-03: 35 questions, 50 min, 70% to pass, online via TestNow.',
+  'certinfo.PCEP.price': 'From USD 69',
+  'certinfo.PCPP1.name': 'Certified Professional Python Programmer: Software Development',
+  'certinfo.PCPP1.attests':
+    'Validates advanced Python programming and the skills to develop, integrate, '
+      + 'improve and maintain robust applications.',
+  'certinfo.PCPP1.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCPP1.exam': 'PCPP1-32-102: 45 questions, 72% to pass, via TestNow.',
+  'certinfo.PCPP1.price': 'From USD 295',
+  'certinfo.PCPP2.name': 'Certified Professional Python Programmer: Systems Engineering',
+  'certinfo.PCPP2.attests':
+    'Validates advanced engineering skills to build, optimize, secure, troubleshoot '
+      + 'and operate complex Python applications and services.',
+  'certinfo.PCPP2.org': 'Python Institute (OpenEDG)',
+  'certinfo.PCPP2.exam':
+    'PCPP2-32-202 (small market trial): 50 questions, 90 min, 72% to pass, via TestNow.',
+  'certinfo.PCPP2.price': 'Not confirmed by the provider',
 };
 
 if (typeof module !== 'undefined') {

@@ -449,6 +449,47 @@ function certProgress(data, card, cert) {
 }
 
 /**
+ * Fiche de la certification code dans la langue de la page.
+ *
+ * @param {string|undefined} code code de la certification
+ * @returns {{name: string, attests: string, org: string, exam: string,
+ *   price: string}|null} null sans clé « certinfo.<code>.name »
+ */
+function certInfo(code) {
+  const nameKey = `certinfo.${code}.name`;
+  if (pageI18n.t(nameKey) === nameKey) return null;
+  return Object.fromEntries(['name', 'attests', 'org', 'exam', 'price'].map(
+    field => [field, pageI18n.t(`certinfo.${code}.${field}`)],
+  ));
+}
+
+/**
+ * Notions d'une certification groupées par carte d'origine : la carte de l'entrée, les
+ * autres dans l'ordre de data.cards, puis les notions sans carte connue ; ordre des
+ * notions conservé, groupes vides omis.
+ *
+ * @param {Object} data données de la page (cards, notions)
+ * @param {{card: Object, cert: {notions?: string[]}}} entry certification et sa carte
+ * @returns {Array<{card: Object|null, notions: string[]}>}
+ */
+function certDomains(data, entry) {
+  const ids = Array.isArray(entry.cert.notions) ? entry.cert.notions : [];
+  const others = dataCards(data).filter(card => card.id !== entry.card.id);
+  const cards = [entry.card, ...others];
+  const known = new Set(cards.map(card => card.id));
+  const originOf = id => {
+    const origin = data.notions?.[id]?.card;
+    return known.has(origin) ? origin : null;
+  };
+  return [...cards, null]
+    .map(card => ({
+      card,
+      notions: ids.filter(id => originOf(id) === (card ? card.id : null)),
+    }))
+    .filter(group => group.notions.length);
+}
+
+/**
  * État d'une certification, clé de CERT_STATES : « crowned » obtenue dans un domaine au
  * rang S ou Nation, « obtained » obtenue sinon ; « unmeasurable » si elle ne liste aucune
  * notion ou si cert.accessible est non mesurable ; « accessible » si toutes ses notions
@@ -608,6 +649,8 @@ if (typeof module !== 'undefined') {
     averageRank,
     answersRatio,
     certProgress,
+    certInfo,
+    certDomains,
     certState,
     dateKey,
     frenchDate,

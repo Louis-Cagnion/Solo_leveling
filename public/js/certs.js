@@ -46,23 +46,36 @@ function certEntries(data) {
   }));
 }
 
+/** Lien « Ouvrir le domaine » vers la vue de la carte card. */
+function domainLink(card) {
+  return {
+    href: `#/c/${encodeURIComponent(card.id)}`,
+    label: t('certs.open_domain', {name: card.name || card.id}),
+  };
+}
+
+/** Cartes connues dont la certification couvre des notions, dans l'ordre de certDomains. */
+function coveredCards(data, entry) {
+  return certDomains(data, entry).map(domain => domain.card).filter(Boolean);
+}
+
 /**
  * Contexte de la carte au premier plan sur la vue de statut : toutes les certifications.
  *
  * @param {Object} data données de la page
  * @returns {{entries: Object[], base: string, hrefOf: function(string): string,
- *   link: function(Object): {href: string, label: string}}} base : adresse de la vue
- *   sans carte ; link : lien de sortie affiché dans la carte
+ *   links: function(Object): Array<{href: string, label: string}>}} base : adresse de
+ *   la vue sans carte ; links : liens de sortie affichés dans la carte
  */
 function statusCertContext(data) {
   return {
     entries: certEntries(data),
     base: '#/status',
     hrefOf: certHref,
-    link: entry => ({
-      href: `#/c/${encodeURIComponent(entry.card.id)}`,
-      label: t('certs.open_domain', {name: entry.card.name || entry.card.id}),
-    }),
+    links: entry => {
+      const cards = coveredCards(data, entry);
+      return (cards.length ? cards : [entry.card]).map(domainLink);
+    },
   };
 }
 
@@ -73,7 +86,10 @@ function sectionCertContext(data, card) {
     entries: certEntries(data).filter(entry => entry.card === card),
     base,
     hrefOf: id => `${base}/cert/${id.slice(card.id.length + 1)}`,
-    link: entry => ({href: certHref(entry.id), label: t('certs.see_in_titles')}),
+    links: entry => [
+      {href: certHref(entry.id), label: t('certs.see_in_titles')},
+      ...coveredCards(data, entry).filter(other => other.id !== card.id).map(domainLink),
+    ],
   };
 }
 
@@ -257,12 +273,37 @@ function titlesWindow(data) {
   );
 }
 
+/** Fiche d'une certification (certInfo), ou le texte qui dit qu'elle manque. */
+function certInfoBlock(code) {
+  const sheet = certInfo(code);
+  if (!sheet) {
+    return el('p', {className: 'cert-info empty', text: t('certs.info.missing')});
+  }
+  const fields = [
+    ['attests', 'certs.info.attests'],
+    ['org', 'certs.info.org'],
+    ['exam', 'certs.info.exam'],
+    ['price', 'certs.info.price'],
+  ];
+  return el(
+    'div',
+    {className: 'cert-info'},
+    el('p', {className: 'cert-info-name', text: sheet.name}),
+    el('dl', {}, fields.map(([field, label]) => el(
+      'div',
+      {},
+      el('dt', {text: t(label)}),
+      el('dd', {text: sheet[field]}),
+    ))),
+  );
+}
+
 /**
- * Notions d'une certification rangées par palier de son domaine, paliers vides omis ;
- * celles d'un autre domaine forment le dernier groupe.
+ * Notions d'une carte rangées par palier, paliers vides omis ; celles hors de tout palier
+ * forment le dernier groupe.
  *
- * @param {Object} card carte de la certification
- * @param {string[]} ids notions de la certification
+ * @param {Object|null} card carte d'origine des notions, null si inconnue
+ * @param {string[]} ids notions de la certification venant de cette carte
  * @returns {Array<{label: string, notions: string[]}>} un groupe par palier
  */
 function certTiers(card, ids) {
@@ -272,7 +313,7 @@ function certTiers(card, ids) {
   }));
   const placed = groups.flatMap(group => group.notions);
   groups.push({
-    label: t('certs.other_domains'),
+    label: t('certs.no_tier'),
     notions: ids.filter(id => !placed.includes(id)),
   });
   return groups.filter(group => group.notions.length);
@@ -298,18 +339,31 @@ function certTierDetails(data, group) {
   );
 }
 
+/** Prérequis venant d'une carte : son nom, son compte au seuil, ses paliers. */
+function certDomain(data, {card, notions}) {
+  const {lit, total} = thresholdProgress(data, notions, certThreshold(data));
+  const name = card ? card.name || card.id : t('certs.other_domains');
+  return el(
+    'div',
+    {className: 'cert-tiers'},
+    el(
+      'h5',
+      {className: 'cert-domain'},
+      el('span', {text: name}),
+      el('span', {className: 'readout-count', text: `${lit} / ${total}`}),
+    ),
+    certTiers(card, notions).map(group => certTierDetails(data, group)),
+  );
+}
+
 /** Prérequis d'une certification et leur avancement, selon ce que les données mesurent. */
 function certPrerequisites(data, entry) {
-  const {progress, cert, card} = entry;
+  const {progress, card} = entry;
   if (!progress) return certGauge(data, entry);
   if (progress.scope === 'certification') {
     return [
       certGauge(data, entry),
-      el(
-        'div',
-        {className: 'cert-tiers'},
-        certTiers(card, cert.notions).map(group => certTierDetails(data, group)),
-      ),
+      ...certDomains(data, entry).map(domain => certDomain(data, domain)),
     ];
   }
   return [
@@ -351,7 +405,6 @@ function certArrow(context, target, nav) {
 function certDialogBody(data, context, index) {
   const {entries} = context;
   const entry = entries[index];
-  const link = context.link(entry);
   return systemWindow(
     {
       title: entry.cert.label,
@@ -360,17 +413,18 @@ function certDialogBody(data, context, index) {
       tone: CERT_STATES[entry.state].tone,
     },
     certStateLine(data, entry),
+    certInfoBlock(entry.cert.code),
     el('h4', {className: 'group-title', text: t('certs.prerequisites')}),
     certPrerequisites(data, entry),
     el(
       'p',
       {className: 'cert-links'},
-      el(
+      context.links(entry).map(({href, label}) => el(
         'a',
-        {className: 'button', attrs: {href: link.href}},
-        el('span', {text: link.label}),
+        {className: 'button', attrs: {href}},
+        el('span', {text: label}),
         icon('chevron'),
-      ),
+      )),
       entry.cert.detail && info(entry.cert.detail),
     ),
     el(
@@ -414,6 +468,7 @@ function syncCertDialog(root, data, context, id) {
   const target = dialog.querySelector(`[data-nav="${used}"]`)
     || dialog.querySelector('[data-nav="close"]');
   target.focus();
+  dialog.scrollTop = 0;
 }
 
 /** Carte au premier plan, vide : Échap et un clic sur le fond rendent la vue seule. */

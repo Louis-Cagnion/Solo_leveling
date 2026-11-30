@@ -33,7 +33,7 @@ const DEMO_ACHIEVEMENTS = [
   ['Niveau 21', 'Atteindre le niveau 21.', null],
 ].map(([name, description, obtainedOn, title]) => ({
   name,
-  description: `${description}\nAchievement fictif de la démonstration.`,
+  description: `${description}\nSuccès fictif de la démonstration.`,
   obtained: Boolean(obtainedOn),
   obtainedOn,
   title,

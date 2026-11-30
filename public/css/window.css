@@ -65,6 +65,7 @@
   font-size: var(--fs-md);
   font-weight: 600;
   letter-spacing: 0.16em;
+  text-align: center;
   text-transform: uppercase;
   color: var(--rail);
   text-shadow: var(--glow-soft);

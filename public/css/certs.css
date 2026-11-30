@@ -36,7 +36,6 @@
 .cert-window .window-title,
 .cert-dialog-window .window-title {
   letter-spacing: 0.06em;
-  text-align: center;
   text-wrap: balance;
 }
 
@@ -81,6 +80,44 @@
   gap: var(--s2);
 }
 
+.cert-info {
+  display: grid;
+  gap: var(--s2);
+  overflow-wrap: break-word;
+}
+
+.cert-info-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--bright);
+}
+
+.cert-info dl {
+  display: grid;
+  gap: var(--s2);
+}
+
+.cert-info dt {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  color: var(--flux-bright);
+}
+
+.cert-domain {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3);
+  margin: var(--s2) 0 0;
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--flux-faint);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--bright);
+}
+
 .cert-tier summary {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -119,11 +156,15 @@
 
 .cert-dialog {
   width: min(560px, calc(100vw - 2 * var(--s5)));
+  max-height: calc(100dvh - 2 * var(--s5));
   padding: var(--s3);
   border: 0;
   color: var(--text);
   background: transparent;
-  overflow: visible;
+  overflow: hidden auto;
+  scroll-padding-bottom: var(--s8);
+  scrollbar-color: rgb(120 196 255 / 0.4) transparent;
+  scrollbar-width: thin;
 }
 
 .cert-dialog::backdrop {
@@ -135,11 +176,16 @@
   margin: var(--s2) 0 0;
 }
 
+/* Collée au bas du dialogue : flèches et « Fermer » restent visibles au défilement. */
 .cert-nav {
+  position: sticky;
+  bottom: calc(var(--s3) * -1);
+  z-index: 1;
+  background: var(--veil-solid);
   display: flex;
   align-items: center;
   gap: var(--s3);
-  padding-top: var(--s3);
+  padding-block: var(--s3);
   border-top: 1px solid var(--flux-faint);
   font-family: var(--font-display);
   color: var(--text-dim);
