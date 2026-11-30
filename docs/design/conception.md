@@ -23,7 +23,7 @@ Le fichier contient `window.SYSTEM_STATE = {...}`, du JSON validé, pour que la 
 | `system` | XP, niveau, détail par origine, calibration |
 | `trajectory[]` | une ligne par synchronisation : date, niveau 42, niveau Système |
 | `cards[]` | paliers, notions, certifications, rang, manques pour le rang suivant |
-| `notions{}` | état, objectif, carte et palier, dernière pratique |
+| `notions{}` | libellé français, état, objectif, carte et palier, dernière pratique |
 | `relations[]` | liens de `relations.csv` ; la dernière ligne d'un triplet fait foi |
 | `projects[]` | projets perso et pro, équivalent 42, facteur de l'IA, XP |
 | `titles[]` | titres du Système et achievements 42, obtenus ou non, avec leur progression |

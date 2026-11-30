@@ -270,12 +270,13 @@ def read_tier_rows(label, rows, taken):
         taken: dict identifiant vers carte, pour les identifiants des cartes gardées.
 
     Returns:
-        Triplet (dict `tiers`, `certifications` et `has_certifications` de la carte,
+        Triplet (dict `tiers`, `labels`, `certifications` et `has_certifications` de la carte,
         dict identifiant vers `label` des identifiants gardés, liste de `model.Anomaly`
         : `field_count` pour une ligne dont le nombre de cellules diffère de l'en-tête,
         `duplicate_id` pour un identifiant déjà pris).
     """
     tiers = {tier: [] for tier in TIERS}
+    labels = {}
     certifications, owners, anomalies = {}, {}, []
     has_column = False
     for number, tier, header, cells in rows:
@@ -297,11 +298,13 @@ def read_tier_rows(label, rows, taken):
             continue
         owners[note_id] = label
         tiers[tier].append(note_id)
+        labels[note_id] = (number, cell_of(header, cells, "Notion"))
         certification = cell_of(header, cells, "Certifications")
         if certification not in NO_CERTIFICATION:
             certifications[note_id] = certification
     parts = {
         "tiers": tiers,
+        "labels": labels,
         "certifications": certifications,
         "has_certifications": has_column,
     }
@@ -336,6 +339,7 @@ def parse_card(label, text, taken):
         Couple (carte ou `None` si rejetée, liste de `model.Anomaly`). Un identifiant
         déjà pris est écarté avec `duplicate_id`, et un compte déclaré différent du
         nombre d'identifiants lus donne `declared_mismatch`, la carte restant lue.
+        `labels` associe à chaque identifiant gardé la ligne et le texte de sa cellule Notion.
     """
     lines = text.split("\n")
     rows = list(markdown_rows(lines))

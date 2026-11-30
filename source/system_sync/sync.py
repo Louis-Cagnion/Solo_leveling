@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from system_sync import names, output
+from system_sync import names, notion_labels, output
 from system_sync.config import (
     ConfigError,
     check_env,
@@ -309,11 +309,11 @@ def _placement(cards):
     }
 
 
-def _notion_entry(note_id, note, placement, lowest):
-    """Entrée de `notions{}` ; sans ligne dans `notions.md`, la notion est au plus bas état."""
+def _notion_entry(note_id, note, placement, lowest, labels):
+    """Monte une notion. Sans ligne dans `notions.md`, elle est au plus bas état."""
     card, tier = placement.get(note_id, (None, None))
     return {
-        "label": note.get("title", note_id),
+        "label": labels[note_id],
         "section": note.get("section"),
         "state": observed(note.get("state", lowest), ("notions",)),
         "goal": note.get("objective") or None,
@@ -323,14 +323,14 @@ def _notion_entry(note_id, note, placement, lowest):
     }
 
 
-def _notions_entity(notions, cards, rules):
+def _notions_entity(notions, cards, rules, labels):
     """Notions de `notions.md`, puis celles que seules les cartes citent."""
     placement = _placement(cards)
     known = {note["id"]: note for note in notions}
     lowest = rules["states"]["order"][0]
     ids = [*known, *(note_id for note_id in placement if note_id not in known)]
     return {
-        note_id: _notion_entry(note_id, known.get(note_id, {}), placement, lowest)
+        note_id: _notion_entry(note_id, known.get(note_id, {}), placement, lowest, labels)
         for note_id in ids
     }
 
@@ -471,8 +471,8 @@ def _sources_entity(inputs):
     return entity
 
 
-def _anomalies(inputs, names_anomalies):
-    """Rassemble sans doublon les anomalies des sources, des règles et des noms."""
+def _anomalies(inputs, label_anomalies, names_anomalies):
+    """Rassemble sans doublon les anomalies des sources, des règles et des libellés."""
     found, api, rules = inputs.found, inputs.api, inputs.rules
     cards, notions = found["cards"].records, found["notions"].records
     relations = found["relations"].records
@@ -494,6 +494,7 @@ def _anomalies(inputs, names_anomalies):
             inputs.day,
         ),
         titles.achievement_anomalies(api.achievements, api.complete),
+        label_anomalies,
         names_anomalies,
     ]
     return tuple(dict.fromkeys(anomaly for group in groups for anomaly in group))
@@ -560,7 +561,8 @@ def _build_state(inputs):
         system["level"],
     )
     achievements = _achievements_entity(api)
-    notions_entity = _notions_entity(notions, cards, rules)
+    labels, label_anomalies = notion_labels.resolve_labels(notions, cards)
+    notions_entity = _notions_entity(notions, cards, rules, labels)
     names_state, names_anomalies = names.names_entity(
         inputs.names,
         notions_entity,
@@ -581,7 +583,7 @@ def _build_state(inputs):
         "relations": _relations_entity(kept),
         "projects": entries,
         "titles": _titles_entity(inputs, level42["level"], card_ranks),
-        "anomalies": _anomalies(inputs, names_anomalies),
+        "anomalies": _anomalies(inputs, label_anomalies, names_anomalies),
         "rules": _rules_entity(rules),
         "achievements": achievements,
         "names": names_state,
