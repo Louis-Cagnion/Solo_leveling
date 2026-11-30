@@ -95,7 +95,7 @@
   kernel messages)"""
 "linux-bus-usb-hote" = """\
   Bus and USB (a bus is a shared path, not a wire; `lsusb`; host commands, device answers; \
-  packets and acks, as on the internet (analogy by Louis); USB 2.0: one wire pair in turns, \
+  packets and acks, as on the internet (own analogy); USB 2.0: one wire pair in turns, \
   3.0: two more pairs)"""
 "linux-ecran-virtuel" = """\
   Virtual screen (`Xvfb`: in-memory display, `DISPLAY` variable: a graphical program runs \
@@ -1097,6 +1097,9 @@
 "shell-awk-programmes" = "`awk` programs (associative arrays, functions)"
 "shell-groupes-sessions" = "Process groups, sessions and controlling terminal"
 "shell-securite-scripts" = "Script security (`eval`, untrusted input, `mktemp`)"
+"shell-sed-lignes-texte" = """\
+  `sed`: deleting, adding, inserting and replacing output lines (`d`, `a`, `i`, `c`), \
+  file left intact without `-i`"""
 "sql-tables-cle-primaire" = """\
   Table, row, column, primary key: link with an entity-relationship diagram"""
 "sql-select-from-where" = "Reading rows (`SELECT`, `FROM`, `WHERE`)"
