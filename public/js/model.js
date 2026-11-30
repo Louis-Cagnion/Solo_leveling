@@ -191,11 +191,24 @@ function titleCount(titles) {
   };
 }
 
-/** Texte de la colonne « Objectif » d'une notion : sa valeur, sinon « non suivie ». */
+/**
+ * Texte de la colonne « Objectif » d'une notion, sinon « non suivie » : les objectifs de
+ * /professor connus sont traduits, leur précision entre parenthèses gardée telle quelle.
+ */
 function objectiveText(notion) {
-  return notion?.objective
-    ? identifierLabel(notion.objective)
-    : pageI18n.t('model.untracked');
+  const objective = notion?.objective;
+  if (!objective) return pageI18n.t('model.untracked');
+  const core = /^socle(?: \((.*)\))?$/.exec(objective);
+  if (core) {
+    return core[1] === undefined
+      ? pageI18n.t('model.objective.core')
+      : pageI18n.t('model.objective.core_detail', {detail: core[1]});
+  }
+  const project = /^projet \((.*)\)$/.exec(objective);
+  if (project) return pageI18n.t('model.objective.project', {name: project[1]});
+  return /^hors objectif$/.test(objective)
+    ? pageI18n.t('model.objective.off_target')
+    : identifierLabel(objective);
 }
 
 /** Titre d'identifiant id dans data.titles, ou undefined s'il manque. */

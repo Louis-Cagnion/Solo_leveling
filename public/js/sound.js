@@ -213,7 +213,7 @@ function initSound(toggle) {
   const label = toggle.querySelector('.sound-label');
   const refresh = () => {
     toggle.setAttribute('aria-pressed', String(!soundState.muted));
-    label.textContent = soundState.muted ? 'Son coupé' : 'Son activé';
+    label.textContent = soundState.muted ? t('sound.muted') : t('sound.on');
   };
   soundState.muted = readMuted();
   refresh();

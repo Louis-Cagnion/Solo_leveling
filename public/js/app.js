@@ -15,7 +15,7 @@
  * une visite précédente fictive qui déclenche l'annonce (inbox.js).
  */
 
-const PAGE_TITLE = 'Système de progression';
+const PAGE_TITLE = t('app.title');
 const ROUTE_DEPTHS = {wheel: 0, status: 1, section: 1, tier: 2, cert: 2};
 
 /**
@@ -58,7 +58,7 @@ function renderRoute(root, data, route, session) {
   session.origin = null;
   if (route.name === 'status') {
     renderStatus(root, data, route.cert);
-    return 'Statut';
+    return t('status_view.heading');
   }
   if (route.name === 'wheel') {
     renderWheel(root, data, {
@@ -71,17 +71,19 @@ function renderRoute(root, data, route, session) {
     return null;
   }
   if (!card || (route.name === 'tier' && !tier)) {
-    const missing = card ? `le palier « ${route.tier} »` : `le domaine « ${route.card} »`;
+    const missing = card
+      ? t('app.missing_tier', {tier: route.tier})
+      : t('app.missing_card', {card: route.card});
     root.replaceChildren(systemWindow(
-      {title: 'Introuvable', className: 'fatal'},
-      el('p', {text: `Le suivi ne contient pas ${missing}.`}),
-      el('a', {className: 'button', text: 'Revenir à la roue', attrs: {href: '#/'}}),
+      {title: t('app.not_found'), className: 'fatal'},
+      el('p', {text: missing}),
+      el('a', {className: 'button', text: t('app.back_to_wheel'), attrs: {href: '#/'}}),
     ));
-    return 'Introuvable';
+    return t('app.not_found');
   }
   if (route.name === 'tier') {
     renderTier(root, data, card, tier);
-    return `${card.name}, palier ${tier.label}`;
+    return t('section.tier_heading', {name: card.name, tier: tier.label});
   }
   renderSection(root, data, card, origin, route.cert);
   return card.name;
@@ -91,7 +93,7 @@ function renderRoute(root, data, route, session) {
 function showDemoNotice() {
   document.querySelector('.topnav').prepend(el('a', {
     className: 'button',
-    text: 'Données fictives : revenir aux données réelles',
+    text: t('app.demo_notice'),
     attrs: {href: 'index.html'},
   }));
 }

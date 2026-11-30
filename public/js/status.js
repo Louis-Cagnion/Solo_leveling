@@ -13,11 +13,38 @@
  * NO_DATA (wheel.js).
  */
 
-const API_SOURCE = 'API de l\'intranet 42';
+const API_SOURCE = t('source.api42');
 /* Pseudo-titre de l'instantané : la raison de la liste des achievements de 42. */
 const SCHOOL_TITLE_ID = 'achievements-42';
 /* Sources dont rien n'a été lu : leur nombre de lignes ne s'affiche pas. */
 const UNREAD_SOURCES = ['absent', 'unavailable'];
+
+/**
+ * Portée et condition d'un titre : le texte de l'état en français, pour un titre inconnu
+ * ou une condition sans sa valeur ; sinon reconstruites d'après son identifiant, la
+ * valeur ou le rang exigé se lisant dans la condition de l'état.
+ *
+ * @param {{id: string, scope: string, condition: string}} title titre de data.titles
+ * @returns {{scope: string, condition: string}}
+ */
+function titleTexts(title) {
+  const texts = {scope: title.scope, condition: title.condition};
+  if (pageI18n.language === 'fr') return texts;
+  if (title.id === 'answer_42') {
+    const value = /\d+$/.exec(title.condition)?.[0];
+    if (!value) return texts;
+    return {scope: '42', condition: t('status_view.answer_42_condition', {value})};
+  }
+  if (title.id === 'answer_system') {
+    const rank = /^rang (\S+)/.exec(title.condition)?.[1];
+    if (!rank) return texts;
+    return {
+      scope: t('wheel.system'),
+      condition: t('status_view.answer_system_condition', {rank}),
+    };
+  }
+  return texts;
+}
 
 /** Valeur statuée value suivie de son étiquette de statut, ou l'étiquette seule. */
 function statedValue(value, text) {
@@ -47,14 +74,19 @@ function projectValue(project) {
     return el(
       'span',
       {className: 'stated'},
-      el('span', {text: `${formatNumber(project.xp)} XP`}),
+      el('span', {text: t('status_view.xp_amount', {xp: formatNumber(project.xp)})}),
       stated?.status === 'estimated' && statusTag(stated),
     );
   }
-  const label = isMeasured(stated) ? 'non chiffré' : STATUS_LABELS[statusOf(stated)];
+  const label = isMeasured(stated)
+    ? t('status_view.xp_uncounted')
+    : STATUS_LABELS[statusOf(stated)];
   return el('span', {
     className: 'project-missing',
-    text: `${capitalizeFirst(label)} : ${reasonText(stated)}`,
+    text: t('status_view.xp_missing', {
+      label: capitalizeFirst(label),
+      reason: reasonText(stated),
+    }),
   });
 }
 
@@ -76,7 +108,7 @@ function projectList(projects, emptyText) {
   return el(
     'details',
     {className: 'projects'},
-    el('summary', {text: `XP par projet (${list.length})`}),
+    el('summary', {text: t('status_view.projects_summary', {count: list.length})}),
     el('ul', {}, list.map(project => el(
       'li',
       {},
@@ -98,7 +130,9 @@ function blockRank(rank, rule) {
     'p',
     {className: 'block-rank'},
     rankBadge(rank),
-    el('span', {text: rank ? `Rang ${rank}` : 'Rang non mesurable'}),
+    el('span', {
+      text: rank ? t('section.rank', {rank}) : t('status_view.rank_unmeasurable'),
+    }),
     info(rule),
   );
 }
@@ -107,13 +141,15 @@ function blockRank(rank, rule) {
 function xpRankRule(levels) {
   const slice = levels.xpTarget / RANK_LADDER.length;
   if (!Number.isFinite(slice) || slice <= 0) {
-    return 'L’XP du niveau cible manque dans les données : le rang ne se mesure pas.';
+    return t('status_view.xp_rule_missing');
   }
-  const target = Number.isFinite(levels.levelTarget)
-    ? `\nLe niveau ${levels.levelTarget} vaut ${formatNumber(levels.xpTarget)} XP.`
-    : '';
-  return `Une tranche d’XP par rang, de E à Nation : ${formatNumber(slice)} XP chacune.`
-    + target;
+  const rule = t('status_view.xp_rule_slice', {xp: formatNumber(slice)});
+  if (!Number.isFinite(levels.levelTarget)) return rule;
+  const target = t('status_view.xp_rule_target', {
+    level: levels.levelTarget,
+    xp: formatNumber(levels.xpTarget),
+  });
+  return `${rule}\n${target}`;
 }
 
 /**
@@ -140,7 +176,7 @@ function levelWindow(block) {
       level,
       known ? formatNumber(level.value, 2) : '',
     )),
-    !aimed && el('p', {className: 'empty', text: 'Niveau cible : aucune donnée disponible.'}),
+    !aimed && el('p', {className: 'empty', text: t('status_view.no_target')}),
     known && aimed && el(
       'div',
       {className: 'level-goal'},
@@ -152,12 +188,15 @@ function levelWindow(block) {
         over ? brokenLimit(formatNumber(target)) : formatNumber(target),
       ),
     ),
-    over && el('p', {className: 'over-label', text: 'Limite du Système dépassée'}),
+    over && el('p', {className: 'over-label', text: t('status_view.limit_exceeded')}),
     el(
       'p',
       {className: 'level-xp'},
-      el('span', {text: 'Total d’XP'}),
-      statedValue(xp, isMissing(xp) ? '' : `${formatNumber(xp.value)} XP`),
+      el('span', {text: t('status_view.total_xp')}),
+      statedValue(
+        xp,
+        isMissing(xp) ? '' : t('status_view.xp_amount', {xp: formatNumber(xp.value)}),
+      ),
     ),
     projectList(block.projects, block.emptyText),
   );
@@ -171,6 +210,7 @@ function answerEntry(title) {
   const progress = titleProgress(title);
   const digits = Number.isInteger(title.target) && Number.isInteger(progress.value) ? 0 : 2;
   const figures = `${formatNumber(progress.value, digits)} / ${formatNumber(title.target)}`;
+  const {scope, condition} = titleTexts(title);
   return el(
     'li',
     {className: 'answer'},
@@ -178,15 +218,17 @@ function answerEntry(title) {
       'p',
       {className: 'answer-name'},
       el('span', {className: 'answer-title', text: title.name}),
-      el('span', {className: 'answer-scope', text: title.scope}),
+      el('span', {className: 'answer-scope', text: scope}),
     ),
-    el('p', {className: 'answer-condition', text: capitalizeFirst(`${title.condition}.`)}),
+    el('p', {className: 'answer-condition', text: capitalizeFirst(`${condition}.`)}),
     bar(progress.ratio, 'gold'),
     el(
       'p',
       {className: 'answer-figures'},
       el('span', {text: figures}),
-      el('span', {text: obtainedWords(title.obtained) || 'obtention inconnue'}),
+      el('span', {
+        text: obtainedWords(title.obtained) || t('status_view.obtention_unknown'),
+      }),
       statusTag(title.progress),
     ),
   );
@@ -201,7 +243,13 @@ function plainTitleEntry(title) {
     el(
       'p',
       {className: 'answer-name'},
-      el('span', {className: 'answer-plain', text: `${title.name} de ${title.scope}`}),
+      el('span', {
+        className: 'answer-plain',
+        text: t('status_view.title_of_scope', {
+          name: title.name,
+          scope: titleTexts(title).scope,
+        }),
+      }),
       statusTag(title.progress),
     ),
     el('p', {
@@ -226,16 +274,24 @@ function schoolObtained(item) {
 function schoolRow(item) {
   const obtained = schoolObtained(item);
   const status = item.statedObtained ? statusOf(item.statedObtained) : 'observed';
-  let state = 'non obtenu';
+  let state = t('model.not_obtained');
   if (obtained) {
-    state = item.obtainedOn ? `obtenu le ${item.obtainedOn}` : 'obtenu, date inconnue';
+    state = item.obtainedOn
+      ? t('status_view.obtained_on', {date: item.obtainedOn})
+      : t('status_view.obtained_undated');
   } else if (obtained === null) {
-    state = status === 'observed' ? 'obtention inconnue' : STATUS_LABELS[status];
+    state = status === 'observed'
+      ? t('status_view.obtention_unknown')
+      : STATUS_LABELS[status];
   }
-  if (obtained !== null && status === 'estimated') state += ' (estimé)';
+  if (obtained !== null && status === 'estimated') {
+    state = t('status_view.estimated_state', {state});
+  }
   const detail = text => text && el('span', {className: 'school-detail', text});
-  const title = item.title
-    && `${obtained ? 'Titre obtenu' : 'Titre à la clé'} : ${item.title}`;
+  const title = item.title && t(
+    obtained ? 'status_view.title_obtained' : 'status_view.title_at_stake',
+    {title: item.title},
+  );
   return el(
     'li',
     {attrs: {'data-obtained': {true: 'yes', false: 'no', null: 'unknown'}[obtained]}},
@@ -258,14 +314,15 @@ function schoolCountText(states) {
   const known = states.filter(state => state !== null).length;
   const won = states.filter(Boolean).length;
   const unknown = states.length - known;
-  const count = `${formatNumber(won)} ${won > 1 ? 'obtenus' : 'obtenu'} sur `
-    + `${formatNumber(known)}.`;
-  const apart = `${formatNumber(unknown)} non mesurable${unknown > 1 ? 's' : ''}, hors `
-    + 'de ce compte.';
+  const count = tn('status_view.school_won', won, {
+    count: formatNumber(won),
+    known: formatNumber(known),
+  });
+  const apart = tn('status_view.school_apart', unknown, {count: formatNumber(unknown)});
   return [
-    known ? count : 'Aucun achievement mesurable.',
+    known ? count : t('status_view.school_unmeasurable'),
     known && unknown ? apart : '',
-    'Facultatifs : ils ne comptent dans aucun rang.',
+    t('status_view.school_optional'),
   ].filter(Boolean).join(' ');
 }
 
@@ -278,16 +335,21 @@ function schoolCountText(states) {
  */
 function schoolRest(items) {
   const states = items.map(schoolObtained);
-  const kinds = [
-    states.includes(false) && 'non obtenus',
-    states.includes(null) && 'non mesurables',
-  ];
-  const label = capitalizeFirst(kinds.filter(Boolean).join(' et '));
+  const count = formatNumber(items.length);
+  let label = t('status_view.rest_not_obtained', {count});
+  if (states.includes(null)) {
+    label = t(
+      states.includes(false)
+        ? 'status_view.rest_both'
+        : 'status_view.rest_unmeasurable',
+      {count},
+    );
+  }
   const list = el('ul', {className: 'school'});
   const details = el(
     'details',
     {className: 'school-rest'},
-    el('summary', {text: `${label} (${formatNumber(items.length)})`}),
+    el('summary', {text: label}),
     list,
   );
   details.addEventListener('toggle', () => {
@@ -303,7 +365,7 @@ function incompleteNote(completeness) {
   }
   return el('p', {
     className: 'school-count',
-    text: `Liste incomplète : ${reasonText(completeness)}.`,
+    text: t('status_view.incomplete', {reason: reasonText(completeness)}),
   });
 }
 
@@ -324,14 +386,18 @@ function schoolWindow(data) {
   const list = Array.isArray(data.achievements) ? data.achievements : [];
   const completeness = data.achievementCompleteness;
   const note = incompleteNote(completeness);
-  const options = {title: 'Achievements de 42', className: 'school-window', order: 3};
+  const options = {
+    title: t('status_view.school_title'),
+    className: 'school-window',
+    order: 3,
+  };
   if (!list.length) {
     const reasons = dataTitles(data, true);
     if (reasons.length) {
       const entries = el('ul', {className: 'answers'}, reasons.map(plainTitleEntry));
       return systemWindow(options, entries, note);
     }
-    const text = completeness && !note ? 'Aucun achievement de 42 listé.' : NO_DATA;
+    const text = completeness && !note ? t('status_view.school_empty') : NO_DATA;
     return systemWindow(options, el('p', {className: 'empty', text}), note);
   }
   const states = list.map(schoolObtained);
@@ -353,11 +419,14 @@ function schoolWindow(data) {
 /** Bloc « Achievements » : les titres, chiffrés ou avec leur raison. */
 function achievementsWindow(data) {
   const titles = dataTitles(data, false);
-  const options = {title: 'Achievements', className: 'achievements-window', order: 2};
+  const options = {
+    title: t('status_view.achievements_title'),
+    className: 'achievements-window',
+    order: 2,
+  };
   if (!titles.length) return noDataWindow(options);
   const rank = ratioRank(answersRatio(titles) ?? NaN);
-  const rule = 'Une tranche par rang sur l’avancement des « I AM THE ANSWER », à parts '
-    + 'égales.\nLes achievements de 42 ne comptent pas dans ce rang.';
+  const rule = t('status_view.achievements_rule');
   const entry = title => (
     titleProgress(title) ? answerEntry(title) : plainTitleEntry(title)
   );
@@ -380,12 +449,12 @@ function achievementsWindow(data) {
  */
 function systemEmptyText(data, levels) {
   if (data.missingSections && !Array.isArray(data.projects)) {
-    return 'Section « projects » absente de l\'état : aucun projet à lister.';
+    return t('status_view.projects_section_missing');
   }
   if (Array.isArray(levels.projectsSystem) && isMeasured(levels.systemLevel)) {
-    return 'Aucun projet livré à lister.';
+    return t('status_view.no_delivered_project');
   }
-  return `Aucun projet à lister : ${reasonText(levels.systemLevel)}.`;
+  return t('status_view.no_project', {reason: reasonText(levels.systemLevel)});
 }
 
 /** Ligne des sources de données : libellé et état de chacune. */
@@ -395,15 +464,17 @@ function sourcesLine(data) {
   const words = source => {
     const read = !UNREAD_SOURCES.includes(source.status) && Number.isFinite(source.read);
     const details = [
-      SOURCE_STATES[source.status] || 'état inconnu',
-      read && `${source.read} ligne${source.read > 1 ? 's' : ''}`,
-      source.observed_at && `observé au ${frenchDate(source.observed_at)}`,
+      SOURCE_STATES[source.status] || t('status_view.source_unknown'),
+      read && tn('status_view.lines', source.read),
+      source.observed_at && t('status_view.observed_on', {
+        date: frenchDate(source.observed_at),
+      }),
     ];
     return `${source.label} (${details.filter(Boolean).join(', ')})`;
   };
   return el('p', {
     className: 'sources',
-    text: `Sources : ${sources.map(words).join(', ')}.`,
+    text: t('status_view.sources', {list: sources.map(words).join(', ')}),
   });
 }
 
@@ -426,29 +497,31 @@ function renderStatus(root, data, certId) {
     value: null,
     status: 'unmeasurable',
     reason: levels.systemLevel.reason,
+    reason_code: levels.systemLevel.reason_code,
   });
   root.replaceChildren(el(
     'div',
     {className: 'status-view'},
-    backLink('#/', 'Retour à la roue'),
-    el('h2', {className: 'section-name', text: 'Statut'}),
+    backLink('#/', t('section.back_to_wheel')),
+    el('h2', {className: 'section-name', text: t('status_view.heading')}),
     el(
       'div',
       {className: 'status-grid'},
       levelWindow({
-        title: 'Niveau 42',
+        title: t('wheel.level_42'),
         level: levels.level42,
         xp: levels.xp42,
         target: levels.levelTarget,
         projects: levels.projects42,
-        emptyText: 'Aucun projet 42 à lister : '
-          + `${sourceReason(data.sources, API_SOURCE)}.`,
+        emptyText: t('status_view.no_project_42', {
+          reason: sourceReason(data.sources, API_SOURCE),
+        }),
         order: 0,
         rank: xpRank(levels),
         rule: xpRankRule(levels),
       }),
       levelWindow({
-        title: 'Niveau Système',
+        title: t('status_view.system_level'),
         level: levels.systemLevel,
         xp: systemXp,
         target: levels.levelTarget,
@@ -456,8 +529,7 @@ function renderStatus(root, data, certId) {
         emptyText: systemEmptyText(data, levels),
         order: 1,
         rank: averageRank(dataCards(data)),
-        rule: 'Moyenne des rangs des domaines de la roue, arrondie au rang le plus '
-          + 'proche.\nE vaut 1, Nation vaut 7, un domaine sans rang vaut 0.',
+        rule: t('status_view.system_rule'),
       }),
       achievementsWindow(data),
       schoolWindow(data),
