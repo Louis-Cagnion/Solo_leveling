@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuse un push qui enverrait une chaîne masquée.
+PYTHONPATH=source exec python3 -m system_sync check-mask --push

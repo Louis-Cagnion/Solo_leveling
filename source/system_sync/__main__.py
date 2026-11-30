@@ -2,12 +2,20 @@
 
 import sys
 
-from system_sync import sync
+from system_sync import mask_guard, publish, sync
 
-COMMANDS = {"sync": sync.run_sync}
+COMMANDS = {
+    "sync": sync.run_sync,
+    "publish": publish.run_publish,
+    "check-mask": mask_guard.run_check,
+}
 USAGE = (
     "utilisation : python3 -m system_sync sync [--env CHEMIN] [--sortie CHEMIN] "
-    "[--no-api]"
+    "[--no-api]\n"
+    "              python3 -m system_sync publish [--state CHEMIN] [--output CHEMIN] "
+    "[--mask CHEMIN]\n"
+    "              python3 -m system_sync check-mask [--mask CHEMIN] "
+    "(--staged | --message CHEMIN | --push)"
 )
 
 

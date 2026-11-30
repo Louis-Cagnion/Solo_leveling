@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuse un message de commit qui porte une chaîne masquée.
+PYTHONPATH=source exec python3 -m system_sync check-mask --message "$1"
