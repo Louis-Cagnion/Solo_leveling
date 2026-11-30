@@ -208,6 +208,7 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T20.1 builder (fait par six haiku/medium) : 1 168 descriptions traduites, `achievements-fr.js` généré par le moniteur pour les 1 238 achievements
     - [x] T20.2 tester (fait par sonnet/low) : tests rouges de l'adaptateur et de l'intitulé (les paramètres `{achievement}` des textes restent)
     - [x] T20.3 builder (fait par sonnet/low avec T21.4) : adaptateur, intitulé « Succès », exemptions ; un faux positif du contrôle du français (« Pearson VUE ») corrigé dans le test par le moniteur ; 133 tests JavaScript et 747 tests Python verts
+  - [~] T23 : refonte de la notation des notions (Louis, 30/11/2026), avant l'accord de T15.9 ; cadrage et plan dans `references/projects/professor-notation/` du dépôt des commandes ; la publication l'attend
   - T22 [nœud] : pagination de « XP par projet » (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T22 » de `implementation.md`
     - [x] T22.1 tester (fait par sonnet/low) : 19 tests rouges de `pageSlice`
     - [x] T22.2 builder (fait par sonnet/low) : liste paginée par 5, page dans l'adresse ; 152 tests JavaScript et 747 tests Python verts
