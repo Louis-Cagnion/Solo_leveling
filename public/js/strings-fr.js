@@ -355,6 +355,75 @@ const STRINGS_FR = {
   'inbox.total.other': '{count} déblocages depuis votre dernière visite.',
   'inbox.more.one': 'Et {count} autre dans la boîte « Événements ».',
   'inbox.more.other': 'Et {count} autres dans la boîte « Événements ».',
+  'network.layout.clusters.label': 'Amas',
+  'network.layout.clusters.meaning': 'les notions regroupées par domaine, sans racine',
+  'network.layout.tree.label': 'Arbre',
+  'network.layout.tree.meaning':
+    'la notion racine au centre, ses connexions en branches autour d’elle ; chaque '
+      + 'domaine nommé une fois, sur son plus grand groupe de notions reliées',
+  'network.kind.transfer':
+    'la première notion a été réutilisée dans le contexte de la seconde',
+  'network.kind.prerequisite': 'la première notion est nécessaire pour comprendre la seconde',
+  'network.kind.instance': 'la première notion illustre le principe qu’est la seconde',
+  'network.kind.complementary': 'les deux notions se combinent, avec une valeur ajoutée',
+  'network.kind.analogous':
+    'les deux notions ont la même structure ; la limite dit ce qui empêche de transposer',
+  'network.kind.unknown': 'type de lien inconnu du suivi',
+  'network.link_status.demonstrated':
+    'lien utilisé avec succès dans un exercice ou un projet, preuve citée',
+  'network.link_status.recognized': 'lien énoncé par Louis lui-même',
+  'network.link_status.theoretical': 'lien proposé par Claude, pas encore constaté',
+  'network.link_status.unknown': 'statut inconnu du suivi',
+  'network.link.related': 'lié à',
+  'network.status_unknown': 'statut inconnu ({code})',
+  'network.cluster.untracked': 'Notions absentes du suivi',
+  'network.cluster.missing_card': '{card} (carte absente du suivi)',
+  'network.cluster.no_section': 'Sans section',
+  'network.cluster.off_card': '{section}, hors carte',
+  'network.no_data': 'Aucune donnée disponible.',
+  'network.proof_tip': 'Référence de la preuve dans le suivi : session, notion, puis mesure.',
+  'network.limit_tip': 'Ce qui empêche de transposer telle quelle une notion vers l’autre.',
+  'network.definition_tip': '« {label} » : {meaning}.',
+  'network.no_connection': 'Aucune connexion à afficher.',
+  'network.no_kind': 'Aucun type de lien.',
+  'network.no_status': 'Aucun statut de lien.',
+  'network.no_proof': 'Aucune preuve enregistrée pour ce lien.',
+  'network.show_proof': 'Voir la preuve',
+  'network.proof': 'Preuve',
+  'network.limit': 'Limite',
+  'network.close_connection': 'Fermer la connexion',
+  'network.connection': 'Connexion',
+  'network.detail_kind': 'Type : {kind}',
+  'network.detail_status': 'Statut : {status}',
+  'network.scope.all.one': '{count} connexion',
+  'network.scope.all.other': '{count} connexions',
+  'network.scope.node.one': '{count} connexion de « {name} »',
+  'network.scope.node.other': '{count} connexions de « {name} »',
+  'network.scope.kind.one': '{count} connexion de type « {kind} » sur {total}',
+  'network.scope.kind.other': '{count} connexions de type « {kind} » sur {total}',
+  'network.missing_panel': "Section « {section} » absente de l'état : rien à afficher ici.",
+  'network.missing_section': "Section « {section} » absente de l'état.",
+  'network.node_tip': '{name}. État : {state}.',
+  'network.node_untracked': 'absente du suivi',
+  'network.no_relation': 'Aucune relation entre notions dans le suivi.',
+  'network.root': 'Racine : {name}',
+  'network.no_root': 'Sans racine : notions groupées par domaine.',
+  'network.stage_unavailable':
+    'Vue 3D indisponible : {message} La liste « Connexions » reste utilisable.',
+  'scene.no_three':
+    'La bibliothèque three.js n’a pas été chargée : vendor/three.min.js est absent ou '
+      + 'illisible.',
+  'scene.no_controls':
+    'Les contrôles de caméra n’ont pas été chargés : vendor/OrbitControls.js est absent '
+      + 'ou illisible.',
+  'scene.no_webgl': 'WebGL est indisponible dans ce navigateur ({message}).',
+  'scene.canvas_label':
+    'Vue 3D du réseau ; la liste « Connexions » donne le même contenu au clavier.',
+  'scene.context_lost':
+    'Le contexte WebGL a été perdu (pilote graphique réinitialisé ou mémoire graphique '
+      + 'saturée).',
+  'scene.missing_token': 'Jeton CSS {token} absent : css/base.css n’est pas chargé.',
+  'scene.no_canvas': 'Le canevas 2D est indisponible pour dessiner les nœuds.',
 };
 
 /* Sans window sous Node, où les scripts de la page replient sur ce fichier. */

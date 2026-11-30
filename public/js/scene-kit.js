@@ -41,7 +41,7 @@ function cssPalette() {
   const palette = {};
   for (const token of PALETTE_TOKENS) {
     const value = style.getPropertyValue(token).trim();
-    if (!value) throw new Error(`Jeton CSS ${token} absent : css/base.css n’est pas chargé.`);
+    if (!value) throw new Error(t('scene.missing_token', {token}));
     palette[token] = value;
   }
   return palette;
@@ -68,7 +68,7 @@ function canvasTexture(draw, width = TEXTURE_SIZE, height = TEXTURE_SIZE) {
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext('2d');
-  if (!context) throw new Error('Le canevas 2D est indisponible pour dessiner les nœuds.');
+  if (!context) throw new Error(t('scene.no_canvas'));
   draw(context, width, height);
   return new THREE.CanvasTexture(canvas);
 }

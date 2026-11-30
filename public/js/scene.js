@@ -228,27 +228,22 @@ function clusterLabels(layer, layout) {
  */
 function createScene(stage, data, network, layout, handlers) {
   if (typeof THREE === 'undefined') {
-    throw new Error('La bibliothèque three.js n’a pas été chargée : '
-      + 'vendor/three.min.js est absent ou illisible.');
+    throw new Error(t('scene.no_three'));
   }
   if (typeof THREE.OrbitControls !== 'function') {
-    throw new Error('Les contrôles de caméra n’ont pas été chargés : '
-      + 'vendor/OrbitControls.js est absent ou illisible.');
+    throw new Error(t('scene.no_controls'));
   }
   const palette = cssPalette();
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
   } catch (error) {
-    throw new Error(`WebGL est indisponible dans ce navigateur (${error.message}).`);
+    throw new Error(t('scene.no_webgl', {message: error.message}));
   }
   const canvas = renderer.domElement;
   canvas.className = 'scene-canvas';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute(
-    'aria-label',
-    'Vue 3D du réseau ; la liste « Connexions » donne le même contenu au clavier.',
-  );
+  canvas.setAttribute('aria-label', t('scene.canvas_label'));
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
   const scene = new THREE.Scene();
@@ -557,8 +552,7 @@ function createScene(stage, data, network, layout, handlers) {
     state.lost = true;
     cancelAnimationFrame(loop.handle);
     loop.handle = 0;
-    handlers.onFailure('Le contexte WebGL a été perdu (pilote graphique réinitialisé ou '
-      + 'mémoire graphique saturée).');
+    handlers.onFailure(t('scene.context_lost'));
   });
   const onVisibility = () => {
     if (!document.hidden) {

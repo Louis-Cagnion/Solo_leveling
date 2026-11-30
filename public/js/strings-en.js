@@ -345,6 +345,74 @@ window.STRINGS_EN = {
   'inbox.total.other': '{count} unlocks since your last visit.',
   'inbox.more.one': 'And {count} more in the “Events” box.',
   'inbox.more.other': 'And {count} more in the “Events” box.',
+  'network.layout.clusters.label': 'Clusters',
+  'network.layout.clusters.meaning': 'concepts grouped by domain, without a root',
+  'network.layout.tree.label': 'Tree',
+  'network.layout.tree.meaning':
+    'the root concept at the center, its connections branching around it; each domain '
+      + 'named once, on its largest group of linked concepts',
+  'network.kind.transfer': 'the first concept was reused in the context of the second',
+  'network.kind.prerequisite': 'the first concept is needed to understand the second',
+  'network.kind.instance':
+    'the first concept illustrates the principle that the second one is',
+  'network.kind.complementary': 'the two concepts combine, with added value',
+  'network.kind.analogous':
+    'the two concepts share the same structure; the limit says what prevents transposing',
+  'network.kind.unknown': 'link type unknown to the tracking',
+  'network.link_status.demonstrated':
+    'link used successfully in an exercise or a project, with the proof cited',
+  'network.link_status.recognized': 'link stated by Louis himself',
+  'network.link_status.theoretical': 'link suggested by Claude, not observed yet',
+  'network.link_status.unknown': 'status unknown to the tracking',
+  'network.link.related': 'linked to',
+  'network.status_unknown': 'unknown status ({code})',
+  'network.cluster.untracked': 'Concepts missing from the tracking',
+  'network.cluster.missing_card': '{card} (card missing from the tracking)',
+  'network.cluster.no_section': 'No section',
+  'network.cluster.off_card': '{section}, off card',
+  'network.no_data': 'No data available.',
+  'network.proof_tip':
+    'Reference of the proof in the tracking: session, concept, then measure.',
+  'network.limit_tip': 'What prevents transposing one concept to the other as it is.',
+  'network.definition_tip': '“{label}”: {meaning}.',
+  'network.no_connection': 'No connection to display.',
+  'network.no_kind': 'No link type.',
+  'network.no_status': 'No link status.',
+  'network.no_proof': 'No proof recorded for this link.',
+  'network.show_proof': 'Show the proof',
+  'network.proof': 'Proof',
+  'network.limit': 'Limit',
+  'network.close_connection': 'Close the connection',
+  'network.connection': 'Connection',
+  'network.detail_kind': 'Type: {kind}',
+  'network.detail_status': 'Status: {status}',
+  'network.scope.all.one': '{count} connection',
+  'network.scope.all.other': '{count} connections',
+  'network.scope.node.one': '{count} connection for “{name}”',
+  'network.scope.node.other': '{count} connections for “{name}”',
+  'network.scope.kind.one': '{count} connection of type “{kind}” out of {total}',
+  'network.scope.kind.other': '{count} connections of type “{kind}” out of {total}',
+  'network.missing_panel':
+    '“{section}” section missing from the state: nothing to display here.',
+  'network.missing_section': '“{section}” section missing from the state.',
+  'network.node_tip': '{name}. State: {state}.',
+  'network.node_untracked': 'missing from the tracking',
+  'network.no_relation': 'No relation between concepts in the tracking.',
+  'network.root': 'Root: {name}',
+  'network.no_root': 'No root: concepts grouped by domain.',
+  'network.stage_unavailable':
+    '3D view unavailable: {message} The “Connections” list remains usable.',
+  'scene.no_three':
+    'The three.js library was not loaded: vendor/three.min.js is missing or unreadable.',
+  'scene.no_controls':
+    'The camera controls were not loaded: vendor/OrbitControls.js is missing or unreadable.',
+  'scene.no_webgl': 'WebGL is unavailable in this browser ({message}).',
+  'scene.canvas_label':
+    '3D view of the network; the “Connections” list gives the same content by keyboard.',
+  'scene.context_lost':
+    'The WebGL context was lost (graphics driver reset or graphics memory full).',
+  'scene.missing_token': 'CSS token {token} missing: css/base.css is not loaded.',
+  'scene.no_canvas': 'The 2D canvas is unavailable to draw the nodes.',
 };
 
 if (typeof module !== 'undefined') {

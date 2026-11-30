@@ -12,9 +12,9 @@
  * root, kind, node, link).
  */
 
-const PROOF_TIP = 'Référence de la preuve dans le suivi : session, notion, puis mesure.';
-const LIMIT_TIP = 'Ce qui empêche de transposer telle quelle une notion vers l’autre.';
-const EMPTY_STATE_TEXT = 'Aucune donnée disponible.';
+const PROOF_TIP = t('network.proof_tip');
+const LIMIT_TIP = t('network.limit_tip');
+const EMPTY_STATE_TEXT = t('network.no_data');
 
 /**
  * Choix lu dans le fragment d'adresse, valeurs absentes à null ; une disposition
@@ -59,7 +59,7 @@ function layoutSwitch(current) {
         type: 'button',
         'data-layout': mode.code,
         'aria-pressed': String(mode.code === current),
-        'data-tip': `« ${mode.label} » : ${mode.meaning}.`,
+        'data-tip': t('network.definition_tip', mode),
       },
     }),
   )));
@@ -166,7 +166,7 @@ function connectionButton(data, network, link, pressed) {
  */
 function connectionList(data, network, view, opened) {
   if (!view.listed.length) {
-    return [el('p', {className: 'empty', text: 'Aucune connexion à afficher.'})];
+    return [el('p', {className: 'empty', text: t('network.no_connection')})];
   }
   const kinds = kindSummary(data, view.listed);
   return kinds.map(kind => {
@@ -194,7 +194,7 @@ function connectionList(data, network, view, opened) {
 /** Légende des types : un bouton filtre par type, sa définition en infobulle. */
 function kindLegend(data, network, choice) {
   const kinds = kindSummary(data, network.links);
-  if (!kinds.length) return el('p', {className: 'empty', text: 'Aucun type de lien.'});
+  if (!kinds.length) return el('p', {className: 'empty', text: t('network.no_kind')});
   return el('ul', {className: 'legend-list'}, kinds.map(kind => el(
     'li',
     {},
@@ -212,7 +212,7 @@ function kindLegend(data, network, choice) {
       el('span', {text: capitalizeFirst(kind.label)}),
       el('span', {className: 'legend-count', text: String(kind.count)}),
     ),
-    info(`« ${kind.label} » : ${kind.style.meaning}.`),
+    info(t('network.definition_tip', {label: kind.label, meaning: kind.style.meaning})),
   )));
 }
 
@@ -220,14 +220,17 @@ function kindLegend(data, network, choice) {
 function statusLegend(data, network) {
   const neutral = {style: {token: '--text'}};
   const statuses = statusSummary(data, network.links);
-  if (!statuses.length) return el('p', {className: 'empty', text: 'Aucun statut de lien.'});
+  if (!statuses.length) return el('p', {className: 'empty', text: t('network.no_status')});
   return el('ul', {className: 'legend-list'}, statuses.map(status => el(
     'li',
     {className: 'legend-status'},
     linkSwatch(neutral, status.style),
     el('span', {text: capitalizeFirst(status.label)}),
     el('span', {className: 'legend-count', text: String(status.count)}),
-    info(`« ${status.label} » : ${status.style.meaning}.`),
+    info(t('network.definition_tip', {
+      label: status.label,
+      meaning: status.style.meaning,
+    })),
   )));
 }
 
@@ -244,7 +247,7 @@ function endpoint(network, id) {
 /** Limite et preuve d'un lien, repliées derrière « Voir la preuve », ou le texte d'absence. */
 function proofBlock(link) {
   if (!link.limit && !link.proof) {
-    return el('p', {className: 'empty', text: 'Aucune preuve enregistrée pour ce lien.'});
+    return el('p', {className: 'empty', text: t('network.no_proof')});
   }
   const line = (term, value, tip) => value && [
     el('dt', {}, term, info(tip)),
@@ -253,12 +256,12 @@ function proofBlock(link) {
   return el(
     'details',
     {className: 'proof'},
-    el('summary', {text: 'Voir la preuve'}),
+    el('summary', {text: t('network.show_proof')}),
     el(
       'dl',
       {},
-      line('Preuve', link.proof, PROOF_TIP),
-      line('Limite', link.limit, LIMIT_TIP),
+      line(t('network.proof'), link.proof, PROOF_TIP),
+      line(t('network.limit'), link.limit, LIMIT_TIP),
     ),
   );
 }
@@ -267,13 +270,17 @@ function proofBlock(link) {
 function detailWindow(data, network, link) {
   const kind = kindInfo(data, link.kind);
   const status = statusStyle(link.status);
+  const statusName = statusLabel(data, link.status);
   const close = el(
     'button',
-    {className: 'detail-close', attrs: {type: 'button', 'aria-label': 'Fermer la connexion'}},
+    {
+      className: 'detail-close',
+      attrs: {type: 'button', 'aria-label': t('network.close_connection')},
+    },
     icon('close'),
   );
   return systemWindow(
-    {title: 'Connexion', className: 'detail-window'},
+    {title: t('network.connection'), className: 'detail-window'},
     close,
     el(
       'p',
@@ -286,10 +293,10 @@ function detailWindow(data, network, link) {
       'p',
       {className: 'detail-meta'},
       linkSwatch(kind, status),
-      el('span', {text: `Type : ${kind.label}`}),
-      info(`« ${kind.label} » : ${kind.style.meaning}.`),
-      el('span', {text: `Statut : ${statusLabel(data, link.status)}`}),
-      info(`« ${statusLabel(data, link.status)} » : ${status.meaning}.`),
+      el('span', {text: t('network.detail_kind', {kind: kind.label})}),
+      info(t('network.definition_tip', {label: kind.label, meaning: kind.style.meaning})),
+      el('span', {text: t('network.detail_status', {status: statusName})}),
+      info(t('network.definition_tip', {label: statusName, meaning: status.meaning})),
     ),
     proofBlock(link),
   );
@@ -297,22 +304,23 @@ function detailWindow(data, network, link) {
 
 /** Phrase de portée de la liste : nombre de connexions, filtre et notion choisie. */
 function scopeText(data, network, choice, view) {
-  const total = network.links.length;
-  const count = `${view.listed.length} ${view.listed.length > 1 ? 'connexions' : 'connexion'}`;
+  const count = view.listed.length;
   if (view.selected) {
-    return `${count} de « ${shortLabel(network.byId.get(view.selected).label)} »`;
+    const name = shortLabel(network.byId.get(view.selected).label);
+    return tn('network.scope.node', count, {name});
   }
   if (choice.kind) {
-    return `${count} de type « ${kindInfo(data, choice.kind).label} » sur ${total}`;
+    const kind = kindInfo(data, choice.kind).label;
+    return tn('network.scope.kind', count, {kind, total: network.links.length});
   }
-  return count;
+  return tn('network.scope.all', count);
 }
 
 /** Texte qui signale une section absente de l'état, à l'emplacement qu'elle occupe. */
 function missingNotice(section) {
   return el('p', {
     className: 'empty missing-section',
-    text: `Section « ${section} » absente de l'état : rien à afficher ici.`,
+    text: t('network.missing_panel', {section}),
   });
 }
 
@@ -382,8 +390,11 @@ function startNetwork({data, error}) {
       tip.hidden = !id;
       if (!id) return;
       const node = network.byId.get(id);
-      const state = node.state || 'absente du suivi';
-      tip.textContent = frenchSpacing(`${shortLabel(node.label)}. État : ${state}.`);
+      const state = node.state
+        ? identifierLabel(node.state)
+        : t('network.node_untracked');
+      const name = shortLabel(node.label);
+      tip.textContent = frenchSpacing(t('network.node_tip', {name, state}));
       placeTip(tip, {getBoundingClientRect: () => rect});
     },
     onFailure: message => showStageMessage(parts.stage, message),
@@ -402,13 +413,13 @@ function startNetwork({data, error}) {
     if (data.empty || absent.length) {
       const text = data.empty
         ? EMPTY_STATE_TEXT
-        : absent.map(section => `Section « ${section} » absente de l'état.`).join(' ');
+        : absent.map(section => t('network.missing_section', {section})).join(' ');
       parts.stage.querySelector('.stage-message')?.remove();
       parts.stage.append(el('p', {className: 'stage-message', text}));
       return;
     }
     if (!network.links.length) {
-      showStageMessage(parts.stage, 'Aucune relation entre notions dans le suivi.');
+      showStageMessage(parts.stage, t('network.no_relation'));
       return;
     }
     parts.stage.querySelector('.stage-message')?.remove();
@@ -432,8 +443,10 @@ function startNetwork({data, error}) {
     tips.hide();
     parts.layouts.replaceChildren(layoutSwitch(choice.layout));
     parts.rootLine.textContent = mounted.root
-      ? frenchSpacing(`Racine : ${shortLabel(network.byId.get(mounted.root).label)}`)
-      : 'Sans racine : notions groupées par domaine.';
+      ? frenchSpacing(t('network.root', {
+        name: shortLabel(network.byId.get(mounted.root).label),
+      }))
+      : t('network.no_root');
     parts.center.hidden = !view.selected || !mounted.root || view.selected === mounted.root;
     parts.kinds.replaceChildren(
       ...relationsPanel(data, () => kindLegend(data, network, choice)),
@@ -504,7 +517,7 @@ function showStageMessage(stage, message) {
   stage.querySelector('canvas')?.remove();
   stage.append(el('p', {
     className: 'stage-message',
-    text: `Vue 3D indisponible : ${message} La liste « Connexions » reste utilisable.`,
+    text: t('network.stage_unavailable', {message}),
   }));
 }
 

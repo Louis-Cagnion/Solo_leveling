@@ -12,6 +12,11 @@
  * Node par module.exports ; dans la page, fonctions globales.
  */
 
+/* Traducteur de la page ; sous Node, celui de model.js. */
+const networkI18n = typeof module !== 'undefined'
+  ? require('./model.js').pageI18n
+  : pageI18n;
+
 const TRANSFER_KIND = 'transfert';
 const UNKNOWN_CLUSTER = 'unknown';
 const CLUSTER_GAP = 7;
@@ -23,14 +28,13 @@ const TREE_GAP = 8;
 const LAYOUT_MODES = [
   {
     code: 'clusters',
-    label: 'Amas',
-    meaning: 'les notions regroupées par domaine, sans racine',
+    label: networkI18n.t('network.layout.clusters.label'),
+    meaning: networkI18n.t('network.layout.clusters.meaning'),
   },
   {
     code: 'tree',
-    label: 'Arbre',
-    meaning: 'la notion racine au centre, ses connexions en branches autour d’elle ; '
-      + 'chaque domaine nommé une fois, sur son plus grand groupe de notions reliées',
+    label: networkI18n.t('network.layout.tree.label'),
+    meaning: networkI18n.t('network.layout.tree.meaning'),
   },
 ];
 
@@ -38,27 +42,29 @@ const LAYOUT_MODES = [
 const KIND_STYLES = {
   transfert: {
     token: '--kind-transfer',
-    meaning: 'la première notion a été réutilisée dans le contexte de la seconde',
+    meaning: networkI18n.t('network.kind.transfer'),
   },
   prerequis: {
     token: '--kind-prerequisite',
-    meaning: 'la première notion est nécessaire pour comprendre la seconde',
+    meaning: networkI18n.t('network.kind.prerequisite'),
   },
   instance_de: {
     token: '--kind-instance',
-    meaning: 'la première notion illustre le principe qu’est la seconde',
+    meaning: networkI18n.t('network.kind.instance'),
   },
   complementaire: {
     token: '--kind-complement',
-    meaning: 'les deux notions se combinent, avec une valeur ajoutée',
+    meaning: networkI18n.t('network.kind.complementary'),
   },
   analogue: {
     token: '--kind-analog',
-    meaning: 'les deux notions ont la même structure ; la limite dit ce qui empêche de '
-      + 'transposer',
+    meaning: networkI18n.t('network.kind.analogous'),
   },
 };
-const DEFAULT_KIND_STYLE = {token: '--text-faint', meaning: 'type de lien inconnu du suivi'};
+const DEFAULT_KIND_STYLE = {
+  token: '--text-faint',
+  meaning: networkI18n.t('network.kind.unknown'),
+};
 
 /* Rendu d'un statut : rayon du tube, motif du trait, opacité et définition. */
 const STATUS_STYLES = {
@@ -66,26 +72,26 @@ const STATUS_STYLES = {
     radius: 0.4,
     pattern: 'solid',
     opacity: 0.95,
-    meaning: 'lien utilisé avec succès dans un exercice ou un projet, preuve citée',
+    meaning: networkI18n.t('network.link_status.demonstrated'),
   },
   recognized: {
     radius: 0.24,
     pattern: 'dash',
     opacity: 0.85,
-    meaning: 'lien énoncé par Louis lui-même',
+    meaning: networkI18n.t('network.link_status.recognized'),
   },
   theoretical: {
     radius: 0.12,
     pattern: 'dot',
     opacity: 0.7,
-    meaning: 'lien proposé par Claude, pas encore constaté',
+    meaning: networkI18n.t('network.link_status.theoretical'),
   },
 };
 const DEFAULT_STATUS_STYLE = {
   radius: 0.1,
   pattern: 'dot',
   opacity: 0.5,
-  meaning: 'statut inconnu du suivi',
+  meaning: networkI18n.t('network.link_status.unknown'),
 };
 
 /**
@@ -101,8 +107,8 @@ function kindInfo(data, code) {
   return {
     code,
     label: kind?.label || code,
-    outgoing: kind?.outgoing || 'lié à',
-    incoming: kind?.incoming || 'lié à',
+    outgoing: kind?.outgoing || networkI18n.t('network.link.related'),
+    incoming: kind?.incoming || networkI18n.t('network.link.related'),
     known: Boolean(kind),
     directed: Boolean(kind) && kind.outgoing !== kind.incoming,
     style: KIND_STYLES[code] || DEFAULT_KIND_STYLE,
@@ -112,7 +118,8 @@ function kindInfo(data, code) {
 /** Libellé d'un statut de lien lu dans data.linkStatuses, sinon « statut inconnu ». */
 function statusLabel(data, code) {
   const statuses = Array.isArray(data.linkStatuses) ? data.linkStatuses : [];
-  return statuses.find(status => status?.code === code)?.label || `statut inconnu (${code})`;
+  return statuses.find(status => status?.code === code)?.label
+    || networkI18n.t('network.status_unknown', {code});
 }
 
 /** Rendu du statut de lien code : motif et opacité. */
@@ -131,16 +138,19 @@ function statusStyle(code) {
 function clusterOf(data, id) {
   const notion = data.notions?.[id];
   if (!notion) {
-    const name = 'Notions absentes du suivi';
+    const name = networkI18n.t('network.cluster.untracked');
     return {key: UNKNOWN_CLUSTER, name, card: null, section: null};
   }
   if (notion.card) {
     const card = dataCards(data).find(entry => entry?.id === notion.card);
-    const name = card ? card.name || card.id : `${notion.card} (carte absente du suivi)`;
+    const name = card
+      ? card.name || card.id
+      : networkI18n.t('network.cluster.missing_card', {card: notion.card});
     return {key: `card:${notion.card}`, name, card: notion.card, section: null};
   }
-  const section = notion.section || 'Sans section';
-  return {key: `section:${section}`, name: `${section}, hors carte`, card: null, section};
+  const section = notion.section || networkI18n.t('network.cluster.no_section');
+  const name = networkI18n.t('network.cluster.off_card', {section});
+  return {key: `section:${section}`, name, card: null, section};
 }
 
 /**
@@ -159,7 +169,7 @@ function clusterRank(data, cluster) {
 /** Compare deux amas par clusterRank, puis par nom. */
 function compareClusters(data, left, right) {
   const [a, b] = [clusterRank(data, left), clusterRank(data, right)];
-  return a[0] - b[0] || a[1] - b[1] || left.name.localeCompare(right.name, 'fr');
+  return a[0] - b[0] || a[1] - b[1] || left.name.localeCompare(right.name, PAGE_LOCALE);
 }
 
 /**
@@ -224,7 +234,7 @@ function buildNetwork(data) {
   ));
   for (const cluster of sorted) {
     cluster.nodeIds.sort((left, right) => (
-      byId.get(left).label.localeCompare(byId.get(right).label, 'fr')
+      byId.get(left).label.localeCompare(byId.get(right).label, PAGE_LOCALE)
     ));
   }
   return {
