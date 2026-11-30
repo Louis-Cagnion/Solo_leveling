@@ -208,7 +208,14 @@ SCHEMA = _obj(
         level=_stated("nonneg"),
         xp=_stated("nonneg"),
         target_xp=_stated("nonneg"),
-        projects=_list(_obj(id="text", name="text", base_xp=_stated("nonneg"))),
+        projects=_list(
+            _obj(
+                id="text",
+                name="text",
+                base_xp=_stated("nonneg"),
+                xp=_stated("nonneg"),
+            ),
+        ),
         unexplained_gap=_optional(_stated()),
     ),
     system=_obj(

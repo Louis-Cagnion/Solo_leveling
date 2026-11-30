@@ -59,7 +59,7 @@ Sur les données du 11/11/2026, 10 cartes sont au rang E et 6 n'ont aucun rang. 
 
 - Le niveau `cursus_users[21].level` de l'API est observé.
 - L'XP est estimée par interpolation linéaire dans la table de 42calculator : 12,44 donne 133 834 XP.
-- L'XP d'un projet est l'XP de base (`difficulty`) lue par l'API. L'écart avec l'XP déduite du niveau, dû à la note et aux bonus, s'affiche comme « écart non expliqué ».
+- L'XP d'un projet 42 est son XP de base (`difficulty` du catalogue) multipliée par la note finale sur 100. L'écart avec l'XP déduite du niveau (arrondis, bonus) est l'« écart non expliqué ».
 
 ### XP et niveau « Système »
 

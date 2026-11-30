@@ -137,7 +137,7 @@ const adaptState = (() => {
       systemLevel: state.system?.level,
       systemXp: state.system?.xp,
       calibration: state.system?.calibration,
-      projects42: projectXp(records(state.level42?.projects), 'base_xp', measuredNumber),
+      projects42: projectXp(records(state.level42?.projects), 'xp', measuredNumber),
       projectsSystem: projectXp(
         records(state.projects).filter(project => project.status === 'livré'),
         'xp',

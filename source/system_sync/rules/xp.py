@@ -12,7 +12,14 @@ import math
 from dataclasses import dataclass
 from datetime import date
 
-from system_sync.model import Anomaly, StatedValue, estimated, insufficient, unmeasurable
+from system_sync.model import (
+    Anomaly,
+    StatedValue,
+    estimated,
+    insufficient,
+    observed,
+    unmeasurable,
+)
 from system_sync.output import PROJECT_SETTINGS, PROJECT_STATUSES
 from system_sync.rules.guard import empty, never_raises
 
@@ -439,22 +446,47 @@ def _table_value(state, noun):
     return unmeasurable(reason, "xp_table_unavailable")
 
 
+def _earned_xp(base, mark):
+    """XP reçue d'un projet 42 validé : base multipliée par la note finale sur 100.
+
+    Le calcul suit l'historique de niveau de l'intranet, aux arrondis du niveau près.
+
+    Args:
+        base: valeur statuée de `_base_xp`.
+        mark: `final_mark` de l'API, entier positif ou nul, ou `None`.
+
+    Returns:
+        La valeur `observed` arrondie à l'entier ; la base non mesurée telle quelle ;
+        `unmeasurable` (`xp_invalid`) pour une note absente ou invalide.
+    """
+    if base.status != ESTIMATED:
+        return base
+    if type(mark) is not int or mark < 0:
+        reason = f"note finale {mark!r} : entier positif ou nul attendu"
+        return unmeasurable(reason, XP_INVALID_CODE)
+    return observed(round(base.value * mark / 100), (API_SOURCE, CATALOGUE_SOURCE))
+
+
+def _validated_project(item, bases):
+    """Renvoie le `{id, name, base_xp, xp}` d'un projet 42 validé."""
+    base = _base_xp(item["slug"], bases)
+    return {
+        "id": item["slug"],
+        "name": item["name"],
+        "base_xp": base,
+        "xp": _earned_xp(base, item.get("final_mark")),
+    }
+
+
 def _validated_projects(validated, bases):
-    """Renvoie un `{id, name, base_xp}` par projet 42 validé, ou `None` sans liste."""
+    """Renvoie un `_validated_project` par projet 42 validé, ou `None` sans liste."""
     if not isinstance(validated, (list, tuple)):
         return None
-    return tuple(
-        {
-            "id": item["slug"],
-            "name": item["name"],
-            "base_xp": _base_xp(item["slug"], bases),
-        }
-        for item in validated
-    )
+    return tuple(_validated_project(item, bases) for item in validated)
 
 
 def _unexplained_gap(xp_state, projects):
-    """Calcule l'écart non expliqué : XP du niveau moins la somme des XP de base (`c:62`).
+    """Calcule l'écart non expliqué : XP du niveau moins la somme des XP reçues (`c:62`).
 
     Args:
         xp_state: valeur statuée de l'XP du niveau 42.
@@ -466,11 +498,11 @@ def _unexplained_gap(xp_state, projects):
     if projects is None:
         reason = "projets 42 validés indisponibles : écart non expliqué inconnu"
         return unmeasurable(reason, API_CODE)
-    for term in (xp_state, *(item["base_xp"] for item in projects)):
+    for term in (xp_state, *(item["xp"] for item in projects)):
         missing = missing_measure(term, "terme de l'écart", XP_INVALID_CODE)
         if missing is not None:
             return missing
-    value = xp_state.value - sum(item["base_xp"].value for item in projects)
+    value = xp_state.value - sum(item["xp"].value for item in projects)
     return estimated(value, (API_SOURCE, CATALOGUE_SOURCE))
 
 
