@@ -229,10 +229,11 @@ Depuis la racine du dépôt, en s'arrêtant au premier résultat inattendu.
    sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/state.js
    ```
 
-4. Relire les textes nouveaux.
+4. Indexer le fichier, puis relire les textes nouveaux.
 
    ```sh
-   git diff public/state.js
+   git add public/state.js
+   git diff --cached public/state.js
    ```
 
 5. Contrôler au navigateur, ports vérifiés libres, chaque serveur dans son terminal.

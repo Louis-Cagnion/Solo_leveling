@@ -194,7 +194,7 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T15.6 moniteur (30/11/2026, `848e7e0`) : instantané et ses tests locaux retirés, hooks activés ; 746 tests Python verts (8 ignorés), 100 tests JavaScript verts
     - [x] T15.7 analyst (fait par opus/high) : VALIDÉ, 0 critique, 1 important et des mineurs au pré-mortem (`todo.md`) ; 10 restrictions tenues sur 15, 0 non tenue, 5 à jouer sur le fichier réel ou au navigateur ; identités des commits locaux contrôlées contre le masque par le moniteur : rien
     - [x] T15.8 fixer : sans objet (T15.7 VALIDÉ)
-    - [ ] T15.9 moniteur : publication en local, rendu montré à Louis, son accord
+    - [~] T15.9 moniteur : publié en local le 30/11/2026 sur l'état du jour (1 occurrence masquée), critères 3 à 6, 8, 11, 13 et 1 tenus, restrictions 8, 9 et 13 vues ; `public/state.js` non commité ; reste l'accord de Louis sur le rendu et les textes
     - [ ] T15.10 moniteur, sur demande de Louis : push et contrôle en ligne
     - [ ] T15.11 moniteur : règle « donnée masquée » dans le dépôt des commandes (règle critique, quatre preuves) ; dépend de : T15.7
   - [>] T0 : formats de `/professor`, fondue dans T13 (A29)
