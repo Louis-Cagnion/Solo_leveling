@@ -30,6 +30,7 @@ from system_sync.config import (
     rules_fingerprint,
 )
 from system_sync.model import Anomaly
+from system_sync.rules.titles import TITLE_METRIC
 from system_sync.sources import (
     achievement_dates,
     api42,
@@ -275,11 +276,21 @@ def _append_trajectory(path, lines):
             handle.write(json.dumps(line) + "\n")
 
 
-def _warn_unrecorded_titles(entity):
-    """Signale chaque titre acquis qu'aucun fait `titre` des événements n'enregistre."""
+def _warn_unrecorded_titles(entity, events):
+    """Signale chaque titre acquis qu'aucun fait `titre` des événements n'enregistre.
+
+    Args:
+        entity: entité `titles` de l'état.
+        events: résultat de lecture de la source `events`.
+    """
+    facts = events.facts if events.status == "ok" else ()
+    recorded = {
+        fact["value"]
+        for fact in facts
+        if fact["metric"] == TITLE_METRIC
+    }
     for title in entity:
-        obtained = title["obtained"]
-        if obtained["value"] is True and "events" not in obtained["sources"]:
+        if title["obtained"]["value"] is True and title["id"] not in recorded:
             LOGGER.warning("titre acquis sans fait : %s", title["id"])
 
 
@@ -338,7 +349,7 @@ def _synchronise(run, redactor):
     state, new_lines = state_builder.build_state(inputs)
     output.write(state, run.output)
     LOGGER.info("état écrit dans %s (%d anomalies)", run.output, len(state["anomalies"]))
-    _warn_unrecorded_titles(state["titles"])
+    _warn_unrecorded_titles(state["titles"], found["events"])
     _append_trajectory(run.trajectory_file, new_lines)
     LOGGER.info("trajectoire : %d ligne(s) ajoutée(s)", len(new_lines))
     return 0

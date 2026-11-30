@@ -17,7 +17,6 @@ from system_sync.model import (
     StatedValue,
     estimated,
     insufficient,
-    observed,
     unmeasurable,
 )
 from system_sync.output import PROJECT_SETTINGS, PROJECT_STATUSES
@@ -456,15 +455,18 @@ def _earned_xp(base, mark):
         mark: `final_mark` de l'API, entier positif ou nul, ou `None`.
 
     Returns:
-        La valeur `observed` arrondie à l'entier ; la base non mesurée telle quelle ;
-        `unmeasurable` (`xp_invalid`) pour une note absente ou invalide.
+        La valeur `estimated` (table tierce) arrondie à l'entier ; la base non mesurée
+        telle quelle ; `unmeasurable` (`xp_invalid`) pour une note absente ou invalide.
     """
     if base.status != ESTIMATED:
         return base
     if type(mark) is not int or mark < 0:
         reason = f"note finale {mark!r} : entier positif ou nul attendu"
         return unmeasurable(reason, XP_INVALID_CODE)
-    return observed(round(base.value * mark / 100), (API_SOURCE, CATALOGUE_SOURCE))
+    value = round(base.value * mark / 100)
+    reason = "XP de base du catalogue tiers des projets 42 multipliée par la note finale"
+    sources = (API_SOURCE, CATALOGUE_SOURCE)
+    return estimated(value, sources, reason, THIRD_PARTY_CODE)
 
 
 def _validated_project(item, bases):
