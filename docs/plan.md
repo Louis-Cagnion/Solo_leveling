@@ -198,6 +198,12 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [ ] T15.10 moniteur, sur demande de Louis : push et contrôle en ligne
     - [ ] T15.11 moniteur : règle « donnée masquée » dans le dépôt des commandes (règle critique, quatre preuves) ; dépend de : T15.7
   - [>] T0 : formats de `/professor`, fondue dans T13 (A29)
+  - T19 [nœud] : fiches des certifications (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T19 » de `implementation.md`
+    - [~] T19.1 analyst : faits des 15 certifications (sigle, ce qui est attesté, organisme, examen, prix), sources officielles ; pressenti : sonnet/low
+    - [~] T19.2 analyst : titres de notions faux ou ambigus sur les 893 ; pressenti : sonnet/low
+    - [~] T19.3 tester : tests rouges de `certInfo`, `certDomains` et des textes ; pressenti : sonnet/low
+    - [ ] T19.4 builder : textes, fonctions et fiche au premier plan ; dépend de : T19.1, T19.3 ; pressenti : sonnet/low
+    - [ ] T19.5 moniteur : synchronisation sans API, publication locale, contrôle dans Chrome, rendu montré à Louis ; dépend de : T19.4
 - PM [nœud] : pré-mortem, après T15 : une feuille en lecture seule par axe de « Phases d'un projet destiné à un public » (`~/.claude/references/best-practice/arborescence-taches.md`), ordinateur seulement, puis les constats de `todo.md` triés en arbre de correction
 
 ### P0 Recherche (feuilles validées 4/4) et P1 Décisions (points tranchés 9/9)
