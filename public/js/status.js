@@ -59,8 +59,8 @@ function projectValue(project) {
 }
 
 /**
- * Liste déroulante de l'XP par projet, ou le texte emptyText si elle est vide ; un projet
- * à 0 XP (examen, module compté avec un autre) n'y figure pas.
+ * Liste déroulante de l'XP par projet, de la plus forte à la plus faible (les non chiffrés
+ * en dernier), ou le texte emptyText si elle est vide ; un projet à 0 XP n'y figure pas.
  *
  * @param {Object[]|undefined} projects projets ({name, xp, statedXp?})
  * @param {string} emptyText phrase complète
@@ -68,7 +68,9 @@ function projectValue(project) {
  */
 function projectList(projects, emptyText) {
   const list = Array.isArray(projects)
-    ? projects.filter(project => project.xp !== 0)
+    ? projects
+      .filter(project => project.xp !== 0)
+      .sort((first, second) => (second.xp ?? -1) - (first.xp ?? -1))
     : [];
   if (!list.length) return el('p', {className: 'empty', text: emptyText});
   return el(
