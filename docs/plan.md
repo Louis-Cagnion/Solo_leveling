@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : T15.3 et T15.5, puis la suite de T15, puis PM. 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
+Prochaine feuille prête : T15.6, puis T15.7 à T15.11, puis PM. 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -186,10 +186,12 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
   - T15 [nœud] : publication de la V1 sur GitHub Pages à la place de l'instantané (A31), fiche « T15 » de `implementation.md`
     - [x] T15.1 analyst (fait par sonnet/high) : fiche et découpage
     - [x] T15.2 moniteur et Louis (30/11/2026) : six décisions prises
-    - [ ] T15.3 tester : publication et garde Git, tests rouges ; pressenti : sonnet/medium
-    - [ ] T15.4 builder : `publish`, masque, garde Git, pages ; dépend de : T15.3 ; pressenti : sonnet/medium
-    - [ ] T15.5 builder : `README.md`, `EXTERNAL.md`, `vitrine.md`, `conception.md` ; pressenti : sonnet/low
-    - [ ] T15.6 moniteur : retraits de l'instantané, activation des hooks ; dépend de : T15.4
+    - [x] T15.3 tester (fait par sonnet/low) : publication et garde Git ; 57 cas rouges attendus
+    - [x] T15.4a builder (fait par sonnet/low) : `publish`, `mask.py`, `mask_guard.py` et les trois hooks ; 757 tests Python, seuls S9 et S10 rouges tant que `public/data.js` existe (T15.6)
+    - [x] T15.4b builder (fait par sonnet/low) : les deux pages lisent l’état publié ou local par `loadPageData` ; 100 tests JavaScript verts
+    - [x] T15.4c fixer (fait par haiku/low) : commentaires devenus faux dans `public/js/`
+    - [x] T15.5 builder (fait par sonnet/low) : `README.md`, `EXTERNAL.md`, `vitrine.md`, `conception.md` ; commitée avec le code
+    - [ ] T15.6 moniteur : retraits de l'instantané, activation des hooks ; dépend de : T15.4a, T15.4b
     - [ ] T15.7 analyst : revue, contournements de la garde compris ; dépend de : T15.5, T15.6 ; pressenti : opus/high
     - [ ] T15.8 fixer, si à corriger ; pressenti : sonnet/medium
     - [ ] T15.9 moniteur : publication en local, rendu montré à Louis, son accord
