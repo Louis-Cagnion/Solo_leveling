@@ -23,7 +23,10 @@ const FOLD_MS = 460;
 const UNLOCK_ECHO_MS = 500;
 const COUNT_CAP = 99;
 const ALERT_PATH = 'M8 1.5L13.6 4.75V11.25L8 14.5L2.4 11.25V4.75ZM8 5V8.8M8 10.9V11';
-const eventDate = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'short', timeStyle: 'short'});
+const eventDate = new Intl.DateTimeFormat(
+  PAGE_LOCALE,
+  {dateStyle: 'short', timeStyle: 'short'},
+);
 
 /**
  * Mémoire de la dernière visite dans localStorage, sous key.
@@ -70,11 +73,16 @@ function memoryStore(state) {
   };
 }
 
-/** true si event est un événement affichable : famille connue, texte, adresse interne. */
+/**
+ * true si event est un événement affichable : famille connue, texte ou clé connue, ton
+ * simple, adresse interne.
+ */
 function isStoredEvent(event) {
   return Boolean(event)
+    && typeof event.family === 'string'
     && Object.hasOwn(EVENT_FAMILIES, event.family)
-    && typeof event.text === 'string'
+    && isEventContent(event)
+    && ['undefined', 'number', 'string'].includes(typeof event.tone)
     && typeof event.href === 'string'
     && event.href.startsWith('#/');
 }
@@ -92,10 +100,10 @@ function recordVisit(store, snapshot) {
   const {available, state} = store.read();
   const known = isSnapshot(state?.snapshot);
   const past = known && Array.isArray(state.events) ? state.events.filter(isStoredEvent) : [];
-  const told = new Set(past.map(event => event.text));
+  const told = new Set(past.map(eventIdentity));
   const at = Date.now();
   const fresh = (known ? detectEvents(state.snapshot, snapshot) : [])
-    .filter(event => !told.has(event.text))
+    .filter(event => !eventIdentities(event, snapshot).some(id => told.has(id)))
     .map(event => ({...event, at}));
   const events = [...fresh, ...past].slice(0, INBOX_LIMIT);
   const unread = Math.min(
@@ -116,7 +124,7 @@ function alertIcon() {
 }
 
 /** Ligne de la boîte : famille, texte et date de l'événement, lien vers sa vue. */
-function inboxRow(event, isNew) {
+function inboxRow(event, text, isNew) {
   const date = Number.isFinite(event.at) ? new Date(event.at) : null;
   return el(
     'li',
@@ -128,9 +136,9 @@ function inboxRow(event, isNew) {
         'span',
         {className: 'inbox-family'},
         EVENT_FAMILIES[event.family],
-        isNew && el('span', {className: 'inbox-new', text: 'nouveau'}),
+        isNew && el('span', {className: 'inbox-new', text: t('inbox.new')}),
       ),
-      el('span', {className: 'inbox-text', text: event.text}),
+      el('span', {className: 'inbox-text', text}),
       date && el('time', {
         className: 'inbox-date',
         text: eventDate.format(date),
@@ -140,23 +148,25 @@ function inboxRow(event, isNew) {
   );
 }
 
-/** Remplit le panneau de la boîte selon visit (résultat de recordVisit). */
-function renderInbox(panel, visit) {
-  const empty = visit.available
-    ? 'Aucun événement : la boîte se remplit quand une valeur progresse entre deux visites.'
-    : 'Le stockage du navigateur est indisponible : les événements ne peuvent pas être '
-      + 'suivis d’une visite à l’autre.';
+/**
+ * Remplit le panneau de la boîte selon visit (résultat de recordVisit) ; snapshot nomme
+ * ce que désignent les événements.
+ */
+function renderInbox(panel, visit, snapshot) {
+  const empty = visit.available ? t('inbox.empty') : t('inbox.unavailable');
   panel.replaceChildren(
     el(
       'header',
       {className: 'window-head'},
-      el('h2', {className: 'window-title', text: 'Événements'}),
+      el('h2', {className: 'window-title', text: t('inbox.title')}),
     ),
     visit.events.length
       ? el(
         'ol',
         {className: 'inbox-list'},
-        visit.events.map((event, index) => inboxRow(event, index < visit.unread)),
+        visit.events.map((event, index) => (
+          inboxRow(event, eventText(event, snapshot), index < visit.unread)
+        )),
       )
       : el('p', {className: 'empty', text: empty}),
   );
@@ -164,12 +174,11 @@ function renderInbox(panel, visit) {
 
 /** Pose sur le bouton de la boîte la pastille et le nom qui comptent unread nouveautés. */
 function showCount(parts, unread) {
-  const noun = unread > 1 ? 'nouveaux' : 'nouveau';
   parts.count.textContent = unread > COUNT_CAP ? `${COUNT_CAP}+` : String(unread);
   parts.count.hidden = !unread;
   parts.button.setAttribute(
     'aria-label',
-    unread ? `Événements, ${unread} ${noun}` : 'Événements',
+    unread ? tn('inbox.button_unread', unread) : t('inbox.title'),
   );
 }
 
@@ -195,25 +204,28 @@ function foldInto(toast, target) {
  * @param {{layer: HTMLElement, button: HTMLElement, count: HTMLElement}} parts éléments
  *   de la page
  * @param {Object[]} fresh événements de cette visite, au moins un
+ * @param {Object} snapshot résultat de snapshotOf pour la visite courante
  * @returns {function(): boolean} ferme l'annonce ; faux si elle l'était déjà
  */
-function announce(parts, fresh) {
+function announce(parts, fresh, snapshot) {
   const shown = fresh.slice(0, ANNOUNCE_LINES);
   const rest = fresh.length - shown.length;
-  const close = el('button', {className: 'button', text: 'Fermer', attrs: {type: 'button'}});
-  const total = fresh.length > 1 ? `${fresh.length} déblocages` : 'Un déblocage';
+  const close = el(
+    'button',
+    {className: 'button', text: t('certs.close'), attrs: {type: 'button'}},
+  );
   const toast = systemWindow(
-    {title: 'Événements débloqués', level: 'p', className: 'unlock-window'},
-    el('p', {className: 'unlock-count', text: `${total} depuis votre dernière visite.`}),
+    {title: t('inbox.announce_title'), level: 'p', className: 'unlock-window'},
+    el('p', {className: 'unlock-count', text: tn('inbox.total', fresh.length)}),
     el('ol', {className: 'unlock-list'}, shown.map((event, index) => {
-      const line = el('li', {text: event.text, attrs: {'data-tone': event.tone || null}});
+      const line = el('li', {
+        text: eventText(event, snapshot),
+        attrs: {'data-tone': event.tone || null},
+      });
       line.style.setProperty('--order', String(index));
       return line;
     })),
-    rest > 0 && el('p', {
-      className: 'unlock-more',
-      text: `Et ${rest} ${rest > 1 ? 'autres' : 'autre'} dans la boîte « Événements ».`,
-    }),
+    rest > 0 && el('p', {className: 'unlock-more', text: tn('inbox.more', rest)}),
     close,
   );
   let timer = null;
@@ -261,19 +273,19 @@ function announce(parts, fresh) {
 function initInbox(parts, snapshot, store) {
   const visit = recordVisit(store, snapshot);
   let dismiss = () => false;
-  renderInbox(parts.panel, visit);
+  renderInbox(parts.panel, visit, snapshot);
   showCount(parts, visit.unread);
   parts.button.hidden = false;
   parts.panel.addEventListener('toggle', event => {
     if (event.newState !== 'closed' || !visit.unread) return;
     visit.unread = 0;
     store.write({snapshot, events: visit.events, unread: 0});
-    renderInbox(parts.panel, visit);
+    renderInbox(parts.panel, visit, snapshot);
     showCount(parts, 0);
   });
   parts.panel.addEventListener('click', event => {
     if (event.target.closest('a')) parts.panel.hidePopover();
   });
-  if (visit.fresh.length) dismiss = announce(parts, visit.fresh);
+  if (visit.fresh.length) dismiss = announce(parts, visit.fresh, snapshot);
   return {dismiss: () => dismiss(), isOpen: () => parts.panel.matches(':popover-open')};
 }
