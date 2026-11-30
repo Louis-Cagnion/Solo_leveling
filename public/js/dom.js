@@ -6,15 +6,15 @@
  * Tout texte passe par textContent. Une valeur statuée montre toujours son statut en
  * toutes lettres ; sa raison s'ouvre en infobulle au survol et au focus (attribut
  * data-tip). L'infobulle est unique, rendue sur le body et bornée à l'écran. Chargé
- * après model.js, avant les vues.
+ * après i18n.js et model.js, avant les vues.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STATUS_LABELS = {
-  observed: 'observé',
-  estimated: 'estimé',
-  insufficient: 'insuffisant',
-  unmeasurable: 'non mesurable',
+  observed: t('status.observed'),
+  estimated: t('status.estimated'),
+  insufficient: t('status.insufficient'),
+  unmeasurable: t('status.unmeasurable'),
 };
 const ICON_PATHS = {
   back: 'M10 3.5L5.5 8L10 12.5M5.5 8H14',
@@ -35,10 +35,10 @@ const numberFormats = new Map();
 
 const byId = id => document.getElementById(id);
 
-/** Nombre au format français, avec digits décimales exactement. */
+/** Nombre au format de la langue de la page, avec digits décimales exactement. */
 function formatNumber(value, digits = 0) {
   if (!numberFormats.has(digits)) {
-    numberFormats.set(digits, new Intl.NumberFormat('fr-FR', {
+    numberFormats.set(digits, new Intl.NumberFormat(PAGE_LOCALE, {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     }));
@@ -46,13 +46,13 @@ function formatNumber(value, digits = 0) {
   return numberFormats.get(digits).format(value);
 }
 
-/** Texte text aux guillemets, deux-points et points-virgules insécables. */
+/**
+ * Texte text ; en français, ses espaces de guillemets, deux-points et points-virgules
+ * deviennent insécables.
+ */
 function frenchSpacing(text) {
-  return String(text)
-    .replaceAll('« ', '« ')
-    .replaceAll(' »', ' »')
-    .replaceAll(' :', ' :')
-    .replaceAll(' ;', ' ;');
+  if (pageI18n.language !== 'fr') return String(text);
+  return String(text).replace(/(?<=\u00ab) | (?=[\u00bb:;])/g, '\u00a0');
 }
 
 /** Texte text avec sa première lettre en capitale. */
@@ -223,7 +223,7 @@ function backLink(href, label) {
     'p',
     {className: 'back'},
     el('a', {className: 'button', attrs: {href}}, icon('back'), el('span', {text: label})),
-    el('kbd', {className: 'key', text: 'Échap'}),
+    el('kbd', {className: 'key', text: t('dom.escape_key')}),
   );
 }
 
@@ -237,19 +237,19 @@ function backLink(href, label) {
 function dataFailureWindow(error) {
   const retry = el('button', {
     className: 'button',
-    text: 'Réessayer',
+    text: t('failure.retry'),
     attrs: {type: 'button'},
   });
   retry.addEventListener('click', () => location.reload());
-  const version = error?.version === undefined ? 'inconnue' : String(error.version);
+  const version = error?.version === undefined
+    ? t('failure.unknown_version')
+    : String(error.version);
   const cause = error?.code === 'unsupported-schema'
-    ? `Le fichier de données utilise une version de schéma inconnue (${version}), la page `
-      + 'ne peut pas l’afficher.'
-    : 'Le fichier de données du site est absent ou illisible, la page ne peut pas '
-      + 's’afficher.';
+    ? t('failure.unsupported_schema', {version})
+    : t('failure.unreadable');
   return systemWindow(
-    {title: 'Chargement impossible', className: 'fatal'},
-    el('p', {text: `${cause} « Réessayer » recharge la page.`}),
+    {title: t('failure.title'), className: 'fatal'},
+    el('p', {text: t('failure.message', {cause})}),
     retry,
   );
 }

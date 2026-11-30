@@ -2,6 +2,10 @@
 
 /* Projette window.SYSTEM_STATE (schéma Python) vers le modèle des deux pages. */
 const adaptState = (() => {
+  /* Sous Node, model.js fournit le traducteur que la page charge avant ce script. */
+  const {t, language} = typeof module !== 'undefined'
+    ? require('./model.js').pageI18n
+    : pageI18n;
   const tierCodes = {
     débutant: 'beginner',
     intermédiaire: 'intermediate',
@@ -13,11 +17,11 @@ const adaptState = (() => {
     notions: 'notions.md',
     relations: 'relations.csv',
     events: 'evenements.csv',
-    history: 'Historique IA',
+    history: t('source.history'),
     projects: 'projets.csv',
-    professor: 'Suivi de /professor',
-    api42: "API de l'intranet 42",
-    xp_table: 'Table d’XP',
+    professor: t('source.professor'),
+    api42: t('source.api42'),
+    xp_table: t('source.xp_table'),
   };
   const stateCodes = {
     découverte: 'discovered',
@@ -32,35 +36,35 @@ const adaptState = (() => {
   };
   const linkKinds = {
     prerequis: {
-      label: 'prérequis',
-      outgoing: 'prérequis de',
-      incoming: 'a pour prérequis',
+      label: t('link.prerequisite.label'),
+      outgoing: t('link.prerequisite.outgoing'),
+      incoming: t('link.prerequisite.incoming'),
     },
     transfert: {
-      label: 'transfert',
-      outgoing: 'se transfère vers',
-      incoming: 'reçoit un transfert de',
+      label: t('link.transfer.label'),
+      outgoing: t('link.transfer.outgoing'),
+      incoming: t('link.transfer.incoming'),
     },
     complementaire: {
-      label: 'complémentaire',
-      outgoing: 'complémentaire de',
-      incoming: 'complémentaire de',
+      label: t('link.complementary.label'),
+      outgoing: t('link.complementary.both'),
+      incoming: t('link.complementary.both'),
     },
     instance_de: {
-      label: 'instance de',
-      outgoing: 'instance de',
-      incoming: 'a pour instance',
+      label: t('link.instance.label'),
+      outgoing: t('link.instance.outgoing'),
+      incoming: t('link.instance.incoming'),
     },
     analogue: {
-      label: 'analogue',
-      outgoing: 'analogue à',
-      incoming: 'analogue à',
+      label: t('link.analogous.label'),
+      outgoing: t('link.analogous.both'),
+      incoming: t('link.analogous.both'),
     },
   };
   const linkStatuses = [
-    {code: 'demonstrated', label: 'démontrée'},
-    {code: 'recognized', label: 'reconnue'},
-    {code: 'theoretical', label: 'théorique'},
+    {code: 'demonstrated', label: t('link_status.demonstrated')},
+    {code: 'recognized', label: t('link_status.recognized')},
+    {code: 'theoretical', label: t('link_status.theoretical')},
   ];
   const linkStatusCodes = {
     demontree: 'demonstrated',
@@ -88,6 +92,21 @@ const adaptState = (() => {
 
   function labelFor(table, key) {
     return Object.hasOwn(table, key) ? table[key] : key;
+  }
+
+  /**
+   * Noms de l'entité names (A27), lus en anglais seulement.
+   *
+   * @param {{en?: Object<string, string>}|undefined} names entité names de l'état
+   * @returns {function(string, *): *} (identifiant, repli) -> libellé anglais, ou le
+   *   repli français s'il manque ou est vide
+   */
+  function localNames(names) {
+    const english = language === 'en' && record(names?.en) ? names.en : {};
+    return (id, fallback) => {
+      const label = Object.hasOwn(english, id) ? english[id] : null;
+      return typeof label === 'string' && label.trim() ? label : fallback;
+    };
   }
 
   /** Formate les dates ISO pour les vues qui trient sur le format français. */
@@ -146,29 +165,36 @@ const adaptState = (() => {
     };
   }
 
-  function adaptCards(cards) {
+  function adaptCards(cards, named) {
     return records(cards).map(card => ({
       ...card,
+      name: named(card.id, card.name),
       rank: adaptRank(card.rank),
       nextRank: card.next_rank,
       tiers: records(card.tiers).map(tier => ({
         ...tier,
         code: labelFor(tierCodes, tier.name),
-        label: capitalized(tier.name),
+        label: capitalized(named(tier.name, tier.name)),
       })),
       certifications: records(card.certifications).map(certification => ({
         ...certification,
-        label: certification.code,
+        label: named(certification.code, certification.code),
         obtainedOn: displayDate(certification.obtained_on),
       })),
     }));
   }
 
-  function adaptNotions(notions) {
+  /** Une section au nom d'une carte suit sa traduction : le réseau les apparie. */
+  function adaptNotions(notions, cards, named) {
+    const sections = new Map(
+      records(cards).map(card => [card.name, named(card.id, card.name)]),
+    );
     const entries = record(notions) ? Object.entries(notions) : [];
     return Object.fromEntries(entries.filter(([, notion]) => record(notion)).map(
       ([id, notion]) => [id, {
         ...notion,
+        label: named(id, notion.label),
+        section: sections.get(notion.section) ?? notion.section,
         state: notion.state?.value,
         statedState: notion.state,
         objective: notion.goal,
@@ -219,8 +245,9 @@ const adaptState = (() => {
     }
     const proofOrder = labels(state.rules?.proof_order);
     const excludedStates = labels(state.rules?.excluded_states);
-    const cards = adaptCards(state.cards);
-    const notions = adaptNotions(state.notions);
+    const named = localNames(state.names);
+    const cards = adaptCards(state.cards, named);
+    const notions = adaptNotions(state.notions, state.cards, named);
     const relations = empty || Array.isArray(state.relations)
       ? adaptRelations(state.relations)
       : undefined;

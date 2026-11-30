@@ -13,14 +13,49 @@
  * classique.
  */
 
+/* Traducteur de la page (i18n.js) ; sous Node, sans elle, un traducteur français. */
+const pageI18n = globalThis.I18N ?? require('./i18n.js').createTranslator(
+  'fr',
+  {fr: require('./strings-fr.js')},
+);
+/* Format des nombres, des dates et du tri alphabétique selon la langue de la page. */
+const PAGE_LOCALE = pageI18n.language === 'en' ? 'en-GB' : 'fr-FR';
+
 const STATUSES = ['observed', 'estimated', 'insufficient', 'unmeasurable'];
 const SOURCE_STATES = {
-  ok: 'lue',
-  cache: 'lue depuis le cache',
-  absent: 'absente',
-  unavailable: 'indisponible',
+  ok: pageI18n.t('source_state.ok'),
+  cache: pageI18n.t('source_state.cache'),
+  absent: pageI18n.t('source_state.absent'),
+  unavailable: pageI18n.t('source_state.unavailable'),
 };
-const NO_REASON = 'raison non fournie';
+const NO_REASON = pageI18n.t('model.no_reason');
+/* Clés d'affichage des identifiants français de l'état : états, paliers, projets. */
+const IDENTIFIER_KEYS = {
+  découverte: 'state.discovered',
+  'en cours': 'state.in_progress',
+  comprise: 'state.understood',
+  appliquée: 'state.applied',
+  retenue: 'state.retained',
+  transférée: 'state.transferred',
+  transcendée: 'state.transcended',
+  déclarée: 'state.declared',
+  'non rencontrée': 'state.unmet',
+  débutant: 'tier.beginner',
+  intermédiaire: 'tier.intermediate',
+  avancé: 'tier.advanced',
+  livré: 'project.delivered',
+  abandonné: 'project.abandoned',
+};
+
+/**
+ * Libellé à afficher d'un identifiant français de l'état (état de notion, palier, statut
+ * de projet) ; toute autre valeur est rendue telle quelle.
+ */
+function identifierLabel(identifier) {
+  return Object.hasOwn(IDENTIFIER_KEYS, identifier)
+    ? pageI18n.t(IDENTIFIER_KEYS[identifier])
+    : identifier;
+}
 
 /** true si la valeur statuée value n'a pas de valeur (null ou absente). */
 function isMissing(value) {
@@ -64,7 +99,9 @@ function hasUnreadableNotion(data) {
 
 /** État à afficher de la notion notion : « non mesurable » s'il est illisible, ou null. */
 function shownState(notion) {
-  return isUnreadableNotion(notion) ? 'non mesurable' : notion?.state || null;
+  return isUnreadableNotion(notion)
+    ? pageI18n.t('status.unmeasurable')
+    : notion?.state || null;
 }
 
 /** true si le seuil d'allumage figure dans l'ordre de preuve de data. */
@@ -135,8 +172,7 @@ function tierProgress(data, tier) {
 
 /** Texte « n notions / N » d'une progression, au singulier pour 0 ou 1 notion. */
 function progressText(progress) {
-  const noun = progress.lit > 1 ? 'notions' : 'notion';
-  return `${progress.lit} ${noun} / ${progress.total}`;
+  return pageI18n.tn('model.progress', progress.lit, {total: progress.total});
 }
 
 /**
@@ -157,7 +193,9 @@ function titleCount(titles) {
 
 /** Texte de la colonne « Objectif » d'une notion : sa valeur, sinon « non suivie ». */
 function objectiveText(notion) {
-  return notion?.objective || 'non suivie';
+  return notion?.objective
+    ? identifierLabel(notion.objective)
+    : pageI18n.t('model.untracked');
 }
 
 /** Titre d'identifiant id dans data.titles, ou undefined s'il manque. */
@@ -165,16 +203,23 @@ function findTitle(titles, id) {
   return Array.isArray(titles) ? titles.find(title => title?.id === id) : undefined;
 }
 
-/** Raison d'une valeur statuée, sinon « raison non fournie ». */
+/**
+ * Raison d'une valeur statuée, sinon « raison non fournie » : en français son champ
+ * reason, dans une autre langue la traduction de son reason_code, sans point final.
+ */
 function reasonText(value) {
-  return value?.reason || NO_REASON;
+  if (pageI18n.language === 'fr') return value?.reason || NO_REASON;
+  const key = `reason.${value?.reason_code}`;
+  const text = pageI18n.t(key);
+  return text === key ? NO_REASON : text.replace(/\.$/, '');
 }
 
 /**
- * Raison de l'état d'une source de data.sources : son champ reason, sinon son libellé et
- * son état connu ; « raison non fournie » si la source ou son état manque.
+ * Raison de l'état d'une source de data.sources : sa raison (reasonText), sinon son
+ * libellé et son état connu ; « raison non fournie » si la source ou son état manque.
  *
- * @param {Object[]|undefined} sources data.sources ({label, status, reason?})
+ * @param {Object[]|undefined} sources data.sources
+ *   ({label, status, reason?, reason_code?})
  * @param {string} label libellé exact de la source
  * @returns {string}
  */
@@ -182,9 +227,9 @@ function sourceReason(sources, label) {
   const source = Array.isArray(sources)
     ? sources.find(entry => entry?.label === label)
     : undefined;
-  if (source?.reason) return source.reason;
+  if (source?.reason) return reasonText(source);
   const state = SOURCE_STATES[source?.status];
-  return state ? `source « ${label} » ${state}` : NO_REASON;
+  return state ? pageI18n.t('model.source_state', {label, state}) : NO_REASON;
 }
 
 /**
@@ -205,7 +250,9 @@ function titleProgress(title) {
 /** Obtention d'un titre en toutes lettres, ou null si elle n'est pas connue. */
 function obtainedWords(obtained) {
   if (typeof obtained?.value !== 'boolean') return null;
-  return obtained.value ? 'obtenu' : 'non obtenu';
+  return obtained.value
+    ? pageI18n.t('model.obtained')
+    : pageI18n.t('model.not_obtained');
 }
 
 /* Les quatre rendus d'état d'une notion, du plus rare au plus commun. */
@@ -225,25 +272,22 @@ const STATE_TONE_SWAP = {5: 6, 6: 5};
 
 /* États d'une certification : libellé affiché et ton de rareté (0 : couleur par défaut). */
 const CERT_STATES = {
-  unmeasurable: {label: 'accessibilité non mesurable', tone: 0},
-  locked: {label: 'non accessible', tone: 0},
-  accessible: {label: 'accessible', tone: 2},
-  obtained: {label: 'obtenue', tone: 5},
-  crowned: {label: 'obtenue', tone: 7},
+  unmeasurable: {label: pageI18n.t('cert_state.unmeasurable'), tone: 0},
+  locked: {label: pageI18n.t('cert_state.locked'), tone: 0},
+  accessible: {label: pageI18n.t('cert_state.accessible'), tone: 2},
+  obtained: {label: pageI18n.t('cert_state.obtained'), tone: 5},
+  crowned: {label: pageI18n.t('cert_state.obtained'), tone: 7},
 };
 
 /* Échelle des rangs et condition de chacun (docs/plan.md, décision du point 5 de P1). */
 const RANK_LADDER = [
-  {rank: 'E', condition: 'une notion de la carte commencée'},
-  {rank: 'D', condition: 'palier débutant validé'},
-  {rank: 'C', condition: 'palier intermédiaire validé'},
-  {rank: 'B', condition: 'moitié du palier avancé validée'},
-  {rank: 'A', condition: 'palier avancé validé'},
-  {rank: 'S', condition: 'palier transcendée validé'},
-  {
-    rank: 'Nation',
-    condition: 'certifications de la carte obtenues ; S suffit si la carte n’en a aucune',
-  },
+  {rank: 'E', condition: pageI18n.t('rank_condition.e')},
+  {rank: 'D', condition: pageI18n.t('rank_condition.d')},
+  {rank: 'C', condition: pageI18n.t('rank_condition.c')},
+  {rank: 'B', condition: pageI18n.t('rank_condition.b')},
+  {rank: 'A', condition: pageI18n.t('rank_condition.a')},
+  {rank: 'S', condition: pageI18n.t('rank_condition.s')},
+  {rank: 'Nation', condition: pageI18n.t('rank_condition.nation')},
 ];
 
 /**
@@ -509,6 +553,9 @@ function ringPath(inner, outer, start, end) {
 
 if (typeof module !== 'undefined') {
   module.exports = {
+    pageI18n,
+    PAGE_LOCALE,
+    identifierLabel,
     isMissing,
     statusOf,
     isMeasured,

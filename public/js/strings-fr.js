@@ -1,7 +1,7 @@
 'use strict';
 
 /* Textes en français de la page, à clés plates, lus par i18n.js. */
-window.STRINGS_FR = {
+const STRINGS_FR = {
   'reason.api_unavailable': 'Données de l’API 42 indisponibles.',
   'reason.xp_interpolated':
     'Valeur interpolée linéairement entre deux niveaux de la table d’XP.',
@@ -45,8 +45,82 @@ window.STRINGS_FR = {
     'Calibration provisoire : pas encore assez de projets livrés ou de recul.',
   'reason.pace_invalid': 'Rythme de calibration incalculable : point d’ancrage inchangé.',
   'reason.no_anchor': 'Aucun point d’ancrage utilisable.',
+  'status.observed': 'observé',
+  'status.estimated': 'estimé',
+  'status.insufficient': 'insuffisant',
+  'status.unmeasurable': 'non mesurable',
+  'state.discovered': 'découverte',
+  'state.in_progress': 'en cours',
+  'state.understood': 'comprise',
+  'state.applied': 'appliquée',
+  'state.retained': 'retenue',
+  'state.transferred': 'transférée',
+  'state.transcended': 'transcendée',
+  'state.declared': 'déclarée',
+  'state.unmet': 'non rencontrée',
+  'tier.beginner': 'débutant',
+  'tier.intermediate': 'intermédiaire',
+  'tier.advanced': 'avancé',
+  'project.delivered': 'livré',
+  'project.abandoned': 'abandonné',
+  'source_state.ok': 'lue',
+  'source_state.cache': 'lue depuis le cache',
+  'source_state.absent': 'absente',
+  'source_state.unavailable': 'indisponible',
+  'model.no_reason': 'raison non fournie',
+  'model.progress.one': '{count} notion / {total}',
+  'model.progress.other': '{count} notions / {total}',
+  'model.untracked': 'non suivie',
+  'model.source_state': 'source « {label} » {state}',
+  'model.obtained': 'obtenu',
+  'model.not_obtained': 'non obtenu',
+  'cert_state.unmeasurable': 'accessibilité non mesurable',
+  'cert_state.locked': 'non accessible',
+  'cert_state.accessible': 'accessible',
+  'cert_state.obtained': 'obtenue',
+  'rank_condition.e': 'une notion de la carte commencée',
+  'rank_condition.d': 'palier débutant validé',
+  'rank_condition.c': 'palier intermédiaire validé',
+  'rank_condition.b': 'moitié du palier avancé validée',
+  'rank_condition.a': 'palier avancé validé',
+  'rank_condition.s': 'palier transcendée validé',
+  'rank_condition.nation':
+    'certifications de la carte obtenues ; S suffit si la carte n’en a aucune',
+  'source.history': 'Historique IA',
+  'source.professor': 'Suivi de /professor',
+  'source.api42': "API de l'intranet 42",
+  'source.xp_table': 'Table d’XP',
+  'link.prerequisite.label': 'prérequis',
+  'link.prerequisite.outgoing': 'prérequis de',
+  'link.prerequisite.incoming': 'a pour prérequis',
+  'link.transfer.label': 'transfert',
+  'link.transfer.outgoing': 'se transfère vers',
+  'link.transfer.incoming': 'reçoit un transfert de',
+  'link.complementary.label': 'complémentaire',
+  'link.complementary.both': 'complémentaire de',
+  'link.instance.label': 'instance de',
+  'link.instance.outgoing': 'instance de',
+  'link.instance.incoming': 'a pour instance',
+  'link.analogous.label': 'analogue',
+  'link.analogous.both': 'analogue à',
+  'link_status.demonstrated': 'démontrée',
+  'link_status.recognized': 'reconnue',
+  'link_status.theoretical': 'théorique',
+  'dom.escape_key': 'Échap',
+  'failure.title': 'Chargement impossible',
+  'failure.retry': 'Réessayer',
+  'failure.unknown_version': 'inconnue',
+  'failure.unsupported_schema':
+    'Le fichier de données utilise une version de schéma inconnue ({version}), la '
+      + 'page ne peut pas l’afficher.',
+  'failure.unreadable':
+    'Le fichier de données du site est absent ou illisible, la page ne peut pas s’afficher.',
+  'failure.message': '{cause} « Réessayer » recharge la page.',
 };
 
+/* Sans window sous Node, où les scripts de la page replient sur ce fichier. */
+if (typeof window !== 'undefined') window.STRINGS_FR = STRINGS_FR;
+
 if (typeof module !== 'undefined') {
-  module.exports = window.STRINGS_FR;
+  module.exports = STRINGS_FR;
 }
