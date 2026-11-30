@@ -52,9 +52,9 @@
   `/etc/mtab` link, here-document `<< EOF` with or without quotes, `>>` appends, `exec bash \
   --login`, login logs"""
 "linux-suite-tests-resultats" = """\
-  Reading test suite results (PASS, FAIL, XFAIL, XPASS, UNSUPPORTED; only FAIL fails the \
-  command; list in `tests.sum` and `<test>.out`; 20 s default timeout times `TIMEOUTFACTOR`; \
-  rerunning one test)"""
+    Reading test suite results (PASS, FAIL, XFAIL, XPASS, UNSUPPORTED; PASS, XFAIL, XPASS and \
+    UNSUPPORTED do not fail the command, FAIL does; list in `tests.sum` and `<test>.out`; 20 \
+    s default timeout times `TIMEOUTFACTOR`; rerunning one test)"""
 "linux-tests-chronometres-parallelisme" = """\
   Timed tests and parallelism (a time-dependent test times out when `make -j6` loads the \
   machine; it passes with `-j1`; read the log to find the real failing test, apart from \
@@ -67,11 +67,12 @@
   System V: `init` (PID 1) reads `/etc/inittab`, runlevels (0, 1, 3, 5, 6), scripts in \
   `/etc/rc.d/init.d`, `S10...` and `K80...` links in `rcN.d`"""
 "linux-telechargement-sans-client" = """\
-  Downloading without `curl` or `wget`: Python `urllib` (HTTPS unverified without \
-  certificates), MD5 checksum"""
+    Downloading without `curl` or `wget`: Python `urllib` (without certificates, HTTPS fails \
+    unless verification is disabled), MD5 checksum"""
 "linux-qemu-captures" = """\
-  QEMU snapshots: `savevm`/`loadvm`/`delvm` with memory versus `qemu-img snapshot -c/-d/-a` \
-  disk only; `cont` after a failed `loadvm`; a qcow2 file does not shrink"""
+    QEMU snapshots: `savevm`/`loadvm`/`delvm` with memory versus `qemu-img snapshot -c/-d/-a` \
+    disk only; `cont` after a failed `loadvm`; deleting a snapshot does not shrink the qcow2 \
+    file"""
 "linux-demarche-echec-compilation" = """\
   Approach when a build fails (read the first error: file and line; compare with a command \
   that already worked; restart from a clean archive; cases met: `c99` not found, then \
@@ -101,12 +102,12 @@
   Virtual screen (`Xvfb`: in-memory display, `DISPLAY` variable: a graphical program runs \
   without a physical screen)"""
 "linux-32-64-bits" = """\
-  32 or 64 bit (size of numbers the kernel handles, 4 GiB addressing limit on 32 bit, `uname \
-  -m`, `getconf LONG_BIT`, `file`)"""
+    32 or 64 bit (size of numbers the kernel handles, 4 GiB virtual address limit on 32 bit, \
+    `uname -m`, `getconf LONG_BIT`, `file`)"""
 "linux-arbre-noyau-stable" = """\
-  Linus's tree versus the stable tree (`torvalds/linux` gets development and `-rc` \
-  candidates; stable is a final version only patched, in repository `linux-X.Y.y`; risk of \
-  not booting, hence a fallback)"""
+    Linus's tree versus the stable tree (`torvalds/linux` gets development and `-rc` \
+    candidates; stable is a final version only patched, in another repository \
+    (`stable/linux`), on a `linux-X.Y.y` branch; risk of not booting, hence a fallback)"""
 "linux-localversion-auto" = """\
   `CONFIG_LOCALVERSION_AUTO` (suffix: commits since last tag, `-g` and commit hash, by \
   `scripts/setlocalversion`; `olddefconfig` only completes `.config`; `6.16.1-<login>` has \
@@ -134,13 +135,14 @@
   bytes, registers, sizes, field positions, symbol names; ABI change without API change: \
   silent wrong result)"""
 "c-valeurs-avant-execution" = """\
-  When a value exists (constant global or `static`: bytes in the file, `.data`, `.rodata`; \
-  no value: `.bss`, zeroed at launch; local, even `const`: computed at run time; `static` \
-  from a call: rejected)"""
+    When a value exists (global or `static` with a non-zero constant value, or `const`: bytes \
+    in the file, `.data`, `.rodata`; non-`const` global or `static` with no value or zero: \
+    `.bss`, zeroed at launch; local, even `const`: stored at run time; `static` from a call: \
+    rejected)"""
 "linux-assembleur-registres" = """\
-  Assembly, machine code and registers (assembly: instruction text; machine code: their \
-  bytes, read by `objdump -d`; register: named processor slot, `edi` for the argument, `eax` \
-  for the result)"""
+    Assembly, machine code and registers (assembly: instruction text; machine code: their \
+    bytes, read by `objdump -d`; register: named processor slot, on x86-64 Linux, `edi` for \
+    the first integer argument, `eax` for the result)"""
 "linux-compilateur-variable-cc" = """\
   Compiler and `CC` variable (`cc` generic name, `gcc` and `clang` are two compilers; \
   `CC=gcc ./configure` sets it for one command; without it, `bc`'s `configure` picks `c99`, \
@@ -163,12 +165,12 @@
   Fallback value (`COALESCE(a, b)`: first non-NULL value, read left to right; `0` is not \
   NULL; all NULL gives NULL; used as a column in `SELECT`, `WHERE` and `GROUP BY`)"""
 "sql-sous-requete-table-derivee" = """\
-  Subquery and derived table (`(SELECT COUNT(*) ...)` usable as a number, `FROM (SELECT ...) \
-  AS a` with a mandatory name, a `SELECT` alias not visible in the same `SELECT`, \
-  `a.column`)"""
+    Subquery and derived table (`(SELECT COUNT(*) ...)` usable as a number, `FROM (SELECT \
+    ...) AS a` with a mandatory name (SQL Server, MySQL), a `SELECT` alias not visible in the \
+    same `SELECT`, `a.column`)"""
 "docker-compose-v1-v2" = """\
-  `docker-compose` (v1, separate program) versus `docker compose` (v2, `docker` plugin), \
-  installed by `docker-compose-v2`"""
+    `docker-compose` (v1, separate program) versus `docker compose` (v2, `docker` plugin), \
+    installed on Ubuntu by the `docker-compose-v2` package"""
 "docker-monit-configuration" = """\
   Monit configuration (`set daemon`, `set httpd` + `allow`, `check host ... with address`, \
   `if failed port ... then alert`; own language, no shell, no variable substitution; `-I` \
@@ -181,8 +183,9 @@
 "drupal-module" = "Drupal module (extension adding a feature)"
 "drupal-drush" = "Drush (Drupal command-line tool)"
 "web-pilotage-cdp" = """\
-  Browser control over CDP (debugging port, `connect_over_cdp`, context and tab; Chrome \
-  listens only on `127.0.0.1` and refuses a name in the `Host` header)"""
+    Browser control over CDP (debugging port, `connect_over_cdp`, context and tab; Chrome \
+    listens on `127.0.0.1` by default and refuses in the `Host` header any name other than \
+    `localhost` or `*.localhost` (an IP address passes))"""
 "web-api-contrat" = """\
   Web API and C API (same contract: name, arguments, result, errors; in-process call versus \
   HTTP request; `GET`, JSON, status code; docs: `man 3`, OpenAPI file; `curl` on \
@@ -427,7 +430,7 @@
 "web-autorisation" = "Authorization (roles, permissions, access control)"
 "web-api-rest" = "REST API design (resources, verbs, status codes, pagination, versions)"
 "web-intergiciels" = "Middleware and request processing pipeline"
-"web-securite-owasp" = "Application security (injection, XSS, CSRF: the OWASP Top 10)"
+"web-securite-owasp" = "Application security (injection, XSS, CSRF; the OWASP Top 10)"
 "web-cors" = "Cross-origin resource sharing (CORS)"
 "web-televersement" = "File uploads and storage"
 "web-courriels" = "Sending emails and email address verification"
@@ -952,7 +955,7 @@
 "python-fastapi-pydantic" = "Web services (WSGI, ASGI, middleware, FastAPI, Pydantic)"
 "python-observabilite" = "Observability (OpenTelemetry, request context)"
 "python-cpython-internes" = "CPython internals (bytecode, evaluation loop)"
-"python-sans-gil" = "Free-threaded execution without the GIL (CPython 3.13 and later)"
+"python-sans-gil" = "Execution without the GIL (free-threaded build, CPython 3.13 and later)"
 "python-memoire-gc" = "Reference counting and garbage collection"
 "python-extensions-c" = "C extensions (C API, ctypes, Cython)"
 "python-machinerie-import" = "Import machinery (`importlib`, finders, loaders)"
@@ -1013,7 +1016,7 @@
 "secu-injection-commande" = """\
   Command injection (unvalidated input passed to a shell, hijacked `PATH`)"""
 "secu-encodages-hachage" = """\
-  Encodings, hashing and weak encryption (recognizing and reversing them)"""
+    Encodings, hashing and weak encryption (recognizing them; decoding, breaking)"""
 "secu-conditions-course" = "Race condition between check and use (TOCTOU)"
 "secu-controle-flot" = "Hijacking control flow (return address, hidden function)"
 "secu-shellcode-ecriture" = "Writing a shellcode from scratch (system calls, forbidden bytes)"
@@ -1040,7 +1043,7 @@
 "secu-one-gadget-relro" = "One-gadget and RELRO"
 "secu-windows-execution-memoire" = """\
   Execution and memory on Windows (PE format, processes, modules)"""
-"secu-seh" = "Windows exception handler overflow (SEH)"
+"secu-seh" = "Overflow overwriting the Windows exception handler (SEH)"
 "secu-egghunter" = "Payload too large for the available space: egghunter"
 "secu-windows-dep-aslr" = "Bypassing DEP and ASLR on Windows"
 "secu-fuzzing" = "Fuzzing, with and without source code"
