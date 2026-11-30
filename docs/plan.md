@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : reprendre la revue de l’adaptateur des deux pages (T11), interrompue avant verdict, puis raccorder les pages.
+Prochaine feuille prête : rapports de T11.1, T11.2, T13.1 et T19.a, puis T11.3 ; ordre : T11 et T13, T12, T15, PM. Session du 30/11/2026 (Louis) : 1 agent à la fois à partir de 11:38 (ceux déjà lancés finissent), arrêt à 800 000 tokens de contexte ou à midi. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -134,12 +134,30 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T18.b builder Codex (réglages hérités) : libellés résolus et branchés dans `sync.py` (700 lignes), vérifications locales réussies
     - [x] T18.c analyst Codex (effort demandé medium) : critères 3 et 5 à 7 tenus sur les sources du jour ; à corriger pour une ligne de `notions.md` dont l’identifiant est vide, que le lecteur peut accepter
     - [v] T18.d fixer Codex (réglages hérités) : titre préservé pour un identifiant vide ; libellé « Notion sans identifiant » et `missing_label` si le titre manque aussi. Assemblage revérifié sur les deux cas et contrôle en lecture seule des 892 notions du jour réussi.
-  - [~] T11 (après P4) : adaptateur commun écrit par Codex, contrôles locaux réussis. Revue indépendante interrompue avant verdict. Raccordement des deux pages et bilinguisme à faire.
+  - [~] T11 (après P4) : adaptateur commun écrit par Codex, contrôles locaux réussis. Revue indépendante interrompue avant verdict. Raccordement des deux pages et bilinguisme à faire. Aucun commit touchant `public/` n'est poussé avant T15 si une page cesse de fonctionner sur l'instantané (`pages.yml` redéploie à chaque push)
+    - [x] T11.1 analyst : revue de l'adaptateur et écarts des vues de `index.html` ; fait par : sonnet/high, À CORRIGER, 2 critiques (rang « none », date absente), 9 importants
+    - [x] T11.2 analyst : revue de l'adaptateur et écarts des vues de `network.html` ; fait par : sonnet/high, À CORRIGER, 1 critique (statuts de lien non traduits), 4 importants
+    - [x] T11.3a tester : adaptateur et chargeur de données (`data-source.js` : état local ou instantané en ligne) ; fait par : sonnet/low, 32 tests dont 25 rouges
+    - [x] T11.3b builder (fait par sonnet/high) : page Statut et `model.js` sur l'état réel ; pressenti : opus/high
+    - [x] T11.3c builder (fait par sonnet/medium, 26 tests de la vitrine verts) : roue, domaines, certifications, événements ; dépend de : T11.1
+    - [x] T11.3d builder (fait par opus/medium, 32 tests node et 26 de la vitrine verts) : adaptateur, chargeur `data-source.js`, points d'entrée des deux pages, page réseau ; dépend de : T11.3a
+    - [ ] T11.3e moniteur et analyst : vérification dans Chrome et revue ; dépend de : T11.3b à d
+    - [x] T11.4a analyst (fait par sonnet/medium) : inventaire des textes et découpage (fiche T11.4 de `implementation.md`)
+    - [ ] T11.4 textes en français et en anglais (A27) ; dépend de : T11.3, T11.4a
+  - [~] T19 restes de la revue de T10 : source illisible lue comme vide, textes des titres dans `rules.toml` ; libellé `own analogy` (choix de Louis du 30/11/2026) et traduction manquante
+    - [x] T19.a tester : tests rouges ; fait par : sonnet/low, 19 tests dont 13 rouges
+    - [~] T19.b builder (sonnet/medium), réuni avec T13.2b ; dépend de : T19.a
   - [ ] T12
   - [v] P5.0 analyst : écarts entre la maquette validée `mockups/system/` et le contrat de données du plan ; fait par : opus/high, 17 écarts (E1 à E17), repris par le moniteur dans les amendements A17 à A30
   - [x] T2.a2 tester (fait par sonnet/medium le 22/11/2026, `fdde9eb`) : contrat amendé (A17 à A25 et entité `names` de A27, 14 entités) ; niveau pressenti : sonnet/medium ; puis T2.b (sonnet/high), c, d
   - [x] T1.e tester puis builder (faite le 22/11/2026 : tests par sonnet/low, `5624fe3` ; code par sonnet/low, `242caac`) : `cert_ready_at_least` dans `config/rules.toml` et `config.py` (A22) ; avant T6 ; niveau pressenti : sonnet/low
-  - [ ] T13 (après T10) : synchronisation lancée à la clôture d'une session `/professor` et formats de T0 (A29) ; dépôt des commandes, commit isolé ; niveau pressenti : sonnet/medium
+  - [~] T13 (après T10, dans la V1 avant T12 : choix de Louis du 30/11/2026, « c'est le but de cette V1 ») : synchronisation lancée à la clôture d'une session `/professor` et formats de T0 (A29) ; dépôt des commandes, commit isolé
+    - [x] T13.1 analyst : fiche (formats de T0, règle de clôture, lancement sans API) ; fait par : sonnet/high ; décision du moniteur : dans `projets.csv`, la dernière ligne d'un `id` fait foi (amende A5)
+    - [x] T13.2a tester : `sync --no-api`, titre acquis sans fait, dernière ligne d'un projet ; fait par : sonnet/low
+    - [~] T13.2b builder (sonnet/medium), avec T19.b (même `sync.py`) ; dépend de : T13.2a, T19.a
+    - [x] T13.3a builder (fait par sonnet/medium) : `suivi.py` et ses cas d'essai ; dépend de : T13.1
+    - [ ] T13.3 builder : dépôt des commandes (règle de clôture, formats, `suivi.py`), accord de la session qui y travaille ; dépend de : T13.2b et choix de Louis (publication, projets passés, projets pro, certifications)
+    - [ ] T13.4 checker ; dépend de : T13.3
   - [x] T14 (après T3 ; déplacée après T10 le 28/11/2026, `sync` n'en dépend pas ; fiche `implementation.md` section T14, écrite le 28/11/2026) : table `config/names-en.toml` des noms de `/professor` en anglais, lue par `sync` (aucun identifiant sans traduction, A27)
     - [x] T14.a tester (faite par sonnet/low le 28/11/2026 : 29 tests rouges, 654 au total, 625 anciens verts ; tests locaux) ; niveau pressenti : sonnet/medium
     - [x] T14.b builder (fait par sonnet/low le 28/11/2026 : `names.py` 176 lignes, `sync.py` 698 lignes ; 654 tests verts, 6 ignorés ; une fixture de T14.a corrigée par le moniteur : `ALPHA-2` oublié, la fiche exige tous les codes de certification des cartes) ; niveau pressenti : sonnet/medium

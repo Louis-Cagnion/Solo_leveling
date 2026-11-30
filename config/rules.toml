@@ -100,11 +100,15 @@ sha256 = "9b378628afe07ae3efed624b7bb57b17e540f5c81ab88086ead765fdd1dbf045"
 name = "I AM THE ANSWER"
 type = "level_at_least"
 value = 25
+scope = "42"
+condition = "niveau 42 au moins égal à {value}"
 
 [titles.answer_system]
 name = "I AM THE ANSWER"
 type = "rank_on_all_cards"
 rank = "S"
+scope = "Système"
+condition = "rang {rank} sur toutes les cartes"
 
 # Achievements du profil 42, obtenus ou non.
 [titles.achievements_42]

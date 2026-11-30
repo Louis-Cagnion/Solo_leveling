@@ -489,3 +489,20 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 | T11 | opus/high | Fidélité à la maquette, accessibilité, repli par section |
 | T12 | sans objet | Vérification sans code de production |
 
+## Amendements du 30/11/2026
+
+- **A32, synchronisation dans la V1** (Louis, 30/11/2026 : « c'est le but de cette V1 ») : T13 se déroule avant T12 et T15. Ordre restant : T11 et T13, T12, T15, pré-mortem.
+- **A33, `sync --no-api`** : l'API 42 n'est pas consultée et son cache est relu, sans navigateur ; c'est la commande qu'appelle la clôture d'une session `/professor` (A29). Un titre acquis sans fait `titre` donne un avertissement au journal.
+- **A34, amende A5** : dans `projets.csv`, journal en ajout seul, la dernière ligne d'un `id` (casse ignorée) fait foi, sans anomalie.
+- **A35, source illisible** : `notions.md` ou `projets.csv` au statut `unavailable` donne des valeurs `unmeasurable`, jamais 0 ni « aucun rang » ; une source `absent` garde le traitement d'A5.
+- **A36, textes des titres** : `scope` et `condition` vivent dans les tables `[titles.*]` de `config/rules.toml`.
+
+
+## Fiche T11.4 : page en deux langues (A27, préparée le 30/11/2026)
+
+- **Volume** : environ 382 textes dans `public/js/` (certs 52, status 49, section 48, events 39, adaptateur 28), 45 dans les quatre pages HTML, plus les 35 codes de `REASON_CODES`.
+- **Mécanisme** : `strings-fr.js` et `strings-en.js` à clés plates ; `js/i18n.js` chargé avant tout autre script : `t(key, params)`, `tn(key, count, params)` par `Intl.PluralRules`, `translatePage()` sur `data-i18n` et `data-i18n-label` ; choix de langue par `?lang=`, puis `localStorage` (`progression-system:lang`), puis le défaut ; le bouton recharge la page.
+- **Pièges** : les libellés français d'état et de palier servent d'identifiants (traduire à l'affichage) ; `dateKey` trie sur jj/mm/aaaa ; `clusterRank` de `network.js` compare le nom français de section à celui de la carte ; les événements sont gardés en texte et dédoublonnés par ce texte (stocker clé et paramètres) ; `title.scope`, `title.condition` et `next_rank.condition` arrivent en français (reconstruire par identifiant ou par rang) ; l'instantané n'a ni `names` ni `reason_code` ; `test_site_static` plafonne 750 lignes par fichier.
+- **Découpage** : F0 tester (`tests/public/test_strings.cjs`) ; F1 `i18n.js` et les deux dictionnaires, toutes les clés ; F2a `model.js`, adaptateur, `dom.js` ; puis F2b roue, domaine, certifications, effets ; F2c statut, application, son, démo ; F2d événements ; F2e réseau et scène ; F3 pages HTML et bouton ; F4 clés manquantes et orphelines ; F5 vérification.
+- **Critères** : mêmes clés non vides dans les deux dictionnaires ; une clé `reason.<code>` par code ; aucune clé appelée absente ni orpheline ; aucun texte français hors `strings-fr.js` ; pluriels à 0, 1 et 2 ; suites `tests/public` vertes.
+- **Choix de Louis à prendre au lancement** : langue par défaut ; bouton de langue ; détail des raisons en anglais ; HTML sans texte de repli ; textes libres de `/professor` ; données `?demo` ; anglais de l'instantané ; événements déjà enregistrés.

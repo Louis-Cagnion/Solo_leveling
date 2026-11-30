@@ -21,7 +21,7 @@ Tableau de bord personnel de progression en programmation, dans l'esprit de *Sol
 
 ## Fonctionnement
 
-Un script Python lit le suivi de `/professor` et l'API 42, applique les règles de `config/rules.toml`, puis écrit `data/state.js`, que la page affiche en local.
+Un script Python lit le suivi de `/professor` et l'API 42, applique les règles de `config/rules.toml`, puis écrit `data/state.js`, que la page affiche en local. L'option `--no-api` de `sync` ne consulte pas l'API 42 : seul son cache est relu, sans être réécrit.
 
 - **Sources** : cartes, notions, relations et événements du suivi, historique d'usage de l'IA, profil et projets de l'API 42, table XP épinglée.
 - **Valeurs** : chacune est observée (lue telle quelle), estimée (issue d'une hypothèse) ou insuffisante (donnée manquante ou seuil de prudence non atteint), avec ses sources et sa raison.
@@ -39,6 +39,7 @@ source/system_sync/    paquet Python 3.12, bibliothèque standard seulement
   config.py, names.py  contrôle de `rules.toml` et de `.env` ; lecture de `names-en.toml` (entité `names`)
   notion_labels.py     choix des libellés français des notions à partir des cartes et du suivi
   model.py, output.py  valeur statuée, anomalie ; schéma fermé et écriture atomique de `data/state.js`
+  sync.py, state_builder.py  commande `sync` (lectures, écritures, journal) ; construction de l'état
   sources/             lecture des sources : professor*.py (suivi de `/professor`), api42*.py (API 42)
   rules/               règles de calcul, sans accès aux sources
 public/                site publié tel quel par GitHub Pages : index.html, network.html,

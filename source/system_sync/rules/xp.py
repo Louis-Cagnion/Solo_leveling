@@ -143,37 +143,26 @@ def _record_problem(record):
 
 
 def _scan(projects):
-    """Classe les enregistrements de `projets.csv` : gardé, mal formé ou en doublon.
+    """Sépare les enregistrements de `projets.csv` : gardés et mal formés.
 
     Args:
         projects: liste ou tuple de dicts de `read_projects`, ou toute autre valeur.
 
     Returns:
-        Une liste de (enregistrement, nature, détail) dans l'ordre reçu ; la nature est
-        `None` pour un enregistrement gardé, sinon `malformed_project` ou
-        `duplicate_project` (même `id` sans tenir compte de la casse, le premier gardé).
+        Le couple (liste des enregistrements gardés, liste de couples (enregistrement mal
+        formé, détail)). Pour un même `id` sans tenir compte de la casse, la dernière ligne
+        fait foi, à la place de la première.
     """
     if not isinstance(projects, (list, tuple)):
-        return []
-    first_lines, scanned = {}, []
+        return [], []
+    kept, malformed = {}, []
     for record in projects:
         problem = _record_problem(record)
-        if problem is not None:
-            scanned.append((record, "malformed_project", problem))
-            continue
-        key = record["id"].casefold()
-        if key in first_lines:
-            detail = f"id {record['id']!r} déjà lu ligne {first_lines[key]} : doublon ignoré"
-            scanned.append((record, "duplicate_project", detail))
+        if problem is None:
+            kept[record["id"].casefold()] = record
         else:
-            first_lines[key] = record.get("line")
-            scanned.append((record, None, None))
-    return scanned
-
-
-def _kept(projects):
-    """Renvoie les enregistrements utilisables de `projets.csv`, sans doublon."""
-    return [record for record, kind, _ in _scan(projects) if kind is None]
+            malformed.append((record, problem))
+    return list(kept.values()), malformed
 
 
 def _spellings(history):
@@ -370,8 +359,8 @@ def project_entries(projects, history, catalogue, validated, rules, today):
 
     Returns:
         Un tuple de dicts `id`, `setting`, `name`, `status`, `date`, `equivalent_42`,
-        `ia_factor`, `xp`, dans l'ordre reçu, sans enregistrement mal formé ni doublon ;
-        `()` si une entrée est inutilisable.
+        `ia_factor`, `xp`, un par `id` (la dernière ligne fait foi), sans enregistrement
+        mal formé ; `()` si une entrée est inutilisable.
     """
     context = _Context(
         _spellings(history),
@@ -380,7 +369,7 @@ def project_entries(projects, history, catalogue, validated, rules, today):
         _validated_slugs(validated),
         today,
     )
-    return tuple(_entry(record, context) for record in _kept(projects))
+    return tuple(_entry(record, context) for record in _scan(projects)[0])
 
 
 def _author_anomalies(history, rates):
@@ -412,7 +401,7 @@ def _ambiguity_anomaly(project_id, groups):
 
 @never_raises(empty)
 def project_anomalies(projects, history, catalogue, validated, rules, today):
-    """Signale les projets mal formés ou en doublon et les lignes d'historique fautives.
+    """Signale les projets mal formés et les lignes d'historique fautives.
 
     Args:
         projects: `read_projects(...).records`, ou `None`.
@@ -424,21 +413,19 @@ def project_anomalies(projects, history, catalogue, validated, rules, today):
             signalée par `read_projects`).
 
     Returns:
-        Un tuple d'`Anomaly` : `malformed_project` et `duplicate_project` (`projets.csv`),
-        puis `unknown_author` et `ambiguous_project_key` (`historique-ia.csv`, une par `id`).
+        Un tuple d'`Anomaly` : `malformed_project` (`projets.csv`), puis `unknown_author`
+        et `ambiguous_project_key` (`historique-ia.csv`, une par `id`).
     """
-    scanned = _scan(projects)
+    kept, malformed = _scan(projects)
     found = [
-        Anomaly(PROJECTS_FILE, record.get("line"), kind, detail)
-        for record, kind, detail in scanned
-        if kind is not None
+        Anomaly(PROJECTS_FILE, record.get("line"), "malformed_project", detail)
+        for record, detail in malformed
     ]
     found += _author_anomalies(history, _rates(rules))
     groups = _spellings(history) or {}
     ambiguities = (
         _ambiguity_anomaly(record["id"], groups)
-        for record, kind, _ in scanned
-        if kind is None
+        for record in kept
     )
     found += [anomaly for anomaly in ambiguities if anomaly is not None]
     return tuple(found)

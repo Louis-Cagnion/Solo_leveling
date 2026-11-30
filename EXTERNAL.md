@@ -44,7 +44,7 @@ Base : `https://api.intra.42.fr`, TLS vérifié par le magasin de certificats du
 
 ### Code concerné
 
-- `source/system_sync/sources/api42.py` : `authorization_url`, `RateLimiter`, `Api42Client`, `read_api42`.
+- `source/system_sync/sources/api42.py` : `authorization_url`, `RateLimiter`, `Api42Client`, `read_api42`, `read_cached` (relecture du cache seul, `sync --no-api`).
 - `source/system_sync/sources/api42_server.py` : `CallbackServer`, serveur de retour OAuth.
 - `source/system_sync/sources/api42_profile.py` : extraction en liste blanche de `/v2/me` et de la liste complète (`Api42Result`).
 - `source/system_sync/sources/api42_cache.py` : écriture et relecture du cache.

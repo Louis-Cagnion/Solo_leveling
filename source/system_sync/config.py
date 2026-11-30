@@ -11,6 +11,8 @@ import re
 import tomllib
 from pathlib import Path
 
+from system_sync.output import TITLE_SCOPES
+
 ENV_VARIABLES = (
     "PROFESSOR_SUIVI_DIR",
     "IA_HISTORY_CSV",
@@ -21,6 +23,8 @@ ENV_VARIABLES = (
 REQUIRED_PATHS = ("PROFESSOR_SUIVI_DIR", "IA_HISTORY_CSV")
 IA_RATES = ("louis", "mixte", "ia")
 PINNED_SECTIONS = ("xp_table", "projects_catalogue")
+# Types de titre jugés : leur table porte `scope` et `condition`.
+JUDGED_TITLES = ("level_at_least", "rank_on_all_cards")
 PORTS = range(1024, 65536)
 MAX_INT_DIGITS = 4300
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40}")
@@ -166,14 +170,30 @@ class _Rules:
             self.text(f"{family}.{name}", "type", entry)
 
     def check_titles(self):
-        """Un titre qui porte un `rank` nomme une clé de `ranks`."""
+        """Un `rank` nomme une clé de `ranks` ; un titre jugé porte ses textes."""
         self.check_typed("titles")
         for name, entry in self.data["titles"].items():
-            if "rank" not in entry:
-                continue
-            rank = self.text(f"titles.{name}", "rank", entry)
-            if rank not in self.data["ranks"]:
-                self.fail(f"titles.{name}", "rank", "doit nommer un rang de `ranks`", rank)
+            section = f"titles.{name}"
+            if "rank" in entry:
+                rank = self.text(section, "rank", entry)
+                if rank not in self.data["ranks"]:
+                    self.fail(section, "rank", "doit nommer un rang de `ranks`", rank)
+        for name, entry in self.data["titles"].items():
+            if entry["type"] in JUDGED_TITLES:
+                self.check_title_texts(f"titles.{name}", entry)
+
+    def check_title_texts(self, section, entry):
+        """Contrôle `scope` (portée connue) et `condition` (gabarit des clés du titre)."""
+        scope = self.text(section, "scope", entry)
+        if scope not in TITLE_SCOPES:
+            allowed = ", ".join(TITLE_SCOPES)
+            self.fail(section, "scope", f"doit valoir l'une de : {allowed}", scope)
+        condition = self.text(section, "condition", entry)
+        try:
+            condition.format(**entry)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            problem = "a un champ qui ne correspond à aucune clé du titre"
+            self.fail(section, "condition", problem, condition)
 
     def check_ia(self):
         ia = self.table("ia")

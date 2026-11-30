@@ -53,6 +53,7 @@ __all__ = [
     "RateLimiter",
     "authorization_url",
     "read_api42",
+    "read_cached",
 ]
 
 API_BASE = "https://api.intra.42.fr"
@@ -493,6 +494,18 @@ def consent(env, open_browser, consent_timeout):
         return Callback(error="aucun navigateur n'a pu ouvrir la page de consentement")
     LOGGER.info("API 42 : consentement attendu au plus %s s", consent_timeout)
     return server.wait()
+
+
+def read_cached(cache_path):
+    """Relit le cache sans consulter l'API ni ouvrir de navigateur.
+
+    Args:
+        cache_path: `Path` du cache, jamais réécrit.
+
+    Returns:
+        `Api42Result` `cache` ou `unavailable`.
+    """
+    return fall_back(cache_path, "API 42 non consultée")
 
 
 def read_api42(

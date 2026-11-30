@@ -148,6 +148,7 @@ _CARD = _obj(
     rank=_stated(_enum(*RANKS)),
     next_rank=_nullable(_NEXT_RANK),
     tiers=_list(_obj(name="text", notions=_list("text"))),
+    has_certifications="bool",
     certifications=_list(_CERTIFICATION),
 )
 _NOTION = _obj(

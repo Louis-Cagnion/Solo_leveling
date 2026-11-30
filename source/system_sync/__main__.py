@@ -5,7 +5,10 @@ import sys
 from system_sync import sync
 
 COMMANDS = {"sync": sync.run_sync}
-USAGE = "utilisation : python3 -m system_sync sync [--env CHEMIN] [--sortie CHEMIN]"
+USAGE = (
+    "utilisation : python3 -m system_sync sync [--env CHEMIN] [--sortie CHEMIN] "
+    "[--no-api]"
+)
 
 
 def main(argv):
