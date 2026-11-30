@@ -14,7 +14,7 @@
  */
 
 const API_SOURCE = t('source.api42');
-/* Pseudo-titre de l'instantané : la raison de la liste des achievements de 42. */
+/* Pseudo-titre : la raison de la liste des achievements de 42. */
 const SCHOOL_TITLE_ID = 'achievements-42';
 /* Sources dont rien n'a été lu : leur nombre de lignes ne s'affiche pas. */
 const UNREAD_SOURCES = ['absent', 'unavailable'];
@@ -443,7 +443,7 @@ function achievementsWindow(data) {
  * Texte de la liste vide des projets du niveau Système : « Aucun projet livré » seulement
  * pour une liste lue et un niveau mesuré, sinon la section absente ou la raison du niveau.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {Object} levels data.levels
  * @returns {string} phrase complète
  */
@@ -483,7 +483,7 @@ function sourcesLine(data) {
  * fenêtre est déjà affichée.
  *
  * @param {HTMLElement} root conteneur de la vue
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {string} [certId] certification dont la carte s'ouvre au premier plan
  */
 function renderStatus(root, data, certId) {

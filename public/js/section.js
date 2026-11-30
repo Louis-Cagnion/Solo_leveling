@@ -143,7 +143,7 @@ function nextRankLine(card) {
  * Affiche le niveau 2 : le domaine card et ses paliers.
  *
  * @param {HTMLElement} root conteneur de la vue
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {Object} card carte de data.cards
  * @param {{x: number, y: number}|null} origin centre à l'écran du secteur d'où la vue
  *   s'ouvre, null pour une ouverture sans roue
@@ -245,7 +245,7 @@ function notionDetailRow(data, id) {
  * Affiche le niveau 3 : le détail des notions du palier tier de la carte card.
  *
  * @param {HTMLElement} root conteneur de la vue
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {Object} card carte de data.cards
  * @param {Object} tier palier de la carte
  */

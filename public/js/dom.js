@@ -231,7 +231,7 @@ function backLink(href, label) {
  * Fenêtre de repli quand les données manquent : un fichier absent ou illisible, ou une
  * version de schéma inconnue, et un bouton « Réessayer » qui recharge la page.
  *
- * @param {?{code: string, version: *}} error erreur rendue par pageData
+ * @param {?{code: string, version: *}} error erreur rendue par loadPageData
  * @returns {HTMLElement}
  */
 function dataFailureWindow(error) {
@@ -261,7 +261,7 @@ function isDataObject(data) {
 
 /**
  * true si data permet d'enregistrer la visite : aucune section manquante, un état non
- * vide et aucune notion illisible ; l'instantané public, sans ces champs, l'est toujours.
+ * vide et aucune notion illisible.
  */
 function isCompleteData(data) {
   return !data.missingSections?.length && data.empty !== true && !hasUnreadableNotion(data);

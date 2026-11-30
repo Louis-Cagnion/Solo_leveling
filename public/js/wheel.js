@@ -29,7 +29,7 @@ const HEXAGON = [-90, -30, 30, 90, 150, 210]
 
 const NO_DATA = t('common.no_data');
 
-/** true si la section name manque dans data ; l'instantané public n'en manque aucune. */
+/** true si la section name manque dans data. */
 function lacksSection(data, name) {
   return Boolean(data.missingSections?.includes(name));
 }
@@ -140,7 +140,7 @@ function sectorRank(card, middle) {
 /**
  * Secteur cliquable d'une carte.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {Object} card carte de data.cards
  * @param {number} index rang de la carte dans la roue
  * @param {number} count nombre de cartes
@@ -300,7 +300,7 @@ function ladderTip() {
  * Affiche la roue des domaines dans root.
  *
  * @param {HTMLElement} root conteneur de la vue
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {{intro: boolean, onOrigin: function({x: number, y: number})}} options intro :
  *   joue l'allumage des secteurs ; onOrigin reçoit le centre à l'écran du secteur activé
  */

@@ -3,7 +3,7 @@
 /*
  * Maquette « Système » : événements débloqués entre deux visites, calculs purs sans DOM.
  *
- * snapshotOf réduit window.SYSTEME à l'état mesurable d'une visite (niveaux, rangs,
+ * snapshotOf réduit les données de la page à l'état mesurable d'une visite (niveaux, rangs,
  * paliers, états atteints, certifications, titres) ; detectEvents compare deux états et
  * liste ce qui a progressé. Une valeur qui baisse ou disparaît n'est jamais annoncée.
  * Chaque événement porte sa famille, la clé et les paramètres de son texte (traduit à
@@ -230,7 +230,7 @@ function cardSnapshot(data, card, order) {
 /**
  * État mesurable d'une visite, sérialisable en JSON.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @returns {Object} reached : nombre de notions au moins à chaque état de order ; crowned
  *   d'une carte : toutes ses notions au moins rouges (cardReaches) ; floor
  *   d'un palier : place dans order de son état le plus bas, -1 s'il est vide ou si une

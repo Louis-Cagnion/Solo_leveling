@@ -129,7 +129,7 @@ function demoPastVisit(snapshot) {
  * Copie de data aux valeurs fictives : rangs, états des premiers paliers, certifications
  * et achievements de 42.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {string|null} mode valeur de « ?demo » : « over », le niveau 42 dépasse sa
  *   cible ; clé de DEMO_RED (dont « » pour « ?demo » seul), des cartes ont toutes leurs
  *   notions au moins rouges

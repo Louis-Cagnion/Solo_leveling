@@ -118,7 +118,7 @@ function visitStoreFor(mode, snapshot, complete) {
 /**
  * Démarre la page : données, infobulle, boîte d'événements, routage et touche Échap.
  *
- * @param {{data: ?Object, error: ?Object}} loaded résultat de pageData
+ * @param {{data: ?Object, error: ?Object}} loaded résultat de loadPageData
  */
 function startApp({data: source, error}) {
   const root = byId('view');

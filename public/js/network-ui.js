@@ -158,7 +158,7 @@ function connectionButton(data, network, link, pressed) {
  * n'y en a pas. Un groupe est ouvert s'il est seul, s'il contient le lien choisi ou si
  * son type figure dans opened ; fermé sinon.
  *
- * @param {Object} data données de la page (pageData)
+ * @param {Object} data données de la page
  * @param {Object} network résultat de buildNetwork
  * @param {Object} view résultat de buildView
  * @param {Set<string>} opened codes des types ouverts à la main
@@ -328,7 +328,7 @@ function missingNotice(section) {
  * Contenu d'un panneau tiré de la section relations : le texte d'un état vide, sinon le
  * signalement de la section absente, sinon le résultat de build.
  *
- * @param {Object} data données de la page (pageData)
+ * @param {Object} data données de la page
  * @param {function(): (HTMLElement|HTMLElement[])} build contenu du panneau rempli
  * @returns {HTMLElement[]}
  */
@@ -341,7 +341,7 @@ function relationsPanel(data, build) {
 /**
  * Démarre la page du réseau : données, scène, panneaux et écouteurs.
  *
- * @param {{data: ?Object, error: ?Object}} loaded résultat de pageData
+ * @param {{data: ?Object, error: ?Object}} loaded résultat de loadPageData
  */
 function startNetwork({data, error}) {
   const tip = byId('tip');

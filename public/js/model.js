@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : calculs purs sur l'objet window.SYSTEME, sans DOM.
+ * Maquette « Système » : calculs purs sur les données des pages, sans DOM.
  *
  * Valeur statuée : {value, status, reason}, status parmi observed, estimated,
  * insufficient (des conditions existent et ne sont pas remplies) et unmeasurable (aucune
@@ -87,7 +87,7 @@ function rankStatus(rank) {
   return isMissing(rank) && status !== 'observed' ? 'unmeasurable' : status;
 }
 
-/** true si l'état de la notion notion n'a pas pu être mesuré ; faux sur l'instantané. */
+/** true si l'état de la notion notion n'a pas pu être mesuré. */
 function isUnreadableNotion(notion) {
   return notion?.statedState?.status === 'unmeasurable';
 }
@@ -112,7 +112,7 @@ function hasThreshold(data) {
 /**
  * Indique si une notion est allumée : son état est au moins au seuil du rang D.
  *
- * @param {Object} data objet window.SYSTEME (proofOrder, rankDThreshold, notions)
+ * @param {Object} data données de la page (proofOrder, rankDThreshold, notions)
  * @param {string} id identifiant de notion
  * @returns {boolean} false aussi si le seuil ou la notion manque
  */
@@ -131,7 +131,7 @@ function certThreshold(data) {
  * Compte, parmi les notions ids, celles dont l'état atteint threshold dans
  * data.proofOrder.
  *
- * @param {Object} data objet window.SYSTEME (proofOrder, notions)
+ * @param {Object} data données de la page (proofOrder, notions)
  * @param {string[]} ids identifiants de notion
  * @param {string} threshold libellé d'état ; hors de l'ordre de preuve, aucune ne compte
  * @returns {{lit: number, total: number}}
@@ -161,7 +161,7 @@ function tierNotions(tier) {
 /**
  * Progression d'un palier : notions allumées sur notions du palier.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {{notions: string[]}} tier palier de carte
  * @returns {{lit: number, total: number}}
  */
@@ -217,11 +217,12 @@ function findTitle(titles, id) {
 }
 
 /**
- * Raison d'une valeur statuée, sinon « raison non fournie » : en français son champ
- * reason, dans une autre langue la traduction de son reason_code, sans point final.
+ * Raison d'une valeur statuée : en français son champ reason s'il existe ; sinon, et dans
+ * les autres langues, la phrase de son reason_code sans point final ; sans code connu,
+ * « raison non fournie ».
  */
 function reasonText(value) {
-  if (pageI18n.language === 'fr') return value?.reason || NO_REASON;
+  if (pageI18n.language === 'fr' && value?.reason) return value.reason;
   const key = `reason.${value?.reason_code}`;
   const text = pageI18n.t(key);
   return text === key ? NO_REASON : text.replace(/\.$/, '');
@@ -307,7 +308,7 @@ const RANK_LADDER = [
  * Rendu d'un état de notion : « high » au seuil du rang D et au-dessus, « low » en
  * dessous, « declared » pour l'état déclaré, « unmet » sinon (état inconnu compris).
  *
- * @param {Object} data objet window.SYSTEME (states, proofOrder, rankDThreshold)
+ * @param {Object} data données de la page (states, proofOrder, rankDThreshold)
  * @param {string|null|undefined} state libellé d'état de la notion
  * @returns {string} un code de STATE_GROUPS
  */
@@ -327,7 +328,7 @@ function stateGroup(data, state) {
  * Ton de rareté d'un état, de 1 à RARITY_LEVELS : le dernier état de data.proofOrder
  * vaut le sommet, le précédent un de moins, sans descendre sous 1, puis STATE_TONE_SWAP.
  *
- * @param {Object} data objet window.SYSTEME (proofOrder)
+ * @param {Object} data données de la page (proofOrder)
  * @param {string|null|undefined} state libellé d'état de la notion
  * @returns {number} 0 pour un état hors de l'ordre de preuve (déclarée, non rencontrée)
  */
@@ -348,7 +349,7 @@ function rankTone(rank) {
  * Ton d'un palier : celui de l'état le plus bas parmi toutes ses notions, à partir du
  * deuxième état de data.proofOrder.
  *
- * @param {Object} data objet window.SYSTEME (proofOrder, notions)
+ * @param {Object} data données de la page (proofOrder, notions)
  * @param {{notions: string[]}} tier palier de carte
  * @returns {number} 0 si le palier est vide ou si une notion est sous ce deuxième état
  */
@@ -362,7 +363,7 @@ function tierTone(data, tier) {
 /**
  * Indique si toutes les notions des paliers de card sont au moins à l'état de ton tone.
  *
- * @param {Object} data objet window.SYSTEME (proofOrder, notions)
+ * @param {Object} data données de la page (proofOrder, notions)
  * @param {Object} card carte de data.cards
  * @param {number} tone ton de rareté d'un état (stateLevel), RED_TONE pour le rouge
  * @returns {boolean} false sans notion ou si aucun état ne porte ce ton
@@ -426,7 +427,7 @@ function answersRatio(titles) {
  * Avancement vers une certification, en notions au moins à certThreshold : sur ses notions
  * si elle les liste, sinon sur celles de son domaine dès qu'une d'elles est suivie.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {Object} card carte de la certification
  * @param {{notions?: string[]}} cert certification de card.certifications
  * @returns {{lit: number, total: number, ratio: number, scope: string}|null} scope :
@@ -480,7 +481,7 @@ function frenchDate(date) {
  * puis avancement décroissant, puis celles sans mesure (progress null) dans l'ordre des
  * cartes.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @returns {Array<{id: string, card: Object, cert: Object, state: string,
  *   progress: Object|null}>} id : « <carte>.<rang dans la carte> »
  */

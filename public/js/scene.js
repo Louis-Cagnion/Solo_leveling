@@ -217,7 +217,7 @@ function clusterLabels(layer, layout) {
  * dit la cause si three.js, ses contrôles, WebGL ou la charte manquent.
  *
  * @param {HTMLElement} stage conteneur du canevas et de #labels
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {Object} network résultat de buildNetwork
  * @param {Object} layout résultat de layoutNetwork
  * @param {{onPick: function({node: ?string, link: ?number}), onHover: function(?string,

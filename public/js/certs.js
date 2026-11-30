@@ -49,7 +49,7 @@ function certEntries(data) {
 /**
  * Contexte de la carte au premier plan sur la vue de statut : toutes les certifications.
  *
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @returns {{entries: Object[], base: string, hrefOf: function(string): string,
  *   link: function(Object): {href: string, label: string}}} base : adresse de la vue
  *   sans carte ; link : lien de sortie affiché dans la carte
@@ -393,7 +393,7 @@ function certDialogBody(data, context, index) {
  * Ouvre, met à jour ou ferme la carte au premier plan selon l'adresse.
  *
  * @param {HTMLElement} root conteneur de la vue, qui porte la carte (certDialog)
- * @param {Object} data objet window.SYSTEME
+ * @param {Object} data données de la page
  * @param {Object} context résultat de statusCertContext ou de sectionCertContext
  * @param {string|undefined} id identifiant de certification de la route, absent ou
  *   inconnu pour fermer

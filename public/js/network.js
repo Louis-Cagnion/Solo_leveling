@@ -97,7 +97,7 @@ const DEFAULT_STATUS_STYLE = {
 /**
  * Type de lien lu dans data.linkKinds : libellé et sens ; un type absent garde son code.
  *
- * @param {Object} data données de la page (pageData)
+ * @param {Object} data données de la page
  * @param {string} code code du type (prerequis, transfert...)
  * @returns {{code: string, label: string, outgoing: string, incoming: string,
  *   known: boolean, directed: boolean, style: Object}}
@@ -131,7 +131,7 @@ function statusStyle(code) {
  * Amas d'une notion : sa carte, sinon sa section (« hors carte »), sinon l'amas des
  * notions inconnues.
  *
- * @param {Object} data données de la page (pageData)
+ * @param {Object} data données de la page
  * @param {string} id identifiant de notion
  * @returns {{key: string, name: string, card: string|null, section: string|null}}
  */
@@ -200,7 +200,7 @@ function makeNode(data, id) {
  * Graphe des notions reliées. Une relation sans source ou cible textuelle est comptée
  * dans unreadable et ignorée.
  *
- * @param {Object} data données de la page (pageData)
+ * @param {Object} data données de la page
  * @returns {{nodes: Object[], byId: Map<string, Object>, links: Object[],
  *   clusters: Object[], unreadable: number, hasRelations: boolean}} clusters :
  *   {key, name, nodeIds} triés ; links : {index, source, target, kind, status, limit,
@@ -569,7 +569,7 @@ function linkedIds(links) {
  * Liens d'une notion parmi links, vus depuis elle : transferts d'abord, puis dans l'ordre
  * des types de data.linkKinds et des statuts de data.linkStatuses.
  *
- * @param {Object} data données de la page (pageData)
+ * @param {Object} data données de la page
  * @param {Object[]} links liens de buildNetwork
  * @param {string} id identifiant de la notion
  * @returns {{link: Object, otherId: string, phrase: string, kind: Object}[]} phrase : sens
