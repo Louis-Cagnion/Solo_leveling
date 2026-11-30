@@ -203,7 +203,7 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T19.2 analyst (fait par sonnet/low) : 893 titres lus, 5 faux et 11 ambigus, corrections à décider par Louis
     - [x] T19.3 tester (fait par sonnet/low) : tests rouges de `certInfo`, `certDomains` et des textes, 27 rouges sur 127
     - [x] T19.4 builder (fait par sonnet/low) : textes, fonctions et fiche au premier plan, avec T20.3, le centrage des titres de fenêtre sur plusieurs lignes et un accès à chaque domaine couvert par une certification (Louis, 30/11/2026) ; dépend de : T19.1, T19.3 ; pressenti : sonnet/low
-    - [ ] T19.5 moniteur : synchronisation sans API, publication locale, contrôle dans Chrome, rendu montré à Louis ; dépend de : T19.4
+    - [x] T19.5 moniteur (30/11/2026) : publication locale depuis une copie synchronisée sans API ; vus dans Chrome : fiche CPA et ses deux liens de domaine, succès en français, pagination du niveau 42, titre d'aperçu sur deux lignes centré, console sans erreur ; rendu ouvert pour Louis
   - T20 [nœud] : achievements en français (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T20 » de `implementation.md`
     - [x] T20.1 builder (fait par six haiku/medium) : 1 168 descriptions traduites, `achievements-fr.js` généré par le moniteur pour les 1 238 achievements
     - [x] T20.2 tester (fait par sonnet/low) : tests rouges de l'adaptateur et de l'intitulé (les paramètres `{achievement}` des textes restent)
