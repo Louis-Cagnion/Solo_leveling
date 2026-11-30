@@ -1,6 +1,6 @@
 # Plan de la vitrine (phase W)
 
-La vitrine publie la maquette validée `mockups/system/` sur GitHub Pages, en vrai site : code au niveau de la PARTIE B, données réelles figées dans un instantané rafraîchi à la demande, déploiement automatique à chaque push. Elle passe avant la V1 (arbre de `docs/plan.md`) ; la V1 la reprend ensuite, sans repartir de la maquette (amendement A31 de `docs/design/implementation.md`).
+La vitrine publie sur GitHub Pages la maquette validée `mockups/system/`, devenue un vrai site : code au niveau de la PARTIE B, déploiement automatique à chaque push. Elle affiche les données de la V1, publiées à la demande dans `public/state.js` (amendement A31 de `docs/design/implementation.md`, fiche T15). Les fiches W0 à W13 gardent le plan de sa construction.
 
 ## Sommaire
 
@@ -22,7 +22,7 @@ Le 21/11/2026, à ne pas redemander :
 - Démonstration gardée (`js/demo.js` porté, A28 amendé par A31) : données fictives activées par l'adresse. Louis garde `?demo` tel quel (réponse du 21/11/2026 à la question de début de phase) : `?demo`, `?demo=over#/status`, `?demo=events`, `?demo=red`, `?demo=red-all`, aucun code de routage à changer ; le `#` reste aux vues (`#/status`).
 - Source de GitHub Pages : Louis charge le moniteur de la basculer sur « GitHub Actions » dans Chrome (réponse du 21/11/2026). Le Chrome de l'extension n'est pas connecté à GitHub (essai du 21/11/2026 : la page des réglages donne 404 et propose « Sign in ») : Louis s'y connecte lui-même, jamais de mot de passe saisi par le moniteur.
 
-- Identifiant 42 de Louis (21/11/2026, à ne pas redemander) : masqué dans les instantanés (fichier local `tools/snapshot-mask.txt`, ignoré par Git) et retiré de tout l'historique du dépôt public (réécriture et push forcé du 21/11/2026 : toutes les empreintes depuis le 12/11 ont changé, les anciennes restent lisibles par adresse chez GitHub jusqu'à son nettoyage ; 0 fork, 0 étoile au moment du push).
+- Identifiant 42 de Louis (21/11/2026, à ne pas redemander) : masqué dans les données publiées (fichier local `tools/snapshot-mask.txt`, ignoré par Git) et retiré de tout l'historique du dépôt public (réécriture et push forcé du 21/11/2026 : toutes les empreintes depuis le 12/11 ont changé, les anciennes restent lisibles par adresse chez GitHub jusqu'à son nettoyage ; 0 fork, 0 étoile au moment du push).
 - Rendu validé par Louis le 21/11/2026 (« c'est bien »), avec une retouche faite avant la mise en ligne (W9.3) : l'anneau rouge autour du badge, relié aux voisins du même cas, s'affiche aussi sous `?demo` seul (il n'existait que sous `?demo=red` et `?demo=red-all`).
 
 Décidé par le moniteur, modifiable par Louis à la validation : le site n'est pas indexé par les moteurs de recherche (`<meta name="robots" content="noindex">`), puisqu'il ne sert qu'à Louis.
@@ -35,10 +35,11 @@ public/                  site publié tel quel (artefact de GitHub Pages)
   network.html           réseau 3D des notions
   404.html               adresse inconnue, à l'identité du site, lien vers l'accueil
   favicon.svg            icône d'onglet
-  data.js                instantané window.SYSTEME, généré par tools/snapshot.py, versionné
+  state.js               données publiées (window.SYSTEM_STATE), écrites par publish, versionnées
   css/ js/ fonts/        repris de la maquette, js/demo.js compris (A31)
   vendor/                three.js 0.147.0 et OrbitControls.js, copiés octet pour octet
-tools/snapshot.py        génère public/data.js depuis le suivi de /professor (lecture seule)
+source/system_sync/      publish.py (publication), mask.py et mask_guard.py (masquage)
+tools/git-hooks/         hooks qui refusent les chaînes masquées
 tools/sound_partials.py  génère public/js/sound-data.js depuis sound effects/ (local)
 .github/workflows/pages.yml  déploie public/ à chaque push sur main qui le touche
 ```
@@ -55,20 +56,20 @@ Types retenus : interface web, script en ligne de commande. Chaque ligne : état
 **Ne doit pas apparaître**
 
 1. Aucune ressource externe ni injection HTML dans `public/`.
-2. Aucun chemin local, adresse électronique ni terme interne dans `public/` ; constat : `grep -rnE '/home/|@[a-z0-9-]+\.[a-z]{2,}' public --exclude-dir=vendor` sans ligne, puis `sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/data.js` lancé seul, sans sortie.
-3. Aucune donnée fictive hors démonstration : sans marqueur de démonstration dans l'adresse, la page montre les données de `data.js` sans l'avis de démonstration ; avec lui, l'avis est visible ; constat : `index.html` et chaque adresse de démonstration ouvertes dans Chrome (W10).
+2. Aucun chemin local, adresse électronique ni terme interne dans `public/` ; constat : `grep -rnE '/home/|@[a-z0-9-]+\.[a-z]{2,}' public --exclude-dir=vendor` sans ligne, puis `sh ~/claude_custom_commands/tools/verifier-confidentiel.sh public/state.js` lancé seul, sans sortie.
+3. Aucune donnée fictive hors démonstration : sans marqueur de démonstration dans l'adresse, la page en ligne montre les données de `state.js` sans l'avis de démonstration ; avec lui, l'avis est visible ; constat : `index.html` et chaque adresse de démonstration ouvertes dans Chrome (W10).
 4. Console vide en ligne, aucune violation de la politique de sécurité, aucune réponse 4xx ; constat : `index.html` puis `network.html` ouverts sur l'adresse publique dans Chrome, `read_console_messages` et `read_network_requests` : zéro erreur.
 5. Aucune barre de défilement horizontale à 1280, 1536 et 1920 px ; constat : script « Largeurs » de W10, `scrollWidth` au plus égal à `clientWidth` sur les vues roue, domaine, palier, statut et réseau.
 6. Aucun écart de rendu avec la maquette validée ; constat : W10, chaque vue côte à côte avec la maquette à 1536 px (palette, typographie, disposition, effets, sons), puis validation du rendu par Louis.
 
 **Cas particuliers**
 
-7. `data.js` absent ou illisible : fenêtre « Chargement impossible » avec « Réessayer », sans commande à taper ; constat : commande « Repli des données » de W5, au moins une ligne.
+7. `state.js` absent ou illisible : fenêtre « Chargement impossible » avec « Réessayer », sans commande à taper ; constat : critère 12 de la fiche T15.
 8. WebGL indisponible sur `network.html` : message à l'identité du site, barre du haut utilisable ; constat : commande « Repli WebGL » de W5, au moins une ligne.
 9. Clavier seul : roue, domaine, palier, statut, réseau et boîte « Événements » au Tab, focus visible, Échap ferme ; constat : parcours de W10.
 10. Lien direct vers une vue (`#/status`, domaine ouvert) : le rechargement rend le même écran ; constat : W10.
 11. Adresse inconnue : page `404.html` à l'identité du site, avec un lien vers l'accueil ; constat : `curl -s -o /dev/null -w '%{http_code}' https://louis-cagnion.github.io/Solo_leveling/inconnue` donne `404`, puis la page ouverte dans Chrome.
-12. Source du suivi absente ou illisible : `tools/snapshot.py` s'arrête, code 1, message qui nomme le chemin, ancien `public/data.js` intact.
+12. Masque ou état refusé : `publish` s'arrête, code 1, message qui nomme la cause et le chemin, ancien `public/state.js` intact ; constat : critère 2 et ligne 6 des restrictions de la fiche T15.
 
 **Secours**
 
@@ -170,12 +171,7 @@ Conventions : celles de `docs/design/implementation.md` §0 (95 caractères par 
 
 ## Rafraîchir la vitrine
 
-Le suivi de `/professor` change presque chaque jour (commits sur les cartes ou `notions.md` 14 jours sur 15 du 07 au 21/11/2026) : l'instantané se rafraîchit à la demande de Louis, jamais de lui-même, tant que la V1 ne publie pas.
-
-1. `python3 -I tools/snapshot.py` : code 0, comptes affichés, et « Masqué : N occurrence(s) » avec N au moins égal à 1 (le fichier de masquage local `tools/snapshot-mask.txt`, ignoré par Git, doit exister sur la machine : sans lui l'identifiant 42 de Louis serait republié).
-2. Lignes 1 et 2 de « Restrictions et secours ».
-3. Commit `Vitrine : instantané des données du JJ/MM/AAAA` de `public/data.js` seul, puis push.
-4. Ligne 15, puis `index.html` en ligne (le cache de GitHub Pages peut garder l'ancienne version jusqu'à 10 minutes).
+La vitrine se rafraîchit par la publication de la V1, sur demande de Louis seulement, jamais d'elle-même. La procédure et ses commandes sont dans la section [Publication](../../README.md#publication) du `README.md` ; ses critères, ses restrictions et la garde Git des chaînes masquées sont dans la fiche T15 de `docs/design/implementation.md`.
 
 ## Hors vitrine
 

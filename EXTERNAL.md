@@ -1,6 +1,6 @@
 # Dépendances externes
 
-`sync` lit le niveau, les projets et les achievements de l'utilisateur dans l'API de l'intranet 42. Ce fichier décrit la connexion, les requêtes envoyées et leurs limites. Aucune valeur réelle n'y figure : les identifiants vivent dans `.env`, ignoré par Git.
+`sync` lit le niveau, les projets et les achievements de l'utilisateur dans l'API de l'intranet 42. Ce fichier décrit la connexion, les requêtes envoyées et leurs limites, la table XP et le catalogue de projets lus à distance, et l'hébergement du site sur GitHub Pages. Aucune valeur réelle n'y figure : les identifiants vivent dans `.env`, ignoré par Git.
 
 ## API de l'intranet 42
 
@@ -101,3 +101,21 @@ L'adresse, le commit et le sha256 sont épinglés dans la section `[projects_cat
 
 - `source/system_sync/sources/project_catalogue.py` : `load_catalogue`, `CatalogueResult`.
 - `source/system_sync/sources/pinned_file.py` : mécanisme partagé avec la table XP.
+
+## GitHub Pages
+
+### Déploiement
+
+- Seul le dossier `public/` est déployé, tel quel : pages, scripts, styles, polices, bibliothèques et `state.js`, écrit par `publish`.
+- Le workflow `.github/workflows/pages.yml` se lance à chaque push sur `main` qui touche `public/` ou le workflow lui-même, ou à la main (`workflow_dispatch`).
+- La source de Pages se règle dans le dépôt GitHub sur « GitHub Actions ». Le workflow n'a que les droits `contents: read`, `pages: write` et `id-token: write` ; ses actions sont épinglées par SHA et aucun secret n'est à renseigner.
+- Un seul déploiement à la fois (groupe `pages`), sans annulation de celui en cours.
+
+### Contrôle de l'état
+
+| Requête | Résultat attendu |
+|---|---|
+| `GET https://api.github.com/repos/<propriétaire>/<dépôt>/actions/runs?per_page=1` | `status` `completed`, `conclusion` `success` |
+| `GET https://<propriétaire>.github.io/<dépôt>/state.js` | même sha256 que `public/state.js` |
+
+Après un échec, la version précédente reste en ligne. Le cache de GitHub Pages peut garder l'ancienne version jusqu'à 10 minutes. La procédure complète se trouve dans la section « Publication » du `README.md`.

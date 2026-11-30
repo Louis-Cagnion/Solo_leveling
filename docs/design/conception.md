@@ -104,7 +104,7 @@ source/system_sync/    package Python 3.12, bibliothèque standard seulement
   model.py             valeur statuée, anomalies
   rules/               ranks, xp, calibration, titles, network (fonctions pures)
   output.py            validation du schéma, écriture atomique
-public/                index.html, css/, js/ : rendu seul, textContent, aucune ressource externe
+public/                index.html, css/, js/, state.js (publié) : rendu seul, textContent, aucune ressource externe
 data/                  généré, ignoré par Git (state.js, history/, cache/)
 
 ```
