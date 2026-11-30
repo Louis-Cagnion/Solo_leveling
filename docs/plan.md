@@ -198,16 +198,16 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [ ] T15.10 moniteur, sur demande de Louis : push et contrôle en ligne
     - [ ] T15.11 moniteur : règle « donnée masquée » dans le dépôt des commandes (règle critique, quatre preuves) ; dépend de : T15.7
   - [>] T0 : formats de `/professor`, fondue dans T13 (A29)
-  - T19 [nœud] : fiches des certifications (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T19 » de `implementation.md`
-    - [x] T19.1 analyst (fait par sonnet/low) : faits des 15 certifications lus sur les pages officielles ; durée du PCPP1, prix du PCPP2 et du RHCSA notés non confirmés par le moniteur
-    - [x] T19.2 analyst (fait par sonnet/low) : 893 titres lus, 5 faux et 11 ambigus, corrections à décider par Louis
-    - [x] T19.3 tester (fait par sonnet/low) : tests rouges de `certInfo`, `certDomains` et des textes, 27 rouges sur 127
-    - [x] T19.4 builder (fait par sonnet/low) : textes, fonctions et fiche au premier plan, avec T20.3, le centrage des titres de fenêtre sur plusieurs lignes et un accès à chaque domaine couvert par une certification (Louis, 30/11/2026) ; dépend de : T19.1, T19.3 ; pressenti : sonnet/low
-    - [x] T19.5 moniteur (30/11/2026) : publication locale depuis une copie synchronisée sans API ; vus dans Chrome : fiche CPA et ses deux liens de domaine, succès en français, pagination du niveau 42, titre d'aperçu sur deux lignes centré, console sans erreur ; rendu ouvert pour Louis
+  - T21 [nœud] : fiches des certifications (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T21 » de `implementation.md`
+    - [x] T21.1 analyst (fait par sonnet/low) : faits des 15 certifications lus sur les pages officielles ; durée du PCPP1, prix du PCPP2 et du RHCSA notés non confirmés par le moniteur
+    - [x] T21.2 analyst (fait par sonnet/low) : 893 titres lus, 5 faux et 11 ambigus, corrections à décider par Louis
+    - [x] T21.3 tester (fait par sonnet/low) : tests rouges de `certInfo`, `certDomains` et des textes, 27 rouges sur 127
+    - [x] T21.4 builder (fait par sonnet/low) : textes, fonctions et fiche au premier plan, avec T20.3, le centrage des titres de fenêtre sur plusieurs lignes et un accès à chaque domaine couvert par une certification (Louis, 30/11/2026) ; dépend de : T21.1, T21.3 ; pressenti : sonnet/low
+    - [x] T21.5 moniteur (30/11/2026) : publication locale depuis une copie synchronisée sans API ; vus dans Chrome : fiche CPA et ses deux liens de domaine, succès en français, pagination du niveau 42, titre d'aperçu sur deux lignes centré, console sans erreur ; rendu ouvert pour Louis
   - T20 [nœud] : achievements en français (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T20 » de `implementation.md`
     - [x] T20.1 builder (fait par six haiku/medium) : 1 168 descriptions traduites, `achievements-fr.js` généré par le moniteur pour les 1 238 achievements
     - [x] T20.2 tester (fait par sonnet/low) : tests rouges de l'adaptateur et de l'intitulé (les paramètres `{achievement}` des textes restent)
-    - [x] T20.3 builder (fait par sonnet/low avec T19.4) : adaptateur, intitulé « Succès », exemptions ; un faux positif du contrôle du français (« Pearson VUE ») corrigé dans le test par le moniteur ; 133 tests JavaScript et 747 tests Python verts
+    - [x] T20.3 builder (fait par sonnet/low avec T21.4) : adaptateur, intitulé « Succès », exemptions ; un faux positif du contrôle du français (« Pearson VUE ») corrigé dans le test par le moniteur ; 133 tests JavaScript et 747 tests Python verts
   - T22 [nœud] : pagination de « XP par projet » (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T22 » de `implementation.md`
     - [x] T22.1 tester (fait par sonnet/low) : 19 tests rouges de `pageSlice`
     - [x] T22.2 builder (fait par sonnet/low) : liste paginée par 5, page dans l'adresse ; 152 tests JavaScript et 747 tests Python verts

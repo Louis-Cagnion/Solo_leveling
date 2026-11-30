@@ -600,7 +600,7 @@ Types : interface web, script en ligne de commande. Les lignes de la vitrine sur
 - **Limites** : `--no-verify`, clone sans `core.hooksPath`, variante absente du masque, historique déjà publié.
 - **Fichiers créés** : `source/system_sync/mask_guard.py`, `tools/git-hooks/pre-commit`, `commit-msg`, `pre-push` ; modifié : `__main__.py`.
 
-### T19 : fiches des certifications (demande de Louis du 30/11/2026)
+### T21 : fiches des certifications (demande de Louis du 30/11/2026)
 
 - **Décisions de Louis** : chaque certification montre le développé de son sigle quand il y en a un, ce qu'elle atteste une fois obtenue, l'organisme, le format et le prix (les prérequis se lisent déjà par palier) ; les notions d'une certification se distinguent par carte d'origine, sur toutes les certifications.
 - **Textes** : dans `public/js/strings-fr.js` et `strings-en.js`, clés `certinfo.<CODE>.name`, `.attests`, `.org`, `.exam` et `.price` pour chaque code (CLA, CLP, CPA, CPP, FCC-BE, SYMF, JSA, JSE, LFCS, LPIC-1, RHCSA, PCAP, PCEP, PCPP1, PCPP2) ; libellés `certs.info.attests`, `certs.info.org`, `certs.info.exam`, `certs.info.price`, `certs.info.missing`. Chaque fait vient de la carte ou de la page officielle de la certification.
