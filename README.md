@@ -40,7 +40,7 @@ source/system_sync/    paquet Python 3.12, bibliothèque standard seulement
   notion_labels.py     choix des libellés français des notions à partir des cartes et du suivi
   model.py, output.py  valeur statuée, anomalie ; schéma fermé et écriture atomique de `data/state.js`
   sync.py, state_builder.py  commande `sync` (lectures, écritures, journal) ; construction de l'état
-  sources/             lecture des sources : professor*.py (suivi de `/professor`), api42*.py (API 42)
+  sources/             lecture des sources : professor*.py (suivi de `/professor`), api42*.py (API 42), achievement_dates.py (dates facultatives)
   rules/               règles de calcul, sans accès aux sources
 public/                site publié tel quel par GitHub Pages : index.html, network.html,
                        404.html, favicon.svg, css/, js/, fonts/, vendor/, data.js (instantané)

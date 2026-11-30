@@ -5,7 +5,8 @@ catalogue des projets 42, construction de l'état (`state_builder`), écriture a
 validée (`output.write`), puis ligne de trajectoire. `--no-api` relit le cache de l'API
 42 sans la consulter. Les caches de l'API 42 (`cache/api42.json`), de la table XP
 (`cache/xp_table.json`) et du catalogue (`cache/project_catalogue.json`) et la trajectoire
-(`history/trajectory.jsonl`) vivent dans le dossier de la sortie. Le journal (horodatage,
+(`history/trajectory.jsonl`) vivent dans le dossier de la sortie, comme le fichier
+facultatif des dates d'achievements (`achievement_dates.json`). Le journal (horodatage,
 niveau) va sur l'erreur standard, avec le secret et les chemins des caches masqués.
 """
 
@@ -16,7 +17,7 @@ import logging
 import math
 import sys
 import webbrowser
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -29,7 +30,13 @@ from system_sync.config import (
     rules_fingerprint,
 )
 from system_sync.model import Anomaly
-from system_sync.sources import api42, professor, project_catalogue, xp_table
+from system_sync.sources import (
+    achievement_dates,
+    api42,
+    professor,
+    project_catalogue,
+    xp_table,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RULES = ROOT / "config" / "rules.toml"
@@ -44,6 +51,7 @@ XP_CACHE = "xp_table.json"
 CATALOGUE_CACHE = "project_catalogue.json"
 INTERRUPTED = 130
 TRAJECTORY_FILE = "trajectory.jsonl"
+DATES_FILE = "achievement_dates.json"
 TRAJECTORY_KEYS = frozenset({"date", "level42", "system_level"})
 # Options de `sync` : nom, puis arguments de `ArgumentParser.add_argument`.
 OPTIONS = {
@@ -301,6 +309,11 @@ def _synchronise(run, redactor):
         return 1
     found = _read_professor(env)
     api = _read_api(run, env)
+    dates_file = run.output.parent / DATES_FILE
+    api = replace(
+        api,
+        achievements=achievement_dates.apply_dates(api.achievements, dates_file),
+    )
     table = _read_pinned(run, run.xp_loader, rules["xp_table"], "table XP", XP_CACHE)
     catalogue = _read_pinned(
         run,

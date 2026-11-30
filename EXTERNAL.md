@@ -41,6 +41,7 @@ Base : `https://api.intra.42.fr`, TLS vérifié par le magasin de certificats du
 - Seuls le niveau, les projets validés du cursus 21 (`id`, `slug`, `name`, `final_mark`) et les achievements (`id`, `name`, `description`, obtenu ou non) sont gardés ; aucun champ personnel de `/v2/me`.
 - Après une lecture réussie, le résultat est écrit atomiquement dans le cache JSON passé en `cache_path` (le dossier `data/` est ignoré par Git). En cas d'échec, le cache est relu (statut `cache`), sinon la source est `unavailable`.
 - `/v2/achievements` refusé : seuls les achievements obtenus restent, avec la raison `full_list_unavailable` (« liste complète indisponible »).
+- L'API ne donne pas la date d'obtention d'un achievement : un fichier local facultatif `data/achievement_dates.json` (`{"items": [{"id": ..., "obtained_on": "AAAA-MM-JJ"}]}`, relevé sur la page « Achievements » de l'intranet) la fournit.
 
 ### Code concerné
 
