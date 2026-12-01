@@ -815,6 +815,8 @@
 "noyau-dma-pilotes-bloc" = "DMA, block drivers and I/O scheduler"
 "noyau-debogage" = "Kernel debugging (oops, panic, QEMU and `gdb`)"
 "noyau-protections" = "Kernel protections (KASLR, SMEP, SMAP)"
+"noyau-linux-next" = """\
+  `linux-next` and the path of a change (maintainer branches, merge window, Linus's tree)"""
 "php-variables-types" = "Syntax, variables and types"
 "php-tableaux" = "Indexed and associative arrays, array functions"
 "php-fonctions" = "Functions"
