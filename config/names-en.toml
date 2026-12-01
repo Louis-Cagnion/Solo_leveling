@@ -52,9 +52,9 @@
   `/etc/mtab` link, here-document `<< EOF` with or without quotes, `>>` appends, `exec bash \
   --login`, login logs"""
 "linux-suite-tests-resultats" = """\
-    Reading test suite results (PASS, FAIL, XFAIL, XPASS, UNSUPPORTED; PASS, XFAIL, XPASS and \
-    UNSUPPORTED do not fail the command, FAIL does; list in `tests.sum` and `<test>.out`; 20 \
-    s default timeout times `TIMEOUTFACTOR`; rerunning one test)"""
+  Reading test suite results (PASS, FAIL, XFAIL, XPASS, UNSUPPORTED; of these only FAIL fails \
+  the command; `tests.sum`, `<test>.out`; 20 s timeout times `TIMEOUTFACTOR`; rerunning one \
+  test)"""
 "linux-tests-chronometres-parallelisme" = """\
   Timed tests and parallelism (a time-dependent test times out when `make -j6` loads the \
   machine; it passes with `-j1`; read the log to find the real failing test, apart from \
@@ -105,9 +105,9 @@
     32 or 64 bit (size of numbers the kernel handles, 4 GiB virtual address limit on 32 bit, \
     `uname -m`, `getconf LONG_BIT`, `file`)"""
 "linux-arbre-noyau-stable" = """\
-    Linus's tree versus the stable tree (`torvalds/linux` gets development and `-rc` \
-    candidates; stable is a final version only patched, in another repository \
-    (`stable/linux`), on a `linux-X.Y.y` branch; risk of not booting, hence a fallback)"""
+  Linus's tree versus the stable tree (`torvalds/linux`: development and `-rc` candidates; \
+  stable: final versions only patched, `stable/linux`, branch `linux-X.Y.y`; boot risk, hence \
+  a fallback)"""
 "linux-localversion-auto" = """\
   `CONFIG_LOCALVERSION_AUTO` (suffix: commits since last tag, `-g` and commit hash, by \
   `scripts/setlocalversion`; `olddefconfig` only completes `.config`; `6.16.1-<login>` has \
@@ -135,14 +135,13 @@
   bytes, registers, sizes, field positions, symbol names; ABI change without API change: \
   silent wrong result)"""
 "c-valeurs-avant-execution" = """\
-    When a value exists (global or `static` with a non-zero constant value, or `const`: bytes \
-    in the file, `.data`, `.rodata`; non-`const` global or `static` with no value or zero: \
-    `.bss`, zeroed at launch; local, even `const`: stored at run time; `static` from a call: \
-    rejected)"""
+  When a value exists (global or `static`, non-zero or `const`: file bytes, `.data`, \
+  `.rodata`; non-`const`, unset or zero: `.bss`; local, even `const`: at run time; `static` \
+  from a call: rejected)"""
 "linux-assembleur-registres" = """\
-    Assembly, machine code and registers (assembly: instruction text; machine code: their \
-    bytes, read by `objdump -d`; register: named processor slot, on x86-64 Linux, `edi` for \
-    the first integer argument, `eax` for the result)"""
+  Assembly, machine code and registers (assembly: instruction text; machine code: its bytes, \
+  `objdump -d`; register: named processor slot; x86-64 Linux: `edi` first integer argument, \
+  `eax` result)"""
 "linux-compilateur-variable-cc" = """\
   Compiler and `CC` variable (`cc` generic name, `gcc` and `clang` are two compilers; \
   `CC=gcc ./configure` sets it for one command; without it, `bc`'s `configure` picks `c99`, \
@@ -165,9 +164,9 @@
   Fallback value (`COALESCE(a, b)`: first non-NULL value, read left to right; `0` is not \
   NULL; all NULL gives NULL; used as a column in `SELECT`, `WHERE` and `GROUP BY`)"""
 "sql-sous-requete-table-derivee" = """\
-    Subquery and derived table (`(SELECT COUNT(*) ...)` usable as a number, `FROM (SELECT \
-    ...) AS a` with a mandatory name (SQL Server, MySQL), a `SELECT` alias not visible in the \
-    same `SELECT`, `a.column`)"""
+  Subquery and derived table (`(SELECT COUNT(*) ...)` usable as a number, `FROM (SELECT ...) \
+  AS a` with a mandatory name (SQL Server, MySQL), a `SELECT` alias not visible in the same \
+  `SELECT`)"""
 "docker-compose-v1-v2" = """\
     `docker-compose` (v1, separate program) versus `docker compose` (v2, `docker` plugin), \
     installed on Ubuntu by the `docker-compose-v2` package"""
@@ -183,9 +182,9 @@
 "drupal-module" = "Drupal module (extension adding a feature)"
 "drupal-drush" = "Drush (Drupal command-line tool)"
 "web-pilotage-cdp" = """\
-    Browser control over CDP (debugging port, `connect_over_cdp`, context and tab; Chrome \
-    listens on `127.0.0.1` by default and refuses in the `Host` header any name other than \
-    `localhost` or `*.localhost` (an IP address passes))"""
+  Browser control over CDP (debugging port, `connect_over_cdp`, context and tab; Chrome \
+  listens on `127.0.0.1` by default; `Host` header: only `localhost`, `*.localhost` or an IP \
+  address)"""
 "web-api-contrat" = """\
   Web API and C API (same contract: name, arguments, result, errors; in-process call versus \
   HTTP request; `GET`, JSON, status code; docs: `man 3`, OpenAPI file; `curl` on \
