@@ -2,7 +2,7 @@ todo.md
 RECAP-*.md
 .env
 data/
-mockups/**/data.js
+mockups/
 .impeccable/decision/
 tools/mockup_data.py
 __pycache__/
