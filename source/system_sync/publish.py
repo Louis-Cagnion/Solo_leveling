@@ -12,7 +12,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from system_sync import mask, mask_guard, output
+from system_sync import mask, mask_guard, output, public_text
 from system_sync.sources.atomic_file import write_atomic
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -151,6 +151,15 @@ def _published_projects(projects):
     return published
 
 
+def _readable_relation(relation):
+    """Relation dont la preuve et la limite n'ont plus de référence de session."""
+    return {
+        **relation,
+        "limit": public_text.readable_text(relation["limit"]),
+        "proof": public_text.readable_text(relation["proof"]),
+    }
+
+
 def _selected(state):
     """Copie de l'état sans les entrées qui ne se publient pas."""
     level42 = state["level42"]
@@ -159,6 +168,7 @@ def _selected(state):
         **state,
         "level42": {**level42, "projects": gained},
         "projects": _published_projects(state["projects"]),
+        "relations": [_readable_relation(item) for item in state["relations"]],
     }
 
 
