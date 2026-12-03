@@ -190,28 +190,6 @@ function titleCount(titles) {
   };
 }
 
-/**
- * Texte de la colonne « Objectif » d'une notion, sinon « non suivie » : les objectifs de
- * /professor connus sont traduits, leur précision entre parenthèses gardée telle quelle.
- */
-function objectiveText(notion) {
-  const objective = notion?.objective;
-  if (!objective) return pageI18n.t('model.untracked');
-  const core = /^socle(?: \((.*)\))?$/.exec(objective);
-  if (core) {
-    return core[1] === undefined
-      ? pageI18n.t('model.objective.core')
-      : pageI18n.t('model.objective.core_detail', {detail: core[1]});
-  }
-  const project = /^projet \((.*)\)$/.exec(objective);
-  if (project) return pageI18n.t('model.objective.project', {name: project[1]});
-  // Échappement unicode : le test des textes en dur refuse un mot français accentué.
-  if (objective === 'd\u00e9clar\u00e9e') return pageI18n.t('model.objective.declared');
-  return /^hors objectif$/.test(objective)
-    ? pageI18n.t('model.objective.off_target')
-    : identifierLabel(objective);
-}
-
 /** Titre d'identifiant id dans data.titles, ou undefined s'il manque. */
 function findTitle(titles, id) {
   return Array.isArray(titles) ? titles.find(title => title?.id === id) : undefined;
@@ -661,7 +639,6 @@ if (typeof module !== 'undefined') {
     tierProgress,
     progressText,
     titleCount,
-    objectiveText,
     findTitle,
     reasonText,
     sourceReason,

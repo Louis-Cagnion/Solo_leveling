@@ -91,6 +91,14 @@
   gap: 0 var(--s2);
 }
 
+.proofs-older {
+  margin-top: var(--s1);
+}
+
+.proofs-older .proofs {
+  padding-bottom: var(--s1);
+}
+
 .proof-kind {
   font-weight: 600;
   color: var(--bright);

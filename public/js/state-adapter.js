@@ -222,7 +222,6 @@ const adaptState = (() => {
         section: sections.get(notion.section) ?? notion.section,
         state: notion.state?.value,
         statedState: notion.state,
-        objective: notion.goal,
         lastPractice: displayDate(notion.last_practice),
         proofs: adaptProofs(notion.proofs),
       }],

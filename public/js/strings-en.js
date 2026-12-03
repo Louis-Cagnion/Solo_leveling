@@ -66,7 +66,6 @@ window.STRINGS_EN = {
   'model.no_reason': 'reason not provided',
   'model.progress.one': '{count} concept / {total}',
   'model.progress.other': '{count} concepts / {total}',
-  'model.untracked': 'not tracked',
   'model.source_state': 'source “{label}” {state}',
   'model.obtained': 'obtained',
   'model.not_obtained': 'not obtained',
@@ -163,13 +162,6 @@ window.STRINGS_EN = {
     'transferred (or transfer not applicable), perfect explanation and a recall passed '
       + 'after 60 days or more',
   'section.proof.unmet': 'never encountered in a session',
-  'section.objective_tip':
-    'Where the concept stands in the tracking.\n'
-      + '“core”: general concept, reviewed on the full schedule.\n'
-      + '“project (name)”: serves that project, reviewed before its evaluations.\n'
-      + '“off target”: detail explained once, never reviewed.\n'
-      + '“declared”: mastery claimed, not yet checked.\n'
-      + '“not tracked”: the concept has not entered the tracking yet.',
   'section.practice_tip': 'Date of the last session in which the concept was worked on.',
   'section.state_proof': '“{state}”: {proof}.',
   'section.state_legend': 'Concept states',
@@ -185,14 +177,16 @@ window.STRINGS_EN = {
   'section.back_to_wheel': 'Back to the wheel',
   'section.never': 'never',
   'section.no_proof': 'No proof',
+  'section.proofs_older.one': '{count} older proof',
+  'section.proofs_older.other': '{count} older proofs',
   'section.proofs_tip':
     'Proofs held by the concept, with their source and date.\n'
       + 'A proof held beyond the first one that is missing is shown too, without raising '
-      + 'the state.',
+      + 'the state.\n'
+      + 'The most recent shows first, the older ones unfold below it.',
   'section.column.notion': 'Concept',
   'section.column.state': 'State',
   'section.column.proofs': 'Proofs',
-  'section.column.objective': 'Goal',
   'section.column.last_practice': 'Last practice',
   'section.back_to': 'Back to {name}',
   'section.tier_heading': '{name}, {tier} tier',
@@ -264,11 +258,6 @@ window.STRINGS_EN = {
   'certs.nav_label': 'Certifications',
   'certs.close': 'Close',
   'effects.limit_broken': 'limit of {limit} exceeded',
-  'model.objective.core': 'core',
-  'model.objective.core_detail': 'core ({detail})',
-  'model.objective.project': 'project ({name})',
-  'model.objective.off_target': 'off target',
-  'model.objective.declared': 'declared',
   'status_view.answer_42_condition': '42 level of at least {value}',
   'status_view.answer_system_condition': 'rank {rank} on every card',
   'status_view.xp_amount': '{xp} XP',

@@ -10,6 +10,38 @@
 const proofsI18n = typeof module !== 'undefined'
   ? require('./model.js').pageI18n
   : pageI18n;
+const proofsDateKey = typeof module !== 'undefined'
+  ? require('./model.js').dateKey
+  : dateKey;
+
+/**
+ * Preuves de la plus récente à la plus ancienne. À date égale, l'étape la plus haute
+ * passe d'abord (les preuves arrivent dans l'ordre des étapes) ; sans date, dernière.
+ *
+ * @param {Object[]} proofs preuves adaptées `{kind, source, date}`, date en jj/mm/aaaa
+ * @returns {Object[]} copie triée, vide si `proofs` n'est pas une liste
+ */
+function orderProofs(proofs) {
+  if (!Array.isArray(proofs)) return [];
+  return proofs
+    .map((proof, index) => ({proof, index}))
+    .sort((a, b) => (
+      proofsDateKey(b.proof?.date) - proofsDateKey(a.proof?.date) || b.index - a.index
+    ))
+    .map(item => item.proof);
+}
+
+/**
+ * Libellé du repli qui range les preuves plus anciennes, accordé en nombre.
+ *
+ * olderProofsText(2) -> « 2 preuves plus anciennes »
+ *
+ * @param {number} count nombre de preuves repliées, au moins 1
+ * @returns {string}
+ */
+function olderProofsText(count) {
+  return proofsI18n.tn('section.proofs_older', count);
+}
 
 /**
  * Libellé d'une source de preuve dans la langue de la page.
@@ -57,5 +89,11 @@ function cardCoverageText(card) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = {proofSourceLabel, coverageText, cardCoverageText};
+  module.exports = {
+    proofSourceLabel,
+    coverageText,
+    cardCoverageText,
+    orderProofs,
+    olderProofsText,
+  };
 }

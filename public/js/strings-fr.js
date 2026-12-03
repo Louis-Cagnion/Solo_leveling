@@ -69,7 +69,6 @@ const STRINGS_FR = {
   'model.no_reason': 'raison non fournie',
   'model.progress.one': '{count} notion / {total}',
   'model.progress.other': '{count} notions / {total}',
-  'model.untracked': 'non suivie',
   'model.source_state': 'source « {label} » {state}',
   'model.obtained': 'obtenu',
   'model.not_obtained': 'non obtenu',
@@ -167,13 +166,6 @@ const STRINGS_FR = {
     'transférée (ou transfert sans objet), restitution parfaite et rappel réussi à '
       + '60 jours ou plus',
   'section.proof.unmet': 'jamais rencontrée en session',
-  'section.objective_tip':
-    'Place de la notion dans le suivi.\n'
-      + '« socle » : notion générale, révisée selon le calendrier complet.\n'
-      + '« projet (nom) » : sert ce projet, révisée avant ses évaluations.\n'
-      + '« hors objectif » : détail expliqué une fois, sans rappel.\n'
-      + '« déclarée » : maîtrise affirmée, pas encore vérifiée.\n'
-      + '« non suivie » : la notion n’est pas encore entrée dans le suivi.',
   'section.practice_tip': 'Date de la dernière session où la notion a été travaillée.',
   'section.state_proof': '« {state} » : {proof}.',
   'section.state_legend': 'États des notions',
@@ -189,14 +181,16 @@ const STRINGS_FR = {
   'section.back_to_wheel': 'Retour à la roue',
   'section.never': 'jamais',
   'section.no_proof': 'Aucune preuve',
+  'section.proofs_older.one': '{count} preuve plus ancienne',
+  'section.proofs_older.other': '{count} preuves plus anciennes',
   'section.proofs_tip':
     'Preuves détenues par la notion, avec leur source et leur date.\n'
       + 'Une preuve détenue au-delà de la première qui manque s’affiche aussi, sans faire '
-      + 'monter l’état.',
+      + 'monter l’état.\n'
+      + 'La plus récente s’affiche d’abord, les plus anciennes se déplient dessous.',
   'section.column.notion': 'Notion',
   'section.column.state': 'État',
   'section.column.proofs': 'Preuves',
-  'section.column.objective': 'Objectif',
   'section.column.last_practice': 'Dernière pratique',
   'section.back_to': 'Retour à {name}',
   'section.tier_heading': '{name}, palier {tier}',
@@ -268,11 +262,6 @@ const STRINGS_FR = {
   'certs.nav_label': 'Certifications',
   'certs.close': 'Fermer',
   'effects.limit_broken': 'limite de {limit} dépassée',
-  'model.objective.core': 'socle',
-  'model.objective.core_detail': 'socle ({detail})',
-  'model.objective.project': 'projet ({name})',
-  'model.objective.off_target': 'hors objectif',
-  'model.objective.declared': 'déclarée',
   'status_view.answer_42_condition': 'niveau 42 au moins égal à {value}',
   'status_view.answer_system_condition': 'rang {rank} sur toutes les cartes',
   'status_view.xp_amount': '{xp} XP',

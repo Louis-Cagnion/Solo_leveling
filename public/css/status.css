@@ -91,7 +91,8 @@
 }
 
 .projects summary,
-.school-rest summary {
+.school-rest summary,
+.proofs-older summary {
   padding: var(--s2) 0;
   font-family: var(--font-display);
   color: var(--flux-bright);

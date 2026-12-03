@@ -15,7 +15,7 @@
 const SOUND_KEY = 'system-sound';
 const SOUND_TARGETS = '.button, .sector, .hub, .domain-row, .tier-open, .connection, '
   + '.legend-kind, .layout-mode, .connection-group summary, .projects summary, '
-  + '.proof summary, .detail-close';
+  + '.proof summary, .proofs-older summary, .detail-close';
 const MASTER_GAIN = 0.5;
 const ECHO_DELAY = 0.12;
 const ECHO_FEEDBACK = 0.34;

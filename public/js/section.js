@@ -31,7 +31,6 @@ const PROOF_KINDS = {
   transcendee: t('proof.kind.transcendee'),
 };
 const PROOFS_TIP = t('section.proofs_tip');
-const OBJECTIVE_TIP = t('section.objective_tip');
 const PRACTICE_TIP = t('section.practice_tip');
 
 /**
@@ -238,11 +237,11 @@ function proofKindLabel(kind) {
 
 /** Cellule des preuves du niveau 3 : une par ligne, ou « Aucune preuve ». */
 function proofsCell(notion) {
-  const proofs = Array.isArray(notion?.proofs) ? notion.proofs : [];
-  if (!proofs.length) {
+  const [latest, ...older] = orderProofs(notion?.proofs);
+  if (!latest) {
     return el('td', {className: 'proof-none', text: t('section.no_proof')});
   }
-  const lines = proofs.map(proof => el(
+  const line = proof => el(
     'li',
     {},
     el('span', {className: 'proof-kind', text: proofKindLabel(proof.kind)}),
@@ -250,8 +249,17 @@ function proofsCell(notion) {
       className: 'proof-detail',
       text: [proofSourceLabel(proof.source), proof.date].filter(Boolean).join(', '),
     }),
-  ));
-  return el('td', {}, el('ul', {className: 'proofs'}, lines));
+  );
+  const cell = el('td', {}, el('ul', {className: 'proofs'}, line(latest)));
+  if (older.length) {
+    cell.append(el(
+      'details',
+      {className: 'proofs-older'},
+      el('summary', {text: olderProofsText(older.length)}),
+      el('ul', {className: 'proofs'}, older.map(line)),
+    ));
+  }
+  return cell;
 }
 
 /** Ligne du tableau du niveau 3 pour la notion id. */
@@ -269,7 +277,6 @@ function notionDetailRow(data, id) {
     el('th', {attrs: {scope: 'row'}}, richText(notion?.label || id)),
     stateCell(data, notion),
     proofsCell(notion),
-    el('td', {text: objectiveText(notion)}),
     el('td', {text: notion?.lastPractice || t('section.never')}),
   );
 }
@@ -301,7 +308,6 @@ function renderTier(root, data, card, tier) {
       column(t('section.column.notion')),
       column(t('section.column.state')),
       column(t('section.column.proofs'), PROOFS_TIP),
-      column(t('section.column.objective'), OBJECTIVE_TIP),
       column(t('section.column.last_practice'), PRACTICE_TIP),
     )),
     el('tbody', {}, ids.map(id => notionDetailRow(data, id))),
