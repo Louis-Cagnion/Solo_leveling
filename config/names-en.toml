@@ -817,6 +817,12 @@
 "noyau-protections" = "Kernel protections (KASLR, SMEP, SMAP)"
 "noyau-linux-next" = """\
   `linux-next` and the path of a change (maintainer branches, merge window, Linus's tree)"""
+"noyau-procfs" = """\
+  `/proc` entry of a module (`proc_create`: name, mode `0444`, parent directory, `struct \
+  proc_ops` and its read field; `proc_remove` on removal; contrast with `file_operations`)"""
+"noyau-liste-intrusive" = """\
+  Kernel intrusive list (`list_head` embedded in the structure itself, walking the elements \
+  and getting back to the structure, versus a libft `t_list` that points to separate data)"""
 "php-variables-types" = "Syntax, variables and types"
 "php-tableaux" = "Indexed and associative arrays, array functions"
 "php-fonctions" = "Functions"
