@@ -511,7 +511,7 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 
 ### T15 : publication de la V1 (A31)
 
-- **Décisions de Louis (30/11/2026)**, à ne pas redemander : tous les achievements de 42 avec leurs dates ; noms des projets 42 et XP reçue ; projets perso sous leur nom, projets pro génériques ; preuves, limites, objectifs et dates publiés, les textes nouveaux montrés avant le push ; comptes des sources publiés ; garde Git contre les chaînes masquées.
+- **Décisions de Louis (30/11/2026)**, à ne pas redemander : tous les achievements de 42 avec leurs dates ; noms des projets 42 et XP reçue ; projets perso sous leur nom, projets pro génériques ; preuves, limites et dates publiés (objectifs retirés le 03/12/2026 sur décision de Louis), les textes nouveaux montrés avant le push ; comptes des sources publiés ; garde Git contre les chaînes masquées.
 
 - **Entrées** : A27, A29, A31, `docs/design/vitrine.md` (décisions de Louis, masquage), `output.py` (`PREFIX`, `SCHEMA`, `validate`), `sources/atomic_file.py`, `tools/snapshot_mask.py`, `public/js/data-source.js`, `model.js` (`reasonText`), `state-adapter.js`, les décisions de Louis sur le contenu publié. Aucun agent ne lance la publication sur les données réelles ni ne lit le fichier de masquage.
 - **Sortie**
@@ -525,7 +525,7 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
     - `level42` : `level` V, `xp` V, `target_xp` V, `projects[]` (`name`, `xp` V), sans les projets dont `xp.value` vaut 0 ;
     - `system` : `xp` V, `level` V ;
     - `cards[]` : `id`, `name`, `rank` V, `next_rank` (null, ou `rank`, `condition`, `progress` V, `total`), `tiers[]` (`name`, `notions`), `has_certifications`, `certifications[]` (`code`, `notions`, `obtained` V, `obtained_on`, `accessible` V) ;
-    - `notions{}` : `label`, `section`, `state` V, `goal`, `card`, `last_practice` ;
+    - `notions{}` : `label`, `section`, `state` V, `card`, `last_practice` ;
     - `relations[]` : `source`, `target`, `kind`, `status`, `limit`, `proof` ;
     - `projects[]` : seulement les `status` « livré » : `name`, `status`, `xp` V ; le nom d'un projet `pro` devient « Projet pro N » (N à partir de 1, dans l'ordre de l'état) ;
     - `titles[]` : `id`, `name`, `scope`, `condition`, `obtained` V, `progress` V, `target` ;

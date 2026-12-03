@@ -199,7 +199,7 @@ PYTHONPATH=source python3 -m system_sync publish [--state CHEMIN] [--output CHEM
 | `--mask CHEMIN` | chaînes à masquer | `tools/snapshot-mask.txt` |
 
 - Seuls les champs d'une liste blanche (constante `PUBLIC` de `publish.py`) sont publiés : ni les anomalies, ni la trajectoire, ni les sources et la raison libre de chaque valeur.
-- La liste comprend les achievements 42 et leurs dates, les noms des projets 42 et l'XP reçue, les preuves, limites, objectifs et dates, et les comptes des sources. Parmi les projets perso et pro, seuls les livrés paraissent ; un projet pro devient « Projet pro N ».
+- La liste comprend les achievements 42 et leurs dates, les noms des projets 42 et l'XP reçue, les preuves, limites et dates, et les comptes des sources. Parmi les projets perso et pro, seuls les livrés paraissent ; un projet pro devient « Projet pro N ».
 - Les références de session du suivi (`S22/notion/M3`) sont retirées des preuves et des limites des relations ; sans texte lisible restant, rien n'est publié pour ce champ.
 - Chaque chaîne masquée devient `[masqué]`.
 - La commande refuse de publier si le masque est inutilisable, si l'état est invalide, sans carte ou avec une source `unavailable`, ou si un fichier suivi par Git (hors fichier de sortie) porte une chaîne masquée. L'ancien fichier reste alors intact.

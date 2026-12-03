@@ -76,7 +76,7 @@ PUBLIC = {
     ],
     "notions": _Each(
         {
-            **_keep("label", "section", "goal", "card", "last_practice", "measured"),
+            **_keep("label", "section", "card", "last_practice", "measured"),
             "state": V,
             "proofs": [_keep("kind", "source", "date")],
         },
