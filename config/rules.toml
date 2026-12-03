@@ -13,9 +13,8 @@ order = [
     "retenue",
     "transférée",
     "transcendée",
-    "déclarée",
 ]
-excluded = ["déclarée"]
+excluded = []
 cert_ready_at_least = "retenue"
 
 # Rangs d'un domaine, du plus bas au plus haut : le rang affiché est le plus haut

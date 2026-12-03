@@ -70,10 +70,16 @@ PUBLIC = {
                     "accessible": V,
                 },
             ],
+            "coverage": {"tiers": [_keep("name", "measured", "total")]},
+            "evaluated": KEEP,
         },
     ],
     "notions": _Each(
-        {**_keep("label", "section", "goal", "card", "last_practice"), "state": V},
+        {
+            **_keep("label", "section", "goal", "card", "last_practice", "measured"),
+            "state": V,
+            "proofs": [_keep("kind", "source", "date")],
+        },
     ),
     "relations": [_keep("source", "target", "kind", "status", "limit", "proof")],
     "projects": [{**_keep("name", "status"), "xp": V}],

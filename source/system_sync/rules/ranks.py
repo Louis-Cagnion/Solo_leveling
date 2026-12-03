@@ -366,7 +366,7 @@ def _progress_any_notion(ctx, rule):
     ids = list(dict.fromkeys(ctx.card["ids"]))
     missing = [note_id for note_id in ids if not ctx.followed(note_id)]
     return _progress(
-        "au moins une notion suivie (hors « déclarée »)",
+        "au moins une notion suivie",
         observed(len(ids) - len(missing), (NOTIONS,)),
         1,
         ctx.items(missing),

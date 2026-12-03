@@ -1,5 +1,5 @@
 """Lecteurs des sources de `/professor` (T3.b) : cartes, notions, relations, événements,
-historique et projets.
+historique et projets. Les états et les attestations vivent dans `professor_etats.py`.
 
 Lecture seule, sans réseau. Aucune fonction publique ne lève : une source illisible
 devient un `SourceResult` indisponible, une ligne ou une carte rejetée devient une
@@ -55,9 +55,10 @@ class SourceResult:
     """Résultat de lecture d'une source.
 
     Args:
-        name: `cards`, `notions`, `relations`, `events`, `history` ou `projects`.
+        name: `cards`, `notions`, `relations`, `events`, `history`, `projects`, `states`
+            ou `attestations`.
         path: `Path` du fichier ou du dossier lu.
-        status: `ok`, `unavailable`, ou `absent` pour `projets.csv` seul.
+        status: `ok`, `unavailable`, ou `absent` pour `projets.csv` et `attestations.csv`.
         error: `None` si `ok`, sinon texte avec le chemin et la cause.
         records: tuple de dicts, un par ligne ou carte gardée.
         facts: tuple des événements `niveau`, `certification` et `titre`.
@@ -349,17 +350,20 @@ def read_cards(directory):
 
 
 def read_professor(suivi_dir, history_csv):
-    """Lit les six sources de `/professor`.
+    """Lit les huit sources de `/professor`.
 
     Args:
         suivi_dir: chemin du dossier du suivi (`cartes/`, `notions.md`, `relations.csv`,
-            `evenements.csv`, `projets.csv` facultatif).
+            `evenements.csv`, `etats.csv`, `projets.csv` et `attestations.csv` facultatifs).
         history_csv: chemin de `historique-ia.csv`.
 
     Returns:
-        Dict de six `SourceResult`, clés `cards`, `notions`, `relations`, `events`,
-        `history` et `projects`.
+        Dict de huit `SourceResult`, clés `cards`, `notions`, `relations`, `events`,
+        `history`, `projects`, `states` et `attestations`.
     """
+    # Import différé : `professor_etats` importe ce module pour `guarded` et `read_csv`.
+    from system_sync.sources.professor_etats import read_attestations, read_states
+
     suivi = Path(suivi_dir)
     return {
         "cards": read_cards(suivi / "cartes"),
@@ -368,4 +372,6 @@ def read_professor(suivi_dir, history_csv):
         "events": read_events(suivi / "evenements.csv"),
         "history": read_history(history_csv),
         "projects": read_projects(suivi / "projets.csv"),
+        "states": read_states(suivi / "etats.csv"),
+        "attestations": read_attestations(suivi / "attestations.csv"),
     }

@@ -21,6 +21,15 @@ RELATION_STATUSES = ("theorique", "reconnue", "demontree")
 PROJECT_SETTINGS = ("perso", "pro")
 PROJECT_STATUSES = ("en cours", "livré", "abandonné")
 TITLE_SCOPES = ("42", "Système")
+PROOF_SOURCES = (
+    "mesure",
+    "usage",
+    "transfert",
+    "reprise",
+    "diagnostic",
+    "projet",
+    "attestation",
+)
 SCHEMA_VERSIONS = (1,)
 
 # Forme textuelle puis format de lecture de chaque famille de date.
@@ -142,6 +151,8 @@ _SOURCE = _obj(
     lines_rejected="count",
     observed_at=_nullable("date"),
 )
+_PROOF = _obj(kind="text", source=_enum(*PROOF_SOURCES), date=_nullable("date"))
+_COVERAGE = _obj(tiers=_list(_obj(name="text", measured="count", total="count")))
 _CARD = _obj(
     id="text",
     name="text",
@@ -150,6 +161,8 @@ _CARD = _obj(
     tiers=_list(_obj(name="text", notions=_list("text"))),
     has_certifications="bool",
     certifications=_list(_CERTIFICATION),
+    coverage=_COVERAGE,
+    evaluated="bool",
 )
 _NOTION = _obj(
     label="text",
@@ -159,6 +172,8 @@ _NOTION = _obj(
     card=_nullable("text"),
     tier=_nullable("text"),
     last_practice=_nullable("text"),
+    measured="bool",
+    proofs=_list(_PROOF),
 )
 _RELATION = _obj(
     source="text",

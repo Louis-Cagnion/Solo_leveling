@@ -1,7 +1,9 @@
 """Construction de l'état de `sync` : les 14 entités, depuis les sources déjà lues.
 
-Aucune lecture ni écriture ici. Une source `unavailable` (`notions.md`, `projets.csv`)
-rend `unmeasurable` ce qui en dépend, jamais 0 ni `none`.
+Aucune lecture ni écriture ici. Une source `unavailable` (`notions.md`, `etats.csv`,
+`projets.csv`) rend `unmeasurable` ce qui en dépend, jamais 0 ni `none`. Les états des
+notions viennent d'`etats.csv` ; `notions.md` ne fournit que l'objectif, la pratique et
+les libellés.
 """
 
 from dataclasses import dataclass
@@ -10,12 +12,18 @@ from datetime import datetime
 from system_sync import names, notion_labels
 from system_sync.config import ConfigError
 from system_sync.model import Anomaly, StatedValue, observed, unmeasurable
-from system_sync.rules import calibration, network, ranks, titles
+from system_sync.rules import calibration, coverage, network, ranks, titles
 from system_sync.rules import xp as xp_rules
 from system_sync.sources import xp_table
 
 NOTIONS_UNREADABLE = "notions.md illisible : état des notions inconnu"
+STATES_UNREADABLE = "etats.csv illisible : état des notions inconnu"
+NOT_IN_STATES = "notion absente d'etats.csv : état inconnu"
 NOTIONS_CODE = "card_unmeasurable"
+STATES_SOURCE = "states"
+# Transfert exigé par `etats.csv` selon la portée d'une attestation active.
+ACTIVE_ATTESTATIONS = frozenset({"posée", "maintenue"})
+REQUIRED_BY_SCOPE = {"aucun": "sans objet", "proche seul": "proche"}
 PROJECTS_UNREADABLE = "projets.csv illisible : XP perso et pro inconnue"
 PROJECTS_CODE = "xp_invalid"
 
@@ -66,17 +74,39 @@ def _placement(cards):
     }
 
 
-def _notion_entry(note_id, note, placement, lowest, labels):
-    """Monte une notion.
+def _held(found):
+    """Enregistrements d'`etats.csv` par identifiant ; vide si la source est illisible."""
+    return {record["id"]: record for record in found["states"].records}
 
-    Sans ligne dans `notions.md`, elle est au plus bas état ; avec `lowest` à `None`
-    (source illisible), son état n'est pas mesuré.
+
+def _unreadable(found):
+    """Raison pour laquelle les états ne se mesurent pas, ou `None` si tout est lisible."""
+    if found["notions"].status == "unavailable":
+        return NOTIONS_UNREADABLE
+    if found["states"].status == "unavailable":
+        return STATES_UNREADABLE
+    return None
+
+
+def _notion_state(note_id, listed, held, rules, unreadable):
+    """Valeur statuée de l'état d'une notion, prise dans `etats.csv`.
+
+    Une notion de `notions.md` (`listed`) absente d'`etats.csv` n'est pas mesurée ; une
+    notion que seules les cartes citent est au plus bas état.
     """
-    if lowest is None:
-        state = unmeasurable(NOTIONS_UNREADABLE, NOTIONS_CODE)
-    else:
-        state = observed(note.get("state", lowest), ("notions",))
+    if unreadable:
+        return unmeasurable(unreadable, NOTIONS_CODE)
+    if note_id in held:
+        return observed(held[note_id]["state"], (STATES_SOURCE,))
+    if listed:
+        return unmeasurable(NOT_IN_STATES, NOTIONS_CODE)
+    return observed(rules["states"]["order"][0], (STATES_SOURCE,))
+
+
+def _notion_entry(note_id, note, placement, labels, state, record):
+    """Monte une notion : `note` vient de `notions.md`, `record` d'`etats.csv` (ou `None`)."""
     card, tier = placement.get(note_id, (None, None))
+    proofs = (record or {}).get("proofs", {})
     return {
         "label": labels[note_id],
         "section": note.get("section"),
@@ -85,39 +115,46 @@ def _notion_entry(note_id, note, placement, lowest, labels):
         "card": card,
         "tier": tier,
         "last_practice": note.get("last_practice"),
+        "measured": (record or {}).get("measured", False),
+        "proofs": [{"kind": kind, **proof} for kind, proof in proofs.items()],
     }
 
 
-def _notions_entity(notions, cards, rules, labels, readable):
+def _notions_entity(found, cards, rules, labels):
     """Notions de `notions.md`, puis celles que seules les cartes citent."""
     placement = _placement(cards)
-    known = {note["id"]: note for note in notions}
-    lowest = rules["states"]["order"][0] if readable else None
+    known = {note["id"]: note for note in found["notions"].records}
+    held, unreadable = _held(found), _unreadable(found)
     ids = [*known, *(note_id for note_id in placement if note_id not in known)]
     return {
-        note_id: _notion_entry(note_id, known.get(note_id, {}), placement, lowest, labels)
+        note_id: _notion_entry(
+            note_id,
+            known.get(note_id, {}),
+            placement,
+            labels,
+            _notion_state(note_id, note_id in known, held, rules, unreadable),
+            held.get(note_id),
+        )
         for note_id in ids
     }
 
 
-def _notions_readable(found):
-    return found["notions"].status != "unavailable"
+def _card_entity(card, inputs, states, cards):
+    """Construit une carte d'après les états d'`etats.csv` ; `states` en est la liste.
 
-
-def _card_entity(card, inputs, notions, cards):
-    """Construit une carte ; le rang suivant n'est lu que si le rang est mesuré.
-
-    Sans `notions.md` lisible, le rang et l'accès aux certifications ne sont pas mesurés.
+    Le rang suivant n'est lu que si le rang est mesuré. Sans `notions.md` ni `etats.csv`
+    lisible, le rang et l'accès aux certifications ne sont pas mesurés.
     """
     rules, facts = inputs.rules, _facts(inputs.found)
-    rank = ranks.rank_card(card, notions, facts, rules)
-    certifications = ranks.card_certifications(card, cards, notions, facts, rules)
-    if not _notions_readable(inputs.found):
-        rank = unmeasured = unmeasurable(NOTIONS_UNREADABLE, NOTIONS_CODE)
+    rank = ranks.rank_card(card, states, facts, rules)
+    certifications = ranks.card_certifications(card, cards, states, facts, rules)
+    unreadable = _unreadable(inputs.found)
+    if unreadable:
+        rank = unmeasured = unmeasurable(unreadable, NOTIONS_CODE)
         certifications = [{**item, "accessible": unmeasured} for item in certifications]
     following = None
     if rank.status != "unmeasurable":
-        following = ranks.next_rank(card, notions, facts, rules)
+        following = ranks.next_rank(card, states, facts, rules)
     return {
         "id": card["id"],
         "name": card["name"],
@@ -129,6 +166,8 @@ def _card_entity(card, inputs, notions, cards):
         ],
         "has_certifications": card["has_certifications"],
         "certifications": certifications,
+        "coverage": coverage.card_coverage(card, states),
+        "evaluated": coverage.card_evaluated(card, states, facts),
     }
 
 
@@ -206,10 +245,11 @@ def _project_inputs(found):
 
 def _rules_entity(rules):
     states = rules["states"]
-    order = [name for name in states["order"][1:] if name not in states["excluded"]]
+    excluded = states.get("excluded", [])
+    order = [name for name in states["order"][1:] if name not in excluded]
     return {
         "proof_order": order,
-        "excluded_states": list(states["excluded"]),
+        "excluded_states": list(excluded),
         "rank_d_threshold": _rule(rules, "ranks", "D", "fallback_at_least"),
         "cert_threshold": states["cert_ready_at_least"],
         "target_level": rules["calibration"]["target_level"],
@@ -250,6 +290,81 @@ def _sources_entity(inputs):
     return entity
 
 
+def _stale_anomalies(found):
+    """Une anomalie `stale_states` par identifiant ou état qui diffère entre les deux fichiers.
+
+    Rien n'est contrôlé si `notions.md` ou `etats.csv` est illisible : l'état reste inconnu.
+    """
+    if _unreadable(found):
+        return []
+    held, listed = _held(found), found["notions"].records
+    known = {note["id"] for note in listed}
+    differing = [
+        Anomaly(
+            "etats.csv",
+            held[note["id"]]["line"],
+            "stale_states",
+            f"notion {note['id']!r} : état {held[note['id']]['state']!r} dans etats.csv, "
+            f"{note['state']!r} dans notions.md",
+        )
+        for note in listed
+        if note["id"] in held
+        if held[note["id"]]["state"] != note["state"]
+    ]
+    missing = [
+        Anomaly("notions.md", note["line"], "stale_states", NOT_IN_STATES)
+        for note in listed
+        if note["id"] not in held
+    ]
+    extra = [
+        Anomaly(
+            "etats.csv",
+            record["line"],
+            "stale_states",
+            f"notion {record['id']!r} absente de notions.md",
+        )
+        for record in held.values()
+        if record["id"] not in known
+    ]
+    return [*differing, *missing, *extra]
+
+
+def _attestation_anomalies(found):
+    """Une anomalie `attestation_mismatch` par attestation active que `etats.csv` contredit.
+
+    Seule la dernière ligne d'une notion compte ; `contestée` et `retirée` sont inactives.
+    Sans `attestations.csv` lisible, rien n'est contrôlé et rien n'est une anomalie.
+    """
+    attestations, held = found["attestations"], _held(found)
+    if attestations.status != "ok":
+        return []
+    last = {record["notion"]: record for record in attestations.records}
+    return [
+        Anomaly(
+            "attestations.csv",
+            record["line"],
+            "attestation_mismatch",
+            f"notion {note_id!r} : portée {record['scope']!r}, "
+            f"transfert_requis {held[note_id]['transfer_required']!r} dans etats.csv",
+        )
+        for note_id, record in last.items()
+        if record["status"] in ACTIVE_ATTESTATIONS
+        if note_id in held
+        if held[note_id]["transfer_required"] != REQUIRED_BY_SCOPE[record["scope"]]
+    ]
+
+
+def _with_states(notions, held):
+    """Notions de `notions.md` portant l'état d'`etats.csv` ; sans ligne, sans état."""
+    return [
+        {
+            **{key: value for key, value in note.items() if key != "state"},
+            **({"state": held[note["id"]]["state"]} if note["id"] in held else {}),
+        }
+        for note in notions
+    ]
+
+
 def _anomalies(inputs, label_anomalies, names_anomalies):
     """Rassemble sans doublon les anomalies des sources, des règles et des libellés."""
     found, api, rules = inputs.found, inputs.api, inputs.rules
@@ -261,8 +376,15 @@ def _anomalies(inputs, label_anomalies, names_anomalies):
         *(result.anomalies for result in found.values()),
         api.anomalies,
         inputs.trajectory_anomalies,
+        _stale_anomalies(found),
+        _attestation_anomalies(found),
         ranks.rank_anomalies(cards, notions, facts, rules),
-        network.network_anomalies(relations, notions, cards, rules),
+        network.network_anomalies(
+            relations,
+            _with_states(notions, _held(found)),
+            cards,
+            rules,
+        ),
         titles.title_anomalies(facts, rules),
         xp_rules.project_anomalies(
             projects,
@@ -344,7 +466,8 @@ def build_state(inputs):
     kept, _ = network.control_relations(found["relations"].records, notions, cards)
     level42 = _level42(inputs)
     system, entries = _system(inputs, level42)
-    card_entities = [_card_entity(card, inputs, notions, cards) for card in cards]
+    states = found["states"].records
+    card_entities = [_card_entity(card, inputs, states, cards) for card in cards]
     card_ranks = {card["name"]: entity["rank"] for card, entity in zip(cards, card_entities)}
     trajectory = calibration.extend_trajectory(
         inputs.trajectory,
@@ -354,13 +477,7 @@ def build_state(inputs):
     )
     achievements = _achievements_entity(api)
     labels, label_anomalies = notion_labels.resolve_labels(notions, cards)
-    notions_entity = _notions_entity(
-        notions,
-        cards,
-        rules,
-        labels,
-        _notions_readable(found),
-    )
+    notions_entity = _notions_entity(found, cards, rules, labels)
     names_state, names_anomalies = names.names_entity(
         inputs.names,
         notions_entity,

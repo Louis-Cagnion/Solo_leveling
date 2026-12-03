@@ -23,7 +23,6 @@ NOTION_STATES = frozenset(
         "retenue",
         "transférée",
         "transcendée",
-        "déclarée",
     }
 )
 # Colonne de `notions.md` vers clé d'enregistrement ; « Solidité » n'est jamais exportée.
