@@ -44,7 +44,7 @@ Le fichier est versionné et commenté. On y trouve l'ordre des états, les cond
 
 | Rang | Condition | Statut |
 |---|---|---|
-| E | au moins une notion de la carte suivie (« déclarée » exclue) | observé |
+| E | au moins une notion de la carte suivie | observé |
 | D | fait `niveau = débutant`, sinon toutes les notions débutantes au moins « comprises » (`methode.md:262`) | observé ou estimé |
 | C | fait `niveau = intermédiaire` (banc sans IA, `methode.md:263-274`) | observé |
 | B | C, plus la moitié des notions avancées au moins « appliquées » | estimé |
@@ -78,7 +78,7 @@ Sur les données du 11/11/2026, 10 cartes sont au rang E et 6 n'ont aucun rang. 
 
 - **Nœuds** : 682 notions de carte, 42 notions suivies hors carte, les cartes, les paliers et les certifications.
 - **Arêtes** : l'appartenance d'une notion à un palier et d'un palier à une carte, plus les liens de `relations.csv`, de statut théorique, reconnu ou démontré.
-- **États** : les 8 états de `/professor` tels quels, plus « non rencontrée » pour une notion de carte que le suivi ne contient pas.
+- **États** : les 7 états de `/professor`, de « découverte » à « transcendée », plus « non rencontrée » pour une notion de carte que le suivi ne contient pas ; ils viennent d'`etats.csv`, `notions.md` fournit l'objectif, la pratique et les libellés. Chaque notion publie aussi `measured` et ses preuves, chaque carte sa couverture par palier et `evaluated`.
 - **Points mis en évidence** : un prérequis fragile (prérequis sous « comprise » alors que sa cible est au moins « comprise ») et les manques pour le rang suivant.
 
 ## Données à ajouter dans `/professor`
@@ -148,7 +148,7 @@ Par défaut, modifiables sur simple demande :
 - La part de l'IA d'un projet est la moyenne de ses lignes, `lecture` exclue.
 - La calibration démarre avec `r_initial` = 0 et se recalcule à chaque synchronisation une fois le seuil atteint.
 - La table XP est lue à distance et épinglée.
-- Une notion « déclarée » ne compte pas pour le rang E.
+- Une notion « découverte » suffit pour le rang E.
 - Le rang estimé d'après le profil n'est pas affiché.
 
 ## Risques
@@ -156,5 +156,5 @@ Par défaut, modifiables sur simple demande :
 - **Motivation** : pendant longtemps, la V1 affichera surtout le rang E et « aucun rang ». C'est honnête, mais peu gratifiant tant que les bancs de `/professor` ne sont pas enregistrés.
 - **Table XP tierce** : T(25) vient d'une source non confirmée.
 - **Champs de l'API** : ils viennent d'une copie de 2021 et restent à confirmer avec le jeton de Louis. Sans `marked_at`, la trajectoire démarre à la première synchronisation.
-- **Ordre des états** : dans `/professor`, « transférée » passe au-dessus de « retenue » alors que leurs preuves sont indépendantes (`methode.md:156`).
+- **Ordre des états** : échelle cumulative de « découverte » à « transcendée » : chaque état contient les preuves des précédents (`methode/etats.md` de `/professor`).
 - **Cartes récentes** : toutes datées du 11/11/2026, leur format peut encore changer ; la commande `verifier` doit le détecter.

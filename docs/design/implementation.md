@@ -44,7 +44,7 @@ Les noms qui viennent de `/professor` (`cartes/`, `notions.md`, `relations.csv`,
   - les points d'ancrage de la calibration sont des données versionnées de `config/rules.toml` ;
   - la trajectoire (`data/history/`, une ligne par synchronisation) reste locale, et sa perte est acceptée ;
   - la reconstitution par `marked_at` est hors V1.
-- **A8, état « déclarée »** : il est exclu de toutes les comparaisons « au moins X », pour les rangs comme pour les prérequis fragiles.
+- **A8, état « déclarée »** : supprimé ; les sept états se comparent de « découverte » à « transcendée » et aucune comparaison « au moins X » n'exclut d'état.
 - **A9, rangs** :
   - « la moitié » vaut ⌈n/2⌉ ;
   - un palier vide ne remplit jamais une condition « toutes les notions » ;
