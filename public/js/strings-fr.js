@@ -181,13 +181,11 @@ const STRINGS_FR = {
   'section.back_to_wheel': 'Retour à la roue',
   'section.never': 'jamais',
   'section.no_proof': 'Aucune preuve',
-  'section.proofs_older.one': '{count} preuve plus ancienne',
-  'section.proofs_older.other': '{count} preuves plus anciennes',
   'section.proofs_tip':
     'Preuves détenues par la notion, avec leur source et leur date.\n'
       + 'Une preuve détenue au-delà de la première qui manque s’affiche aussi, sans faire '
       + 'monter l’état.\n'
-      + 'La plus récente s’affiche d’abord, les plus anciennes se déplient dessous.',
+      + 'La plus récente s’affiche d’abord ; sa flèche déplie les plus anciennes.',
   'section.column.notion': 'Notion',
   'section.column.state': 'État',
   'section.column.proofs': 'Preuves',

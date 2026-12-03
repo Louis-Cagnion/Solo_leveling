@@ -235,31 +235,29 @@ function proofKindLabel(kind) {
   return Object.hasOwn(PROOF_KINDS, kind) ? PROOF_KINDS[kind] : String(kind ?? '');
 }
 
-/** Cellule des preuves du niveau 3 : une par ligne, ou « Aucune preuve ». */
+/** Cellule des preuves du niveau 3 : la plus récente en titre du repli des autres. */
 function proofsCell(notion) {
   const [latest, ...older] = orderProofs(notion?.proofs);
   if (!latest) {
     return el('td', {className: 'proof-none', text: t('section.no_proof')});
   }
-  const line = proof => el(
-    'li',
-    {},
+  const parts = proof => [
     el('span', {className: 'proof-kind', text: proofKindLabel(proof.kind)}),
     el('span', {
       className: 'proof-detail',
       text: [proofSourceLabel(proof.source), proof.date].filter(Boolean).join(', '),
     }),
-  );
-  const cell = el('td', {}, el('ul', {className: 'proofs'}, line(latest)));
-  if (older.length) {
-    cell.append(el(
-      'details',
-      {className: 'proofs-older'},
-      el('summary', {text: olderProofsText(older.length)}),
-      el('ul', {className: 'proofs'}, older.map(line)),
-    ));
+  ];
+  const line = proof => el('li', {}, ...parts(proof));
+  if (!older.length) {
+    return el('td', {}, el('ul', {className: 'proofs'}, line(latest)));
   }
-  return cell;
+  return el('td', {}, el(
+    'details',
+    {className: 'proofs-older'},
+    el('summary', {}, ...parts(latest)),
+    el('ul', {className: 'proofs'}, older.map(line)),
+  ));
 }
 
 /** Ligne du tableau du niveau 3 pour la notion id. */

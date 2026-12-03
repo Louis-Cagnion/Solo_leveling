@@ -32,18 +32,6 @@ function orderProofs(proofs) {
 }
 
 /**
- * Libellé du repli qui range les preuves plus anciennes, accordé en nombre.
- *
- * olderProofsText(2) -> « 2 preuves plus anciennes »
- *
- * @param {number} count nombre de preuves repliées, au moins 1
- * @returns {string}
- */
-function olderProofsText(count) {
-  return proofsI18n.tn('section.proofs_older', count);
-}
-
-/**
  * Libellé d'une source de preuve dans la langue de la page.
  *
  * @param {string} source mesure, usage, transfert, reprise, diagnostic, projet ou
@@ -94,6 +82,5 @@ if (typeof module !== 'undefined') {
     coverageText,
     cardCoverageText,
     orderProofs,
-    olderProofsText,
   };
 }

@@ -177,13 +177,11 @@ window.STRINGS_EN = {
   'section.back_to_wheel': 'Back to the wheel',
   'section.never': 'never',
   'section.no_proof': 'No proof',
-  'section.proofs_older.one': '{count} older proof',
-  'section.proofs_older.other': '{count} older proofs',
   'section.proofs_tip':
     'Proofs held by the concept, with their source and date.\n'
       + 'A proof held beyond the first one that is missing is shown too, without raising '
       + 'the state.\n'
-      + 'The most recent shows first, the older ones unfold below it.',
+      + 'The most recent shows first; its arrow unfolds the older ones.',
   'section.column.notion': 'Concept',
   'section.column.state': 'State',
   'section.column.proofs': 'Proofs',

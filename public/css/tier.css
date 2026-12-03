@@ -91,12 +91,21 @@
   gap: 0 var(--s2);
 }
 
-.proofs-older {
-  margin-top: var(--s1);
+.proofs-older summary {
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.proofs-older summary::marker {
+  color: var(--flux-bright);
+}
+
+.proofs-older summary .proof-detail {
+  margin-left: var(--s2);
 }
 
 .proofs-older .proofs {
-  padding-bottom: var(--s1);
+  margin-top: var(--s1);
 }
 
 .proof-kind {
