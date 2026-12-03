@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : T15.11, puis PM (T15.9 et T15.10 faites le 03/12/2026). 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
+Prochaine feuille prête : PM (T15.9, T15.10 et T15.11 faites le 03/12/2026). 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -196,7 +196,7 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T15.8 fixer : sans objet (T15.7 VALIDÉ)
     - [x] T15.9 moniteur : publié en local le 03/12/2026 sur l'état du jour, critères 1 à 13 tenus, rendu vu dans Chrome ; accord de Louis sur le rendu et les textes donné le 03/12/2026
     - [x] T15.10 moniteur : push le 03/12/2026 avec l'accord explicite de Louis, déploiement relancé par un nouveau run (`fb77f2a`), contrôle en ligne tenu (empreinte, `data.js` en 404, console vide)
-    - [ ] T15.11 moniteur : règle « donnée masquée » dans le dépôt des commandes (règle critique, quatre preuves) ; dépend de : T15.7
+    - [x] T15.11 moniteur : règle « donnée masquée » inscrite dans le dépôt des commandes le 03/12/2026 (commit `5a6058e`, `references/regles/donnee-masquee.md`) ; dépend de : T15.7
   - [>] T0 : formats de `/professor`, fondue dans T13 (A29)
   - T21 [nœud] : fiches des certifications (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T21 » de `implementation.md`
     - [x] T21.1 analyst (fait par sonnet/low) : faits des 15 certifications lus sur les pages officielles ; durée du PCPP1, prix du PCPP2 et du RHCSA notés non confirmés par le moniteur
