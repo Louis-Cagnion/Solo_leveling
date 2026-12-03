@@ -1153,6 +1153,16 @@
 "sql-algebre-relationnelle" = "Relational algebra"
 "sql-analytique-colonnes" = "Analytical databases and column storage"
 "sql-anomalies-concurrence" = "Concurrency anomalies (phantom read, write skew)"
+"linux-parcours-repertoire" = "Directory traversal with `opendir` and `readdir`"
+"c-threads-posix" = "Creating and joining POSIX threads"
+"c-mutex" = "Mutexes and critical sections"
+"c-tubes-posix" = "Anonymous pipes between processes"
+"c-semaphores-posix" = "Named POSIX semaphores"
+"c-ordre-verrous" = "Lock acquisition order"
+"infographie-rotation-plane" = "Rotation in a plane"
+"infographie-camera-orbitale" = "Orbital camera"
+"algorithmique-prediction-trajectoire" = "Trajectory prediction with bounces"
+"web-cookies-sessions-http" = "HTTP cookies and sessions"
 
 [cards]
 "algorithmique" = "Algorithms"
