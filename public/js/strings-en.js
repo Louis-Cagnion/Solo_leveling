@@ -87,7 +87,7 @@ window.STRINGS_EN = {
   'proof.source.mesure': 'Measurement',
   'proof.source.usage': 'Use',
   'proof.source.transfert': 'Transfer',
-  'proof.source.reprise': 'Takeover',
+  'proof.source.reprise': 'Carried over',
   'proof.source.diagnostic': 'Diagnostic',
   'proof.source.projet': 'Project',
   'proof.source.attestation': 'Attestation',
