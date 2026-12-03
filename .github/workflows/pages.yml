@@ -1,4 +1,6 @@
 # Déploie public/ sur GitHub Pages à chaque push sur main qui le touche.
+# Un échec de `deploy-pages` se relance par un nouveau run (nouveau push), pas par « Re-run » :
+# la relance ajoute un second artefact `github-pages`, que le déploiement refuse.
 name: Pages
 
 on:
