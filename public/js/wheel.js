@@ -79,8 +79,17 @@ function nextRankText(next) {
   return {text: `${parts.filter(Boolean).join('. ')}.`, counted: false};
 }
 
-/** Phrase du rang d'une carte : « rang E, observé » ou « aucun rang ». */
+/** Texte de couverture d'une carte évaluée, null pour une carte non évaluée. */
+function evaluatedCoverage(card) {
+  return card.evaluated === true ? cardCoverageText(card) : null;
+}
+
+/**
+ * Phrase du rang d'une carte : « rang E, observé », « aucun rang », ou « Non évalué »
+ * pour une carte non évaluée.
+ */
 function rankPhrase(card) {
+  if (card.evaluated !== true) return cardCoverageText(card);
   const code = rankStatus(card.rank);
   const status = STATUS_LABELS[code];
   if (!isMissing(card.rank)) {
@@ -126,7 +135,7 @@ function sectorName(card, middle) {
 /** Insigne de rang d'une carte, posé à l'extérieur de la roue à l'angle middle. */
 function sectorRank(card, middle) {
   const [x, y] = polar(WHEEL.rankRadius, middle);
-  const rank = isMissing(card.rank) ? null : String(card.rank.value);
+  const rank = shownRank(card);
   const letter = svgEl('text', {class: 'rank-letter'});
   letter.textContent = rank ? rank.charAt(0) : '–';
   return svgEl(
@@ -156,13 +165,15 @@ function buildSector(data, card, index, count) {
     {
       class: 'sector',
       href: `#/c/${encodeURIComponent(card.id)}`,
-      'aria-label': `${card.name}, ${rankPhrase(card)}`,
+      'aria-label': [card.name, rankPhrase(card), evaluatedCoverage(card)]
+        .filter(Boolean)
+        .join(', '),
       'data-card': card.id,
-      'data-ranked': isMissing(card.rank) ? 'no' : 'yes',
-      'data-rank': isMissing(card.rank) ? null : String(card.rank.value),
+      'data-ranked': shownRank(card) ? 'yes' : 'no',
+      'data-rank': shownRank(card),
       'data-start': start,
       'data-end': end,
-      'data-crowned': cardReaches(data, card, RED_TONE) ? 'yes' : null,
+      'data-crowned': isCrowned(data, card) ? 'yes' : null,
     },
     svgEl('path', {
       class: 'sector-shape',
@@ -245,9 +256,10 @@ function readoutTier(data, tier) {
 
 /** Résumé d'une carte, affiché à côté de la roue au survol ou au focus de son secteur. */
 function buildReadout(data, card) {
-  const next = card.nextRank;
+  const next = card.evaluated === true ? card.nextRank : null;
   const gap = countGap(data);
-  const rank = isMissing(card.rank) ? null : String(card.rank.value);
+  const rank = shownRank(card);
+  const coverage = evaluatedCoverage(card);
   const frame = systemWindow(
     {
       title: card.name || card.id,
@@ -261,6 +273,7 @@ function buildReadout(data, card) {
       rankBadge(rank),
       el('span', {text: capitalizeFirst(rankPhrase(card))}),
     ),
+    coverage && el('p', {className: 'readout-coverage', text: coverage}),
     el(
       'ul',
       {className: 'readout-tiers'},
@@ -284,7 +297,7 @@ function buildDomainList(cards) {
     el(
       'a',
       {className: 'domain-row', attrs: {href: `#/c/${encodeURIComponent(card.id)}`}},
-      rankBadge(isMissing(card.rank) ? null : String(card.rank.value)),
+      rankBadge(shownRank(card)),
       el('span', {className: 'domain-name', text: card.name || card.id}),
       el('span', {className: 'domain-rank', text: rankPhrase(card)}),
     ),

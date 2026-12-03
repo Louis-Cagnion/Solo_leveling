@@ -6,10 +6,11 @@
  *
  * Niveau 2 : chaque notion est un signe d'état, à la couleur de rareté de son état,
  * suivi de son titre seul ; le libellé complet et l'état s'ouvrent au survol.
- * Niveau 3 : tableau du libellé complet, de l'état, de l'objectif et de la dernière
- * pratique. Un palier prend le ton de l'état le plus bas de ses notions (tierTone). Les
- * définitions des infobulles viennent de la méthode de /professor (tableau des états,
- * « Classe d'une notion »). Les certifications du domaine sont dans certs.js.
+ * Niveau 3 : tableau du libellé complet, de l'état, des preuves détenues, de l'objectif
+ * et de la dernière pratique. Un palier prend le ton de l'état le plus bas de ses
+ * notions (tierTone). Les définitions des infobulles viennent de la méthode de
+ * /professor (tableau des états, « Classe d'une notion »). Les certifications du domaine
+ * sont dans certs.js.
  */
 
 const STATE_PROOFS = {
@@ -20,9 +21,16 @@ const STATE_PROOFS = {
   'retenue': t('section.proof.retained'),
   'transférée': t('section.proof.transferred'),
   'transcendée': t('section.proof.transcended'),
-  'déclarée': t('section.proof.declared'),
   'non rencontrée': t('section.proof.unmet'),
 };
+const PROOF_KINDS = {
+  comprise: t('proof.kind.comprise'),
+  appliquee: t('proof.kind.appliquee'),
+  retenue: t('proof.kind.retenue'),
+  transfert: t('proof.kind.transfert'),
+  transcendee: t('proof.kind.transcendee'),
+};
+const PROOFS_TIP = t('section.proofs_tip');
 const OBJECTIVE_TIP = t('section.objective_tip');
 const PRACTICE_TIP = t('section.practice_tip');
 
@@ -127,7 +135,7 @@ function tierWindow(data, card, tier, order) {
 
 /** Phrase du prochain rang d'une carte, ou null ; condition en infobulle si chiffrée. */
 function nextRankLine(card) {
-  const next = card.nextRank;
+  const next = card.evaluated === true ? card.nextRank : null;
   if (!next?.rank) return null;
   const {text, counted} = nextRankText(next);
   return el(
@@ -156,10 +164,12 @@ function renderSection(root, data, card, origin, certId) {
     syncCertDialog(root, data, context, certId);
     return;
   }
-  const rank = isMissing(card.rank) ? null : String(card.rank.value);
+  const rank = shownRank(card);
+  const coverage = evaluatedCoverage(card);
+  const rankText = rank ? t('section.rank', {rank}) : t('section.no_rank');
   const tiers = cardTiers(card);
   const badge = rankBadge(rank);
-  if (cardReaches(data, card, RED_TONE)) crownBadge(badge);
+  if (isCrowned(data, card)) crownBadge(badge);
   const head = el(
     'header',
     {className: 'section-head'},
@@ -171,11 +181,10 @@ function renderSection(root, data, card, origin, certId) {
       el(
         'p',
         {className: 'section-rank'},
-        el('span', {
-          text: rank ? t('section.rank', {rank}) : t('section.no_rank'),
-        }),
-        statusTag(card.rank, rankStatus(card.rank)),
+        el('span', {text: coverage ? rankText : cardCoverageText(card)}),
+        coverage && statusTag(card.rank, rankStatus(card.rank)),
       ),
+      coverage && el('p', {className: 'section-coverage', text: coverage}),
     ),
     nextRankLine(card),
   );
@@ -222,6 +231,29 @@ function stateCell(data, notion) {
   );
 }
 
+/** Nom d'une preuve ; une preuve inconnue garde son identifiant. */
+function proofKindLabel(kind) {
+  return Object.hasOwn(PROOF_KINDS, kind) ? PROOF_KINDS[kind] : String(kind ?? '');
+}
+
+/** Cellule des preuves du niveau 3 : une par ligne, ou « Aucune preuve ». */
+function proofsCell(notion) {
+  const proofs = Array.isArray(notion?.proofs) ? notion.proofs : [];
+  if (!proofs.length) {
+    return el('td', {className: 'proof-none', text: t('section.no_proof')});
+  }
+  const lines = proofs.map(proof => el(
+    'li',
+    {},
+    el('span', {className: 'proof-kind', text: proofKindLabel(proof.kind)}),
+    el('span', {
+      className: 'proof-detail',
+      text: [proofSourceLabel(proof.source), proof.date].filter(Boolean).join(', '),
+    }),
+  ));
+  return el('td', {}, el('ul', {className: 'proofs'}, lines));
+}
+
 /** Ligne du tableau du niveau 3 pour la notion id. */
 function notionDetailRow(data, id) {
   const notion = data.notions?.[id];
@@ -236,6 +268,7 @@ function notionDetailRow(data, id) {
     },
     el('th', {attrs: {scope: 'row'}}, richText(notion?.label || id)),
     stateCell(data, notion),
+    proofsCell(notion),
     el('td', {text: objectiveText(notion)}),
     el('td', {text: notion?.lastPractice || t('section.never')}),
   );
@@ -267,6 +300,7 @@ function renderTier(root, data, card, tier) {
       {},
       column(t('section.column.notion')),
       column(t('section.column.state')),
+      column(t('section.column.proofs'), PROOFS_TIP),
       column(t('section.column.objective'), OBJECTIVE_TIP),
       column(t('section.column.last_practice'), PRACTICE_TIP),
     )),

@@ -56,7 +56,6 @@ const STRINGS_FR = {
   'state.retained': 'retenue',
   'state.transferred': 'transférée',
   'state.transcended': 'transcendée',
-  'state.declared': 'déclarée',
   'state.unmet': 'non rencontrée',
   'tier.beginner': 'débutant',
   'tier.intermediate': 'intermédiaire',
@@ -90,6 +89,21 @@ const STRINGS_FR = {
   'source.professor': 'Suivi de /professor',
   'source.api42': "API de l'intranet 42",
   'source.xp_table': 'Table d’XP',
+  'proof.source.mesure': 'Mesure',
+  'proof.source.usage': 'Usage',
+  'proof.source.transfert': 'Transfert',
+  'proof.source.reprise': 'Reprise',
+  'proof.source.diagnostic': 'Diagnostic',
+  'proof.source.projet': 'Projet',
+  'proof.source.attestation': 'Attestation',
+  'proof.kind.comprise': 'Comprise',
+  'proof.kind.appliquee': 'Appliquée',
+  'proof.kind.retenue': 'Retenue',
+  'proof.kind.transfert': 'Transfert',
+  'proof.kind.transcendee': 'Transcendée',
+  'coverage.measured.one': '{count} notion mesurée sur {total}',
+  'coverage.measured.other': '{count} notions mesurées sur {total}',
+  'coverage.not_assessed': 'Non évalué',
   'link.prerequisite.label': 'prérequis',
   'link.prerequisite.outgoing': 'prérequis de',
   'link.prerequisite.incoming': 'a pour prérequis',
@@ -139,16 +153,19 @@ const STRINGS_FR = {
   'wheel.no_card': 'le suivi ne contient aucune carte',
   'wheel.no_domain': 'Aucun domaine disponible : {reason}.',
   'wheel.legend': 'Rangs observés, sauf mention. Bord de chaque domaine : ses quatre paliers.',
-  'section.proof.discovered': 'rencontrée en session',
-  'section.proof.in_progress': 'travaillée, sans preuve de compréhension pour l’instant',
-  'section.proof.understood': 'restituée avec ses propres mots, note d’au moins 4 sur 5',
+  'section.proof.discovered': 'aucun fait mesuré',
+  'section.proof.in_progress': 'au moins un fait mesuré, quelle que soit sa valeur',
+  'section.proof.understood':
+    'restitution notée au moins 4 sur 5, ou rappel complet à 21 jours ou plus',
   'section.proof.applied':
-    'utilisée presque sans aide dans une tâche, un exercice ou un projet',
-  'section.proof.retained': 'deux rappels différés réussis, dont un à 21 jours ou plus',
-  'section.proof.transferred': 'exercice réussi hors du contexte d’apprentissage',
-  'section.proof.transcended': 'restitution parfaite et rappel réussi à 60 jours ou plus',
-  'section.proof.declared':
-    'maîtrise affirmée par Louis, sans preuve, à vérifier au premier rappel',
+    'comprise et utilisée en pratique, dans un exercice, une tâche ou un projet',
+  'section.proof.retained':
+    'appliquée et deux rappels réussis, dont un à 21 jours ou plus',
+  'section.proof.transferred':
+    'retenue et exercice réussi hors du contexte d’apprentissage',
+  'section.proof.transcended':
+    'transférée (ou transfert sans objet), restitution parfaite et rappel réussi à '
+      + '60 jours ou plus',
   'section.proof.unmet': 'jamais rencontrée en session',
   'section.objective_tip':
     'Place de la notion dans le suivi.\n'
@@ -171,8 +188,14 @@ const STRINGS_FR = {
   'section.no_tier': 'Aucun palier disponible pour ce domaine.',
   'section.back_to_wheel': 'Retour à la roue',
   'section.never': 'jamais',
+  'section.no_proof': 'Aucune preuve',
+  'section.proofs_tip':
+    'Preuves détenues par la notion, avec leur source et leur date.\n'
+      + 'Une preuve détenue au-delà de la première qui manque s’affiche aussi, sans faire '
+      + 'monter l’état.',
   'section.column.notion': 'Notion',
   'section.column.state': 'État',
+  'section.column.proofs': 'Preuves',
   'section.column.objective': 'Objectif',
   'section.column.last_practice': 'Dernière pratique',
   'section.back_to': 'Retour à {name}',
@@ -249,6 +272,7 @@ const STRINGS_FR = {
   'model.objective.core_detail': 'socle ({detail})',
   'model.objective.project': 'projet ({name})',
   'model.objective.off_target': 'hors objectif',
+  'model.objective.declared': 'déclarée',
   'status_view.answer_42_condition': 'niveau 42 au moins égal à {value}',
   'status_view.answer_system_condition': 'rang {rank} sur toutes les cartes',
   'status_view.xp_amount': '{xp} XP',

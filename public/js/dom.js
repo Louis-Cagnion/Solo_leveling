@@ -26,7 +26,6 @@ const ICON_PATHS = {
 const GLYPH_SHAPES = {
   high: ['path', {d: 'M7 0.5L13.5 7L7 13.5L0.5 7Z'}],
   low: ['circle', {cx: 7, cy: 7, r: 4.2}],
-  declared: ['circle', {cx: 7, cy: 7, r: 5.2}],
   unmet: ['circle', {cx: 7, cy: 7, r: 3.6}],
 };
 const TIP_GAP = 10;

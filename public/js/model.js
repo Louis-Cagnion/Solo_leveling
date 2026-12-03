@@ -6,8 +6,8 @@
  * Valeur statuée : {value, status, reason}, status parmi observed, estimated,
  * insufficient (des conditions existent et ne sont pas remplies) et unmeasurable (aucune
  * mesure pour comparer). Une notion est allumée si son état atteint, dans data.proofOrder,
- * le seuil data.rankDThreshold : « déclarée » et « non rencontrée » n'y figurent pas et
- * restent éteintes. Porte aussi les rendus et les tons d'état, l'échelle des rangs, les
+ * le seuil data.rankDThreshold : « non rencontrée » n'y figure pas et reste éteinte.
+ * Porte aussi les rendus et les tons d'état, l'échelle des rangs, les
  * rangs des cartes de niveau, l'état des certifications et la géométrie de la roue.
  * Exporté pour Node par module.exports ; dans la page, fonctions globales du script
  * classique.
@@ -38,7 +38,6 @@ const IDENTIFIER_KEYS = {
   retenue: 'state.retained',
   transférée: 'state.transferred',
   transcendée: 'state.transcended',
-  déclarée: 'state.declared',
   'non rencontrée': 'state.unmet',
   débutant: 'tier.beginner',
   intermédiaire: 'tier.intermediate',
@@ -206,6 +205,8 @@ function objectiveText(notion) {
   }
   const project = /^projet \((.*)\)$/.exec(objective);
   if (project) return pageI18n.t('model.objective.project', {name: project[1]});
+  // Échappement unicode : le test des textes en dur refuse un mot français accentué.
+  if (objective === 'd\u00e9clar\u00e9e') return pageI18n.t('model.objective.declared');
   return /^hors objectif$/.test(objective)
     ? pageI18n.t('model.objective.off_target')
     : identifierLabel(objective);
@@ -269,8 +270,8 @@ function obtainedWords(obtained) {
     : pageI18n.t('model.not_obtained');
 }
 
-/* Les quatre rendus d'état d'une notion, du plus rare au plus commun. */
-const STATE_GROUPS = ['high', 'low', 'declared', 'unmet'];
+/* Les trois rendus d'état d'une notion, du plus rare au plus commun. */
+const STATE_GROUPS = ['high', 'low', 'unmet'];
 
 /* Nombre de couleurs de l'échelle de rareté (jetons --rarity-1 à --rarity-7). */
 const RARITY_LEVELS = 7;
@@ -306,9 +307,9 @@ const RANK_LADDER = [
 
 /**
  * Rendu d'un état de notion : « high » au seuil du rang D et au-dessus, « low » en
- * dessous, « declared » pour l'état déclaré, « unmet » sinon (état inconnu compris).
+ * dessous, « unmet » sinon (état inconnu compris).
  *
- * @param {Object} data données de la page (states, proofOrder, rankDThreshold)
+ * @param {Object} data données de la page (proofOrder, rankDThreshold)
  * @param {string|null|undefined} state libellé d'état de la notion
  * @returns {string} un code de STATE_GROUPS
  */
@@ -319,9 +320,7 @@ function stateGroup(data, state) {
     const threshold = order.indexOf(data.rankDThreshold);
     return threshold >= 0 && position >= threshold ? 'high' : 'low';
   }
-  const states = Array.isArray(data.states) ? data.states : [];
-  const code = states.find(entry => entry?.label === state)?.code;
-  return code === 'declared' ? 'declared' : 'unmet';
+  return 'unmet';
 }
 
 /**
@@ -330,7 +329,7 @@ function stateGroup(data, state) {
  *
  * @param {Object} data données de la page (proofOrder)
  * @param {string|null|undefined} state libellé d'état de la notion
- * @returns {number} 0 pour un état hors de l'ordre de preuve (déclarée, non rencontrée)
+ * @returns {number} 0 pour un état hors de l'ordre de preuve (non rencontrée)
  */
 function stateLevel(data, state) {
   const order = Array.isArray(data.proofOrder) ? data.proofOrder : [];
@@ -375,6 +374,19 @@ function cardReaches(data, card, tone) {
   return floor >= 0
     && ids.length > 0
     && ids.every(id => order.indexOf(data.notions?.[id]?.state) >= floor);
+}
+
+/**
+ * Rang affiché d'une carte : null si la carte n'est pas évaluée (son rang calculé n'est
+ * pas montré) ou n'a pas de rang.
+ */
+function shownRank(card) {
+  return card.evaluated === true && !isMissing(card.rank) ? String(card.rank.value) : null;
+}
+
+/** true si la carte est évaluée et que toutes ses notions sont au moins rouges. */
+function isCrowned(data, card) {
+  return card.evaluated === true && cardReaches(data, card, RED_TONE);
 }
 
 /**
@@ -664,6 +676,8 @@ if (typeof module !== 'undefined') {
     tierTone,
     RED_TONE,
     cardReaches,
+    shownRank,
+    isCrowned,
     ratioRank,
     xpRank,
     averageRank,

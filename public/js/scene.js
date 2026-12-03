@@ -5,8 +5,8 @@
  * et sélection. Textures et décor : scene-kit.js, chargé avant ce script.
  *
  * Nœuds en sprites face à la caméra, comme les signes d'état de la roue : losange
- * lumineux ou disque à la couleur de rareté de l'état, cercle pointillé (déclarée), petit
- * cercle (non rencontrée), cercle pointillé orange (absente du suivi). Liens en tubes :
+ * lumineux ou disque à la couleur de rareté de l'état, petit cercle (non rencontrée),
+ * cercle pointillé orange (absente du suivi). Liens en tubes :
  * la couleur dit le type, l'épaisseur et le trait le statut, une flèche le sens ; les
  * branches d'un arbre sont presque droites, les autres liens en arc.
  * Un signal parcourt chaque transfert. Décor : champ d'étoiles, halo par amas et anneaux
@@ -19,7 +19,6 @@
 const NODE_LOOKS = {
   high: {scale: 4.6, radius: 1},
   low: {scale: 3.4, radius: 0.85},
-  declared: {scale: 2.8, radius: 1.05},
   unmet: {scale: 2.2, radius: 0.9},
   unknown: {scale: 2.8, radius: 1.05},
 };

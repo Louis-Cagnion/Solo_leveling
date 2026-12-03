@@ -149,7 +149,6 @@ function spriteTextures(palette) {
   };
   return {
     colored,
-    declared: hollow(palette['--rail'], dots, 0.08),
     unmet: hollow(palette['--text-faint'], () => [], 0.1),
     unknown: hollow(palette['--warn'], dots, 0.08),
     halo: canvasTexture((context, size) => ring(context, size, 0.86, '#ffffff', null)),

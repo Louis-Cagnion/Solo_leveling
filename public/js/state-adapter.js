@@ -17,6 +17,8 @@ const adaptState = (() => {
     notions: 'notions.md',
     relations: 'relations.csv',
     events: 'evenements.csv',
+    states: 'etats.csv',
+    attestations: 'attestations.csv',
     history: t('source.history'),
     projects: 'projets.csv',
     professor: t('source.professor'),
@@ -31,7 +33,6 @@ const adaptState = (() => {
     retenue: 'retained',
     transférée: 'transferred',
     transcendée: 'transcended',
-    déclarée: 'declared',
     'non rencontrée': 'unmet',
   };
   const linkKinds = {
@@ -165,12 +166,36 @@ const adaptState = (() => {
     };
   }
 
+  /** Couverture d'une carte : mesurées et total par palier, null si le champ manque. */
+  function adaptCoverage(coverage) {
+    if (!record(coverage)) return null;
+    return {
+      tiers: records(coverage.tiers).map(tier => ({
+        name: tier.name,
+        code: labelFor(tierCodes, tier.name),
+        measured: tier.measured,
+        total: tier.total,
+      })),
+    };
+  }
+
+  /** Preuves détenues d'une notion, datées en jj/mm/aaaa ; liste vide si le champ manque. */
+  function adaptProofs(proofs) {
+    return records(proofs).map(proof => ({
+      kind: proof.kind,
+      source: proof.source,
+      date: displayDate(proof.date),
+    }));
+  }
+
   function adaptCards(cards, named) {
     return records(cards).map(card => ({
       ...card,
       name: named(card.id, card.name),
       rank: adaptRank(card.rank),
       nextRank: card.next_rank,
+      coverage: adaptCoverage(card.coverage),
+      evaluated: card.evaluated === true,
       tiers: records(card.tiers).map(tier => ({
         ...tier,
         code: labelFor(tierCodes, tier.name),
@@ -199,6 +224,7 @@ const adaptState = (() => {
         statedState: notion.state,
         objective: notion.goal,
         lastPractice: displayDate(notion.last_practice),
+        proofs: adaptProofs(notion.proofs),
       }],
     ));
   }

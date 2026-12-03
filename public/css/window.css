@@ -437,13 +437,6 @@
   opacity: 0.7;
 }
 
-.glyph[data-group="declared"] {
-  fill: none;
-  stroke: var(--rail);
-  stroke-width: 1.6;
-  stroke-dasharray: 2.4 2;
-}
-
 .glyph[data-group="low"] {
   fill: var(--state-color);
   stroke: none;

@@ -374,6 +374,11 @@
   margin-bottom: var(--s4);
 }
 
+.readout-coverage {
+  margin: calc(var(--s2) * -1) 0 var(--s4);
+  color: var(--text-dim);
+}
+
 .readout-tiers {
   display: grid;
   gap: var(--s3);

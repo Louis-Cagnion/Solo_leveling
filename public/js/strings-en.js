@@ -53,7 +53,6 @@ window.STRINGS_EN = {
   'state.retained': 'retained',
   'state.transferred': 'transferred',
   'state.transcended': 'transcended',
-  'state.declared': 'declared',
   'state.unmet': 'not encountered',
   'tier.beginner': 'beginner',
   'tier.intermediate': 'intermediate',
@@ -86,6 +85,21 @@ window.STRINGS_EN = {
   'source.professor': '/professor tracking',
   'source.api42': '42 intranet API',
   'source.xp_table': 'XP table',
+  'proof.source.mesure': 'Measurement',
+  'proof.source.usage': 'Use',
+  'proof.source.transfert': 'Transfer',
+  'proof.source.reprise': 'Takeover',
+  'proof.source.diagnostic': 'Diagnostic',
+  'proof.source.projet': 'Project',
+  'proof.source.attestation': 'Attestation',
+  'proof.kind.comprise': 'Understood',
+  'proof.kind.appliquee': 'Applied',
+  'proof.kind.retenue': 'Retained',
+  'proof.kind.transfert': 'Transfer',
+  'proof.kind.transcendee': 'Transcended',
+  'coverage.measured.one': '{count} of {total} notions measured',
+  'coverage.measured.other': '{count} of {total} notions measured',
+  'coverage.not_assessed': 'Not assessed',
   'link.prerequisite.label': 'prerequisite',
   'link.prerequisite.outgoing': 'prerequisite of',
   'link.prerequisite.incoming': 'has prerequisite',
@@ -135,15 +149,19 @@ window.STRINGS_EN = {
   'wheel.no_domain': 'No domain available: {reason}.',
   'wheel.legend':
     'Ranks are observed unless stated otherwise. Edge of each domain: its four tiers.',
-  'section.proof.discovered': 'encountered in a session',
-  'section.proof.in_progress': 'worked on, with no proof of understanding yet',
-  'section.proof.understood': 'explained in one’s own words, scored at least 4 out of 5',
-  'section.proof.applied': 'used with almost no help in a task, an exercise or a project',
-  'section.proof.retained': 'two delayed recalls passed, one of them after 21 days or more',
-  'section.proof.transferred': 'exercise passed outside the learning context',
-  'section.proof.transcended': 'perfect explanation and a recall passed after 60 days or more',
-  'section.proof.declared':
-    'mastery claimed by Louis, without proof, to be checked at the first recall',
+  'section.proof.discovered': 'no measured fact',
+  'section.proof.in_progress': 'at least one measured fact, whatever its value',
+  'section.proof.understood':
+    'explanation scored at least 4 out of 5, or a full recall after 21 days or more',
+  'section.proof.applied':
+    'understood and used in practice, in an exercise, a task or a project',
+  'section.proof.retained':
+    'applied and two recalls passed, one of them after 21 days or more',
+  'section.proof.transferred':
+    'retained and an exercise passed outside the learning context',
+  'section.proof.transcended':
+    'transferred (or transfer not applicable), perfect explanation and a recall passed '
+      + 'after 60 days or more',
   'section.proof.unmet': 'never encountered in a session',
   'section.objective_tip':
     'Where the concept stands in the tracking.\n'
@@ -166,8 +184,14 @@ window.STRINGS_EN = {
   'section.no_tier': 'No tier available for this domain.',
   'section.back_to_wheel': 'Back to the wheel',
   'section.never': 'never',
+  'section.no_proof': 'No proof',
+  'section.proofs_tip':
+    'Proofs held by the concept, with their source and date.\n'
+      + 'A proof held beyond the first one that is missing is shown too, without raising '
+      + 'the state.',
   'section.column.notion': 'Concept',
   'section.column.state': 'State',
+  'section.column.proofs': 'Proofs',
   'section.column.objective': 'Goal',
   'section.column.last_practice': 'Last practice',
   'section.back_to': 'Back to {name}',
@@ -244,6 +268,7 @@ window.STRINGS_EN = {
   'model.objective.core_detail': 'core ({detail})',
   'model.objective.project': 'project ({name})',
   'model.objective.off_target': 'off target',
+  'model.objective.declared': 'declared',
   'status_view.answer_42_condition': '42 level of at least {value}',
   'status_view.answer_system_condition': 'rank {rank} on every card',
   'status_view.xp_amount': '{xp} XP',

@@ -206,8 +206,8 @@ function cardSnapshot(data, card, order) {
   return {
     name: card.name || card.id,
     ...cardNames(card),
-    rank: isMissing(card.rank) ? null : String(card.rank.value),
-    crowned: cardReaches(data, card, RED_TONE),
+    rank: shownRank(card),
+    crowned: isCrowned(data, card),
     started: tiers.flatMap(tierNotions).filter(id => stateIndex(id) >= 0).length,
     tiers: Object.fromEntries(tiers.map(tier => {
       const ids = tierNotions(tier);

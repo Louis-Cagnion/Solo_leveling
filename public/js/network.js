@@ -179,7 +179,7 @@ function compareClusters(data, left, right) {
 function nodeGroup(data, state) {
   if (!data.missingSections?.includes('rules')) return stateGroup(data, state);
   if (!state || state === 'non rencontrée') return 'unmet';
-  return state === 'déclarée' ? 'declared' : 'low';
+  return 'low';
 }
 
 /** Nœud d'une notion : libellé, état, allumage et amas ; un id inconnu reste un nœud. */

@@ -79,6 +79,28 @@
   color: var(--bright);
 }
 
+.proofs {
+  display: grid;
+  gap: var(--s1);
+}
+
+.proofs li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--s2);
+}
+
+.proof-kind {
+  font-weight: 600;
+  color: var(--bright);
+}
+
+.proof-detail,
+.proof-none {
+  color: var(--text-dim);
+}
+
 .state {
   display: inline-flex;
   align-items: center;
@@ -121,5 +143,9 @@
 
   .notion-table tbody th {
     flex: 1 1 100%;
+  }
+
+  .proofs li {
+    justify-content: flex-start;
   }
 }
