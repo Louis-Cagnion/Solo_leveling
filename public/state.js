@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 1613,
+   "lines_read": 1631,
    "observed_at": null
   },
   {
@@ -2910,7 +2910,6 @@ window.SYSTEM_STATE = {
   "linux-noyau-distribution": {
    "label": "Noyau et distribution (rôle de chacun, appel système)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-30",
    "measured": true,
@@ -2935,7 +2934,6 @@ window.SYSTEM_STATE = {
   "linux-utilisateur-droits": {
    "label": "Utilisateur et droits (propriétaire, groupe, r/w/x, root)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-16",
    "measured": true,
@@ -2949,7 +2947,6 @@ window.SYSTEM_STATE = {
   "linux-processus": {
    "label": "Processus (programme en cours d'exécution, PID, mémoire propre)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-16",
    "measured": true,
@@ -2963,7 +2960,6 @@ window.SYSTEM_STATE = {
   "linux-variable-environnement": {
    "label": "Variable d'environnement (`export`, héritage par les processus enfants)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-16",
    "measured": true,
@@ -2988,7 +2984,6 @@ window.SYSTEM_STATE = {
   "linux-path": {
    "label": "`PATH` (dossiers où le shell cherche un programme, premier trouvé)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-16",
    "measured": true,
@@ -3002,7 +2997,6 @@ window.SYSTEM_STATE = {
   "linux-partition": {
    "label": "Partition et montage (point de montage)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -3016,7 +3010,6 @@ window.SYSTEM_STATE = {
   "linux-gestion-paquets": {
    "label": "Gestion de paquets (dépôts, dépendances ; `apt` et `dpkg`, `dnf` et `rpm`, Flatpak)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-09",
    "measured": false,
@@ -3030,7 +3023,6 @@ window.SYSTEM_STATE = {
   "linux-somme-de-controle": {
    "label": "Somme de contrôle (empreinte comparée à une référence de confiance)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-12",
    "measured": true,
@@ -3055,7 +3047,6 @@ window.SYSTEM_STATE = {
   "linux-montage-ordre-visibilite": {
    "label": "Ordre des montages (parent avant enfant, contenu masqué par un montage)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-11",
    "measured": true,
@@ -3069,7 +3060,6 @@ window.SYSTEM_STATE = {
   "linux-fstab": {
    "label": "`fstab` (six champs, montage par UUID ou étiquette au démarrage)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-20",
    "measured": true,
@@ -3094,7 +3084,6 @@ window.SYSTEM_STATE = {
   "linux-systemes-fichiers-virtuels": {
    "label": "Systèmes de fichiers virtuels du noyau (`proc`, `sysfs`, `devpts`, `tmpfs`)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-12",
    "measured": false,
@@ -3108,7 +3097,6 @@ window.SYSTEM_STATE = {
   "linux-udev-devtmpfs": {
    "label": "`devtmpfs` et `udev` (fichiers de périphériques créés à la détection)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-11",
    "measured": false,
@@ -3122,7 +3110,6 @@ window.SYSTEM_STATE = {
   "linux-demarrage": {
    "label": "Démarrage de la machine (BIOS ou UEFI, chargeur, noyau, init)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -3152,7 +3139,6 @@ window.SYSTEM_STATE = {
   "linux-grub-amorcage": {
    "label": "GRUB (installation du chargeur, `grub.cfg`, options du noyau)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -3177,7 +3163,6 @@ window.SYSTEM_STATE = {
   "linux-configure-script": {
    "label": "Script `configure` (détection de l'hôte, `Makefile` généré)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-12",
    "measured": false,
@@ -3191,7 +3176,6 @@ window.SYSTEM_STATE = {
   "linux-chroot": {
    "label": "Chroot (changer la racine d'un processus, isolement partiel)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-09",
    "measured": false,
@@ -3205,7 +3189,6 @@ window.SYSTEM_STATE = {
   "linux-virtualisation-hote-invite": {
    "label": "Virtualisation (hôte, invité, QEMU/KVM, libvirt et `virsh`)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-10-22",
    "measured": false,
@@ -3219,7 +3202,6 @@ window.SYSTEM_STATE = {
   "linux-affichage-x11": {
    "label": "Serveur X, gestionnaire de fenêtres, environnement de bureau, accessibilité",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-10",
    "measured": false,
@@ -3233,7 +3215,6 @@ window.SYSTEM_STATE = {
   "linux-compilation-croisee": {
    "label": "Compilation croisée (pourquoi la chaîne de l'hôte ne suffit pas)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-14",
    "measured": true,
@@ -3247,7 +3228,6 @@ window.SYSTEM_STATE = {
   "linux-build-host": {
    "label": "Machines d'une compilation croisée (`--build`, `--host`, `--target`)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -3272,7 +3252,6 @@ window.SYSTEM_STATE = {
   "linux-destdir": {
    "label": "Installation dans une racine alternative (`DESTDIR`)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-22",
    "measured": true,
@@ -3286,7 +3265,6 @@ window.SYSTEM_STATE = {
   "linux-alignement-partition": {
    "label": "Alignement des partitions (début multiple de 2048 secteurs)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-30",
    "measured": true,
@@ -3306,7 +3284,6 @@ window.SYSTEM_STATE = {
   "linux-qcow2-snapshot": {
    "label": "Disque virtuel qcow2 et capture (disque seul contre disque + RAM)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -3336,7 +3313,6 @@ window.SYSTEM_STATE = {
   "linux-boot-separee": {
    "label": "Partition `/boot` séparée (contenu, chargeur à mini-pilotes de lecture, taille fixe)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-12",
    "measured": true,
@@ -3350,7 +3326,6 @@ window.SYSTEM_STATE = {
   "linux-hierarchie-liens-usr": {
    "label": "Pourquoi `bin`, `lib`, `sbin` sont des liens vers `usr/` (convention des distributions modernes, visible sur l'Ubuntu de l'hôte)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": true,
@@ -3364,7 +3339,6 @@ window.SYSTEM_STATE = {
   "linux-lib64-interpreteur": {
    "label": "Pourquoi `lib64` : le chemin du chargeur dynamique est écrit dans chaque programme x86_64",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-07",
    "measured": true,
@@ -3378,7 +3352,6 @@ window.SYSTEM_STATE = {
   "linux-hierarchie-limitee-tools": {
    "label": "Hiérarchie limitée sous `$LFS` et dossier `tools` (pourquoi maintenant : emplacement final des outils temporaires, réécrits au chapitre 8)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-02",
    "measured": true,
@@ -3403,7 +3376,6 @@ window.SYSTEM_STATE = {
   "linux-utilisateur-non-privilegie": {
    "label": "Construire avec un utilisateur ordinaire (`lfs`) : protège l'hôte d'une erreur de chemin, `chown` des seuls dossiers utiles, moindre privilège",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": true,
@@ -3428,7 +3400,6 @@ window.SYSTEM_STATE = {
   "linux-environnement-construction": {
    "label": "Environnement de construction du shell de `lfs` (`exec env -i`, `.bash_profile`, `.bashrc`, `export`, fichier de l'hôte écarté, `MAKEFLAGS`)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-03",
    "measured": true,
@@ -3453,7 +3424,6 @@ window.SYSTEM_STATE = {
   "linux-chaine-croisee-binutils": {
    "label": "Chaîne d'outils croisée et rôle de Binutils passe 1 (outils qui tournent sur l'hôte et produisent pour la distro, préfixe de la machine cible, `--prefix`, `--target`, `--with-sysroot`, Binutils en premier, tests inutiles aux chapitres 5 et 6 ; ordre de construction du chapitre 5 : Binutils, GCC passe 1, en-têtes de l'API Linux, Glibc, Libstdc++)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-07",
    "measured": true,
@@ -3473,7 +3443,6 @@ window.SYSTEM_STATE = {
   "linux-prerequis-hote": {
    "label": "Prérequis de l'hôte de construction (script de vérification du livre, paquets installés avec `apt`, `sh` relié à `bash`, nom de programme contre nom de paquet)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-01",
    "measured": false,
@@ -3487,7 +3456,6 @@ window.SYSTEM_STATE = {
   "linux-mesure-sbu-parallelisme": {
    "label": "Mesurer une construction : SBU sur un cœur, `time { ... }`, `make -j`, gain inférieur au nombre de cœurs (étapes en série)",
    "section": "Linux (système)",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-11-01",
    "measured": false,
@@ -3501,7 +3469,6 @@ window.SYSTEM_STATE = {
   "linux-gcc-passe1": {
    "label": "GCC passe 1 : compilateur croisé réduit (sans libc cible : `--disable-shared`, `--with-newlib`, `--without-headers`), qui construit la Glibc ; portée : `stdio.h` introuvable, `-c` seul réussit, édition de liens en échec sans fichiers de démarrage ni `-lc` ; `gcc` de l'hôte contre `$LFS_TGT-gcc`",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-07",
    "measured": true,
@@ -3515,7 +3482,6 @@ window.SYSTEM_STATE = {
   "linux-api-headers": {
    "label": "En-têtes de l'API Linux (fichiers `.h` tirés des sources du noyau qui décrivent à la Glibc ce que le noyau accepte ; sans eux elle ne peut pas être compilée ; installés dans `$LFS/usr/include`)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-07",
    "measured": false,
@@ -3529,7 +3495,6 @@ window.SYSTEM_STATE = {
   "linux-glibc-contenu": {
    "label": "Glibc : ce qu'elle fournit (fichiers de démarrage `Scrt1.o`, `crti.o`, `crtn.o`, `libc`, chargeur), compilée par la passe 1, installée avec `DESTDIR`, vérifiée avec un programme vide compilé en mode bavard et `readelf -l`",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-07",
    "measured": false,
@@ -3543,7 +3508,6 @@ window.SYSTEM_STATE = {
   "linux-libstdcpp": {
    "label": "Libstdc++ : bibliothèque standard du C++, nécessaire pour compiler du C++, installée après la Glibc dont elle dépend",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-07",
    "measured": false,
@@ -3557,7 +3521,6 @@ window.SYSTEM_STATE = {
   "linux-tic-natif": {
    "label": "`tic` natif de Ncurses (`make install` s'exécute sur la VM Ubuntu et lance `tic` ; celui du Ncurses croisé est conçu pour la distro ; le livre construit d'abord un `tic` avec les outils de l'hôte, installé dans `$LFS/tools/bin`, trouvé par `PATH`)",
    "section": "Linux (système)",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-11-08",
    "measured": true,
@@ -3571,7 +3534,6 @@ window.SYSTEM_STATE = {
   "linux-fichiers-la-libtool": {
    "label": "Fichiers `.la` de libtool (petit fichier texte décrivant une bibliothèque, `libdir` en dur ; inutiles sur Linux ; nuisibles en compilation croisée, cause exacte non sourcée ; supprimés après File, Xz, Binutils passe 2, puis tous au nettoyage 7.13)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": false,
@@ -3585,7 +3547,6 @@ window.SYSTEM_STATE = {
   "linux-fichiers-essentiels": {
    "label": "Fichiers essentiels du chroot (7.6) : `/etc/passwd` (champs), `/etc/group`, `/etc/hosts`, lien `/etc/mtab`, here-document `<< EOF` avec ou sans guillemets, `>>` qui ajoute, `exec bash --login`, journaux `btmp`, `lastlog`, `faillog`, `wtmp`",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": false,
@@ -3599,7 +3560,6 @@ window.SYSTEM_STATE = {
   "linux-suite-tests-resultats": {
    "label": "Lire les résultats d'une suite de tests (PASS, FAIL, XFAIL, XPASS, UNSUPPORTED ; PASS, XFAIL, XPASS et UNSUPPORTED ne font pas échouer la commande, FAIL si ; liste dans `tests.sum` et `<test>.out` ; délai par défaut de 20 s multiplié par `TIMEOUTFACTOR` ; relancer un test seul)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": false,
@@ -3613,7 +3573,6 @@ window.SYSTEM_STATE = {
   "linux-tests-chronometres-parallelisme": {
    "label": "Tests chronométrés et parallélisme (un test qui dépend du temps échoue par dépassement de délai quand la machine est chargée par `make -j6` ; relancé en `-j1` il réussit ; lire le journal pour trouver le vrai test en échec, hors sous-tests voulus)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": false,
@@ -3627,7 +3586,6 @@ window.SYSTEM_STATE = {
   "linux-comparer-journaux-reference": {
    "label": "Comparer les résultats d'une suite de tests à des journaux de référence (`FAIL` : test lancé et échoué, `ERROR` : test que le banc n'a pas su lire ou lancer ; comparer les listes de tests, pas les totaux ; écart de cause matérielle plausible, non vérifié)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": false,
@@ -3641,7 +3599,6 @@ window.SYSTEM_STATE = {
   "linux-sysv-init": {
    "label": "System V : `init` (PID 1) lit `/etc/inittab`, niveaux d'exécution (0, 1, 3, 5, 6), scripts de `/etc/rc.d/init.d`, liens `S10…` et `K80…` dans `rcN.d`",
    "section": "Linux (système)",
-   "goal": "socle (carte Linux (système), fusionnée avec systemd : exigée par LPIC-1)",
    "card": null,
    "last_practice": "2026-11-21",
    "measured": true,
@@ -3655,7 +3612,6 @@ window.SYSTEM_STATE = {
   "linux-telechargement-sans-client": {
    "label": "Télécharger sans `curl` ni `wget` : Python `urllib` (sans certificats, HTTPS échoue sauf vérification désactivée), somme MD5",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-12",
    "measured": true,
@@ -3669,7 +3625,6 @@ window.SYSTEM_STATE = {
   "linux-hierarchie-fichiers": {
    "label": "Arborescence standard (FHS) et recherche de fichiers (`find`, `locate`, `which`)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": "linux-systeme",
    "last_practice": "2026-11-11",
    "measured": false,
@@ -3683,7 +3638,6 @@ window.SYSTEM_STATE = {
   "linux-qemu-captures": {
    "label": "Captures QEMU : `savevm`/`loadvm`/`delvm` avec mémoire contre `qemu-img snapshot -c/-d/-a` disque seul ; `cont` après un `loadvm` échoué ; supprimer une capture ne rétrécit pas le fichier qcow2",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-10",
    "measured": false,
@@ -3697,7 +3651,6 @@ window.SYSTEM_STATE = {
   "linux-demarche-echec-compilation": {
    "label": "Démarche en cas d'échec de compilation (lire la première erreur : fichier et ligne ; comparer avec une commande qui a déjà fonctionné ; repartir d'une archive propre ; cas vécus : `c99` introuvable, puis `falseUL` undeclared)",
    "section": "Linux (système)",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-12",
    "measured": false,
@@ -3711,7 +3664,6 @@ window.SYSTEM_STATE = {
   "linux-noyau-secours": {
    "label": "Noyau de secours (seconde entrée du menu de GRUB, copie de celle qui marche sous un titre différent ; protège d'un noyau qui ne démarre pas ; inutile si l'ancien fichier est écrasé ou si GRUB ou `/boot` sont abîmés)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-26",
    "measured": true,
@@ -3736,7 +3688,6 @@ window.SYSTEM_STATE = {
   "linux-qemu-port-serie": {
    "label": "Port série d'une VM (`-serial file:NOM`, fichier vidé à chaque lancement, `stdio` en direct, `console=ttyS0` côté noyau)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-20",
    "measured": true,
@@ -3750,7 +3701,6 @@ window.SYSTEM_STATE = {
   "linux-certificats-https": {
    "label": "Certificats et HTTPS (autorités de certification, `make-ca`, `p11-kit`, cURL puis Git en https)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-12",
    "measured": false,
@@ -3764,7 +3714,6 @@ window.SYSTEM_STATE = {
   "linux-sudo-wheel": {
    "label": "`sudo` (lance une commande en root, groupe `wheel`, fichiers de `sudoers.d` en `0440`, `visudo -c`)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-12",
    "measured": false,
@@ -3778,7 +3727,6 @@ window.SYSTEM_STATE = {
   "linux-tty-terminaux": {
    "label": "Terminaux (`tty` : *teletype*, `/dev/tty0` console de l'écran et du clavier, `/dev/ttyS0` premier port série, `/dev/pts/N` terminal d'une fenêtre ; port série : bits envoyés l'un derrière l'autre sur un fil, simulé par QEMU, trame asynchrone (ligne au repos à `1`, start à `0` seul front garanti, 8 bits lus au milieu de chaque temps à la cadence convenue, stop à `1` vérifié) ; `console=ttyS0` : le noyau écrit ses messages sur ce port)",
    "section": "Linux (système)",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-20",
    "measured": false,
@@ -3792,7 +3740,6 @@ window.SYSTEM_STATE = {
   "linux-bus-usb-hote": {
    "label": "Bus et USB (un bus est un chemin partagé avec règles et adresses, pas un fil ; `lsusb` ; l'hôte commande, le périphérique répond ; paquets et confirmations, comme sur internet (analogie trouvée par Louis) ; USB 2.0 une paire de fils à tour de rôle, 3.0 deux paires de plus ; paire en miroir contre le bruit ; une clé est lue par le noyau et son pilote de système de fichiers)",
    "section": "Linux (système)",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-11-20",
    "measured": false,
@@ -3806,7 +3753,6 @@ window.SYSTEM_STATE = {
   "linux-ecran-virtuel": {
    "label": "Écran virtuel (`Xvfb` : un écran en mémoire, variable `DISPLAY` : un programme graphique tourne sans écran physique)",
    "section": "Linux (système)",
-   "goal": "projet (projet-pro)",
    "card": null,
    "last_practice": "2026-11-24",
    "measured": false,
@@ -3820,7 +3766,6 @@ window.SYSTEM_STATE = {
   "linux-materiel-composants": {
    "label": "Composants d'un ordinateur (carte mère, processeur, RAM, stockage, BIOS)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -3845,7 +3790,6 @@ window.SYSTEM_STATE = {
   "linux-chaine-disque-reseau": {
    "label": "Du disque au réseau (bits, octets, RAM, carte réseau)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-11-24",
    "measured": true,
@@ -3870,7 +3814,6 @@ window.SYSTEM_STATE = {
   "linux-modules-noyau": {
    "label": "Module intégré ou chargeable (`y`, `m`, fichier `.ko`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-11-10",
    "measured": false,
@@ -3884,7 +3827,6 @@ window.SYSTEM_STATE = {
   "linux-noyau-configuration": {
    "label": "Configurer, compiler et installer un noyau",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-11-24",
    "measured": true,
@@ -3909,7 +3851,6 @@ window.SYSTEM_STATE = {
   "linux-32-64-bits": {
    "label": "32 ou 64 bits (taille des nombres que le noyau manipule, plafond de 4 Gio d'adresses virtuelles en 32 bits, `uname -m`, `getconf LONG_BIT`, `file`)",
    "section": "Noyau et assembleur",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-12",
    "measured": false,
@@ -3923,7 +3864,6 @@ window.SYSTEM_STATE = {
   "linux-arbre-noyau-stable": {
    "label": "Arbre de Linus contre version stable (l'arbre de Linus, `torvalds/linux`, reçoit le développement et les versions candidates `-rc` ; une stable est une version finale seulement corrigée, dans un autre dépôt (`stable/linux`), sur une branche `linux-X.Y.y` ; risque de ne pas démarrer, d'où une entrée de secours)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-21",
    "measured": true,
@@ -3943,7 +3883,6 @@ window.SYSTEM_STATE = {
   "linux-localversion-auto": {
    "label": "`CONFIG_LOCALVERSION_AUTO` (suffixe ajouté à la version : nombre de commits depuis la dernière étiquette, puis `-g` et 12 caractères du commit, lus dans le dépôt git à la compilation par `scripts/setlocalversion` ; `olddefconfig` complète seulement le `.config` ; `6.16.1-[masqué]` de `ft_linux` sans suffixe : déduit sans dépôt git, à confirmer)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-26",
    "measured": true,
@@ -3957,7 +3896,6 @@ window.SYSTEM_STATE = {
   "linux-bzimage-vmlinux": {
    "label": "`bzImage` contre `vmlinux` (deux formes du même noyau : `vmlinux` brut, ELF avec symboles, pour déboguer ; `bzImage` compressé avec le code de démarrage x86, chargé par GRUB ; copie dans `/boot` sous un nom libre avec `cp`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-27",
    "measured": true,
@@ -3971,7 +3909,6 @@ window.SYSTEM_STATE = {
   "noyau-module-premier": {
    "label": "Écrire un module (`init` et `exit`, `printk`, Kbuild, `insmod`, `rmmod`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -3996,9 +3933,8 @@ window.SYSTEM_STATE = {
   "noyau-module-kbuild": {
    "label": "Makefile d'un module hors de l'arbre (`obj-m`, `make -C … M=`, version du noyau lue, `vermagic`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
-   "last_practice": "2026-12-01",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -4021,7 +3957,6 @@ window.SYSTEM_STATE = {
   "noyau-chargement-automatique": {
    "label": "Chargement automatique d'un module (`MODULE_DEVICE_TABLE`, hotplug)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -4035,7 +3970,6 @@ window.SYSTEM_STATE = {
   "noyau-pilote-caractere": {
    "label": "Pilote de périphérique caractère (misc device, `file_operations`, `copy_to_user`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -4049,7 +3983,6 @@ window.SYSTEM_STATE = {
   "noyau-interfaces-utilisateur": {
    "label": "Interfaces noyau-utilisateur (debugfs, sysfs, procfs, `ioctl`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -4063,7 +3996,6 @@ window.SYSTEM_STATE = {
   "noyau-concurrence": {
    "label": "Concurrence dans le noyau (spinlock, mutex, contexte d'interruption)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-01",
    "measured": false,
@@ -4077,7 +4009,6 @@ window.SYSTEM_STATE = {
   "noyau-allocateur-memoire": {
    "label": "Allocation physique et virtuelle (cadres de pages, `kmalloc`, `kfree`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-01",
    "measured": false,
@@ -4091,7 +4022,6 @@ window.SYSTEM_STATE = {
   "noyau-version-noyau": {
    "label": "Version du noyau (`VERSION`, `EXTRAVERSION`, `LOCALVERSION`, suffixe du dépôt)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -4116,7 +4046,6 @@ window.SYSTEM_STATE = {
   "noyau-patch": {
    "label": "Patch et message de commit du noyau (format, signature, `git format-patch`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
    "last_practice": "2026-11-26",
    "measured": true,
@@ -4141,7 +4070,6 @@ window.SYSTEM_STATE = {
   "noyau-linux-next": {
    "label": "`linux-next` et circuit d’un changement (branches des mainteneurs, fenêtre de fusion, arbre de Linus)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-12-03",
    "measured": true,
@@ -4155,9 +4083,8 @@ window.SYSTEM_STATE = {
   "noyau-style-code": {
    "label": "Style de code du noyau (`coding-style.rst`, `checkpatch`)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": "noyau-assembleur",
-   "last_practice": "2026-11-28",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -4180,7 +4107,6 @@ window.SYSTEM_STATE = {
   "noyau-procfs": {
    "label": "Entrée de `/proc` d'un module (`proc_create` : nom, droits `0444`, dossier parent `NULL` pour la racine de `/proc`, table `struct proc_ops` et son champ de lecture ; `proc_remove` au retrait ; contraste avec `file_operations` de l'A05)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-12-03",
    "measured": true,
@@ -4194,7 +4120,6 @@ window.SYSTEM_STATE = {
   "noyau-liste-intrusive": {
    "label": "Liste intrusive du noyau (`list_head` placée dans la structure elle-même, parcours des éléments et retour à la structure, contre `t_list` de la libft qui pointe vers une donnée séparée)",
    "section": "Noyau et assembleur",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-12-01",
    "measured": false,
@@ -4208,7 +4133,6 @@ window.SYSTEM_STATE = {
   "linux-redirections-shell": {
    "label": "Redirections `<`, `>`, `>>`, `2>` (fichier de `>` vidé avant la commande)",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-12",
    "measured": true,
@@ -4222,7 +4146,6 @@ window.SYSTEM_STATE = {
   "linux-script-shell": {
    "label": "Script exécutable (shebang, droit x, `./` contre `PATH`)",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-10-22",
    "measured": false,
@@ -4236,7 +4159,6 @@ window.SYSTEM_STATE = {
   "linux-shell-test-substitution": {
    "label": "Test `[ ... ]` (commande `[`, espaces, guillemets)",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-08",
    "measured": false,
@@ -4250,7 +4172,6 @@ window.SYSTEM_STATE = {
   "linux-shell-case": {
    "label": "`case ... in` (motifs, `;;`, `esac`)",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-08",
    "measured": false,
@@ -4264,7 +4185,6 @@ window.SYSTEM_STATE = {
   "linux-shell-set-eu": {
    "label": "Options `set -e` et `set -u`",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-08",
    "measured": false,
@@ -4278,7 +4198,6 @@ window.SYSTEM_STATE = {
   "linux-sed-adresses": {
    "label": "`sed` : substitution et adresses par numéro ou par motif",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -4303,7 +4222,6 @@ window.SYSTEM_STATE = {
   "linux-lien-sh-bash": {
    "label": "Lien `sh` vers Bash dans `$LFS` (`#!/bin/sh` cherche `/bin/sh`, absent de la distro vide ; lien relatif : `bash` est lu depuis `$LFS/bin`, qui mène à `usr/bin`)",
    "section": "Shell",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-11-08",
    "measured": false,
@@ -4317,7 +4235,6 @@ window.SYSTEM_STATE = {
   "linux-shell-pushd-popd": {
    "label": "`pushd` et `popd` (pile de dossiers de Bash : `pushd D` mémorise le dossier courant et y entre, `popd` revient au dernier mémorisé ; erreur si le dossier est absent ou la pile vide ; absents de `sh`/dash)",
    "section": "Shell",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": false,
@@ -4331,7 +4248,6 @@ window.SYSTEM_STATE = {
   "linux-fichiers-caches": {
    "label": "Fichiers cachés (nom commençant par un point, fichier ordinaire dont seul l'affichage est omis : `ls -a`, `ls -A` sans `.` ni `..`, désigné par son nom ; le joker `*` les saute, `.*` les désigne ; pas une protection)",
    "section": "Shell",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-28",
    "measured": true,
@@ -4356,7 +4272,6 @@ window.SYSTEM_STATE = {
   "shell-expressions-regulieres": {
    "label": "Expressions régulières (BRE et ERE, `grep -E`)",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -4370,7 +4285,6 @@ window.SYSTEM_STATE = {
   "shell-sed-lignes-texte": {
    "label": "`sed` : retirer, ajouter, insérer et remplacer des lignes (`d`, `a`, `i`, `c`)",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -4390,7 +4304,6 @@ window.SYSTEM_STATE = {
   "shell-variables-guillemets": {
    "label": "Variables du shell et guillemets (simples, doubles)",
    "section": "Shell",
-   "goal": "socle",
    "card": "shell",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -4410,7 +4323,6 @@ window.SYSTEM_STATE = {
   "linux-ssh-serveur": {
    "label": "SSH (serveur et client, clés, transfert `scp` et `sftp`, redirection de port)",
    "section": "Réseau",
-   "goal": "socle",
    "card": "reseau",
    "last_practice": "2026-11-13",
    "measured": true,
@@ -4435,7 +4347,6 @@ window.SYSTEM_STATE = {
   "reseau-adresses-ip": {
    "label": "Adresses IPv4 et IPv6, masques et sous-réseaux",
    "section": "Réseau",
-   "goal": "socle",
    "card": "reseau",
    "last_practice": "2026-11-12",
    "measured": false,
@@ -4449,7 +4360,6 @@ window.SYSTEM_STATE = {
   "reseau-dns-resolution": {
    "label": "Résolution de noms (DNS, `/etc/hosts`, `nsswitch.conf`)",
    "section": "Réseau",
-   "goal": "socle",
    "card": "reseau",
    "last_practice": "2026-11-12",
    "measured": false,
@@ -4463,7 +4373,6 @@ window.SYSTEM_STATE = {
   "reseau-vnc-novnc": {
    "label": "Accès graphique à distance (VNC relaie le contenu d'un écran, `x11vnc` ; noVNC et `websockify` l'affichent dans un navigateur)",
    "section": "Réseau",
-   "goal": "projet (projet-pro)",
    "card": null,
    "last_practice": "2026-11-24",
    "measured": false,
@@ -4477,7 +4386,6 @@ window.SYSTEM_STATE = {
   "cpp-compilation-edition-liens": {
    "label": "Compilation et édition de liens (source, objet, exécutable)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-12-03",
    "measured": true,
@@ -4491,7 +4399,6 @@ window.SYSTEM_STATE = {
   "c-gestion-memoire-echec": {
    "label": "Libération sur chaque chemin d'échec",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-26",
    "measured": true,
@@ -4505,7 +4412,6 @@ window.SYSTEM_STATE = {
   "c-parseur-fichiers": {
    "label": "Parseur de fichiers et rejet des entrées mal formées",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-27",
    "measured": true,
@@ -4519,7 +4425,6 @@ window.SYSTEM_STATE = {
   "linux-bibliotheque-partagee": {
    "label": "Bibliothèque partagée contre statique",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-26",
    "measured": false,
@@ -4533,7 +4438,6 @@ window.SYSTEM_STATE = {
   "linux-api-abi": {
    "label": "API et ABI (API : contrat du texte C, noms et types du `.h` ; ABI : contrat des octets, registres, tailles, positions des champs, nom du symbole ; ABI changée sans changer l'API : résultat faux sans erreur ; mise à jour d'un `.so` contre d'un `.a`)",
    "section": "C",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-26",
    "measured": true,
@@ -4553,7 +4457,6 @@ window.SYSTEM_STATE = {
   "c-valeurs-avant-execution": {
    "label": "Moment où une valeur existe (globale ou `static` avec valeur constante non nulle, ou `const` : octets écrits dans le fichier (`.data`, `.rodata`) ; globale ou `static` non `const`, sans valeur ou à zéro : `.bss`, zéro au lancement ; locale, même `const` : rangée à l'exécution ; `static` initialisée par un appel refusée)",
    "section": "C",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-26",
    "measured": false,
@@ -4567,7 +4470,6 @@ window.SYSTEM_STATE = {
   "linux-assembleur-registres": {
    "label": "Assembleur, code machine et registres (assembleur : texte des instructions ; code machine : leurs octets, relus par `objdump -d` ; registre : case nommée du processeur, en x86-64 Linux, `edi` pour le premier argument entier et `eax` pour le résultat)",
    "section": "C",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-26",
    "measured": false,
@@ -4581,7 +4483,6 @@ window.SYSTEM_STATE = {
   "linux-chargeur-dynamique": {
    "label": "Chargeur dynamique (`ld.so`, résolution au lancement)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-22",
    "measured": true,
@@ -4595,7 +4496,6 @@ window.SYSTEM_STATE = {
   "linux-compilateur-variable-cc": {
    "label": "Compilateur et variable `CC` (`cc` nom générique, `gcc` et `clang` deux compilateurs ; `CC=gcc ./configure` fixe la variable pour une commande ; sans elle `configure` de `bc` prend `c99`, absent de la VM)",
    "section": "C",
-   "goal": "projet (ft_linux)",
    "card": null,
    "last_practice": "2026-11-12",
    "measured": false,
@@ -4609,7 +4509,6 @@ window.SYSTEM_STATE = {
   "c-versions-norme": {
    "label": "Versions de la norme (C89 à C23, constructions obsolètes, trigraphes, mots-clés de C11)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-12",
    "measured": false,
@@ -4623,7 +4522,6 @@ window.SYSTEM_STATE = {
   "c-makefile-cibles-factices": {
    "label": "Cibles factices (`.PHONY`)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-20",
    "measured": true,
@@ -4648,7 +4546,6 @@ window.SYSTEM_STATE = {
   "c-lexique-identifiants": {
    "label": "Lexique (jetons et séparateurs, identifiants et règles de nommage, mots-clés, constantes)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-19",
    "measured": true,
@@ -4662,7 +4559,6 @@ window.SYSTEM_STATE = {
   "c-types-variables": {
    "label": "Types de base, déclaration et définition, conversions implicites",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-22",
    "measured": true,
@@ -4676,7 +4572,6 @@ window.SYSTEM_STATE = {
   "c-operateurs-expressions": {
    "label": "Opérateurs, priorité et associativité",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-12-01",
    "measured": true,
@@ -4696,7 +4591,6 @@ window.SYSTEM_STATE = {
   "c-conditions-boucles": {
    "label": "Conditions et boucles (`if`, `switch`, `while`, `do`, `for`, `break`, `continue`, `goto`)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-22",
    "measured": true,
@@ -4716,7 +4610,6 @@ window.SYSTEM_STATE = {
   "c-fonctions-prototypes": {
    "label": "Fonctions et prototypes (passage par valeur, par adresse ; `main`, `argc`/`argv`, code de retour)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-23",
    "measured": true,
@@ -4736,7 +4629,6 @@ window.SYSTEM_STATE = {
   "c-tableaux-chaines": {
    "label": "Tableaux ; chaînes terminées par `'\\0'`",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-23",
    "measured": true,
@@ -4756,7 +4648,6 @@ window.SYSTEM_STATE = {
   "c-pointeurs": {
    "label": "Pointeurs (adresse, déréférencement)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-28",
    "measured": true,
@@ -4776,7 +4667,6 @@ window.SYSTEM_STATE = {
   "c-preprocesseur-entetes": {
    "label": "Préprocesseur et en-têtes (`#include`, `#define`, `#ifdef`, gardes)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-24",
    "measured": true,
@@ -4796,7 +4686,6 @@ window.SYSTEM_STATE = {
   "c-structures-unions-enum": {
    "label": "Structures, unions et énumérations (initialisation)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-27",
    "measured": true,
@@ -4816,7 +4705,6 @@ window.SYSTEM_STATE = {
   "c-arithmetique-pointeurs": {
    "label": "Arithmétique des pointeurs, tableau contre pointeur, tableaux 2D",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-12-01",
    "measured": true,
@@ -4836,7 +4724,6 @@ window.SYSTEM_STATE = {
   "c-entrees-sorties": {
    "label": "Entrées-sorties (`stdio` : `printf` et ses formats, `fopen`, `fprintf`, `fscanf` ; appels `open`, `read`, `write` ; interfaces POSIX, API, ABI et WINAPI)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-19",
    "measured": true,
@@ -4856,7 +4743,6 @@ window.SYSTEM_STATE = {
   "c-classes-stockage": {
    "label": "Classes de stockage, portée, liaison et durée de vie",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-27",
    "measured": true,
@@ -4876,7 +4762,6 @@ window.SYSTEM_STATE = {
   "c-operations-bits": {
    "label": "Opérations bit à bit et masques",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-12-01",
    "measured": true,
@@ -4890,7 +4775,6 @@ window.SYSTEM_STATE = {
   "c-hexadecimal-binaire": {
    "label": "Hexadécimal et binaire (16 symboles de `0` à `F`, un symbole = 4 bits, conversion groupe par groupe, poids 8-4-2-1)",
    "section": "C",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-22",
    "measured": true,
@@ -4915,7 +4799,6 @@ window.SYSTEM_STATE = {
   "c-memoire-processus": {
    "label": "Organisation mémoire d'un processus (pile, tas, segments)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-25",
    "measured": true,
@@ -4935,7 +4818,6 @@ window.SYSTEM_STATE = {
   "c-pointeurs-fonction": {
    "label": "Pointeurs de fonction",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -4949,7 +4831,6 @@ window.SYSTEM_STATE = {
   "c-qualificateurs": {
    "label": "Qualificateurs `const`, `volatile`, `restrict`",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -4963,7 +4844,6 @@ window.SYSTEM_STATE = {
   "c-allocation-dynamique": {
    "label": "Allocation dynamique (`malloc`, `calloc`, `realloc`, `free`, fuite)",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-12-01",
    "measured": false,
@@ -4977,7 +4857,6 @@ window.SYSTEM_STATE = {
   "c-debordements-tampon": {
    "label": "Débordements de tampon et fonctions bornées",
    "section": "C",
-   "goal": "socle",
    "card": "c",
    "last_practice": "2026-12-01",
    "measured": false,
@@ -4991,7 +4870,6 @@ window.SYSTEM_STATE = {
   "cpp-constexpr-portee": {
    "label": "`constexpr`, portée, espaces de noms et `::`",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-12-01",
    "measured": true,
@@ -5016,7 +4894,6 @@ window.SYSTEM_STATE = {
   "cpp-exceptions-try-catch": {
    "label": "Exceptions (`throw`, `catch` ordonnés par type)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-10",
    "measured": true,
@@ -5030,7 +4907,6 @@ window.SYSTEM_STATE = {
   "cpp-conversion-stricte-stoi": {
    "label": "Conversion stricte d'un texte en nombre",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-11",
    "measured": true,
@@ -5044,7 +4920,6 @@ window.SYSTEM_STATE = {
   "cpp-types-litteraux": {
    "label": "Types prédéfinis, plages, littéraux (décimal, octal, hexadécimal, binaire, `char`, `bool`) et `sizeof`",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5058,7 +4933,6 @@ window.SYSTEM_STATE = {
   "cpp-classes-objets": {
    "label": "Classes et objets (membres, `public`, `private`)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5078,7 +4952,6 @@ window.SYSTEM_STATE = {
   "cpp-constructeurs-destructeur": {
    "label": "Constructeurs, liste d'initialisation, destructeur",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5098,7 +4971,6 @@ window.SYSTEM_STATE = {
   "cpp-references": {
    "label": "Références contre pointeurs",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5112,7 +4984,6 @@ window.SYSTEM_STATE = {
   "cpp-surcharge": {
    "label": "Surcharge de fonctions et d'opérateurs, arguments par défaut",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5132,7 +5003,6 @@ window.SYSTEM_STATE = {
   "cpp-new-delete": {
    "label": "`new` et `delete` (tableaux compris)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5146,7 +5016,6 @@ window.SYSTEM_STATE = {
   "cpp-string": {
    "label": "`std::string`",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5160,7 +5029,6 @@ window.SYSTEM_STATE = {
   "cpp-membres-const-amis": {
    "label": "Membres `const` et `static`, fonctions et classes amies",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5174,7 +5042,6 @@ window.SYSTEM_STATE = {
   "cpp-forme-canonique": {
    "label": "Forme canonique (copie, affectation, règle de trois et de cinq)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5188,7 +5055,6 @@ window.SYSTEM_STATE = {
   "cpp-heritage-polymorphisme": {
    "label": "Héritage et polymorphisme (`virtual`, liaison dynamique)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": false,
@@ -5202,7 +5068,6 @@ window.SYSTEM_STATE = {
   "cpp-classes-abstraites": {
    "label": "Classes abstraites et interfaces",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": false,
@@ -5216,7 +5081,6 @@ window.SYSTEM_STATE = {
   "cpp-heritage-multiple": {
    "label": "Héritage multiple et virtuel (diamant)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": false,
@@ -5230,7 +5094,6 @@ window.SYSTEM_STATE = {
   "cpp-casts": {
    "label": "Conversions nommées (`static_cast`, `dynamic_cast`, `reinterpret_cast`, `const_cast`)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5244,7 +5107,6 @@ window.SYSTEM_STATE = {
   "cpp-conteneurs-sequence": {
    "label": "Conteneurs séquentiels (`vector`, `deque`, `list`) et adaptateurs (`stack`, `queue`, `priority_queue`)",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5258,7 +5120,6 @@ window.SYSTEM_STATE = {
   "cpp-garanties-exceptions": {
    "label": "Garanties d'exception et `noexcept`",
    "section": "C++",
-   "goal": "socle",
    "card": "cpp",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5272,7 +5133,6 @@ window.SYSTEM_STATE = {
   "cpp-boucle-de-jeu": {
    "label": "Boucle de jeu (événements, mise à jour, dessin)",
    "section": "Infographie 3D",
-   "goal": "socle",
    "card": "infographie-3d",
    "last_practice": "2026-11-10",
    "measured": true,
@@ -5292,7 +5152,6 @@ window.SYSTEM_STATE = {
   "cpp-double-tampon": {
    "label": "Double tampon",
    "section": "Infographie 3D",
-   "goal": "socle",
    "card": "infographie-3d",
    "last_practice": "2026-11-30",
    "measured": true,
@@ -5317,7 +5176,6 @@ window.SYSTEM_STATE = {
   "cpp-vitesse-deltatime-diagonale": {
    "label": "Vitesse indépendante de la fréquence d'images et normalisation",
    "section": "Infographie 3D",
-   "goal": "socle",
    "card": "infographie-3d",
    "last_practice": "2026-11-30",
    "measured": true,
@@ -5347,7 +5205,6 @@ window.SYSTEM_STATE = {
   "c-entrees-clavier-souris": {
    "label": "Entrées clavier et souris",
    "section": "Infographie 3D",
-   "goal": "socle",
    "card": "infographie-3d",
    "last_practice": "2026-11-27",
    "measured": true,
@@ -5361,7 +5218,6 @@ window.SYSTEM_STATE = {
   "c-matrices-transformation": {
    "label": "Matrices de transformation (translation, rotation, échelle, caméra, perspective)",
    "section": "Infographie 3D",
-   "goal": "projet (scop)",
    "card": "infographie-3d",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5375,7 +5231,6 @@ window.SYSTEM_STATE = {
   "c-pipeline-opengl": {
    "label": "Pipeline OpenGL (shaders, VBO, EBO, VAO, boucle de rendu)",
    "section": "Infographie 3D",
-   "goal": "socle",
    "card": "infographie-3d",
    "last_practice": "2026-11-27",
    "measured": true,
@@ -5389,7 +5244,6 @@ window.SYSTEM_STATE = {
   "c-eclairage-textures": {
    "label": "Éclairage par face et textures (coordonnées UV)",
    "section": "Infographie 3D",
-   "goal": "projet (scop)",
    "card": "infographie-3d",
    "last_practice": "2026-11-26",
    "measured": true,
@@ -5403,7 +5257,6 @@ window.SYSTEM_STATE = {
   "c-triangulation-ear-clipping": {
    "label": "Triangulation par ear clipping",
    "section": "Infographie 3D",
-   "goal": "socle",
    "card": "infographie-3d",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -5417,7 +5270,6 @@ window.SYSTEM_STATE = {
   "algorithmique-lois-de-morgan": {
    "label": "Lois de De Morgan",
    "section": "Algorithmique",
-   "goal": "socle",
    "card": "algorithmique",
    "last_practice": "2026-11-28",
    "measured": true,
@@ -5442,7 +5294,6 @@ window.SYSTEM_STATE = {
   "algorithmique-sat-clause-litteral": {
    "label": "Variable, littéral, clause et satisfaction (SAT)",
    "section": "Algorithmique",
-   "goal": "socle",
    "card": "algorithmique",
    "last_practice": "2026-11-29",
    "measured": true,
@@ -5472,7 +5323,6 @@ window.SYSTEM_STATE = {
   "algorithmique-sat-au-plus-un": {
    "label": "Interdire une combinaison par une clause (« au plus un »)",
    "section": "Algorithmique",
-   "goal": "projet (rush01)",
    "card": null,
    "last_practice": "2026-10-27",
    "measured": true,
@@ -5486,7 +5336,6 @@ window.SYSTEM_STATE = {
   "algorithmique-encodage-sat": {
    "label": "Encoder un problème en SAT (brique 1 du rush01)",
    "section": "Algorithmique",
-   "goal": "projet (rush01)",
    "card": null,
    "last_practice": "2026-10-15",
    "measured": false,
@@ -5500,7 +5349,6 @@ window.SYSTEM_STATE = {
   "python-types-variables": {
    "label": "Types, variables et références",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5514,7 +5362,6 @@ window.SYSTEM_STATE = {
   "python-operateurs-entrees-sorties": {
    "label": "Structure d'un programme, opérateurs et expressions, entrées-sorties console (`print`, `input`) et conversions de types",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5528,7 +5375,6 @@ window.SYSTEM_STATE = {
   "python-conditions-boucles": {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-24",
    "measured": true,
@@ -5548,7 +5394,6 @@ window.SYSTEM_STATE = {
   "python-listes-tuples": {
    "label": "Listes et tuples",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5562,7 +5407,6 @@ window.SYSTEM_STATE = {
   "python-dictionnaires-ensembles": {
    "label": "Dictionnaires et ensembles",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5582,7 +5426,6 @@ window.SYSTEM_STATE = {
   "python-chaines": {
    "label": "Chaînes (Unicode, UTF-8, immuabilité, méthodes, `f-strings`)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-24",
    "measured": true,
@@ -5596,7 +5439,6 @@ window.SYSTEM_STATE = {
   "python-fonctions": {
    "label": "Fonctions (arguments par défaut, `*args`, `**kwargs`, portée)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-12-01",
    "measured": true,
@@ -5610,7 +5452,6 @@ window.SYSTEM_STATE = {
   "python-exceptions": {
    "label": "Exceptions (ordre des `except`, `else`, `finally`, exceptions personnalisées)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5624,7 +5465,6 @@ window.SYSTEM_STATE = {
   "python-fichiers-flux": {
    "label": "Fichiers et flux texte ou binaires (`pathlib`, `bytearray`, module `csv`)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-12-01",
    "measured": true,
@@ -5644,7 +5484,6 @@ window.SYSTEM_STATE = {
   "python-modules-paquets": {
    "label": "Modules et paquets (import, chemins de recherche, `pip`, modules `math` et `random`)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-30",
    "measured": true,
@@ -5664,7 +5503,6 @@ window.SYSTEM_STATE = {
   "python-comprehensions": {
    "label": "Compréhensions",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5678,7 +5516,6 @@ window.SYSTEM_STATE = {
   "python-tests-debogage": {
    "label": "Tests et débogage (`unittest`, `assert`, trace d'appels)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-12-01",
    "measured": true,
@@ -5698,7 +5535,6 @@ window.SYSTEM_STATE = {
   "python-environnements-virtuels": {
    "label": "Environnements virtuels (`venv`)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5712,7 +5548,6 @@ window.SYSTEM_STATE = {
   "python-developpement-collaboratif": {
    "label": "Développement collaboratif (dépôt, branche, revue, intégration continue, code assisté par IA validé à part)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5732,7 +5567,6 @@ window.SYSTEM_STATE = {
   "python-classes-objets": {
    "label": "Classes et objets (attributs, `__init__`, introspection, noms brouillés)",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5746,7 +5580,6 @@ window.SYSTEM_STATE = {
   "python-heritage-mro": {
    "label": "Héritage multiple, ordre de résolution (MRO) et polymorphisme",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-21",
    "measured": false,
@@ -5760,7 +5593,6 @@ window.SYSTEM_STATE = {
   "python-lambda-fermetures": {
    "label": "`lambda`, `map`, `filter` et fermetures",
    "section": "Python",
-   "goal": "socle",
    "card": "python",
    "last_practice": "2026-11-21",
    "measured": true,
@@ -5780,7 +5612,6 @@ window.SYSTEM_STATE = {
   "python-argparse": {
    "label": "`argparse` (option de ligne de commande, `default` absent donne `None`, `type`)",
    "section": "Python",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-24",
    "measured": false,
@@ -5794,7 +5625,6 @@ window.SYSTEM_STATE = {
   "python-sous-processus": {
    "label": "Processus enfant (liste d'arguments : un argument par élément, la valeur propre à chaque enfant)",
    "section": "Python",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-24",
    "measured": false,
@@ -5808,7 +5638,6 @@ window.SYSTEM_STATE = {
   "sql-select-from-where": {
    "label": "Lire des lignes (`SELECT`, `FROM`, `WHERE`)",
    "section": "SQL",
-   "goal": "socle",
    "card": "sql",
    "last_practice": "2026-11-12",
    "measured": true,
@@ -5833,7 +5662,6 @@ window.SYSTEM_STATE = {
   "sql-order-by-top": {
    "label": "Trier et limiter le résultat (`ORDER BY`, `TOP`, `FETCH FIRST`)",
    "section": "SQL",
-   "goal": "socle",
    "card": "sql",
    "last_practice": "2026-11-13",
    "measured": true,
@@ -5858,7 +5686,6 @@ window.SYSTEM_STATE = {
   "sql-valeurs-absentes": {
    "label": "Valeurs absentes (`NULL`, `IS NULL`, fonctions de remplacement)",
    "section": "SQL",
-   "goal": "socle",
    "card": "sql",
    "last_practice": "2026-11-28",
    "measured": true,
@@ -5883,7 +5710,6 @@ window.SYSTEM_STATE = {
   "sql-types-valeurs": {
    "label": "Types de colonne et valeurs cohérentes",
    "section": "SQL",
-   "goal": "socle",
    "card": "sql",
    "last_practice": "2026-11-13",
    "measured": true,
@@ -5908,7 +5734,6 @@ window.SYSTEM_STATE = {
   "sql-agregation-group-by": {
    "label": "Agréger et regrouper (`GROUP BY`)",
    "section": "SQL",
-   "goal": "socle",
    "card": "sql",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -5933,7 +5758,6 @@ window.SYSTEM_STATE = {
   "sql-variable-de-table": {
    "label": "Variable de table (`DECLARE @t TABLE`, vit le temps d'une exécution, `@` dans `FROM`)",
    "section": "SQL",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-10-29",
    "measured": false,
@@ -5947,7 +5771,6 @@ window.SYSTEM_STATE = {
   "sql-jointure-left-join": {
    "label": "Relier deux tables (`JOIN` garde les paires qui correspondent, `LEFT JOIN` garde la table de gauche entière avec `NULL` à droite, conditions de rapprochement dans `ON`, `WHERE … IS NULL` pour les lignes sans correspondance, noms `base.schéma.table`)",
    "section": "SQL",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-11-23",
    "measured": false,
@@ -5961,7 +5784,6 @@ window.SYSTEM_STATE = {
   "sql-coalesce": {
    "label": "Valeur de repli (`COALESCE(a, b)` : première valeur non absente, lue de gauche à droite ; `0` n'est pas absent ; tout absent donne absent ; s'emploie comme une colonne, dans `SELECT`, `WHERE` et `GROUP BY`)",
    "section": "SQL",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-23",
    "measured": false,
@@ -5975,7 +5797,6 @@ window.SYSTEM_STATE = {
   "sql-sous-requete-table-derivee": {
    "label": "Sous-requête et table dérivée (`(SELECT COUNT(*) …)` utilisable comme un nombre, `FROM (SELECT …) AS a` avec nom obligatoire (SQL Server, MySQL), un alias de `SELECT` invisible dans le même `SELECT`, `a.colonne`)",
    "section": "SQL",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-23",
    "measured": true,
@@ -5989,7 +5810,6 @@ window.SYSTEM_STATE = {
   "docker-image-conteneur": {
    "label": "Image et conteneur",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-17",
    "measured": true,
@@ -6014,7 +5834,6 @@ window.SYSTEM_STATE = {
   "docker-conteneur-processus-isole": {
    "label": "Conteneur = processus isolé sur le noyau de l'hôte",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-19",
    "measured": true,
@@ -6039,7 +5858,6 @@ window.SYSTEM_STATE = {
   "docker-bind-mount": {
    "label": "Bind mount",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-16",
    "measured": true,
@@ -6059,7 +5877,6 @@ window.SYSTEM_STATE = {
   "docker-volume-nomme-vs-bind": {
    "label": "Volume nommé et bind mount",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-16",
    "measured": true,
@@ -6084,7 +5901,6 @@ window.SYSTEM_STATE = {
   "docker-reseau-isole": {
    "label": "Réseau Docker (annuaire par nom, réseaux isolés)",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-16",
    "measured": true,
@@ -6114,7 +5930,6 @@ window.SYSTEM_STATE = {
   "docker-service-reseau-volume": {
    "label": "Ajouter un service au compose",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-28",
    "measured": true,
@@ -6139,7 +5954,6 @@ window.SYSTEM_STATE = {
   "docker-pid1-init": {
    "label": "PID 1 et signaux d'arrêt",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-04",
    "measured": true,
@@ -6153,7 +5967,6 @@ window.SYSTEM_STATE = {
   "docker-idempotence-demarrage": {
    "label": "Script de démarrage relançable",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-02",
    "measured": false,
@@ -6167,7 +5980,6 @@ window.SYSTEM_STATE = {
   "docker-conteneur-root-defaut": {
    "label": "Conteneur lancé en root par défaut",
    "section": "Docker",
-   "goal": "socle",
    "card": "docker",
    "last_practice": "2026-11-02",
    "measured": false,
@@ -6181,7 +5993,6 @@ window.SYSTEM_STATE = {
   "docker-compose-v1-v2": {
    "label": "`docker-compose` (v1, programme à part) contre `docker compose` (v2, plugin de `docker`), installé sur Ubuntu par le paquet `docker-compose-v2`",
    "section": "Docker",
-   "goal": "hors objectif",
    "card": null,
    "last_practice": "2026-11-02",
    "measured": false,
@@ -6195,7 +6006,6 @@ window.SYSTEM_STATE = {
   "docker-monit-configuration": {
    "label": "Configuration de Monit (`set daemon`, `set httpd` + `allow`, `check host … with address`, `if failed port … then alert` ; Monit lit son propre langage, n'exécute pas de shell et ne remplace aucune variable d'environnement ; `-I` premier plan, `-c` fichier)",
    "section": "Docker",
-   "goal": "projet (inception)",
    "card": null,
    "last_practice": "2026-11-08",
    "measured": false,
@@ -6209,7 +6019,6 @@ window.SYSTEM_STATE = {
   "docker-modele-envsubst": {
    "label": "Modèle de configuration rempli au démarrage (`envsubst` avec liste de variables entre quotes, fichier écrit dans `conf.d`, `exec` en dernier, `HTTP_HOST` sans le port avec `$host`)",
    "section": "Docker",
-   "goal": "projet (inception)",
    "card": null,
    "last_practice": "2026-11-02",
    "measured": true,
@@ -6223,7 +6032,6 @@ window.SYSTEM_STATE = {
   "drupal-multisite": {
    "label": "Multisite de Drupal, site web en PHP (un code, plusieurs sites et bases)",
    "section": "PHP",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-10-12",
    "measured": false,
@@ -6237,7 +6045,6 @@ window.SYSTEM_STATE = {
   "drupal-module": {
    "label": "Module de Drupal (extension qui ajoute une fonctionnalité)",
    "section": "PHP",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-10-12",
    "measured": false,
@@ -6251,7 +6058,6 @@ window.SYSTEM_STATE = {
   "drupal-drush": {
    "label": "Drush (ligne de commande de Drupal)",
    "section": "PHP",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-10-12",
    "measured": false,
@@ -6265,7 +6071,6 @@ window.SYSTEM_STATE = {
   "web-pilotage-cdp": {
    "label": "Pilotage d'un navigateur par CDP (port de débogage, `connect_over_cdp`, contexte et onglet ; Chrome écoute par défaut sur `127.0.0.1` et refuse dans l'en-tête `Host` un nom autre que `localhost` ou `*.localhost` (une adresse IP passe))",
    "section": "Développement web",
-   "goal": "projet (projet-pro)",
    "card": null,
    "last_practice": "2026-11-24",
    "measured": false,
@@ -6279,7 +6084,6 @@ window.SYSTEM_STATE = {
   "web-api-contrat": {
    "label": "API web et API en C (même contrat : nom, arguments, résultat, erreurs ; deux canaux : appel de fonction dans le processus contre requête HTTP par le réseau ; `GET`, JSON, code de statut ; documentation : `man 3`, site du fournisseur, fichier OpenAPI ; `curl` lié à `libcurl.so` : deux API empilées)",
    "section": "Développement web",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-26",
    "measured": false,
@@ -6293,7 +6097,6 @@ window.SYSTEM_STATE = {
   "principes-cycle-jusqu-a-arret": {
    "label": "Répéter un cycle jusqu'à une condition d'arrêt (boucle principale, récursion)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-21",
    "measured": true,
@@ -6307,7 +6110,6 @@ window.SYSTEM_STATE = {
   "principes-ordre-non-garanti": {
    "label": "Un ordre n'existe pas tant qu'on ne l'a pas demandé ou construit explicitement (compter sur l'ordre d'arrivée est une hypothèse non garantie)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-10-29",
    "measured": false,
@@ -6321,7 +6123,6 @@ window.SYSTEM_STATE = {
   "principes-localiser-panne-chaine": {
    "label": "Localiser une panne dans une chaîne de traitement (vérifier chaque maillon par comptage, de l'amont vers l'aval ; isoler une condition à la fois)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-23",
    "measured": true,
@@ -6335,7 +6136,6 @@ window.SYSTEM_STATE = {
   "principes-verification-integrite": {
    "label": "Vérifier l'intégrité d'un contenu par une empreinte comparée à une référence de confiance",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-16",
    "measured": true,
@@ -6349,7 +6149,6 @@ window.SYSTEM_STATE = {
   "principes-moindre-privilege": {
    "label": "Moindre privilège (donner à un acteur seulement les droits dont sa tâche a besoin, ni plus ni moins)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-10-31",
    "measured": true,
@@ -6363,7 +6162,6 @@ window.SYSTEM_STATE = {
   "principes-isolation-environnement": {
    "label": "Isoler pour rendre le résultat indépendant du contexte (partir d'un état vide, n'y mettre que ce qu'on déclare : `env -i`, conteneur, `venv`)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-10-31",
    "measured": false,
@@ -6377,7 +6175,6 @@ window.SYSTEM_STATE = {
   "principes-surface-exposition": {
    "label": "Réduire la surface d'exposition (ne laisser joignable que le strict nécessaire, le reste derrière un réseau fermé)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-02",
    "measured": false,
@@ -6391,7 +6188,6 @@ window.SYSTEM_STATE = {
   "principes-separer-etat-processus": {
    "label": "Séparer l'état des processus (le programme est jetable, les données ont un stockage durable à part)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-02",
    "measured": false,
@@ -6405,7 +6201,6 @@ window.SYSTEM_STATE = {
   "principes-idempotence": {
    "label": "Idempotence (relancer une opération donne le même résultat final qu'une seule exécution)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-02",
    "measured": false,
@@ -6419,7 +6214,6 @@ window.SYSTEM_STATE = {
   "principes-outil-construction-sur-build": {
    "label": "Un outil lancé pendant la construction tourne sur la machine qui construit (`build`), pas sur celle de destination (`host`) : un programme compilé pour le `host` n'y est pas fait pour tourner, d'où une version native construite d'abord (exemple : `tic` de Ncurses)",
    "section": "Principes",
-   "goal": "socle",
    "card": null,
    "last_practice": "2026-11-09",
    "measured": false,
@@ -6433,7 +6227,6 @@ window.SYSTEM_STATE = {
   "algorithmique-logique-booleenne": {
    "label": "Logique booléenne (et, ou, non, tables de vérité)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6447,7 +6240,6 @@ window.SYSTEM_STATE = {
   "algorithmique-complexite": {
    "label": "Complexité (notation O, meilleur et pire cas)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6461,7 +6253,6 @@ window.SYSTEM_STATE = {
   "algorithmique-recherches": {
    "label": "Recherche linéaire et dichotomique",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6475,7 +6266,6 @@ window.SYSTEM_STATE = {
   "algorithmique-tris-simples": {
    "label": "Tris simples (sélection, insertion)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6489,7 +6279,6 @@ window.SYSTEM_STATE = {
   "algorithmique-recursivite": {
    "label": "Récursivité (cas de base, pile d'appels)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6503,7 +6292,6 @@ window.SYSTEM_STATE = {
   "algorithmique-structures-lineaires": {
    "label": "Tableau, liste chaînée, pile, file",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6517,7 +6305,6 @@ window.SYSTEM_STATE = {
   "algorithmique-invariant-boucle": {
    "label": "Invariant de boucle",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6531,7 +6318,6 @@ window.SYSTEM_STATE = {
   "algorithmique-tris-efficaces": {
    "label": "Tris efficaces (fusion, rapide, par tas)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6545,7 +6331,6 @@ window.SYSTEM_STATE = {
   "algorithmique-table-hachage": {
    "label": "Table de hachage (collisions, facteur de charge)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6559,7 +6344,6 @@ window.SYSTEM_STATE = {
   "algorithmique-arbres-binaires": {
    "label": "Arbres binaires et arbres de recherche",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6573,7 +6357,6 @@ window.SYSTEM_STATE = {
   "algorithmique-graphes-parcours": {
    "label": "Graphes et parcours (largeur, profondeur)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6587,7 +6370,6 @@ window.SYSTEM_STATE = {
   "algorithmique-retour-sur-trace": {
    "label": "Retour sur trace et élagage",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6601,7 +6383,6 @@ window.SYSTEM_STATE = {
   "algorithmique-diviser-regner": {
    "label": "Diviser pour régner",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6615,7 +6396,6 @@ window.SYSTEM_STATE = {
   "algorithmique-glouton": {
    "label": "Algorithmes gloutons",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6629,7 +6409,6 @@ window.SYSTEM_STATE = {
   "algorithmique-file-priorite": {
    "label": "Tas et file de priorité",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6643,7 +6422,6 @@ window.SYSTEM_STATE = {
   "algorithmique-masques-bits": {
    "label": "Masques de bits",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6657,7 +6435,6 @@ window.SYSTEM_STATE = {
   "algorithmique-programmation-dynamique": {
    "label": "Programmation dynamique",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6671,7 +6448,6 @@ window.SYSTEM_STATE = {
   "algorithmique-plus-courts-chemins": {
    "label": "Plus courts chemins (Dijkstra, A*)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6685,7 +6461,6 @@ window.SYSTEM_STATE = {
   "algorithmique-arbres-equilibres": {
    "label": "Arbres équilibrés",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6699,7 +6474,6 @@ window.SYSTEM_STATE = {
   "algorithmique-contraintes": {
    "label": "Satisfaction de contraintes (propagation, heuristique MRV)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6713,7 +6487,6 @@ window.SYSTEM_STATE = {
   "algorithmique-automates": {
    "label": "Automates finis et machine de Turing",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6727,7 +6500,6 @@ window.SYSTEM_STATE = {
   "algorithmique-minimax": {
    "label": "Minimax et élagage alpha-bêta",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6741,7 +6513,6 @@ window.SYSTEM_STATE = {
   "algorithmique-union-find": {
    "label": "Union-find et arbre couvrant minimal",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6755,7 +6526,6 @@ window.SYSTEM_STATE = {
   "algorithmique-analyse-amortie": {
    "label": "Analyse amortie",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6769,7 +6539,6 @@ window.SYSTEM_STATE = {
   "algorithmique-reduction-sat": {
    "label": "Réduire un problème à SAT",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6783,7 +6552,6 @@ window.SYSTEM_STATE = {
   "algorithmique-np-completude": {
    "label": "NP-complétude et réductions",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6797,7 +6565,6 @@ window.SYSTEM_STATE = {
   "algorithmique-solveurs-sat": {
    "label": "Solveurs SAT (DPLL, CDCL)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6811,7 +6578,6 @@ window.SYSTEM_STATE = {
   "algorithmique-flots": {
    "label": "Flots dans un réseau",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6825,7 +6591,6 @@ window.SYSTEM_STATE = {
   "algorithmique-chaines": {
    "label": "Algorithmes de chaînes (KMP, tableaux de suffixes)",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6839,7 +6604,6 @@ window.SYSTEM_STATE = {
   "algorithmique-probabilistes": {
    "label": "Algorithmes probabilistes",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6853,7 +6617,6 @@ window.SYSTEM_STATE = {
   "algorithmique-approximation": {
    "label": "Algorithmes d'approximation",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6867,7 +6630,6 @@ window.SYSTEM_STATE = {
   "algorithmique-structures-cache": {
    "label": "Structures adaptées au cache",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6881,7 +6643,6 @@ window.SYSTEM_STATE = {
   "algorithmique-calculabilite": {
    "label": "Calculabilité et problème de l'arrêt",
    "section": null,
-   "goal": null,
    "card": "algorithmique",
    "last_practice": null,
    "measured": false,
@@ -6895,7 +6656,6 @@ window.SYSTEM_STATE = {
   "ml-numpy-vectorisation": {
    "label": "Tableaux NumPy et calcul vectorisé",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -6909,7 +6669,6 @@ window.SYSTEM_STATE = {
   "ml-pandas-nettoyage": {
    "label": "Données tabulaires (pandas, nettoyage, valeurs manquantes)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -6923,7 +6682,6 @@ window.SYSTEM_STATE = {
   "ml-statistiques-descriptives": {
    "label": "Statistiques descriptives (moyenne, écart-type, quartiles)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -6937,7 +6695,6 @@ window.SYSTEM_STATE = {
   "ml-visualisation": {
    "label": "Visualisation (Matplotlib : histogramme, nuage de points)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -6951,7 +6708,6 @@ window.SYSTEM_STATE = {
   "ml-probabilites": {
    "label": "Probabilités de base",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -6965,7 +6721,6 @@ window.SYSTEM_STATE = {
   "ml-supervise-principe": {
    "label": "Apprentissage supervisé (caractéristiques, étiquettes, entraînement, prédiction)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -6979,7 +6734,6 @@ window.SYSTEM_STATE = {
   "ml-regression-lineaire": {
    "label": "Régression linéaire",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -6993,7 +6747,6 @@ window.SYSTEM_STATE = {
   "ml-fonction-cout": {
    "label": "Fonction de coût",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7007,7 +6760,6 @@ window.SYSTEM_STATE = {
   "ml-descente-gradient": {
    "label": "Descente de gradient",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7021,7 +6773,6 @@ window.SYSTEM_STATE = {
   "ml-normalisation": {
    "label": "Normalisation et standardisation",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7035,7 +6786,6 @@ window.SYSTEM_STATE = {
   "ml-entrainement-test": {
    "label": "Jeux d'entraînement, de validation et de test",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7049,7 +6799,6 @@ window.SYSTEM_STATE = {
   "ml-surapprentissage": {
    "label": "Surapprentissage et sous-apprentissage",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7063,7 +6812,6 @@ window.SYSTEM_STATE = {
   "ml-regression-logistique": {
    "label": "Régression logistique et classification multiclasse",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7077,7 +6825,6 @@ window.SYSTEM_STATE = {
   "ml-metriques-classification": {
    "label": "Métriques (précision, rappel, F1, matrice de confusion, ROC ; variance expliquée)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7091,7 +6838,6 @@ window.SYSTEM_STATE = {
   "ml-validation-croisee": {
    "label": "Validation croisée et comparaison de modèles",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7105,7 +6851,6 @@ window.SYSTEM_STATE = {
   "ml-ingenierie-caracteristiques": {
    "label": "Ingénierie des caractéristiques",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7119,7 +6864,6 @@ window.SYSTEM_STATE = {
   "ml-arbres-forets": {
    "label": "Arbres de décision, forêts et boosting (XGBoost)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7133,7 +6877,6 @@ window.SYSTEM_STATE = {
   "ml-clustering": {
    "label": "Partitionnement (k-moyennes)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7147,7 +6890,6 @@ window.SYSTEM_STATE = {
   "ml-reduction-dimension": {
    "label": "Réduction de dimension (ACP)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7161,7 +6903,6 @@ window.SYSTEM_STATE = {
   "ml-perceptron-multicouche": {
    "label": "Perceptron multicouche (couches, activations)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7175,7 +6916,6 @@ window.SYSTEM_STATE = {
   "ml-retropropagation": {
    "label": "Rétropropagation",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7189,7 +6929,6 @@ window.SYSTEM_STATE = {
   "ml-regularisation": {
    "label": "Régularisation (L1, L2, dropout, arrêt précoce)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7203,7 +6942,6 @@ window.SYSTEM_STATE = {
   "ml-optimiseurs": {
    "label": "Optimiseurs (SGD, momentum, Adam)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7217,7 +6955,6 @@ window.SYSTEM_STATE = {
   "ml-scikit-learn": {
    "label": "scikit-learn",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7231,7 +6968,6 @@ window.SYSTEM_STATE = {
   "ml-cnn-images": {
    "label": "Réseaux convolutifs et augmentation d'images",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7245,7 +6981,6 @@ window.SYSTEM_STATE = {
   "ml-ia-responsable": {
    "label": "IA responsable (biais, équité, confidentialité et consentement)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7259,7 +6994,6 @@ window.SYSTEM_STATE = {
   "ml-apprentissage-renforcement": {
    "label": "Apprentissage par renforcement (récompense, exploration, Q-learning)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7273,7 +7007,6 @@ window.SYSTEM_STATE = {
   "ml-traitement-signal": {
    "label": "Traitement du signal (filtres, transformée de Fourier, EEG)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7287,7 +7020,6 @@ window.SYSTEM_STATE = {
   "ml-reseaux-recurrents": {
    "label": "Réseaux récurrents (RNN, LSTM)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7301,7 +7033,6 @@ window.SYSTEM_STATE = {
   "ml-pytorch": {
    "label": "Frameworks d'apprentissage profond (PyTorch)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7315,7 +7046,6 @@ window.SYSTEM_STATE = {
   "ml-entrainement-gpu": {
    "label": "Entraînement sur GPU (lots, précision mixte)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7329,7 +7059,6 @@ window.SYSTEM_STATE = {
   "ml-hyperparametres": {
    "label": "Recherche d'hyperparamètres",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7343,7 +7072,6 @@ window.SYSTEM_STATE = {
   "ml-desequilibre-classes": {
    "label": "Classes déséquilibrées",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7357,7 +7085,6 @@ window.SYSTEM_STATE = {
   "ml-pipelines-mlops": {
    "label": "Pipelines automatisés et entraînement continu (Kubeflow, Vertex AI Pipelines)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7371,7 +7098,6 @@ window.SYSTEM_STATE = {
   "ml-service-modeles": {
    "label": "Servir un modèle (en ligne, par lots, mise à l'échelle)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7385,7 +7111,6 @@ window.SYSTEM_STATE = {
   "ml-surveillance-derive": {
    "label": "Surveillance en production et dérive des données",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7399,7 +7124,6 @@ window.SYSTEM_STATE = {
   "ml-suivi-experiences": {
    "label": "Suivi des expériences, registre de modèles, versions des données",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7413,7 +7137,6 @@ window.SYSTEM_STATE = {
   "ml-feature-store": {
    "label": "Magasin de caractéristiques",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7427,7 +7150,6 @@ window.SYSTEM_STATE = {
   "ml-solutions-low-code": {
    "label": "Solutions à peu de code sur le cloud (BigQuery ML, AutoML, Vertex AI)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7441,7 +7163,6 @@ window.SYSTEM_STATE = {
   "ml-biais-variance": {
    "label": "Compromis biais-variance et théorie de l'apprentissage",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7455,7 +7176,6 @@ window.SYSTEM_STATE = {
   "ml-optimisation-convexe": {
    "label": "Optimisation convexe",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7469,7 +7189,6 @@ window.SYSTEM_STATE = {
   "ml-entrainement-distribue": {
    "label": "Entraînement distribué (parallélisme de données et de modèle)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7483,7 +7202,6 @@ window.SYSTEM_STATE = {
   "ml-interpretabilite": {
    "label": "Interprétabilité (SHAP, attributions)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7497,7 +7215,6 @@ window.SYSTEM_STATE = {
   "ml-modeles-generatifs": {
    "label": "Modèles génératifs (VAE, GAN, diffusion)",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7511,7 +7228,6 @@ window.SYSTEM_STATE = {
   "ml-inference-bayesienne": {
    "label": "Inférence bayésienne",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7525,7 +7241,6 @@ window.SYSTEM_STATE = {
   "ml-auto-supervise": {
    "label": "Apprentissage auto-supervisé",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7539,7 +7254,6 @@ window.SYSTEM_STATE = {
   "ml-robustesse-adversariale": {
    "label": "Robustesse face aux exemples adverses",
    "section": null,
-   "goal": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
    "measured": false,
@@ -7553,7 +7267,6 @@ window.SYSTEM_STATE = {
   "c-makefile": {
    "label": "Makefile (règles, dépendances, variables, éviter de relier pour rien)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7567,7 +7280,6 @@ window.SYSTEM_STATE = {
   "c-debogage-outils": {
    "label": "Outils de débogage (`gdb`, Valgrind, sanitizers)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7581,7 +7293,6 @@ window.SYSTEM_STATE = {
   "c-tri-recherche-stdlib": {
    "label": "Fonctions de chaînes et de mémoire, `qsort` et `bsearch`",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7595,7 +7306,6 @@ window.SYSTEM_STATE = {
   "c-comportement-indefini": {
    "label": "Comportement indéfini, non spécifié, défini par l'implémentation",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7609,7 +7319,6 @@ window.SYSTEM_STATE = {
   "c-alignement-remplissage": {
    "label": "Alignement et remplissage des structures (`sizeof`)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7623,7 +7332,6 @@ window.SYSTEM_STATE = {
   "c-macros-avancees": {
    "label": "Macros avancées (`#`, `##`, variadiques, double évaluation)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7637,7 +7345,6 @@ window.SYSTEM_STATE = {
   "c-fonctions-variadiques": {
    "label": "Fonctions variadiques (`stdarg.h`, famille `vprintf`)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7651,7 +7358,6 @@ window.SYSTEM_STATE = {
   "c-symboles-sections": {
    "label": "Symboles, visibilité et sections (`.text`, `.data`, `.bss`)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7665,7 +7371,6 @@ window.SYSTEM_STATE = {
   "c-controle-descripteurs": {
    "label": "Contrôle des descripteurs (`fcntl`, `dup`, modes non bloquants)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7679,7 +7384,6 @@ window.SYSTEM_STATE = {
   "c-caracteres-larges": {
    "label": "Caractères larges et Unicode (`wchar_t`, UTF-8)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7693,7 +7397,6 @@ window.SYSTEM_STATE = {
   "c-processus-threads": {
    "label": "Processus et threads (modèles Unix et Windows, `threads.h` de C11, sûreté des fonctions)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7707,7 +7410,6 @@ window.SYSTEM_STATE = {
   "c-flottants-ieee754": {
    "label": "Nombres flottants IEEE 754 (représentation, précision, comparaisons)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7721,7 +7423,6 @@ window.SYSTEM_STATE = {
   "c-sauts-non-locaux": {
    "label": "Sauts non locaux (`setjmp`, `longjmp`)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7735,7 +7436,6 @@ window.SYSTEM_STATE = {
   "c-declarations-complexes": {
    "label": "Déclarations complexes (pointeur de fonction qui renvoie un tableau...)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7749,7 +7449,6 @@ window.SYSTEM_STATE = {
   "c-aliasing-strict": {
    "label": "Règle d'aliasing strict",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7763,7 +7462,6 @@ window.SYSTEM_STATE = {
   "c-atomiques-modele-memoire": {
    "label": "Atomiques et modèle mémoire de C11",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7777,7 +7475,6 @@ window.SYSTEM_STATE = {
   "c-promotions-entieres": {
    "label": "Promotions entières, conversions arithmétiques, dépassement signé",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7791,7 +7488,6 @@ window.SYSTEM_STATE = {
   "c-points-sequence": {
    "label": "Points de séquence et ordre d'évaluation",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7805,7 +7501,6 @@ window.SYSTEM_STATE = {
   "c-optimiseur": {
    "label": "Ce que l'optimiseur suppose (comportement indéfini exploité, inlining, LTO)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7819,7 +7514,6 @@ window.SYSTEM_STATE = {
   "c-allocateur-maison": {
    "label": "Écrire un allocateur (listes libres, fragmentation)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7833,7 +7527,6 @@ window.SYSTEM_STATE = {
   "c-performance-cache": {
    "label": "Performance et cache (localité, mesure)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7847,7 +7540,6 @@ window.SYSTEM_STATE = {
   "c-durcissement": {
    "label": "Durcissement (`_FORTIFY_SOURCE`, canaris, PIE, RELRO)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7861,7 +7553,6 @@ window.SYSTEM_STATE = {
   "c-assembleur-en-ligne": {
    "label": "Assembleur en ligne (contraintes, registres modifiés)",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7875,7 +7566,6 @@ window.SYSTEM_STATE = {
   "c-precision-arbitraire": {
    "label": "Arithmétique en précision arbitraire",
    "section": null,
-   "goal": null,
    "card": "c",
    "last_practice": null,
    "measured": false,
@@ -7889,7 +7579,6 @@ window.SYSTEM_STATE = {
   "cpp-flux-iostream": {
    "label": "Flux (`std::cout`, `std::cin`, `std::fstream`)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -7903,7 +7592,6 @@ window.SYSTEM_STATE = {
   "cpp-templates": {
    "label": "Templates de fonctions et de classes, templates imbriqués",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -7917,7 +7605,6 @@ window.SYSTEM_STATE = {
   "cpp-raii": {
    "label": "RAII (ressource liée à la durée de vie d'un objet)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -7931,7 +7618,6 @@ window.SYSTEM_STATE = {
   "cpp-conteneurs-associatifs": {
    "label": "Conteneurs associatifs (`set`, `multiset`, `map`, `multimap`)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -7945,7 +7631,6 @@ window.SYSTEM_STATE = {
   "cpp-iterateurs": {
    "label": "Itérateurs (catégories, intervalles)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -7959,7 +7644,6 @@ window.SYSTEM_STATE = {
   "cpp-algorithmes-non-modifiants": {
    "label": "Algorithmes sans modification (parcourir, chercher, compter, comparer)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -7973,7 +7657,6 @@ window.SYSTEM_STATE = {
   "cpp-algorithmes-modifiants": {
    "label": "Algorithmes de modification (copier, transformer, remplacer, supprimer, réordonner)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -7987,7 +7670,6 @@ window.SYSTEM_STATE = {
   "cpp-algorithmes-tri-recherche": {
    "label": "Tri et recherche dichotomique de la STL",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8001,7 +7683,6 @@ window.SYSTEM_STATE = {
   "cpp-algorithmes-fusion-tas": {
    "label": "Fusion, opérations d'ensemble, tas, minimum et maximum de la STL",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8015,7 +7696,6 @@ window.SYSTEM_STATE = {
   "cpp-foncteurs-adaptateurs": {
    "label": "Objets fonctions et adaptateurs de fonctions",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8029,7 +7709,6 @@ window.SYSTEM_STATE = {
   "cpp-flux-formatage": {
    "label": "Flux avancés (drapeaux de format, manipulateurs)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8043,7 +7722,6 @@ window.SYSTEM_STATE = {
   "cpp-pointeurs-intelligents": {
    "label": "Pointeurs intelligents (`unique_ptr`, `shared_ptr`, `weak_ptr`)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8057,7 +7735,6 @@ window.SYSTEM_STATE = {
   "cpp-semantique-deplacement": {
    "label": "Sémantique de déplacement",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8071,7 +7748,6 @@ window.SYSTEM_STATE = {
   "cpp-lambdas": {
    "label": "Lambdas et captures",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8085,7 +7761,6 @@ window.SYSTEM_STATE = {
   "cpp-auto-inference": {
    "label": "`auto` et inférence de type",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8099,7 +7774,6 @@ window.SYSTEM_STATE = {
   "cpp-specialisation-templates": {
    "label": "Spécialisation de templates",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8113,7 +7787,6 @@ window.SYSTEM_STATE = {
   "cpp-complexite-invalidation": {
    "label": "Complexité des conteneurs et invalidation des itérateurs",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8127,7 +7800,6 @@ window.SYSTEM_STATE = {
   "cpp-threads": {
    "label": "Concurrence standard (`std::thread`, `std::mutex`)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8141,7 +7813,6 @@ window.SYSTEM_STATE = {
   "cpp-calcul-compilation": {
    "label": "Calcul à la compilation (`constexpr`, `consteval`)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8155,7 +7826,6 @@ window.SYSTEM_STATE = {
   "cpp-sfinae-concepts": {
    "label": "SFINAE et concepts",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8169,7 +7839,6 @@ window.SYSTEM_STATE = {
   "cpp-templates-variadiques": {
    "label": "Templates variadiques et métaprogrammation",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8183,7 +7852,6 @@ window.SYSTEM_STATE = {
   "cpp-categories-valeurs": {
    "label": "Catégories de valeurs et transfert parfait",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8197,7 +7865,6 @@ window.SYSTEM_STATE = {
   "cpp-modele-objet": {
    "label": "Modèle objet (vtable, disposition mémoire, coût du virtuel)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8211,7 +7878,6 @@ window.SYSTEM_STATE = {
   "cpp-atomiques": {
    "label": "Atomiques et modèle mémoire",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8225,7 +7891,6 @@ window.SYSTEM_STATE = {
   "cpp-allocateurs": {
    "label": "Allocateurs",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8239,7 +7904,6 @@ window.SYSTEM_STATE = {
   "cpp-odr-liaison": {
    "label": "Règle de définition unique et liaison des templates",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8253,7 +7917,6 @@ window.SYSTEM_STATE = {
   "cpp-ranges-coroutines": {
    "label": "Ranges et coroutines (C++20)",
    "section": null,
-   "goal": null,
    "card": "cpp",
    "last_practice": null,
    "measured": false,
@@ -8267,7 +7930,6 @@ window.SYSTEM_STATE = {
   "web-client-serveur": {
    "label": "Application web : cycle requête, traitement, réponse côté serveur",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8281,7 +7943,6 @@ window.SYSTEM_STATE = {
   "web-routage": {
    "label": "Routage (adresse vers contrôleur, paramètres de route)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8295,7 +7956,6 @@ window.SYSTEM_STATE = {
   "web-mvc": {
    "label": "Modèle, vue, contrôleur",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8309,7 +7969,6 @@ window.SYSTEM_STATE = {
   "web-structure-framework": {
    "label": "Anatomie d'un projet de framework (Django, Rails, Symfony)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8323,7 +7982,6 @@ window.SYSTEM_STATE = {
   "web-gabarits": {
    "label": "Gabarits et échappement automatique",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8337,7 +7995,6 @@ window.SYSTEM_STATE = {
   "web-formulaires-validation": {
    "label": "Formulaires et validation côté serveur",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8351,7 +8008,6 @@ window.SYSTEM_STATE = {
   "web-configuration": {
    "label": "Configuration et environnements (variables d'environnement, développement contre production)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8365,7 +8021,6 @@ window.SYSTEM_STATE = {
   "web-json-api": {
    "label": "Réponses JSON et premières API",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8379,7 +8034,6 @@ window.SYSTEM_STATE = {
   "web-gestion-erreurs": {
    "label": "Gestion des erreurs et pages d'erreur de l'application",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8393,7 +8047,6 @@ window.SYSTEM_STATE = {
   "web-fichiers-statiques": {
    "label": "Fichiers statiques et ressources",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8407,7 +8060,6 @@ window.SYSTEM_STATE = {
   "web-orm": {
    "label": "ORM (modèles, relations, requêtes, problème N+1)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8421,7 +8073,6 @@ window.SYSTEM_STATE = {
   "web-migrations": {
    "label": "Migrations de schéma",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8435,7 +8086,6 @@ window.SYSTEM_STATE = {
   "web-sessions-authentification": {
    "label": "Authentification par session ou par jeton",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8449,7 +8099,6 @@ window.SYSTEM_STATE = {
   "web-mots-de-passe": {
    "label": "Stockage des mots de passe (hachage lent, sel)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8463,7 +8112,6 @@ window.SYSTEM_STATE = {
   "web-autorisation": {
    "label": "Autorisation (rôles, permissions, contrôle d'accès)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8477,7 +8125,6 @@ window.SYSTEM_STATE = {
   "web-api-rest": {
    "label": "Conception d'API REST (ressources, verbes, codes, pagination, versions)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8491,7 +8138,6 @@ window.SYSTEM_STATE = {
   "web-intergiciels": {
    "label": "Intergiciels et cycle de traitement d'une requête",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8505,7 +8151,6 @@ window.SYSTEM_STATE = {
   "web-securite-owasp": {
    "label": "Sécurité applicative (injection, XSS, CSRF ; le top 10 d'OWASP)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8519,7 +8164,6 @@ window.SYSTEM_STATE = {
   "web-cors": {
    "label": "Partage entre origines (CORS)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8533,7 +8177,6 @@ window.SYSTEM_STATE = {
   "web-televersement": {
    "label": "Téléversement et stockage de fichiers",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8547,7 +8190,6 @@ window.SYSTEM_STATE = {
   "web-courriels": {
    "label": "Envoi de courriels et vérification d'adresse",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8561,7 +8203,6 @@ window.SYSTEM_STATE = {
   "web-tests-integration": {
    "label": "Tests fonctionnels et d'intégration",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8575,7 +8216,6 @@ window.SYSTEM_STATE = {
   "web-commandes-console": {
    "label": "Commandes en console du framework",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8589,7 +8229,6 @@ window.SYSTEM_STATE = {
   "web-oauth-oidc": {
    "label": "Connexion par un fournisseur tiers (OAuth 2.0, OpenID Connect)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8603,7 +8242,6 @@ window.SYSTEM_STATE = {
   "web-jwt": {
    "label": "Jetons JWT (signature, expiration, révocation)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8617,7 +8255,6 @@ window.SYSTEM_STATE = {
   "web-temps-reel": {
    "label": "Temps réel (WebSockets, événements envoyés par le serveur)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8631,7 +8268,6 @@ window.SYSTEM_STATE = {
   "web-taches-fond": {
    "label": "Tâches de fond et files de messages",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8645,7 +8281,6 @@ window.SYSTEM_STATE = {
   "web-cache": {
    "label": "Cache (HTTP, application, Redis)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8659,7 +8294,6 @@ window.SYSTEM_STATE = {
   "web-streaming-media": {
    "label": "Diffusion de médias (requêtes par plages, flux vidéo)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8673,7 +8307,6 @@ window.SYSTEM_STATE = {
   "web-limitation-debit": {
    "label": "Limitation de débit et protection contre les abus",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8687,7 +8320,6 @@ window.SYSTEM_STATE = {
   "web-graphql": {
    "label": "GraphQL",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8701,7 +8333,6 @@ window.SYSTEM_STATE = {
   "web-rendu-serveur-spa": {
    "label": "Rendu serveur contre application monopage",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8715,7 +8346,6 @@ window.SYSTEM_STATE = {
   "web-deploiement": {
    "label": "Déploiement (application à douze facteurs, proxy inverse, conteneurs)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8729,7 +8359,6 @@ window.SYSTEM_STATE = {
   "web-observabilite": {
    "label": "Journaux et métriques de l'application",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8743,7 +8372,6 @@ window.SYSTEM_STATE = {
   "web-tests-bout-en-bout": {
    "label": "Tests de bout en bout",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8757,7 +8385,6 @@ window.SYSTEM_STATE = {
   "web-architecture-distribuee": {
    "label": "Architecture distribuée (services, files de messages)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8771,7 +8398,6 @@ window.SYSTEM_STATE = {
   "web-idempotence-sagas": {
    "label": "Idempotence et transactions distribuées (sagas)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8785,7 +8411,6 @@ window.SYSTEM_STATE = {
   "web-montee-charge": {
    "label": "Montée en charge horizontale (sessions partagées, répartition de charge)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8799,7 +8424,6 @@ window.SYSTEM_STATE = {
   "web-securite-avancee": {
    "label": "Sécurité avancée (SSRF, désérialisation, chaîne d'approvisionnement)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8813,7 +8437,6 @@ window.SYSTEM_STATE = {
   "web-performance-serveur": {
    "label": "Performance du serveur (profilage, réservoirs de connexions)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8827,7 +8450,6 @@ window.SYSTEM_STATE = {
   "web-cqrs-evenements": {
    "label": "CQRS et sourçage d'événements",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8841,7 +8463,6 @@ window.SYSTEM_STATE = {
   "web-pubsub-distribue": {
    "label": "Publication et abonnement distribués pour le temps réel",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8855,7 +8476,6 @@ window.SYSTEM_STATE = {
   "web-evolution-api": {
    "label": "Évolution d'une API (compatibilité, dépréciation)",
    "section": null,
-   "goal": null,
    "card": "developpement-web",
    "last_practice": null,
    "measured": false,
@@ -8869,7 +8489,6 @@ window.SYSTEM_STATE = {
   "docker-dockerfile": {
    "label": "Dockerfile (`FROM`, `RUN`, `COPY`, `CMD`, `ENTRYPOINT`)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8883,7 +8502,6 @@ window.SYSTEM_STATE = {
   "docker-cycle-vie": {
    "label": "Cycle de vie d'un conteneur (`run`, `ps`, `stop`, `rm`, `logs`, `exec`)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8897,7 +8515,6 @@ window.SYSTEM_STATE = {
   "docker-publication-ports": {
    "label": "Publication de ports",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8911,7 +8528,6 @@ window.SYSTEM_STATE = {
   "docker-variables-environnement": {
    "label": "Variables d'environnement (`ENV`, `.env`)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8925,7 +8541,6 @@ window.SYSTEM_STATE = {
   "docker-compose-dependances": {
    "label": "Dépendances et redémarrage dans le compose (`depends_on`, `restart`)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8939,7 +8554,6 @@ window.SYSTEM_STATE = {
   "docker-couches-cache": {
    "label": "Couches d'image et cache de construction",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8953,7 +8567,6 @@ window.SYSTEM_STATE = {
   "docker-secrets": {
    "label": "Secrets (jamais dans l'image)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8967,7 +8580,6 @@ window.SYSTEM_STATE = {
   "docker-healthcheck": {
    "label": "Vérification de santé (`HEALTHCHECK`)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8981,7 +8593,6 @@ window.SYSTEM_STATE = {
   "docker-registre-etiquettes": {
    "label": "Registre et étiquettes (`login`, `push`, `pull`, `tag`, suppression)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -8995,7 +8606,6 @@ window.SYSTEM_STATE = {
   "docker-installation-demon": {
    "label": "Installer et configurer le moteur (`daemon.json`, pilotes de journalisation, sauvegarde)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9009,7 +8619,6 @@ window.SYSTEM_STATE = {
   "docker-multi-etapes": {
    "label": "Construction en plusieurs étapes",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9023,7 +8632,6 @@ window.SYSTEM_STATE = {
   "docker-image-minimale": {
    "label": "Image minimale (Alpine, distroless, surface d'attaque)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9037,7 +8645,6 @@ window.SYSTEM_STATE = {
   "docker-pilotes-reseau": {
    "label": "Pilotes réseau (bridge, host, overlay, répartition d'entrée)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9051,7 +8658,6 @@ window.SYSTEM_STATE = {
   "docker-pilotes-stockage": {
    "label": "Pilotes de stockage (overlayfs, couche d'écriture)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9065,7 +8671,6 @@ window.SYSTEM_STATE = {
   "docker-limites-ressources": {
    "label": "Limites de ressources (processeur, mémoire)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9079,7 +8684,6 @@ window.SYSTEM_STATE = {
   "docker-rootless-capacites": {
    "label": "Mode rootless, capacités et espaces de noms utilisateur",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9093,7 +8697,6 @@ window.SYSTEM_STATE = {
   "docker-journalisation": {
    "label": "Journalisation et supervision",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9107,7 +8710,6 @@ window.SYSTEM_STATE = {
   "docker-construction-reproductible": {
    "label": "Construction reproductible (versions épinglées, BuildKit)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9121,7 +8723,6 @@ window.SYSTEM_STATE = {
   "docker-swarm": {
    "label": "Swarm (services, piles, nœuds, mise à l'échelle)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9135,7 +8736,6 @@ window.SYSTEM_STATE = {
   "docker-kubernetes-bases": {
    "label": "Bases de Kubernetes (pods, déploiements, services, volumes persistants, ConfigMap)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9149,7 +8749,6 @@ window.SYSTEM_STATE = {
   "docker-oci-runtime": {
    "label": "Norme OCI et environnement d'exécution (runc, containerd)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9163,7 +8762,6 @@ window.SYSTEM_STATE = {
   "docker-plateforme-entreprise": {
    "label": "Plateforme d'entreprise (MKE, MSR, contrôle d'accès par rôles, TLS mutuel)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9177,7 +8775,6 @@ window.SYSTEM_STATE = {
   "docker-seccomp-apparmor": {
    "label": "Profils seccomp et AppArmor",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9191,7 +8788,6 @@ window.SYSTEM_STATE = {
   "docker-chaine-approvisionnement": {
    "label": "Chaîne d'approvisionnement (signature et Content Trust, SBOM, analyse)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9205,7 +8801,6 @@ window.SYSTEM_STATE = {
   "docker-reseau-internes": {
    "label": "Réseau interne de Docker (NAT, iptables, DNS embarqué)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9219,7 +8814,6 @@ window.SYSTEM_STATE = {
   "docker-demon-socket": {
    "label": "API du démon et risques de `docker.sock`",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9233,7 +8827,6 @@ window.SYSTEM_STATE = {
   "docker-multi-architecture": {
    "label": "Images multi-architectures",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9247,7 +8840,6 @@ window.SYSTEM_STATE = {
   "docker-debogage": {
    "label": "Débogage de conteneurs (`nsenter`, images sans shell)",
    "section": null,
-   "goal": null,
    "card": "docker",
    "last_practice": null,
    "measured": false,
@@ -9261,7 +8853,6 @@ window.SYSTEM_STATE = {
   "infographie-pixels-couleurs": {
    "label": "Pixel, image, couleur RGBA et tampon d'image",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9275,7 +8866,6 @@ window.SYSTEM_STATE = {
   "infographie-vecteurs": {
    "label": "Vecteurs (somme, produit scalaire, norme)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9289,7 +8879,6 @@ window.SYSTEM_STATE = {
   "infographie-reperes": {
    "label": "Repères et coordonnées 2D et 3D",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9303,7 +8892,6 @@ window.SYSTEM_STATE = {
   "infographie-maillage": {
    "label": "Maillage (sommets, faces, triangles)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9317,7 +8905,6 @@ window.SYSTEM_STATE = {
   "infographie-glsl": {
    "label": "GLSL (shaders de sommets et de fragments, uniformes, attributs)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9331,7 +8918,6 @@ window.SYSTEM_STATE = {
   "infographie-tampon-profondeur": {
    "label": "Tampon de profondeur et élimination des faces arrière",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9345,7 +8931,6 @@ window.SYSTEM_STATE = {
   "infographie-modele-hierarchique": {
    "label": "Modèle hiérarchique (pile de matrices)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9359,7 +8944,6 @@ window.SYSTEM_STATE = {
   "infographie-images-cles": {
    "label": "Animation par images clés et interpolation",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9373,7 +8957,6 @@ window.SYSTEM_STATE = {
   "infographie-collisions": {
    "label": "Collisions (boîtes alignées, réponse)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9387,7 +8970,6 @@ window.SYSTEM_STATE = {
   "infographie-quaternions": {
    "label": "Quaternions",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9401,7 +8983,6 @@ window.SYSTEM_STATE = {
   "infographie-phong": {
    "label": "Éclairage de Phong et Blinn (ambiant, diffus, spéculaire)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9415,7 +8996,6 @@ window.SYSTEM_STATE = {
   "infographie-matrice-normales": {
    "label": "Matrice des normales",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9429,7 +9009,6 @@ window.SYSTEM_STATE = {
   "infographie-filtrage-textures": {
    "label": "Filtrage des textures et mipmaps",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9443,7 +9022,6 @@ window.SYSTEM_STATE = {
   "infographie-graphe-scene": {
    "label": "Graphe de scène et entités-composants",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9457,7 +9035,6 @@ window.SYSTEM_STATE = {
   "infographie-squelette": {
    "label": "Animation squelettale",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9471,7 +9048,6 @@ window.SYSTEM_STATE = {
   "infographie-instanciation": {
    "label": "Instanciation et réduction des appels de dessin",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9485,7 +9061,6 @@ window.SYSTEM_STATE = {
   "infographie-transparence": {
    "label": "Transparence et mélange",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9499,7 +9074,6 @@ window.SYSTEM_STATE = {
   "infographie-ombres": {
    "label": "Ombres par carte de profondeur",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9513,7 +9087,6 @@ window.SYSTEM_STATE = {
   "infographie-pbr": {
    "label": "Rendu physiquement réaliste (PBR)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9527,7 +9100,6 @@ window.SYSTEM_STATE = {
   "infographie-rendu-differe": {
    "label": "Rendu différé",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9541,7 +9113,6 @@ window.SYSTEM_STATE = {
   "infographie-gpu-internes": {
    "label": "Fonctionnement du GPU et synchronisation CPU-GPU",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9555,7 +9126,6 @@ window.SYSTEM_STATE = {
   "infographie-precision-profondeur": {
    "label": "Précision flottante (z-fighting, profondeur inversée)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9569,7 +9139,6 @@ window.SYSTEM_STATE = {
   "infographie-gamma": {
    "label": "Espaces de couleur et correction gamma",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9583,7 +9152,6 @@ window.SYSTEM_STATE = {
   "infographie-elimination-lod": {
    "label": "Élimination hors champ et niveaux de détail",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9597,7 +9165,6 @@ window.SYSTEM_STATE = {
   "infographie-api-bas-niveau": {
    "label": "API bas niveau (Vulkan : commandes, synchronisation explicite)",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9611,7 +9178,6 @@ window.SYSTEM_STATE = {
   "infographie-pas-fixe": {
    "label": "Pas de simulation fixe et interpolation du rendu",
    "section": null,
-   "goal": null,
    "card": "infographie-3d",
    "last_practice": null,
    "measured": false,
@@ -9625,7 +9191,6 @@ window.SYSTEM_STATE = {
   "js-types-valeurs": {
    "label": "Types primitifs, objets et valeurs (`typeof`, `null`, `undefined`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9639,7 +9204,6 @@ window.SYSTEM_STATE = {
   "js-portee-declarations": {
    "label": "`let`, `const`, `var`, portée de bloc et remontée",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9653,7 +9217,6 @@ window.SYSTEM_STATE = {
   "js-coercition-egalite": {
    "label": "Conversions implicites et égalités `==` contre `===`",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9667,7 +9230,6 @@ window.SYSTEM_STATE = {
   "js-operateurs-interaction": {
    "label": "Opérateurs et interaction avec l'utilisateur (`console`, `prompt`, `alert`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9681,7 +9243,6 @@ window.SYSTEM_STATE = {
   "js-conditions-boucles": {
    "label": "Conditions et boucles (`for…of`, `for…in`, `switch`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9695,7 +9256,6 @@ window.SYSTEM_STATE = {
   "js-fonctions": {
    "label": "Fonctions (déclaration, expression, fléchée, paramètres par défaut et reste)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9709,7 +9269,6 @@ window.SYSTEM_STATE = {
   "js-tableaux": {
    "label": "Tableaux et leurs méthodes (`map`, `filter`, `reduce`, `sort`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9723,7 +9282,6 @@ window.SYSTEM_STATE = {
   "js-objets-litteraux": {
    "label": "Objets littéraux (propriétés, méthodes, parcours)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9737,7 +9295,6 @@ window.SYSTEM_STATE = {
   "js-chaines-gabarits": {
    "label": "Chaînes et gabarits de chaînes",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9751,7 +9308,6 @@ window.SYSTEM_STATE = {
   "js-exceptions-debogage": {
    "label": "Exceptions (`try`, `catch`, `finally`, `throw`) et débogage",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9765,7 +9321,6 @@ window.SYSTEM_STATE = {
   "js-dom-evenements": {
    "label": "DOM et événements du navigateur",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9779,7 +9334,6 @@ window.SYSTEM_STATE = {
   "js-modules-es": {
    "label": "Modules ES (`import`, `export`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9793,7 +9347,6 @@ window.SYSTEM_STATE = {
   "js-fermetures": {
    "label": "Fermetures et fabriques de fonctions",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9807,7 +9360,6 @@ window.SYSTEM_STATE = {
   "js-this-liaison": {
    "label": "`this` et sa liaison (`call`, `apply`, `bind`, fonctions fléchées)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9821,7 +9373,6 @@ window.SYSTEM_STATE = {
   "js-prototypes": {
    "label": "Prototypes, chaîne de prototypes et `Object.create`",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9835,7 +9386,6 @@ window.SYSTEM_STATE = {
   "js-classes": {
    "label": "Classes (constructeur, héritage, accesseurs, champs privés, membres statiques)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9849,7 +9399,6 @@ window.SYSTEM_STATE = {
   "js-destructuration": {
    "label": "Déstructuration, décomposition et propriétés calculées",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9863,7 +9412,6 @@ window.SYSTEM_STATE = {
   "js-objets-natifs": {
    "label": "Objets natifs (`Date`, `Math`, `Map`, `Set`, `RegExp`, `JSON`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9877,7 +9425,6 @@ window.SYSTEM_STATE = {
   "js-iterateurs-generateurs": {
    "label": "Itérateurs et générateurs",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9891,7 +9438,6 @@ window.SYSTEM_STATE = {
   "js-promesses": {
    "label": "Promesses",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9905,7 +9451,6 @@ window.SYSTEM_STATE = {
   "js-async-await": {
    "label": "`async` et `await`",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9919,7 +9464,6 @@ window.SYSTEM_STATE = {
   "js-boucle-evenements": {
    "label": "Boucle d'événements (pile, file de tâches, microtâches)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9933,7 +9477,6 @@ window.SYSTEM_STATE = {
   "js-fetch": {
    "label": "`fetch` et requêtes HTTP depuis le navigateur",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9947,7 +9490,6 @@ window.SYSTEM_STATE = {
   "js-node-npm": {
    "label": "Node.js, npm et `package.json`",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9961,7 +9503,6 @@ window.SYSTEM_STATE = {
   "ts-types-interfaces": {
    "label": "TypeScript : annotations, interfaces, unions et rétrécissement",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9975,7 +9516,6 @@ window.SYSTEM_STATE = {
   "ts-generiques": {
    "label": "TypeScript : génériques",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -9989,7 +9529,6 @@ window.SYSTEM_STATE = {
   "js-fonctionnel": {
    "label": "Style fonctionnel (fonctions pures, immutabilité, composition)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10003,7 +9542,6 @@ window.SYSTEM_STATE = {
   "js-composants-interface": {
    "label": "Interface à composants (React : composants, propriétés, état, hooks)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10017,7 +9555,6 @@ window.SYSTEM_STATE = {
   "js-etat-application": {
    "label": "État d'application (Redux : magasin, actions, réducteurs purs)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10031,7 +9568,6 @@ window.SYSTEM_STATE = {
   "js-tests": {
    "label": "Tests (Jest ou Vitest, simulations, couverture)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10045,7 +9581,6 @@ window.SYSTEM_STATE = {
   "js-outils-construction": {
    "label": "Construction (Vite ou webpack, transpilation, cartes de source)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10059,7 +9594,6 @@ window.SYSTEM_STATE = {
   "ts-types-avances": {
    "label": "TypeScript : types conditionnels et mappés, inférence, gardes de type",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10073,7 +9607,6 @@ window.SYSTEM_STATE = {
   "ts-configuration": {
    "label": "TypeScript : `tsconfig` et mode strict",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10087,7 +9620,6 @@ window.SYSTEM_STATE = {
   "js-securite-navigateur": {
    "label": "Sécurité dans le navigateur (XSS par le DOM, CSP, stockage des jetons)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10101,7 +9633,6 @@ window.SYSTEM_STATE = {
   "js-canvas-animation": {
    "label": "Canvas 2D et animation (`requestAnimationFrame`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10115,7 +9646,6 @@ window.SYSTEM_STATE = {
   "js-erreurs-asynchrones": {
    "label": "Erreurs asynchrones (rejets non gérés, annulation par `AbortController`)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10129,7 +9659,6 @@ window.SYSTEM_STATE = {
   "js-mobile-multiplateforme": {
    "label": "Application mobile multiplateforme (React Native)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10143,7 +9672,6 @@ window.SYSTEM_STATE = {
   "js-proxy-reflect": {
    "label": "`Proxy`, `Reflect` et métaprogrammation",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10157,7 +9685,6 @@ window.SYSTEM_STATE = {
   "js-moteur-jit": {
    "label": "Moteur et compilation à la volée (V8 : classes cachées, caches en ligne)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10171,7 +9698,6 @@ window.SYSTEM_STATE = {
   "js-specification": {
    "label": "Spécification ECMAScript (opérations abstraites)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10185,7 +9711,6 @@ window.SYSTEM_STATE = {
   "js-node-libuv": {
    "label": "Boucle d'événements de Node.js (libuv, phases)",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10199,7 +9724,6 @@ window.SYSTEM_STATE = {
   "js-workers-memoire-partagee": {
    "label": "Workers, `SharedArrayBuffer` et `Atomics`",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10213,7 +9737,6 @@ window.SYSTEM_STATE = {
   "js-ramasse-miettes": {
    "label": "Ramasse-miettes et fuites mémoire",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10227,7 +9750,6 @@ window.SYSTEM_STATE = {
   "js-interop-modules": {
    "label": "Interopérabilité CommonJS et modules ES",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10241,7 +9763,6 @@ window.SYSTEM_STATE = {
   "ts-compilateur": {
    "label": "TypeScript : API du compilateur et transformations",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10255,7 +9776,6 @@ window.SYSTEM_STATE = {
   "js-webassembly": {
    "label": "WebAssembly depuis JavaScript",
    "section": null,
-   "goal": null,
    "card": "javascript",
    "last_practice": null,
    "measured": false,
@@ -10269,7 +9789,6 @@ window.SYSTEM_STATE = {
   "linux-liens-physiques-symboliques": {
    "label": "Liens physiques et symboliques (même inode contre chemin)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10283,7 +9802,6 @@ window.SYSTEM_STATE = {
   "linux-archives-compression": {
    "label": "Archives et compression (`tar`, `gzip`, `bzip2`, `xz`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10297,7 +9815,6 @@ window.SYSTEM_STATE = {
   "linux-editeur-texte": {
    "label": "Éditer un fichier en console (`vi`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10311,7 +9828,6 @@ window.SYSTEM_STATE = {
   "linux-peripheriques-detection": {
    "label": "Matériel détecté (`lspci`, `lsusb`, `lsmod`, `/proc`, `/sys`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10325,7 +9841,6 @@ window.SYSTEM_STATE = {
   "linux-systemes-fichiers": {
    "label": "Systèmes de fichiers (ext4, XFS, vfat ; inode, bloc, journal ; `mkfs`, `fsck`, `df`, `du`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10339,7 +9854,6 @@ window.SYSTEM_STATE = {
   "linux-signaux-processus": {
    "label": "Signaux et contrôle des processus (`kill`, `top`, priorité `nice` et `renice`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10353,7 +9867,6 @@ window.SYSTEM_STATE = {
   "linux-init-systemd": {
    "label": "Gestion centrale du démarrage : systemd (unités, cibles, cible par défaut, activation au démarrage) et System V (`/etc/inittab`, niveaux d'exécution, scripts `rc`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10367,7 +9880,6 @@ window.SYSTEM_STATE = {
   "linux-journaux-systeme": {
    "label": "Journaux du système (`journalctl`, journal persistant, syslog, `dmesg`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10381,7 +9893,6 @@ window.SYSTEM_STATE = {
   "linux-planification-taches": {
    "label": "Tâches planifiées (`at`, cron, minuteries systemd)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10395,7 +9906,6 @@ window.SYSTEM_STATE = {
   "linux-utilisateurs-groupes": {
    "label": "Comptes et groupes (`/etc/passwd`, `/etc/shadow`, vieillissement des mots de passe, `sudo`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10409,7 +9919,6 @@ window.SYSTEM_STATE = {
   "linux-swap": {
    "label": "Espace d'échange (partition ou fichier, `mkswap`, `swapon`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10423,7 +9932,6 @@ window.SYSTEM_STATE = {
   "linux-tables-partitions": {
    "label": "Tables de partitions MBR et GPT (`fdisk`, `gdisk`, `parted`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10437,7 +9945,6 @@ window.SYSTEM_STATE = {
   "linux-umask-bits-speciaux": {
    "label": "Droits par défaut (`umask`) et bits spéciaux (setgid sur dossier, sticky bit)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10451,7 +9958,6 @@ window.SYSTEM_STATE = {
   "linux-lvm-raid": {
    "label": "Volumes logiques (LVM : volumes physiques, groupes, extension) et RAID logiciel",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10465,7 +9971,6 @@ window.SYSTEM_STATE = {
   "linux-namespaces-cgroups": {
    "label": "Espaces de noms et cgroups (base des conteneurs)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10479,7 +9984,6 @@ window.SYSTEM_STATE = {
   "linux-setuid-capacites": {
    "label": "`setuid` et capacités POSIX (privilège partiel d'un programme)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10493,7 +9997,6 @@ window.SYSTEM_STATE = {
   "linux-diagnostic-performance": {
    "label": "Diagnostic (charge, `vmstat`, `iostat`, `strace`, `lsof`, profils `tuned`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10507,7 +10010,6 @@ window.SYSTEM_STATE = {
   "linux-recuperation-demarrage": {
    "label": "Reprendre la main au démarrage (mode secours, mot de passe root oublié, réparation)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10521,7 +10023,6 @@ window.SYSTEM_STATE = {
   "linux-selinux-administration": {
    "label": "SELinux en pratique (modes, contextes, restauration, étiquettes de ports, booléens)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10535,7 +10036,6 @@ window.SYSTEM_STATE = {
   "linux-limites-ressources": {
    "label": "Limites de ressources (`ulimit`, `limits.conf`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10549,7 +10049,6 @@ window.SYSTEM_STATE = {
   "linux-acl": {
    "label": "Listes de contrôle d'accès (`getfacl`, `setfacl`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10563,7 +10062,6 @@ window.SYSTEM_STATE = {
   "linux-git-administration": {
    "label": "Git pour l'administration (dépôt, commit, branche, configuration versionnée)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10577,7 +10075,6 @@ window.SYSTEM_STATE = {
   "linux-localisation": {
    "label": "Localisation (locale, fuseau horaire, encodage)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10591,7 +10088,6 @@ window.SYSTEM_STATE = {
   "linux-gpg-chiffrement": {
    "label": "Chiffrer et signer des données (GPG)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10605,7 +10101,6 @@ window.SYSTEM_STATE = {
   "linux-securite-mac": {
    "label": "Politiques MAC sur mesure (module SELinux, profil AppArmor)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10619,7 +10114,6 @@ window.SYSTEM_STATE = {
   "linux-ordonnanceur-priorites": {
    "label": "Ordonnanceur vu de l'administrateur (CFS, temps réel, affinité processeur)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10633,7 +10127,6 @@ window.SYSTEM_STATE = {
   "linux-memoire-virtuelle-admin": {
    "label": "Mémoire sous charge (cache de pages, surallocation, OOM killer)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10647,7 +10140,6 @@ window.SYSTEM_STATE = {
   "linux-tracage-ebpf": {
    "label": "Traçage du noyau en production (`perf`, eBPF)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10661,7 +10153,6 @@ window.SYSTEM_STATE = {
   "linux-sysctl-reglages": {
    "label": "Paramètres du noyau, persistants ou non (`sysctl`, `/proc/sys`)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10675,7 +10166,6 @@ window.SYSTEM_STATE = {
   "linux-initramfs": {
    "label": "Initramfs (racine chiffrée, LVM ou réseau au démarrage)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10689,7 +10179,6 @@ window.SYSTEM_STATE = {
   "linux-chiffrement-disque": {
    "label": "Chiffrement de disque (LUKS, dm-crypt)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10703,7 +10192,6 @@ window.SYSTEM_STATE = {
   "linux-builds-reproductibles": {
    "label": "Builds reproductibles et amorçage d'une chaîne d'outils",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10717,7 +10205,6 @@ window.SYSTEM_STATE = {
   "linux-impression-cups": {
    "label": "Impression (CUPS)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10731,7 +10218,6 @@ window.SYSTEM_STATE = {
   "linux-pam-authentification": {
    "label": "Authentification modulaire (PAM)",
    "section": null,
-   "goal": null,
    "card": "linux-systeme",
    "last_practice": null,
    "measured": false,
@@ -10745,7 +10231,6 @@ window.SYSTEM_STATE = {
   "llm-prediction-jeton": {
    "label": "Modèle de langage : prédire le jeton suivant",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10759,7 +10244,6 @@ window.SYSTEM_STATE = {
   "llm-tokenisation": {
    "label": "Tokenisation et vocabulaire",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10773,7 +10257,6 @@ window.SYSTEM_STATE = {
   "llm-prompt-bases": {
    "label": "Prompt (rôle, instructions, contexte)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10787,7 +10270,6 @@ window.SYSTEM_STATE = {
   "llm-api-parametres": {
    "label": "Appeler un modèle par API (température, top-p, longueur maximale)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10801,7 +10283,6 @@ window.SYSTEM_STATE = {
   "llm-fenetre-contexte": {
    "label": "Fenêtre de contexte",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10815,7 +10296,6 @@ window.SYSTEM_STATE = {
   "llm-hallucinations": {
    "label": "Hallucinations et limites",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10829,7 +10309,6 @@ window.SYSTEM_STATE = {
   "llm-embeddings": {
    "label": "Plongements de texte et similarité",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10843,7 +10322,6 @@ window.SYSTEM_STATE = {
   "llm-few-shot": {
    "label": "Apprentissage zéro, un ou quelques exemples",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10857,7 +10335,6 @@ window.SYSTEM_STATE = {
   "llm-sorties-structurees": {
    "label": "Contrôler la sortie (format, JSON)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10871,7 +10348,6 @@ window.SYSTEM_STATE = {
   "llm-cas-usage": {
    "label": "Cas d'usage (assistant conversationnel, résumé, extraction)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10885,7 +10361,6 @@ window.SYSTEM_STATE = {
   "llm-chaine-pensee": {
    "label": "Chaîne de pensée",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10899,7 +10374,6 @@ window.SYSTEM_STATE = {
   "llm-rag": {
    "label": "Génération augmentée par récupération (RAG)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10913,7 +10387,6 @@ window.SYSTEM_STATE = {
   "llm-bases-vectorielles": {
    "label": "Bases vectorielles",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10927,7 +10400,6 @@ window.SYSTEM_STATE = {
   "llm-decoupage-curation": {
    "label": "Préparer un corpus pour le RAG (curation, découpage, indexation)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10941,7 +10413,6 @@ window.SYSTEM_STATE = {
   "llm-appel-outils": {
    "label": "Appel d'outils",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10955,7 +10426,6 @@ window.SYSTEM_STATE = {
   "llm-agents": {
    "label": "Agents (boucle, planification, mémoire)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10969,7 +10439,6 @@ window.SYSTEM_STATE = {
   "llm-evaluation": {
    "label": "Évaluation (métriques quantitatives et qualitatives, benchmarks, modèle juge)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10983,7 +10452,6 @@ window.SYSTEM_STATE = {
   "llm-transformeur": {
    "label": "Architecture du transformeur (encodeur, décodeur)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -10997,7 +10465,6 @@ window.SYSTEM_STATE = {
   "llm-attention": {
    "label": "Mécanisme d'attention (auto-attention, têtes, positions)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11011,7 +10478,6 @@ window.SYSTEM_STATE = {
   "llm-preparation-donnees": {
    "label": "Préparer des données d'entraînement (nettoyage, déduplication, collecte)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11025,7 +10491,6 @@ window.SYSTEM_STATE = {
   "llm-garde-fous": {
    "label": "Garde-fous et injection de prompt",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11039,7 +10504,6 @@ window.SYSTEM_STATE = {
   "llm-bibliotheques-nlp": {
    "label": "Bibliothèques NLP en Python (Hugging Face `transformers`, `tokenizers`, spaCy)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11053,7 +10517,6 @@ window.SYSTEM_STATE = {
   "llm-cout-latence": {
    "label": "Coût par jeton, latence et cache de prompt",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11067,7 +10530,6 @@ window.SYSTEM_STATE = {
   "llm-pre-entrainement": {
    "label": "Pré-entraînement",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11081,7 +10543,6 @@ window.SYSTEM_STATE = {
   "llm-fine-tuning": {
    "label": "Affinage supervisé",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11095,7 +10556,6 @@ window.SYSTEM_STATE = {
   "llm-peft-lora": {
    "label": "Affinage à paramètres efficaces (LoRA)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11109,7 +10569,6 @@ window.SYSTEM_STATE = {
   "llm-alignement-rlhf": {
    "label": "Alignement (RLHF, DPO, collecte de préférences humaines)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11123,7 +10582,6 @@ window.SYSTEM_STATE = {
   "llm-adaptation-domaine": {
    "label": "Adaptation à un domaine ou à une nouvelle distribution",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11137,7 +10595,6 @@ window.SYSTEM_STATE = {
   "llm-echantillonnage": {
    "label": "Échantillonnage avancé (top-k, faisceau, décodage contraint)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11151,7 +10608,6 @@ window.SYSTEM_STATE = {
   "llm-quantification": {
    "label": "Quantification",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11165,7 +10621,6 @@ window.SYSTEM_STATE = {
   "llm-service-inference": {
    "label": "Servir un modèle (serveur d'inférence, Triton, vLLM, conteneurs, Kubernetes)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11179,7 +10634,6 @@ window.SYSTEM_STATE = {
   "llm-batching-cache-kv": {
    "label": "Débit et latence (lots continus, cache KV)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11193,7 +10647,6 @@ window.SYSTEM_STATE = {
   "llm-surveillance-production": {
    "label": "Surveillance en production (tableaux de bord, anomalies, versions, réentraînement)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11207,7 +10660,6 @@ window.SYSTEM_STATE = {
   "llm-cadre-evaluation": {
    "label": "Concevoir un cadre d'évaluation (analyse d'erreurs, échelle, comparaison d'agents)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11221,7 +10673,6 @@ window.SYSTEM_STATE = {
   "llm-securite-adversariale": {
    "label": "Attaques adverses (contournement, injection indirecte, exfiltration)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11235,7 +10686,6 @@ window.SYSTEM_STATE = {
   "llm-audit-biais": {
    "label": "Audit de biais et d'équité",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11249,7 +10699,6 @@ window.SYSTEM_STATE = {
   "llm-multimodal": {
    "label": "Modèles multimodaux",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11263,7 +10712,6 @@ window.SYSTEM_STATE = {
   "llm-parallelisme-distribue": {
    "label": "Parallélisme distribué (données, tenseurs, pipeline, ZeRO)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11277,7 +10725,6 @@ window.SYSTEM_STATE = {
   "llm-optimisation-gpu": {
    "label": "Optimisation GPU (profilage, mémoire, noyaux d'attention optimisés)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11291,7 +10738,6 @@ window.SYSTEM_STATE = {
   "llm-lois-echelle": {
    "label": "Lois d'échelle",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11305,7 +10751,6 @@ window.SYSTEM_STATE = {
   "llm-melange-experts": {
    "label": "Mélange d'experts",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11319,7 +10764,6 @@ window.SYSTEM_STATE = {
   "llm-contextes-longs": {
    "label": "Positions et contextes longs (RoPE, extension)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11333,7 +10777,6 @@ window.SYSTEM_STATE = {
   "llm-decodage-speculatif": {
    "label": "Décodage spéculatif",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11347,7 +10790,6 @@ window.SYSTEM_STATE = {
   "llm-distillation": {
    "label": "Distillation",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11361,7 +10803,6 @@ window.SYSTEM_STATE = {
   "llm-interpretabilite-mecaniste": {
    "label": "Interprétabilité mécaniste",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11375,7 +10816,6 @@ window.SYSTEM_STATE = {
   "llm-compilation-inference": {
    "label": "Compilation pour l'inférence (TensorRT-LLM)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11389,7 +10829,6 @@ window.SYSTEM_STATE = {
   "llm-modeles-raisonnement": {
    "label": "Modèles de raisonnement (apprentissage par renforcement, calcul au moment du test)",
    "section": null,
-   "goal": null,
    "card": "llm",
    "last_practice": null,
    "measured": false,
@@ -11403,7 +10842,6 @@ window.SYSTEM_STATE = {
   "maths-notations": {
    "label": "Notations Σ, Π, indices et fonctions",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11417,7 +10855,6 @@ window.SYSTEM_STATE = {
   "maths-vecteurs": {
    "label": "Vecteurs (composantes, addition, multiplication par un scalaire)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11431,7 +10868,6 @@ window.SYSTEM_STATE = {
   "maths-matrices": {
    "label": "Matrices (dimensions, addition, transposée)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11445,7 +10881,6 @@ window.SYSTEM_STATE = {
   "maths-produit-scalaire": {
    "label": "Produit scalaire, norme et angle",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11459,7 +10894,6 @@ window.SYSTEM_STATE = {
   "maths-fonctions-usuelles": {
    "label": "Fonctions usuelles (affine, polynôme, exponentielle, logarithme)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11473,7 +10907,6 @@ window.SYSTEM_STATE = {
   "maths-derivee": {
    "label": "Dérivée d'une fonction d'une variable (pente, règles de calcul)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11487,7 +10920,6 @@ window.SYSTEM_STATE = {
   "maths-pourcentages-erreurs": {
    "label": "Erreurs et écarts (absolu, relatif, carré, moyenne)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11501,7 +10933,6 @@ window.SYSTEM_STATE = {
   "maths-esperance-variance": {
    "label": "Espérance, variance et écart-type d'une variable aléatoire",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11515,7 +10946,6 @@ window.SYSTEM_STATE = {
   "maths-logique-booleenne": {
    "label": "Logique booléenne (tables de vérité, lois de De Morgan, formes normales)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11529,7 +10959,6 @@ window.SYSTEM_STATE = {
   "maths-ensembles": {
    "label": "Ensembles (union, intersection, complémentaire, produit cartésien)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11543,7 +10972,6 @@ window.SYSTEM_STATE = {
   "maths-produit-matriciel": {
    "label": "Produit matriciel et composition d'applications linéaires",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11557,7 +10985,6 @@ window.SYSTEM_STATE = {
   "maths-systemes-lineaires": {
    "label": "Systèmes linéaires et élimination de Gauss",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11571,7 +10998,6 @@ window.SYSTEM_STATE = {
   "maths-determinant-inverse": {
    "label": "Déterminant, rang et inverse d'une matrice",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11585,7 +11011,6 @@ window.SYSTEM_STATE = {
   "maths-derivees-partielles": {
    "label": "Dérivées partielles et gradient d'une fonction de plusieurs variables",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11599,7 +11024,6 @@ window.SYSTEM_STATE = {
   "maths-regle-chaine": {
    "label": "Règle de dérivation en chaîne (fonctions composées)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11613,7 +11037,6 @@ window.SYSTEM_STATE = {
   "maths-lois-probabilite": {
    "label": "Lois de probabilité (Bernoulli, binomiale, uniforme, normale)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11627,7 +11050,6 @@ window.SYSTEM_STATE = {
   "maths-probabilites-conditionnelles": {
    "label": "Probabilités conditionnelles et théorème de Bayes",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11641,7 +11063,6 @@ window.SYSTEM_STATE = {
   "maths-covariance-correlation": {
    "label": "Covariance et corrélation",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11655,7 +11076,6 @@ window.SYSTEM_STATE = {
   "maths-vraisemblance": {
    "label": "Vraisemblance et estimation par maximum de vraisemblance",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11669,7 +11089,6 @@ window.SYSTEM_STATE = {
   "maths-sigmoide-softmax": {
    "label": "Sigmoïde, softmax et leurs dérivées",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11683,7 +11102,6 @@ window.SYSTEM_STATE = {
   "maths-entropie-croisee": {
    "label": "Entropie et entropie croisée (perte logarithmique)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11697,7 +11115,6 @@ window.SYSTEM_STATE = {
   "maths-projections": {
    "label": "Projections et matrices de projection (perspective comprise)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11711,7 +11128,6 @@ window.SYSTEM_STATE = {
   "maths-espaces-vectoriels": {
    "label": "Espaces vectoriels, bases et changement de base",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11725,7 +11141,6 @@ window.SYSTEM_STATE = {
   "maths-valeurs-propres": {
    "label": "Valeurs et vecteurs propres, diagonalisation",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11739,7 +11154,6 @@ window.SYSTEM_STATE = {
   "maths-svd": {
    "label": "Décomposition en valeurs singulières",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11753,7 +11167,6 @@ window.SYSTEM_STATE = {
   "maths-jacobienne-hessienne": {
    "label": "Matrice jacobienne et matrice hessienne",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11767,7 +11180,6 @@ window.SYSTEM_STATE = {
   "maths-convexite": {
    "label": "Fonctions convexes, minimums locaux et globaux",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11781,7 +11193,6 @@ window.SYSTEM_STATE = {
   "maths-series-fourier": {
    "label": "Séries et transformée de Fourier (fréquences d'un signal)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11795,7 +11206,6 @@ window.SYSTEM_STATE = {
   "maths-tests-statistiques": {
    "label": "Tests d'hypothèse, p-valeur et intervalles de confiance",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11809,7 +11219,6 @@ window.SYSTEM_STATE = {
   "maths-nombres-complexes": {
    "label": "Nombres complexes (forme algébrique et exponentielle)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11823,7 +11232,6 @@ window.SYSTEM_STATE = {
   "maths-interpolation-lineaire": {
    "label": "Interpolation et combinaison linéaires",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11837,7 +11245,6 @@ window.SYSTEM_STATE = {
   "maths-normes-matricielles": {
    "label": "Normes de matrices et conditionnement",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11851,7 +11258,6 @@ window.SYSTEM_STATE = {
   "maths-algebre-ensembles": {
    "label": "Algèbre de Boole, ensembles et leur correspondance (courbe remplissant l'espace comprise)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11865,7 +11271,6 @@ window.SYSTEM_STATE = {
   "maths-calcul-tensoriel": {
    "label": "Tenseurs et dérivation de fonctions à valeurs tensorielles",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11879,7 +11284,6 @@ window.SYSTEM_STATE = {
   "maths-theorie-information": {
    "label": "Théorie de l'information (divergence de Kullback-Leibler, information mutuelle)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11893,7 +11297,6 @@ window.SYSTEM_STATE = {
   "maths-chaines-markov": {
    "label": "Chaînes de Markov et processus de décision markoviens",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11907,7 +11310,6 @@ window.SYSTEM_STATE = {
   "maths-optimisation-contrainte": {
    "label": "Optimisation sous contrainte (multiplicateurs de Lagrange, dualité)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11921,7 +11323,6 @@ window.SYSTEM_STATE = {
   "maths-stabilite-numerique": {
    "label": "Stabilité numérique (flottants, annulation, log-somme-exp)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11935,7 +11336,6 @@ window.SYSTEM_STATE = {
   "maths-convergence": {
    "label": "Vitesse de convergence des méthodes itératives",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11949,7 +11349,6 @@ window.SYSTEM_STATE = {
   "maths-noyaux": {
    "label": "Noyaux et espaces de caractéristiques (astuce du noyau)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11963,7 +11362,6 @@ window.SYSTEM_STATE = {
   "maths-geometrie-grande-dimension": {
    "label": "Géométrie en grande dimension (malédiction de la dimension, concentration de la mesure)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11977,7 +11375,6 @@ window.SYSTEM_STATE = {
   "maths-differentiation-automatique": {
    "label": "Différentiation automatique (modes direct et inverse, graphe de calcul)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -11991,7 +11388,6 @@ window.SYSTEM_STATE = {
   "maths-transformee-discrete": {
    "label": "Transformée de Fourier discrète et rapide (FFT), complexité",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -12005,7 +11401,6 @@ window.SYSTEM_STATE = {
   "maths-matrices-aleatoires": {
    "label": "Matrices aléatoires et initialisation des poids (variance conservée d'une couche à l'autre)",
    "section": null,
-   "goal": null,
    "card": "mathematiques-ia",
    "last_practice": null,
    "measured": false,
@@ -12019,7 +11414,6 @@ window.SYSTEM_STATE = {
   "noyau-binaire-hexadecimal": {
    "label": "Binaire, hexadécimal, octets et boutisme",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12033,7 +11427,6 @@ window.SYSTEM_STATE = {
   "noyau-registres-pile-x86": {
    "label": "Registres x86 et pile (`eip`, `esp`, `ebp`, `push`, `pop`)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12047,7 +11440,6 @@ window.SYSTEM_STATE = {
   "noyau-instructions-base": {
    "label": "Instructions de base (`mov`, `add`, `cmp`, sauts conditionnels, `call`, `ret`)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12061,7 +11453,6 @@ window.SYSTEM_STATE = {
   "noyau-espace-noyau-utilisateur": {
    "label": "Espace noyau et espace utilisateur (anneaux de protection)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12075,7 +11466,6 @@ window.SYSTEM_STATE = {
   "noyau-convention-appel": {
    "label": "Conventions d'appel et cadre de pile (arguments, registres sauvegardés, ABI)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12089,7 +11479,6 @@ window.SYSTEM_STATE = {
   "noyau-multiboot-grub": {
    "label": "Amorçage multiboot (en-tête, GRUB charge le noyau, point d'entrée en assembleur)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12103,7 +11492,6 @@ window.SYSTEM_STATE = {
   "noyau-script-edition-liens": {
    "label": "Script de l'éditeur de liens (sections, adresse de chargement)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12117,7 +11505,6 @@ window.SYSTEM_STATE = {
   "noyau-compilation-autonome": {
    "label": "Compilation autonome (`-ffreestanding`, `-nostdlib`, compilateur croisé i386)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12131,7 +11518,6 @@ window.SYSTEM_STATE = {
   "noyau-memoire-video-texte": {
    "label": "Écran en mode texte (mémoire `0xB8000`, caractère et attribut)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12145,7 +11531,6 @@ window.SYSTEM_STATE = {
   "noyau-ports-entree-sortie": {
    "label": "Ports d'entrée-sortie (`in`, `out`) et clavier PS/2 (codes de balayage, ou scancodes)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12159,7 +11544,6 @@ window.SYSTEM_STATE = {
   "noyau-gdt-segmentation": {
    "label": "Segmentation et GDT (descripteurs, sélecteurs, `lgdt`)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12173,7 +11557,6 @@ window.SYSTEM_STATE = {
   "noyau-interruptions-idt": {
    "label": "Interruptions et IDT (exceptions, IRQ, PIC, `iret`)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12187,7 +11570,6 @@ window.SYSTEM_STATE = {
   "noyau-pagination": {
    "label": "Pagination (répertoire et tables de pages, `cr3`, adresse virtuelle et physique)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12201,7 +11583,6 @@ window.SYSTEM_STATE = {
   "noyau-appels-systeme": {
    "label": "Appels système (interruption ou `syscall`, numéro, arguments en registres, table)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12215,7 +11596,6 @@ window.SYSTEM_STATE = {
   "noyau-processus-structure": {
    "label": "Structure d'un processus côté noyau (PID, état, parent et enfants, pile, tas)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12229,7 +11609,6 @@ window.SYSTEM_STATE = {
   "noyau-ordonnancement-contexte": {
    "label": "Ordonnancement et changement de contexte (tic d'horloge, registres sauvegardés)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12243,7 +11622,6 @@ window.SYSTEM_STATE = {
   "noyau-fork-exec-wait": {
    "label": "`fork`, `exec`, `wait`, `exit` côté noyau (copie d'espace d'adresses)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12257,7 +11635,6 @@ window.SYSTEM_STATE = {
   "noyau-signaux": {
    "label": "Signaux côté noyau (file d'attente, livraison au tic suivant)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12271,7 +11648,6 @@ window.SYSTEM_STATE = {
   "noyau-ata-ide": {
    "label": "Lecture et écriture d'un disque ATA en mode PIO",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12285,7 +11661,6 @@ window.SYSTEM_STATE = {
   "noyau-ext2": {
    "label": "ext2 (superbloc, groupes, inodes, blocs)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12299,7 +11674,6 @@ window.SYSTEM_STATE = {
   "noyau-vfs": {
    "label": "Couche VFS (inode générique, montages, dossier courant par processus)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12313,7 +11687,6 @@ window.SYSTEM_STATE = {
   "noyau-ipc-sockets": {
    "label": "Communication entre processus (sockets, descripteurs partagés)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12327,7 +11700,6 @@ window.SYSTEM_STATE = {
   "noyau-elf-chargeur": {
    "label": "Format ELF et chargeur (en-têtes, segments, `execve`)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12341,7 +11713,6 @@ window.SYSTEM_STATE = {
   "noyau-api-modules": {
    "label": "API de modules d'un noyau (enregistrement, rappels, symboles exportés)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12355,7 +11726,6 @@ window.SYSTEM_STATE = {
   "noyau-copie-sur-ecriture": {
    "label": "Copie sur écriture et défaut de page",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12369,7 +11739,6 @@ window.SYSTEM_STATE = {
   "noyau-tlb-caches": {
    "label": "TLB, caches et leur invalidation",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12383,7 +11752,6 @@ window.SYSTEM_STATE = {
   "noyau-mode-long": {
    "label": "Passage en mode protégé puis long (x86-64, pagination à 4 niveaux)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12397,7 +11765,6 @@ window.SYSTEM_STATE = {
   "noyau-smp-apic": {
    "label": "Multiprocesseur (APIC, interruptions entre processeurs)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12411,7 +11778,6 @@ window.SYSTEM_STATE = {
   "noyau-rcu-barrieres": {
    "label": "RCU et barrières mémoire",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12425,7 +11791,6 @@ window.SYSTEM_STATE = {
   "noyau-dma-pilotes-bloc": {
    "label": "DMA, pilotes bloc et ordonnanceur d'entrées-sorties",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12439,7 +11804,6 @@ window.SYSTEM_STATE = {
   "noyau-debogage": {
    "label": "Débogage du noyau (oops, panique, QEMU et `gdb`)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12453,7 +11817,6 @@ window.SYSTEM_STATE = {
   "noyau-protections": {
    "label": "Protections du noyau (KASLR, SMEP, SMAP)",
    "section": null,
-   "goal": null,
    "card": "noyau-assembleur",
    "last_practice": null,
    "measured": false,
@@ -12467,7 +11830,6 @@ window.SYSTEM_STATE = {
   "php-variables-types": {
    "label": "Syntaxe, variables et types",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12481,7 +11843,6 @@ window.SYSTEM_STATE = {
   "php-tableaux": {
    "label": "Tableaux indexés et associatifs, fonctions de tableaux",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12495,7 +11856,6 @@ window.SYSTEM_STATE = {
   "php-fonctions": {
    "label": "Fonctions",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12509,7 +11869,6 @@ window.SYSTEM_STATE = {
   "php-conditions-boucles": {
    "label": "Conditions et boucles",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12523,7 +11882,6 @@ window.SYSTEM_STATE = {
   "php-chaines": {
    "label": "Chaînes, interpolation et formatage",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12537,7 +11895,6 @@ window.SYSTEM_STATE = {
   "php-requete-reponse": {
    "label": "Cycle requête-réponse et superglobales (`$_GET`, `$_POST`)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12551,7 +11908,6 @@ window.SYSTEM_STATE = {
   "php-inclusion": {
    "label": "Inclusion de fichiers (`include`, `require`)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12565,7 +11921,6 @@ window.SYSTEM_STATE = {
   "php-erreurs": {
    "label": "Erreurs, avertissements et journaux",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12579,7 +11934,6 @@ window.SYSTEM_STATE = {
   "php-classes-objets": {
    "label": "Classes et objets",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12593,7 +11947,6 @@ window.SYSTEM_STATE = {
   "php-espaces-noms-autoload": {
    "label": "Espaces de noms et chargement automatique (PSR-4)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12607,7 +11960,6 @@ window.SYSTEM_STATE = {
   "php-composer": {
    "label": "Composer et dépendances",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12621,7 +11973,6 @@ window.SYSTEM_STATE = {
   "php-pdo-requetes-preparees": {
    "label": "PDO, requêtes préparées et transactions",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12635,7 +11986,6 @@ window.SYSTEM_STATE = {
   "php-sessions-cookies": {
    "label": "Sessions et cookies",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12649,7 +11999,6 @@ window.SYSTEM_STATE = {
   "php-exceptions": {
    "label": "Exceptions",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12663,7 +12012,6 @@ window.SYSTEM_STATE = {
   "php-xss-csrf": {
    "label": "Échappement des sorties, protection CSRF, injection SQL",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12677,7 +12025,6 @@ window.SYSTEM_STATE = {
   "php-typage-strict": {
    "label": "Déclarations de types et `strict_types`",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12691,7 +12038,6 @@ window.SYSTEM_STATE = {
   "php-framework-cms": {
    "label": "Framework et CMS (routage, modules, hooks)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12705,7 +12051,6 @@ window.SYSTEM_STATE = {
   "php-tests-phpunit": {
    "label": "Tests avec PHPUnit",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12719,7 +12064,6 @@ window.SYSTEM_STATE = {
   "php-formats-donnees": {
    "label": "Formats de données (JSON, XML, dates avec `DateTime`)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12733,7 +12077,6 @@ window.SYSTEM_STATE = {
   "php-formulaires-en-tetes": {
    "label": "Formulaires, en-têtes HTTP et téléversement de fichiers",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12747,7 +12090,6 @@ window.SYSTEM_STATE = {
   "php-expressions-regulieres": {
    "label": "Expressions régulières (PCRE)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12761,7 +12103,6 @@ window.SYSTEM_STATE = {
   "php-mots-de-passe": {
    "label": "Hachage des mots de passe (`password_hash`, `password_verify`)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12775,7 +12116,6 @@ window.SYSTEM_STATE = {
   "php-interfaces-traits": {
    "label": "Interfaces, classes abstraites et traits",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12789,7 +12129,6 @@ window.SYSTEM_STATE = {
   "php-injection-dependances": {
    "label": "Injection de dépendances",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12803,7 +12142,6 @@ window.SYSTEM_STATE = {
   "php-generateurs": {
    "label": "Générateurs et itérateurs",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12817,7 +12155,6 @@ window.SYSTEM_STATE = {
   "php-psr": {
    "label": "Recommandations PSR (HTTP, journaux, style)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12831,7 +12168,6 @@ window.SYSTEM_STATE = {
   "php-opcache": {
    "label": "OPcache et cache d'application",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12845,7 +12181,6 @@ window.SYSTEM_STATE = {
   "php-closures": {
    "label": "Fermetures et appelables",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12859,7 +12194,6 @@ window.SYSTEM_STATE = {
   "php-nouveautes-8": {
    "label": "Apports de PHP 8 (`enum`, `readonly`, `match`, arguments nommés)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12873,7 +12207,6 @@ window.SYSTEM_STATE = {
   "php-api-rest": {
    "label": "API REST en PHP",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12887,7 +12220,6 @@ window.SYSTEM_STATE = {
   "php-flux-fichiers": {
    "label": "Fichiers, flux et contextes de flux",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12901,7 +12233,6 @@ window.SYSTEM_STATE = {
   "php-spl": {
    "label": "Bibliothèque standard (SPL : structures, itérateurs, exceptions)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12915,7 +12246,6 @@ window.SYSTEM_STATE = {
   "php-moteur-zend": {
    "label": "Moteur Zend (zval, comptage de références, ramasse-miettes)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12929,7 +12259,6 @@ window.SYSTEM_STATE = {
   "php-fpm": {
    "label": "PHP-FPM et modèle de processus",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12943,7 +12272,6 @@ window.SYSTEM_STATE = {
   "php-profilage": {
    "label": "Profilage (Xdebug, Blackfire)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12957,7 +12285,6 @@ window.SYSTEM_STATE = {
   "php-reflexion-attributs": {
    "label": "Réflexion et attributs",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12971,7 +12298,6 @@ window.SYSTEM_STATE = {
   "php-analyse-statique": {
    "label": "Analyse statique (PHPStan, Psalm)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12985,7 +12311,6 @@ window.SYSTEM_STATE = {
   "php-asynchrone": {
    "label": "Asynchrone (Fibers, boucle d'événements)",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -12999,7 +12324,6 @@ window.SYSTEM_STATE = {
   "php-deserialisation": {
    "label": "Désérialisation non sûre et injection d'objets",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -13013,7 +12337,6 @@ window.SYSTEM_STATE = {
   "php-jit": {
    "label": "Compilateur JIT",
    "section": null,
-   "goal": null,
    "card": "php",
    "last_practice": null,
    "measured": false,
@@ -13027,7 +12350,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-expressions-liaisons": {
    "label": "Tout est expression ; liaison `let` et immuabilité",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13041,7 +12363,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-types-inference": {
    "label": "Types de base et inférence de type",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13055,7 +12376,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-fonctions-valeurs": {
    "label": "Fonctions comme valeurs, curryfication, application partielle",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13069,7 +12389,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-recursivite-terminale": {
    "label": "Récursivité et appel terminal",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13083,7 +12402,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-listes": {
    "label": "Listes (construction, tête et queue)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13097,7 +12415,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-filtrage-motif": {
    "label": "Filtrage par motif (`match`, exhaustivité)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13111,7 +12428,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-variants-records": {
    "label": "Types somme (variants) et produit (enregistrements)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13125,7 +12441,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-option-result": {
    "label": "Absence et erreur comme valeurs (`option`, `result`)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13139,7 +12454,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-compilation-dune": {
    "label": "Compiler (`ocamlc`, `ocamlopt`, `dune`, toplevel)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13153,7 +12467,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-ordre-superieur": {
    "label": "Fonctions d'ordre supérieur (`map`, `filter`, `fold`)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13167,7 +12480,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-polymorphisme": {
    "label": "Polymorphisme paramétrique (`'a`)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13181,7 +12493,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-modules-signatures": {
    "label": "Modules et signatures (interface `.mli`, type abstrait)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13195,7 +12506,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-exceptions": {
    "label": "Exceptions",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13209,7 +12519,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-references-mutables": {
    "label": "Effets de bord et mutabilité (`ref`, tableaux, champs `mutable`)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13223,7 +12532,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-purete-transparence": {
    "label": "Fonction pure et transparence référentielle",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13237,7 +12545,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-json-parsing": {
    "label": "Lire un JSON vers ses propres types",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13251,7 +12558,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-collections-stdlib": {
    "label": "Collections de la bibliothèque standard (`Map`, `Set`, `Hashtbl`)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13265,7 +12571,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-types-recursifs": {
    "label": "Types récursifs et arbres",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13279,7 +12584,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-opam-bibliotheques": {
    "label": "Paquets et bibliothèques (opam)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13293,7 +12597,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-sequences-paresse": {
    "label": "Séquences et évaluation paresseuse (`Seq`, `lazy`)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13307,7 +12610,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-foncteurs": {
    "label": "Foncteurs (modules paramétrés)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13321,7 +12623,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-concurrence-lwt": {
    "label": "Concurrence coopérative (promesses et threads de Lwt)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13335,7 +12636,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-eliom-client-serveur": {
    "label": "Application client-serveur avec Ocsigen et Eliom",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13349,7 +12649,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-js-of-ocaml": {
    "label": "Compilation vers JavaScript et DOM typé (js_of_ocaml, TyXML)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13363,7 +12662,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-variants-polymorphes": {
    "label": "Variants polymorphes",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13377,7 +12675,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-objets": {
    "label": "Objets et classes d'OCaml",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13391,7 +12688,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-monades": {
    "label": "Monades et opérateurs `let*`",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13405,7 +12701,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-modules-premiere-classe": {
    "label": "Modules de première classe",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13419,7 +12714,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-continuations": {
    "label": "Style par passage de continuations",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13433,7 +12727,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-types-fantomes": {
    "label": "Types fantômes et types abstraits pour imposer des invariants",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13447,7 +12740,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-gadt": {
    "label": "Types algébriques généralisés (GADT)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13461,7 +12753,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-hindley-milner": {
    "label": "Algorithme d'inférence Hindley-Milner",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13475,7 +12766,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-effets-ocaml5": {
    "label": "Gestionnaires d'effets et domaines d'OCaml 5",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13489,7 +12779,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-representation-gc": {
    "label": "Représentation des valeurs et ramasse-miettes générationnel",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13503,7 +12792,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-ppx": {
    "label": "Métaprogrammation par PPX",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13517,7 +12805,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-lambda-calcul": {
    "label": "Lambda-calcul",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13531,7 +12818,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-optimisation-flambda": {
    "label": "Optimisation du compilateur (flambda, inlining)",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13545,7 +12831,6 @@ window.SYSTEM_STATE = {
   "fonctionnel-structures-persistantes": {
    "label": "Structures de données persistantes et partage",
    "section": null,
-   "goal": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
@@ -13559,7 +12844,6 @@ window.SYSTEM_STATE = {
   "python-methodes-speciales": {
    "label": "Méthodes spéciales et extension des types natifs",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13573,7 +12857,6 @@ window.SYSTEM_STATE = {
   "python-decorateurs": {
    "label": "Décorateurs",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13587,7 +12870,6 @@ window.SYSTEM_STATE = {
   "python-methodes-classe": {
    "label": "Méthodes de classe et statiques, objets appelables",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13601,7 +12883,6 @@ window.SYSTEM_STATE = {
   "python-gestionnaires-contexte": {
    "label": "Gestionnaires de contexte (`with`)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13615,7 +12896,6 @@ window.SYSTEM_STATE = {
   "python-dataclasses-annotations": {
    "label": "Annotations de type et `dataclasses`",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13629,7 +12909,6 @@ window.SYSTEM_STATE = {
   "python-serialisation": {
    "label": "Identité, copie et sérialisation (JSON, CSV, XML, `pickle`)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13643,7 +12922,6 @@ window.SYSTEM_STATE = {
   "python-expressions-regulieres": {
    "label": "Expressions régulières",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13657,7 +12935,6 @@ window.SYSTEM_STATE = {
   "python-formatage": {
    "label": "Formatage des chaînes et risques d'interpolation",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13671,7 +12948,6 @@ window.SYSTEM_STATE = {
   "python-conventions-qualite": {
    "label": "Conventions et qualité (PEP 8, 20, 257 ; Ruff, Pylint, Black ; couverture)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13685,7 +12961,6 @@ window.SYSTEM_STATE = {
   "python-http-rest": {
    "label": "HTTP et API REST",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13699,7 +12974,6 @@ window.SYSTEM_STATE = {
   "python-sqlite": {
    "label": "SQLite depuis Python",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13713,7 +12987,6 @@ window.SYSTEM_STATE = {
   "python-journalisation": {
    "label": "Journalisation (`logging`, gestionnaires, propagation, JSON)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13727,7 +13000,6 @@ window.SYSTEM_STATE = {
   "python-descripteurs": {
    "label": "Descripteurs et règles de recherche d'attribut",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13741,7 +13013,6 @@ window.SYSTEM_STATE = {
   "python-abc-metaclasses": {
    "label": "Classes abstraites, métaclasses, `__init_subclass__`, registres",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13755,7 +13026,6 @@ window.SYSTEM_STATE = {
   "python-groupes-exceptions": {
    "label": "Exceptions chaînées, notes, `ExceptionGroup` et `except*`",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13769,7 +13039,6 @@ window.SYSTEM_STATE = {
   "python-protocoles-variance": {
    "label": "Protocoles, typage structurel et variance",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13783,7 +13052,6 @@ window.SYSTEM_STATE = {
   "python-generateurs-pipelines": {
    "label": "Générateurs et chaînes de traitement (`yield from`, `itertools`, `functools`)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13797,7 +13065,6 @@ window.SYSTEM_STATE = {
   "python-memoisation": {
    "label": "Mémoïsation et politiques de cache",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13811,7 +13078,6 @@ window.SYSTEM_STATE = {
   "python-packaging": {
    "label": "Construire et distribuer (wheels, `pyproject.toml`, Poetry, `uv`, verrous, Conda)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13825,7 +13091,6 @@ window.SYSTEM_STATE = {
   "python-profilage": {
    "label": "Débogage et profilage (`pdb`, post-mortem, `cProfile`, `tracemalloc`)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13839,7 +13104,6 @@ window.SYSTEM_STATE = {
   "python-slots-modele-donnees": {
    "label": "`__slots__`, `__format__`, `__bytes__` et disposition mémoire",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13853,7 +13117,6 @@ window.SYSTEM_STATE = {
   "python-architecture-modules": {
    "label": "Architecture de modules (imports paresseux, API publique explicite)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13867,7 +13130,6 @@ window.SYSTEM_STATE = {
   "python-threads-processus": {
    "label": "Threads, processus, files et réservoirs de travailleurs (GIL, calcul contre entrées-sorties)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13881,7 +13143,6 @@ window.SYSTEM_STATE = {
   "python-asyncio": {
    "label": "`asyncio` (boucle d'événements, tâches)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13895,7 +13156,6 @@ window.SYSTEM_STATE = {
   "python-securite": {
    "label": "Sécurité (désérialisation, injection SQL, comparaison à temps constant, mots de passe, Bandit)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13909,7 +13169,6 @@ window.SYSTEM_STATE = {
   "python-fastapi-pydantic": {
    "label": "Services web (WSGI, ASGI, intergiciels, FastAPI, Pydantic)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13923,7 +13182,6 @@ window.SYSTEM_STATE = {
   "python-observabilite": {
    "label": "Observabilité (OpenTelemetry, contexte de requête)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13937,7 +13195,6 @@ window.SYSTEM_STATE = {
   "python-cpython-internes": {
    "label": "Fonctionnement de CPython (bytecode, boucle d'évaluation)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13951,7 +13208,6 @@ window.SYSTEM_STATE = {
   "python-sans-gil": {
    "label": "Exécution sans GIL (construction « free-threaded », CPython 3.13 et suivants)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13965,7 +13221,6 @@ window.SYSTEM_STATE = {
   "python-memoire-gc": {
    "label": "Comptage de références et ramasse-miettes",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13979,7 +13234,6 @@ window.SYSTEM_STATE = {
   "python-extensions-c": {
    "label": "Extensions en C (API C, ctypes, Cython)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -13993,7 +13247,6 @@ window.SYSTEM_STATE = {
   "python-machinerie-import": {
    "label": "Machinerie d'import (`importlib`, chercheurs, chargeurs)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -14007,7 +13260,6 @@ window.SYSTEM_STATE = {
   "python-ast-metaprogrammation": {
    "label": "Métaprogrammation par l'AST et `inspect`",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -14021,7 +13273,6 @@ window.SYSTEM_STATE = {
   "python-typage-avance": {
    "label": "Typage avancé (génériques, `TypeVar`, `ParamSpec`, mypy)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -14035,7 +13286,6 @@ window.SYSTEM_STATE = {
   "python-strategies-livraison": {
    "label": "Stratégies de livraison (rebase, cherry-pick, versions, drapeaux de fonctionnalité, suivi des décisions)",
    "section": null,
-   "goal": null,
    "card": "python",
    "last_practice": null,
    "measured": false,
@@ -14049,7 +13299,6 @@ window.SYSTEM_STATE = {
   "reseau-modele-couches": {
    "label": "Modèle en couches (liaison, réseau, transport, application)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14063,7 +13312,6 @@ window.SYSTEM_STATE = {
   "reseau-tcp-udp-ports": {
    "label": "TCP, UDP et ports",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14077,7 +13325,6 @@ window.SYSTEM_STATE = {
   "reseau-configuration-ip": {
    "label": "Configuration réseau (interface, adresse, passerelle, route ; persistante)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14091,7 +13338,6 @@ window.SYSTEM_STATE = {
   "reseau-http-bases": {
    "label": "HTTP (requête, réponse, méthodes, codes d'état, en-têtes)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14105,7 +13351,6 @@ window.SYSTEM_STATE = {
   "reseau-outils-diagnostic": {
    "label": "Outils de diagnostic (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14119,7 +13364,6 @@ window.SYSTEM_STATE = {
   "reseau-client-serveur": {
    "label": "Modèle client-serveur (service qui écoute, client qui se connecte)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14133,7 +13377,6 @@ window.SYSTEM_STATE = {
   "reseau-pare-feu": {
    "label": "Pare-feu (nftables, iptables, firewalld : filtrage, politique par défaut)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14147,7 +13390,6 @@ window.SYSTEM_STATE = {
   "reseau-nat-redirection": {
    "label": "Traduction d'adresses (NAT) et redirection de port",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14161,7 +13403,6 @@ window.SYSTEM_STATE = {
   "reseau-routage-statique": {
    "label": "Routage statique",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14175,7 +13416,6 @@ window.SYSTEM_STATE = {
   "reseau-synchronisation-heure": {
    "label": "Synchronisation de l'heure (NTP, chrony)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14189,7 +13429,6 @@ window.SYSTEM_STATE = {
   "reseau-tls-certificats": {
    "label": "TLS et certificats (autorité, chaîne, `openssl`)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14203,7 +13442,6 @@ window.SYSTEM_STATE = {
   "reseau-dhcp": {
    "label": "Attribution automatique d'adresse (DHCP)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14217,7 +13455,6 @@ window.SYSTEM_STATE = {
   "reseau-serveur-web": {
    "label": "Serveur web (nginx ou Apache, hôtes virtuels)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14231,7 +13468,6 @@ window.SYSTEM_STATE = {
   "reseau-sockets": {
    "label": "Programmation par sockets (`socket`, `bind`, `listen`, `accept`, `poll`, boutisme réseau)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14245,7 +13481,6 @@ window.SYSTEM_STATE = {
   "reseau-capture-paquets": {
    "label": "Capture de paquets (`tcpdump`, Wireshark)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14259,7 +13494,6 @@ window.SYSTEM_STATE = {
   "reseau-proxy-inverse": {
    "label": "Proxy inverse et équilibrage de charge",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14273,7 +13507,6 @@ window.SYSTEM_STATE = {
   "reseau-pont-agregation": {
    "label": "Pont et agrégation de liens (bridge, bonding)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14287,7 +13520,6 @@ window.SYSTEM_STATE = {
   "reseau-partages-nfs-autofs": {
    "label": "Systèmes de fichiers distants et montage automatique (NFS, autofs, périphériques bloc réseau)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14301,7 +13533,6 @@ window.SYSTEM_STATE = {
   "reseau-mta-courrier": {
    "label": "Courrier (agent de transfert, SMTP)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14315,7 +13546,6 @@ window.SYSTEM_STATE = {
   "reseau-vpn-tunnels": {
    "label": "VPN et tunnels (WireGuard, tunnels SSH)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14329,7 +13559,6 @@ window.SYSTEM_STATE = {
   "reseau-annuaire-ldap": {
    "label": "Comptes depuis un annuaire LDAP",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14343,7 +13572,6 @@ window.SYSTEM_STATE = {
   "reseau-http-securise": {
    "label": "HTTPS, HTTP/2, cookies et en-têtes de sécurité",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14357,7 +13585,6 @@ window.SYSTEM_STATE = {
   "reseau-vlan": {
    "label": "VLAN",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14371,7 +13598,6 @@ window.SYSTEM_STATE = {
   "reseau-espaces-noms": {
    "label": "Espaces de noms réseau (`veth`, `netns`)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14385,7 +13611,6 @@ window.SYSTEM_STATE = {
   "reseau-congestion-tcp": {
    "label": "Contrôle de congestion TCP",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14399,7 +13624,6 @@ window.SYSTEM_STATE = {
   "reseau-ipv6-avance": {
    "label": "IPv6 avancé (autoconfiguration, découverte de voisins)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14413,7 +13637,6 @@ window.SYSTEM_STATE = {
   "reseau-routage-dynamique": {
    "label": "Routage dynamique (BGP, OSPF)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14427,7 +13650,6 @@ window.SYSTEM_STATE = {
   "reseau-performance-pile": {
    "label": "Performance de la pile réseau (réglages, déchargement matériel)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14441,7 +13663,6 @@ window.SYSTEM_STATE = {
   "reseau-dns-internes": {
    "label": "DNS en profondeur (récursif, autorité, DNSSEC)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14455,7 +13676,6 @@ window.SYSTEM_STATE = {
   "reseau-quic-http3": {
    "label": "QUIC et HTTP/3",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14469,7 +13689,6 @@ window.SYSTEM_STATE = {
   "reseau-ebpf-xdp": {
    "label": "Traitement de paquets par eBPF et XDP",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14483,7 +13702,6 @@ window.SYSTEM_STATE = {
   "reseau-attaques": {
    "label": "Attaques réseau (homme du milieu, usurpation ARP, inondation SYN)",
    "section": null,
-   "goal": null,
    "card": "reseau",
    "last_practice": null,
    "measured": false,
@@ -14497,7 +13715,6 @@ window.SYSTEM_STATE = {
   "secu-outils-inspection": {
    "label": "Inspecter un binaire (`file`, `strings`, `readelf`, `ltrace`, `strace`)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14511,7 +13728,6 @@ window.SYSTEM_STATE = {
   "secu-desassemblage-lecture": {
    "label": "Lire un désassemblage (`objdump`, fonctions, sauts, appels)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14525,7 +13741,6 @@ window.SYSTEM_STATE = {
   "secu-debogueur-analyse": {
    "label": "Analyse dynamique au débogueur (`gdb`, WinDbg : points d'arrêt, mémoire, plantage)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14539,7 +13754,6 @@ window.SYSTEM_STATE = {
   "secu-pile-appels-exploitation": {
    "label": "Pile d'un appel vue par l'attaquant (variables locales, cadre sauvegardé, adresse de retour)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14553,7 +13767,6 @@ window.SYSTEM_STATE = {
   "secu-debordement-pile": {
    "label": "Débordement de tampon sur la pile",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14567,7 +13780,6 @@ window.SYSTEM_STATE = {
   "secu-memoire-shellcode-bases": {
    "label": "Mémoire d'exécution et principe du shellcode (code injecté exécuté par le processus)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14581,7 +13793,6 @@ window.SYSTEM_STATE = {
   "secu-escalade-suid": {
    "label": "Escalade de privilèges par un programme SUID",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14595,7 +13806,6 @@ window.SYSTEM_STATE = {
   "secu-injection-commande": {
    "label": "Injection de commande (entrée non validée passée à un shell, `PATH` détourné)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14609,7 +13819,6 @@ window.SYSTEM_STATE = {
   "secu-encodages-hachage": {
    "label": "Encodages, hachage et chiffrement faible (les reconnaître ; décoder, casser)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14623,7 +13832,6 @@ window.SYSTEM_STATE = {
   "secu-conditions-course": {
    "label": "Situation de compétition entre vérification et usage (TOCTOU)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14637,7 +13845,6 @@ window.SYSTEM_STATE = {
   "secu-controle-flot": {
    "label": "Détourner le flot d'exécution (adresse de retour, fonction cachée)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14651,7 +13858,6 @@ window.SYSTEM_STATE = {
   "secu-shellcode-ecriture": {
    "label": "Écrire un shellcode de zéro (appels système, octets interdits)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14665,7 +13871,6 @@ window.SYSTEM_STATE = {
   "secu-format-string": {
    "label": "Chaîne de format (lecture et écriture arbitraires)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14679,7 +13884,6 @@ window.SYSTEM_STATE = {
   "secu-debordement-entier": {
    "label": "Débordement et troncature d'entiers",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14693,7 +13897,6 @@ window.SYSTEM_STATE = {
   "secu-off-by-one": {
    "label": "Débordement d'un octet",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14707,7 +13910,6 @@ window.SYSTEM_STATE = {
   "secu-ret2libc": {
    "label": "Retour dans la libc",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14721,7 +13923,6 @@ window.SYSTEM_STATE = {
   "secu-rop-chaines": {
    "label": "Programmation orientée retour (gadgets, chaînes, décodeurs de charge)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14735,7 +13936,6 @@ window.SYSTEM_STATE = {
   "secu-nx-dep": {
    "label": "Pile non exécutable (NX, DEP)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14749,7 +13949,6 @@ window.SYSTEM_STATE = {
   "secu-canari": {
    "label": "Canari de pile et son contournement",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14763,7 +13962,6 @@ window.SYSTEM_STATE = {
   "secu-aslr-pie": {
    "label": "Adresses aléatoires (ASLR, PIE)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14777,7 +13975,6 @@ window.SYSTEM_STATE = {
   "secu-plt-got": {
    "label": "PLT et GOT (résolution dynamique, réécriture de la GOT)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14791,7 +13988,6 @@ window.SYSTEM_STATE = {
   "secu-scripts-offensifs": {
    "label": "Scripts d'exploitation (pwntools, Python)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14805,7 +14001,6 @@ window.SYSTEM_STATE = {
   "secu-reverse-desassembleur": {
    "label": "Rétro-ingénierie au désassembleur (Ghidra, IDA, binaire sans symboles)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14819,7 +14014,6 @@ window.SYSTEM_STATE = {
   "secu-recherche-bugs": {
    "label": "Trouver une faille en lisant un binaire",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14833,7 +14027,6 @@ window.SYSTEM_STATE = {
   "secu-fuite-adresse": {
    "label": "Fuite d'adresse et calcul des bases",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14847,7 +14040,6 @@ window.SYSTEM_STATE = {
   "secu-stack-pivot": {
    "label": "Déplacer la pile (stack pivot)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14861,7 +14053,6 @@ window.SYSTEM_STATE = {
   "secu-tas-agencement": {
    "label": "Agencement du tas (blocs, listes libres de glibc)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14875,7 +14066,6 @@ window.SYSTEM_STATE = {
   "secu-use-after-free": {
    "label": "Utilisation après libération",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14889,7 +14079,6 @@ window.SYSTEM_STATE = {
   "secu-tcache-fastbin": {
    "label": "Attaques du tcache et des fastbins",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14903,7 +14092,6 @@ window.SYSTEM_STATE = {
   "secu-exploitation-distance": {
    "label": "Exploiter un service distant, à l'aveugle",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14917,7 +14105,6 @@ window.SYSTEM_STATE = {
   "secu-ret2dlresolve": {
    "label": "Détourner le résolveur dynamique (ret2dlresolve)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14931,7 +14118,6 @@ window.SYSTEM_STATE = {
   "secu-one-gadget-relro": {
    "label": "One-gadget et RELRO",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14945,7 +14131,6 @@ window.SYSTEM_STATE = {
   "secu-windows-execution-memoire": {
    "label": "Exécution et mémoire sous Windows (format PE, processus, modules)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14959,7 +14144,6 @@ window.SYSTEM_STATE = {
   "secu-seh": {
    "label": "Débordement écrasant le gestionnaire d'exceptions de Windows (SEH)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14973,7 +14157,6 @@ window.SYSTEM_STATE = {
   "secu-egghunter": {
    "label": "Charge trop grande pour la place : egghunter",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -14987,7 +14170,6 @@ window.SYSTEM_STATE = {
   "secu-windows-dep-aslr": {
    "label": "Contourner DEP et ASLR sous Windows",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15001,7 +14183,6 @@ window.SYSTEM_STATE = {
   "secu-fuzzing": {
    "label": "Fuzzing, avec et sans code source",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15015,7 +14196,6 @@ window.SYSTEM_STATE = {
   "secu-environnements-restreints": {
    "label": "Sortir d'un environnement restreint (shell restreint, kiosque)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15029,7 +14209,6 @@ window.SYSTEM_STATE = {
   "secu-house-of": {
    "label": "Techniques House-of (corruption des métadonnées du tas)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15043,7 +14222,6 @@ window.SYSTEM_STATE = {
   "secu-fsop": {
    "label": "Détournement des structures `FILE` (FSOP)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15057,7 +14235,6 @@ window.SYSTEM_STATE = {
   "secu-srop": {
    "label": "Retour par `sigreturn` (SROP)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15071,7 +14248,6 @@ window.SYSTEM_STATE = {
   "secu-exploitation-noyau": {
    "label": "Escalade de privilèges par une faille du noyau",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15085,7 +14261,6 @@ window.SYSTEM_STATE = {
   "secu-protections-modernes": {
    "label": "Protections modernes du flot (CFI, pile fantôme, CET)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15099,7 +14274,6 @@ window.SYSTEM_STATE = {
   "secu-execution-symbolique": {
    "label": "Analyse binaire automatisée (exécution symbolique)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15113,7 +14287,6 @@ window.SYSTEM_STATE = {
   "secu-attaques-crypto": {
    "label": "Attaques de cryptographie appliquée (oracle de remplissage, réutilisation de flux)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15127,7 +14300,6 @@ window.SYSTEM_STATE = {
   "secu-evasion-poste": {
    "label": "Contourner les contrôles d'un poste et s'y élever",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15141,7 +14313,6 @@ window.SYSTEM_STATE = {
   "secu-acces-reseau": {
    "label": "Obtenir un accès réseau et manipuler l'infrastructure (contrôle d'accès réseau, routage)",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15155,7 +14326,6 @@ window.SYSTEM_STATE = {
   "secu-allocateurs-durcis": {
    "label": "Allocateurs durcis et leurs limites",
    "section": null,
-   "goal": null,
    "card": "securite-binaire",
    "last_practice": null,
    "measured": false,
@@ -15169,7 +14339,6 @@ window.SYSTEM_STATE = {
   "shell-commandes-base": {
    "label": "Fichiers en ligne de commande (`cd`, `ls`, `cp`, `mv`, `rm`, `mkdir`, `cat`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15183,7 +14352,6 @@ window.SYSTEM_STATE = {
   "shell-commande-options": {
    "label": "Commande, options et arguments ; aide (`man`, `--help`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15197,7 +14365,6 @@ window.SYSTEM_STATE = {
   "shell-tubes-filtres": {
    "label": "Tubes et filtres (`grep`, `sort`, `uniq`, `wc`, `head`, `cut`, `tr`, `tee`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15211,7 +14378,6 @@ window.SYSTEM_STATE = {
   "shell-code-retour": {
    "label": "Code de retour, `&&`, `||`, `$?`",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15225,7 +14391,6 @@ window.SYSTEM_STATE = {
   "shell-jokers": {
    "label": "Motifs de noms de fichiers (`*`, `?`, `[...]`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15239,7 +14404,6 @@ window.SYSTEM_STATE = {
   "shell-boucles": {
    "label": "Boucles `for`, `while` et `read`",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15253,7 +14417,6 @@ window.SYSTEM_STATE = {
   "shell-fonctions": {
    "label": "Fonctions (`$1`, `$@`, `local`, `return`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15267,7 +14430,6 @@ window.SYSTEM_STATE = {
   "shell-substitution-commande": {
    "label": "Substitution de commande `$(...)` et arithmétique `$(( ))`",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15281,7 +14443,6 @@ window.SYSTEM_STATE = {
   "shell-find-xargs": {
    "label": "`find` et `xargs`",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15295,7 +14456,6 @@ window.SYSTEM_STATE = {
   "shell-awk": {
    "label": "`awk` (champs, motifs, actions)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15309,7 +14469,6 @@ window.SYSTEM_STATE = {
   "shell-controle-taches": {
    "label": "Contrôle des tâches (`&`, `jobs`, `fg`, `bg`, `nohup`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15323,7 +14482,6 @@ window.SYSTEM_STATE = {
   "shell-environnement-alias": {
    "label": "Environnement du shell (alias, `~/.bashrc`, `/etc/profile`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15337,7 +14495,6 @@ window.SYSTEM_STATE = {
   "shell-expansions-parametres": {
    "label": "Expansions de paramètres (`${v:-x}`, `${v#motif}`, `${#v}`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15351,7 +14508,6 @@ window.SYSTEM_STATE = {
   "shell-tableaux-bash": {
    "label": "Tableaux de Bash (indexés et associatifs)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15365,7 +14521,6 @@ window.SYSTEM_STATE = {
   "shell-trap": {
    "label": "`trap` (nettoyage à la sortie, signaux)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15379,7 +14534,6 @@ window.SYSTEM_STATE = {
   "shell-here-doc-sous-shell": {
    "label": "Here-doc, sous-shell `( )` contre groupe `{ }`",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15393,7 +14547,6 @@ window.SYSTEM_STATE = {
   "shell-getopts": {
    "label": "Lecture des options d'un script (`getopts`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15407,7 +14560,6 @@ window.SYSTEM_STATE = {
   "shell-portabilite-posix": {
    "label": "POSIX sh contre Bash (bashismes, `dash`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15421,7 +14573,6 @@ window.SYSTEM_STATE = {
   "shell-sed-avance": {
    "label": "`sed` avancé (espace de maintien, plusieurs lignes, `-i`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15435,7 +14586,6 @@ window.SYSTEM_STATE = {
   "shell-decoupage-mots": {
    "label": "Découpage des mots et pièges de citation (`IFS`, `\"$@\"`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15449,7 +14599,6 @@ window.SYSTEM_STATE = {
   "shell-ordre-expansions": {
    "label": "Ordre des expansions (accolades, tilde, paramètres, commande, découpage, jokers)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15463,7 +14612,6 @@ window.SYSTEM_STATE = {
   "shell-descripteurs-avances": {
    "label": "Descripteurs avancés (`exec 3>`, ordre de `2>&1`, `<( )`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15477,7 +14625,6 @@ window.SYSTEM_STATE = {
   "shell-fifo-coproc": {
    "label": "FIFO nommés et `coproc`",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15491,7 +14638,6 @@ window.SYSTEM_STATE = {
   "shell-cout-processus": {
    "label": "Coût des processus lancés (commandes internes contre externes)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15505,7 +14651,6 @@ window.SYSTEM_STATE = {
   "shell-debogage": {
    "label": "Débogage de scripts (`set -x`, `PS4`, `shellcheck`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15519,7 +14664,6 @@ window.SYSTEM_STATE = {
   "shell-awk-programmes": {
    "label": "Programmes `awk` (tableaux associatifs, fonctions)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15533,7 +14677,6 @@ window.SYSTEM_STATE = {
   "shell-groupes-sessions": {
    "label": "Groupes de processus, sessions et terminal de contrôle",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15547,7 +14690,6 @@ window.SYSTEM_STATE = {
   "shell-securite-scripts": {
    "label": "Sécurité des scripts (`eval`, entrées non fiables, `mktemp`)",
    "section": null,
-   "goal": null,
    "card": "shell",
    "last_practice": null,
    "measured": false,
@@ -15561,7 +14703,6 @@ window.SYSTEM_STATE = {
   "sql-tables-cle-primaire": {
    "label": "Table, ligne, colonne, clé primaire ; lien avec un schéma entité-association",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15575,7 +14716,6 @@ window.SYSTEM_STATE = {
   "sql-filtres-courants": {
    "label": "Filtres courants (`LIKE`, `IN`, `BETWEEN`, `DISTINCT`, alias)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15589,7 +14729,6 @@ window.SYSTEM_STATE = {
   "sql-insert-update-delete": {
    "label": "Écrire (`INSERT`, `UPDATE`, `DELETE`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15603,7 +14742,6 @@ window.SYSTEM_STATE = {
   "sql-jointures": {
    "label": "Jointures (interne, externes, croisée, auto-jointure)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15617,7 +14755,6 @@ window.SYSTEM_STATE = {
   "sql-having": {
    "label": "Filtrer les groupes (`HAVING`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15631,7 +14768,6 @@ window.SYSTEM_STATE = {
   "sql-sous-requetes": {
    "label": "Sous-requêtes (corrélées ou non, `EXISTS`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15645,7 +14781,6 @@ window.SYSTEM_STATE = {
   "sql-contraintes": {
    "label": "Contraintes (clé étrangère, `UNIQUE`, `CHECK`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15659,7 +14794,6 @@ window.SYSTEM_STATE = {
   "sql-normalisation": {
    "label": "Normalisation (première à troisième forme normale)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15673,7 +14807,6 @@ window.SYSTEM_STATE = {
   "sql-transactions-acid": {
    "label": "Transactions et ACID (`COMMIT`, `ROLLBACK`, `SAVEPOINT`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15687,7 +14820,6 @@ window.SYSTEM_STATE = {
   "sql-index": {
    "label": "Index (principe, coût en écriture)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15701,7 +14833,6 @@ window.SYSTEM_STATE = {
   "sql-vues": {
    "label": "Vues",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15715,7 +14846,6 @@ window.SYSTEM_STATE = {
   "sql-case-fonctions": {
    "label": "`CASE`, fonctions de texte, de nombre et de date, conversions de type",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15729,7 +14859,6 @@ window.SYSTEM_STATE = {
   "sql-ensembles": {
    "label": "Opérations d'ensemble (`UNION`, `INTERSECT`, `EXCEPT`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15743,7 +14872,6 @@ window.SYSTEM_STATE = {
   "sql-requetes-parametrees": {
    "label": "Requêtes paramétrées contre injection SQL",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15757,7 +14885,6 @@ window.SYSTEM_STATE = {
   "sql-definition-tables": {
    "label": "Définir les tables (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15771,7 +14898,6 @@ window.SYSTEM_STATE = {
   "sql-privileges": {
    "label": "Droits d'accès (`GRANT`, `REVOKE`, rôles)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15785,7 +14911,6 @@ window.SYSTEM_STATE = {
   "sql-fenetrage": {
    "label": "Fonctions de fenêtrage (`OVER`, `PARTITION BY`)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15799,7 +14924,6 @@ window.SYSTEM_STATE = {
   "sql-cte-recursives": {
    "label": "Expressions de table communes, récursives comprises",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15813,7 +14937,6 @@ window.SYSTEM_STATE = {
   "sql-plans-execution": {
    "label": "Plans d'exécution",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15827,7 +14950,6 @@ window.SYSTEM_STATE = {
   "sql-niveaux-isolation": {
    "label": "Niveaux d'isolation",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15841,7 +14963,6 @@ window.SYSTEM_STATE = {
   "sql-procedures-declencheurs": {
    "label": "Procédures stockées, fonctions et déclencheurs",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15855,7 +14976,6 @@ window.SYSTEM_STATE = {
   "sql-modelisation": {
    "label": "Modélisation (cardinalités, dénormalisation volontaire)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15869,7 +14989,6 @@ window.SYSTEM_STATE = {
   "sql-optimisation-requetes": {
    "label": "Optimisation des requêtes (sargabilité, index couvrants)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15883,7 +15002,6 @@ window.SYSTEM_STATE = {
   "sql-verrous-interblocages": {
    "label": "Verrous et interblocages",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15897,7 +15015,6 @@ window.SYSTEM_STATE = {
   "sql-sequences-synonymes": {
    "label": "Séquences et synonymes",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15911,7 +15028,6 @@ window.SYSTEM_STATE = {
   "sql-dictionnaire-donnees": {
    "label": "Dictionnaire de données (vues du catalogue)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15925,7 +15041,6 @@ window.SYSTEM_STATE = {
   "sql-fuseaux-horaires": {
    "label": "Dates et fuseaux horaires",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15939,7 +15054,6 @@ window.SYSTEM_STATE = {
   "sql-merge-insertion-multiple": {
    "label": "`MERGE` et insertion dans plusieurs tables",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15953,7 +15067,6 @@ window.SYSTEM_STATE = {
   "sql-flashback": {
    "label": "Requêtes sur un état passé (`FLASHBACK`, tables temporelles)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15967,7 +15080,6 @@ window.SYSTEM_STATE = {
   "sql-stockage-interne": {
    "label": "Stockage interne (pages, arbres B, tas)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15981,7 +15093,6 @@ window.SYSTEM_STATE = {
   "sql-optimiseur-statistiques": {
    "label": "Optimiseur et statistiques (estimation de cardinalité)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -15995,7 +15106,6 @@ window.SYSTEM_STATE = {
   "sql-mvcc": {
    "label": "Contrôle de concurrence multiversion",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -16009,7 +15119,6 @@ window.SYSTEM_STATE = {
   "sql-journal-recuperation": {
    "label": "Journal d'écriture anticipée et récupération",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -16023,7 +15132,6 @@ window.SYSTEM_STATE = {
   "sql-partitionnement-replication": {
    "label": "Partitionnement et réplication",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -16037,7 +15145,6 @@ window.SYSTEM_STATE = {
   "sql-algebre-relationnelle": {
    "label": "Algèbre relationnelle",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -16051,7 +15158,6 @@ window.SYSTEM_STATE = {
   "sql-analytique-colonnes": {
    "label": "Bases analytiques et stockage en colonnes",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
@@ -16065,7 +15171,6 @@ window.SYSTEM_STATE = {
   "sql-anomalies-concurrence": {
    "label": "Anomalies de concurrence (lecture fantôme, write skew)",
    "section": null,
-   "goal": null,
    "card": "sql",
    "last_practice": null,
    "measured": false,
