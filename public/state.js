@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 206,
+   "lines_read": 254,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 1631,
+   "lines_read": 1849,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 404,
+   "lines_read": 412,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 206,
+   "lines_read": 254,
    "observed_at": null
   },
   {
@@ -53,9 +53,9 @@ window.SYSTEM_STATE = {
   },
   {
    "name": "api42",
-   "status": "cache",
-   "lines_read": 0,
-   "observed_at": "2026-12-02"
+   "status": "ok",
+   "lines_read": 1328,
+   "observed_at": "2026-12-03"
   }
  ],
  "level42": {
@@ -255,7 +255,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 1,
+     "value": 3,
      "status": "observed",
      "reason_code": null
     }
@@ -286,7 +286,8 @@ window.SYSTEM_STATE = {
       "algorithmique-glouton",
       "algorithmique-file-priorite",
       "algorithmique-sat-clause-litteral",
-      "algorithmique-masques-bits"
+      "algorithmique-masques-bits",
+      "algorithmique-prediction-trajectoire"
      ]
     },
     {
@@ -323,13 +324,13 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 1,
+      "measured": 3,
       "total": 8
      },
      {
       "name": "intermédiaire",
-      "measured": 1,
-      "total": 10
+      "measured": 3,
+      "total": 11
      },
      {
       "name": "avancé",
@@ -349,16 +350,16 @@ window.SYSTEM_STATE = {
    "id": "apprentissage-automatique",
    "name": "Apprentissage automatique",
    "rank": {
-    "value": "none",
+    "value": "E",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "E",
-    "condition": "au moins une notion suivie",
-    "total": 1,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 12,
     "progress": {
-     "value": 0,
+     "value": 4,
      "status": "observed",
      "reason_code": null
     }
@@ -438,7 +439,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 4,
       "total": 12
      },
      {
@@ -510,7 +511,9 @@ window.SYSTEM_STATE = {
       "linux-bibliotheque-partagee",
       "c-debordements-tampon",
       "c-tri-recherche-stdlib",
-      "c-versions-norme"
+      "c-versions-norme",
+      "c-threads-posix",
+      "c-mutex"
      ]
     },
     {
@@ -671,12 +674,12 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 8,
-      "total": 15
+      "measured": 11,
+      "total": 17
      },
      {
       "name": "avancé",
-      "measured": 4,
+      "measured": 7,
       "total": 15
      },
      {
@@ -701,7 +704,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
     "progress": {
-     "value": 4,
+     "value": 8,
      "status": "observed",
      "reason_code": null
     }
@@ -854,17 +857,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 9,
+      "measured": 10,
       "total": 10
      },
      {
       "name": "intermédiaire",
-      "measured": 5,
+      "measured": 13,
       "total": 14
      },
      {
       "name": "avancé",
-      "measured": 1,
+      "measured": 4,
       "total": 13
      },
      {
@@ -880,14 +883,14 @@ window.SYSTEM_STATE = {
    "id": "developpement-web",
    "name": "Développement web (serveur)",
    "rank": {
-    "value": "none",
+    "value": "E",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "E",
-    "condition": "au moins une notion suivie",
-    "total": 1,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 10,
     "progress": {
      "value": 0,
      "status": "observed",
@@ -925,7 +928,8 @@ window.SYSTEM_STATE = {
       "web-televersement",
       "web-courriels",
       "web-tests-integration",
-      "web-commandes-console"
+      "web-commandes-console",
+      "web-cookies-sessions-http"
      ]
     },
     {
@@ -1030,8 +1034,8 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
-      "total": 13
+      "measured": 2,
+      "total": 14
      },
      {
       "name": "avancé",
@@ -1060,7 +1064,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 4,
+     "value": 5,
      "status": "observed",
      "reason_code": null
     }
@@ -1130,12 +1134,12 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 4,
+      "measured": 5,
       "total": 8
      },
      {
       "name": "intermédiaire",
-      "measured": 3,
+      "measured": 5,
       "total": 11
      },
      {
@@ -1163,9 +1167,9 @@ window.SYSTEM_STATE = {
    "next_rank": {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
-    "total": 8,
+    "total": 9,
     "progress": {
-     "value": 3,
+     "value": 7,
      "status": "observed",
      "reason_code": null
     }
@@ -1181,7 +1185,8 @@ window.SYSTEM_STATE = {
       "cpp-boucle-de-jeu",
       "cpp-double-tampon",
       "cpp-vitesse-deltatime-diagonale",
-      "c-entrees-clavier-souris"
+      "c-entrees-clavier-souris",
+      "infographie-rotation-plane"
      ]
     },
     {
@@ -1195,7 +1200,8 @@ window.SYSTEM_STATE = {
       "c-triangulation-ear-clipping",
       "infographie-modele-hierarchique",
       "infographie-images-cles",
-      "infographie-collisions"
+      "infographie-collisions",
+      "infographie-camera-orbitale"
      ]
     },
     {
@@ -1232,17 +1238,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 4,
-      "total": 8
-     },
-     {
-      "name": "intermédiaire",
-      "measured": 4,
+      "measured": 7,
       "total": 9
      },
      {
+      "name": "intermédiaire",
+      "measured": 6,
+      "total": 10
+     },
+     {
       "name": "avancé",
-      "measured": 0,
+      "measured": 1,
       "total": 9
      },
      {
@@ -1258,14 +1264,14 @@ window.SYSTEM_STATE = {
    "id": "javascript",
    "name": "JavaScript et TypeScript",
    "rank": {
-    "value": "none",
+    "value": "E",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "E",
-    "condition": "au moins une notion suivie",
-    "total": 1,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 12,
     "progress": {
      "value": 0,
      "status": "observed",
@@ -1406,7 +1412,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
+      "measured": 2,
       "total": 14
      },
      {
@@ -1436,7 +1442,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 13,
     "progress": {
-     "value": 3,
+     "value": 5,
      "status": "observed",
      "reason_code": null
     }
@@ -1477,7 +1483,8 @@ window.SYSTEM_STATE = {
       "linux-utilisateurs-groupes",
       "linux-swap",
       "linux-tables-partitions",
-      "linux-umask-bits-speciaux"
+      "linux-umask-bits-speciaux",
+      "linux-parcours-repertoire"
      ]
     },
     {
@@ -1661,8 +1668,8 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 4,
-      "total": 15
+      "measured": 5,
+      "total": 16
      },
      {
       "name": "avancé",
@@ -1682,16 +1689,16 @@ window.SYSTEM_STATE = {
    "id": "llm",
    "name": "LLM",
    "rank": {
-    "value": "none",
+    "value": "E",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "E",
-    "condition": "au moins une notion suivie",
-    "total": 1,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 10,
     "progress": {
-     "value": 0,
+     "value": 1,
      "status": "observed",
      "reason_code": null
     }
@@ -1771,7 +1778,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 1,
       "total": 10
      },
      {
@@ -1781,7 +1788,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 1,
       "total": 14
      },
      {
@@ -1797,14 +1804,14 @@ window.SYSTEM_STATE = {
    "id": "mathematiques-ia",
    "name": "Mathématiques pour l'IA",
    "rank": {
-    "value": "none",
+    "value": "E",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "E",
-    "condition": "au moins une notion suivie",
-    "total": 1,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 10,
     "progress": {
      "value": 0,
      "status": "observed",
@@ -1893,7 +1900,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 2,
       "total": 11
      },
      {
@@ -2454,7 +2461,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 2,
+      "measured": 3,
       "total": 15
      },
      {
@@ -2484,7 +2491,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 0,
+     "value": 2,
      "status": "observed",
      "reason_code": null
     }
@@ -2552,12 +2559,12 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 2,
       "total": 8
      },
      {
       "name": "intermédiaire",
-      "measured": 1,
+      "measured": 4,
       "total": 10
      },
      {
@@ -2703,7 +2710,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 1,
+     "value": 3,
      "status": "observed",
      "reason_code": null
     }
@@ -2773,7 +2780,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 2,
+      "measured": 3,
       "total": 8
      },
      {
@@ -2951,11 +2958,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-16",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "linux-variable-environnement": {
    "label": "Variable d'environnement (`export`, héritage par les processus enfants)",
@@ -2988,11 +3006,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-16",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "linux-partition": {
    "label": "Partition et montage (point de montage)",
@@ -3024,7 +3053,7 @@ window.SYSTEM_STATE = {
    "label": "Somme de contrôle (empreinte comparée à une référence de confiance)",
    "section": "Linux (système)",
    "card": "linux-systeme",
-   "last_practice": "2026-11-12",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -3048,14 +3077,25 @@ window.SYSTEM_STATE = {
    "label": "Ordre des montages (parent avant enfant, contenu masqué par un montage)",
    "section": "Linux (système)",
    "card": "linux-systeme",
-   "last_practice": "2026-11-11",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "comprise",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "linux-fstab": {
    "label": "`fstab` (six champs, montage par UUID ou étiquette au démarrage)",
@@ -3763,6 +3803,30 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "linux-parcours-repertoire": {
+   "label": "Parcours d’un répertoire avec opendir et readdir",
+   "section": "Linux (système)",
+   "card": "linux-systeme",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
   "linux-materiel-composants": {
    "label": "Composants d'un ordinateur (carte mère, processeur, RAM, stockage, BIOS)",
    "section": "Noyau et assembleur",
@@ -4137,11 +4201,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-12",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "linux-script-shell": {
    "label": "Script exécutable (shebang, droit x, `./` contre `PATH`)",
@@ -4320,6 +4395,30 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "shell-code-retour": {
+   "label": "Code de retour, `&&`, `||`, `$?`",
+   "section": "Shell",
+   "card": "shell",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
   "linux-ssh-serveur": {
    "label": "SSH (serveur et client, clés, transfert `scp` et `sftp`, redirection de port)",
    "section": "Réseau",
@@ -4349,13 +4448,24 @@ window.SYSTEM_STATE = {
    "section": "Réseau",
    "card": "reseau",
    "last_practice": "2026-11-12",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "reseau-dns-resolution": {
    "label": "Résolution de noms (DNS, `/etc/hosts`, `nsswitch.conf`)",
@@ -4383,6 +4493,102 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "reseau-http-bases": {
+   "label": "HTTP (requête, réponse, méthodes, codes d'état, en-têtes)",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "reseau-routage-statique": {
+   "label": "Routage statique",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "reseau-tls-certificats": {
+   "label": "TLS et certificats (autorité, chaîne, `openssl`)",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "reseau-serveur-web": {
+   "label": "Serveur web (nginx ou Apache, hôtes virtuels)",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
   "cpp-compilation-edition-liens": {
    "label": "Compilation et édition de liens (source, objet, exécutable)",
    "section": "C",
@@ -4403,11 +4609,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-26",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "c-parseur-fichiers": {
    "label": "Parseur de fichiers et rejet des entrées mal formées",
@@ -4416,11 +4633,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-27",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "linux-bibliotheque-partagee": {
    "label": "Bibliothèque partagée contre statique",
@@ -4709,7 +4937,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-01",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -4718,6 +4946,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-11-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -4728,7 +4961,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-19",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -4737,6 +4970,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-11-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -4747,7 +4985,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-27",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -4756,6 +4994,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-11-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -4766,11 +5009,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-01",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "c-hexadecimal-binaire": {
    "label": "Hexadécimal et binaire (16 symboles de `0` à `F`, un symbole = 4 bits, conversion groupe par groupe, poids 8-4-2-1)",
@@ -4822,11 +5076,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "c-qualificateurs": {
    "label": "Qualificateurs `const`, `volatile`, `restrict`",
@@ -4846,13 +5111,29 @@ window.SYSTEM_STATE = {
    "section": "C",
    "card": "c",
    "last_practice": "2026-12-01",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "c-debordements-tampon": {
    "label": "Débordements de tampon et fonctions bornées",
@@ -4866,6 +5147,198 @@ window.SYSTEM_STATE = {
     "reason_code": null
    },
    "proofs": []
+  },
+  "c-threads-posix": {
+   "label": "Création et jointure de threads POSIX",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "c-mutex": {
+   "label": "Mutex et sections critiques",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "c-fonctions-variadiques": {
+   "label": "Fonctions variadiques (`stdarg.h`, famille `vprintf`)",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "c-controle-descripteurs": {
+   "label": "Contrôle des descripteurs (`fcntl`, `dup`, modes non bloquants)",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "c-processus-threads": {
+   "label": "Processus et threads (modèles Unix et Windows, `threads.h` de C11, sûreté des fonctions)",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "c-tubes-posix": {
+   "label": "Tubes anonymes entre processus",
+   "section": "C",
+   "card": null,
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "c-semaphores-posix": {
+   "label": "Sémaphores POSIX nommés",
+   "section": "C",
+   "card": null,
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "c-ordre-verrous": {
+   "label": "Ordre de prise des mutex",
+   "section": "C",
+   "card": null,
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-constexpr-portee": {
    "label": "`constexpr`, portée, espaces de noms et `::`",
@@ -4895,27 +5368,54 @@ window.SYSTEM_STATE = {
    "label": "Exceptions (`throw`, `catch` ordonnés par type)",
    "section": "C++",
    "card": "cpp",
-   "last_practice": "2026-11-10",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-conversion-stricte-stoi": {
    "label": "Conversion stricte d'un texte en nombre",
    "section": "C++",
    "card": "cpp",
-   "last_practice": "2026-11-11",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "comprise",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-types-litteraux": {
    "label": "Types prédéfinis, plages, littéraux (décimal, octal, hexadécimal, binaire, `char`, `bool`) et `sizeof`",
@@ -4956,7 +5456,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -4965,6 +5465,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "reprise",
      "date": "2026-11-21"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -4975,11 +5480,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-surcharge": {
    "label": "Surcharge de fonctions et d'opérateurs, arguments par défaut",
@@ -4988,7 +5504,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -4997,6 +5513,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "reprise",
      "date": "2026-11-21"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -5007,11 +5528,27 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-string": {
    "label": "`std::string`",
@@ -5020,11 +5557,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-membres-const-amis": {
    "label": "Membres `const` et `static`, fonctions et classes amies",
@@ -5046,50 +5594,94 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-heritage-polymorphisme": {
    "label": "Héritage et polymorphisme (`virtual`, liaison dynamique)",
    "section": "C++",
    "card": "cpp",
    "last_practice": "2026-11-21",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-classes-abstraites": {
    "label": "Classes abstraites et interfaces",
    "section": "C++",
    "card": "cpp",
    "last_practice": "2026-11-21",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-heritage-multiple": {
    "label": "Héritage multiple et virtuel (diamant)",
    "section": "C++",
    "card": "cpp",
    "last_practice": "2026-11-21",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-casts": {
    "label": "Conversions nommées (`static_cast`, `dynamic_cast`, `reinterpret_cast`, `const_cast`)",
@@ -5098,11 +5690,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-conteneurs-sequence": {
    "label": "Conteneurs séquentiels (`vector`, `deque`, `list`) et adaptateurs (`stack`, `queue`, `priority_queue`)",
@@ -5111,11 +5714,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "cpp-garanties-exceptions": {
    "label": "Garanties d'exception et `noexcept`",
@@ -5130,11 +5744,232 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "cpp-raii": {
+   "label": "RAII (ressource liée à la durée de vie d'un objet)",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "retenue",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-templates": {
+   "label": "Templates de fonctions et de classes, templates imbriqués",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-algorithmes-tri-recherche": {
+   "label": "Tri et recherche dichotomique de la STL",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-flux-iostream": {
+   "label": "Flux (`std::cout`, `std::cin`, `std::fstream`)",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-iterateurs": {
+   "label": "Itérateurs (catégories, intervalles)",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-algorithmes-non-modifiants": {
+   "label": "Algorithmes sans modification (parcourir, chercher, compter, comparer)",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-conteneurs-associatifs": {
+   "label": "Conteneurs associatifs (`set`, `multiset`, `map`, `multimap`)",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-flux-formatage": {
+   "label": "Flux avancés (drapeaux de format, manipulateurs)",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "cpp-lambdas": {
+   "label": "Lambdas et captures",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
   "cpp-boucle-de-jeu": {
    "label": "Boucle de jeu (événements, mise à jour, dessin)",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-11-10",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
     "value": "comprise",
@@ -5146,6 +5981,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-10-28"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -5209,11 +6049,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-27",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "c-matrices-transformation": {
    "label": "Matrices de transformation (translation, rotation, échelle, caméra, perspective)",
@@ -5222,11 +6073,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "c-pipeline-opengl": {
    "label": "Pipeline OpenGL (shaders, VBO, EBO, VAO, boucle de rendu)",
@@ -5235,11 +6097,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-27",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "c-eclairage-textures": {
    "label": "Éclairage par face et textures (coordonnées UV)",
@@ -5261,11 +6134,166 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-29",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "infographie-pixels-couleurs": {
+   "label": "Pixel, image, couleur RGBA et tampon d'image",
+   "section": "Infographie 3D",
+   "card": "infographie-3d",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "infographie-collisions": {
+   "label": "Collisions (boîtes alignées, réponse)",
+   "section": "Infographie 3D",
+   "card": "infographie-3d",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "infographie-rotation-plane": {
+   "label": "Rotation dans le plan",
+   "section": "Infographie 3D",
+   "card": "infographie-3d",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "infographie-camera-orbitale": {
+   "label": "Caméra orbitale",
+   "section": "Infographie 3D",
+   "card": "infographie-3d",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "infographie-reperes": {
+   "label": "Repères et coordonnées 2D et 3D",
+   "section": "Infographie 3D",
+   "card": "infographie-3d",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "infographie-filtrage-textures": {
+   "label": "Filtrage des textures et mipmaps",
+   "section": "Infographie 3D",
+   "card": "infographie-3d",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "algorithmique-lois-de-morgan": {
    "label": "Lois de De Morgan",
@@ -5346,6 +6374,107 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "algorithmique-arbres-binaires": {
+   "label": "Arbres binaires et arbres de recherche",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "algorithmique-recursivite": {
+   "label": "Récursivité (cas de base, pile d'appels)",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "retenue",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "algorithmique-prediction-trajectoire": {
+   "label": "Prédiction d’une trajectoire avec rebonds",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "algorithmique-tris-simples": {
+   "label": "Tris simples (sélection, insertion)",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
   "python-types-variables": {
    "label": "Types, variables et références",
    "section": "Python",
@@ -5411,7 +6540,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-17",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -5420,6 +6549,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "reprise",
      "date": "2026-11-17"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -5635,14 +6769,38 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "python-expressions-regulieres": {
+   "label": "Expressions régulières",
+   "section": "Python",
+   "card": "python",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
   "sql-select-from-where": {
    "label": "Lire des lignes (`SELECT`, `FROM`, `WHERE`)",
    "section": "SQL",
    "card": "sql",
-   "last_practice": "2026-11-12",
+   "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -5656,6 +6814,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "transfert",
      "date": "2026-10-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -5958,24 +7121,46 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-04",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "docker-idempotence-demarrage": {
    "label": "Script de démarrage relançable",
    "section": "Docker",
    "card": "docker",
    "last_practice": "2026-11-02",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "docker-conteneur-root-defaut": {
    "label": "Conteneur lancé en root par défaut",
@@ -6028,6 +7213,54 @@ window.SYSTEM_STATE = {
     "reason_code": null
    },
    "proofs": []
+  },
+  "docker-dockerfile": {
+   "label": "Dockerfile (`FROM`, `RUN`, `COPY`, `CMD`, `ENTRYPOINT`)",
+   "section": "Docker",
+   "card": "docker",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "docker-compose-dependances": {
+   "label": "Dépendances et redémarrage dans le compose (`depends_on`, `restart`)",
+   "section": "Docker",
+   "card": "docker",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "drupal-multisite": {
    "label": "Multisite de Drupal, site web en PHP (un code, plusieurs sites et bases)",
@@ -6093,6 +7326,54 @@ window.SYSTEM_STATE = {
     "reason_code": null
    },
    "proofs": []
+  },
+  "web-cookies-sessions-http": {
+   "label": "Cookies et sessions HTTP",
+   "section": "Développement web",
+   "card": "developpement-web",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "js-async-await": {
+   "label": "`async` et `await`",
+   "section": "Développement web",
+   "card": "javascript",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
   },
   "principes-cycle-jusqu-a-arret": {
    "label": "Répéter un cycle jusqu'à une condition d'arrêt (boucle principale, récursion)",
@@ -6224,6 +7505,246 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "ml-supervise-principe": {
+   "label": "Apprentissage supervisé (caractéristiques, étiquettes, entraînement, prédiction)",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "ml-numpy-vectorisation": {
+   "label": "Tableaux NumPy et calcul vectorisé",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "ml-fonction-cout": {
+   "label": "Fonction de coût",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "ml-visualisation": {
+   "label": "Visualisation (Matplotlib : histogramme, nuage de points)",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "web-televersement": {
+   "label": "Téléversement et stockage de fichiers",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "js-fetch": {
+   "label": "`fetch` et requêtes HTTP depuis le navigateur",
+   "section": "JavaScript et TypeScript",
+   "card": "javascript",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "llm-api-parametres": {
+   "label": "Appeler un modèle par API (température, top-p, longueur maximale)",
+   "section": "LLM",
+   "card": "llm",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "llm-service-inference": {
+   "label": "Servir un modèle (serveur d'inférence, Triton, vLLM, conteneurs, Kubernetes)",
+   "section": "LLM",
+   "card": "llm",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "maths-nombres-complexes": {
+   "label": "Nombres complexes (forme algébrique et exponentielle)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  "maths-interpolation-lineaire": {
+   "label": "Interpolation et combinaison linéaires",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-03",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-03"
+    }
+   ]
+  },
   "algorithmique-logique-booleenne": {
    "label": "Logique booléenne (et, ou, non, tables de vérité)",
    "section": null,
@@ -6252,32 +7773,6 @@ window.SYSTEM_STATE = {
   },
   "algorithmique-recherches": {
    "label": "Recherche linéaire et dichotomique",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-tris-simples": {
-   "label": "Tris simples (sélection, insertion)",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-recursivite": {
-   "label": "Récursivité (cas de base, pile d'appels)",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -6330,19 +7825,6 @@ window.SYSTEM_STATE = {
   },
   "algorithmique-table-hachage": {
    "label": "Table de hachage (collisions, facteur de charge)",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-arbres-binaires": {
-   "label": "Arbres binaires et arbres de recherche",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -6653,19 +8135,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-numpy-vectorisation": {
-   "label": "Tableaux NumPy et calcul vectorisé",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-pandas-nettoyage": {
    "label": "Données tabulaires (pandas, nettoyage, valeurs manquantes)",
    "section": null,
@@ -6692,19 +8161,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-visualisation": {
-   "label": "Visualisation (Matplotlib : histogramme, nuage de points)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-probabilites": {
    "label": "Probabilités de base",
    "section": null,
@@ -6718,34 +8174,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-supervise-principe": {
-   "label": "Apprentissage supervisé (caractéristiques, étiquettes, entraînement, prédiction)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-regression-lineaire": {
    "label": "Régression linéaire",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-fonction-cout": {
-   "label": "Fonction de coût",
    "section": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
@@ -7342,19 +8772,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "c-fonctions-variadiques": {
-   "label": "Fonctions variadiques (`stdarg.h`, famille `vprintf`)",
-   "section": null,
-   "card": "c",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "c-symboles-sections": {
    "label": "Symboles, visibilité et sections (`.text`, `.data`, `.bss`)",
    "section": null,
@@ -7368,34 +8785,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "c-controle-descripteurs": {
-   "label": "Contrôle des descripteurs (`fcntl`, `dup`, modes non bloquants)",
-   "section": null,
-   "card": "c",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "c-caracteres-larges": {
    "label": "Caractères larges et Unicode (`wchar_t`, UTF-8)",
-   "section": null,
-   "card": "c",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "c-processus-threads": {
-   "label": "Processus et threads (modèles Unix et Windows, `threads.h` de C11, sûreté des fonctions)",
    "section": null,
    "card": "c",
    "last_practice": null,
@@ -7576,99 +8967,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "cpp-flux-iostream": {
-   "label": "Flux (`std::cout`, `std::cin`, `std::fstream`)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-templates": {
-   "label": "Templates de fonctions et de classes, templates imbriqués",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-raii": {
-   "label": "RAII (ressource liée à la durée de vie d'un objet)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-conteneurs-associatifs": {
-   "label": "Conteneurs associatifs (`set`, `multiset`, `map`, `multimap`)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-iterateurs": {
-   "label": "Itérateurs (catégories, intervalles)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-algorithmes-non-modifiants": {
-   "label": "Algorithmes sans modification (parcourir, chercher, compter, comparer)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "cpp-algorithmes-modifiants": {
    "label": "Algorithmes de modification (copier, transformer, remplacer, supprimer, réordonner)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-algorithmes-tri-recherche": {
-   "label": "Tri et recherche dichotomique de la STL",
    "section": null,
    "card": "cpp",
    "last_practice": null,
@@ -7706,19 +9006,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "cpp-flux-formatage": {
-   "label": "Flux avancés (drapeaux de format, manipulateurs)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "cpp-pointeurs-intelligents": {
    "label": "Pointeurs intelligents (`unique_ptr`, `shared_ptr`, `weak_ptr`)",
    "section": null,
@@ -7734,19 +9021,6 @@ window.SYSTEM_STATE = {
   },
   "cpp-semantique-deplacement": {
    "label": "Sémantique de déplacement",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-lambdas": {
-   "label": "Lambdas et captures",
    "section": null,
    "card": "cpp",
    "last_practice": null,
@@ -8174,19 +9448,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-televersement": {
-   "label": "Téléversement et stockage de fichiers",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "web-courriels": {
    "label": "Envoi de courriels et vérification d'adresse",
    "section": null,
@@ -8486,19 +9747,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "docker-dockerfile": {
-   "label": "Dockerfile (`FROM`, `RUN`, `COPY`, `CMD`, `ENTRYPOINT`)",
-   "section": null,
-   "card": "docker",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "docker-cycle-vie": {
    "label": "Cycle de vie d'un conteneur (`run`, `ps`, `stop`, `rm`, `logs`, `exec`)",
    "section": null,
@@ -8527,19 +9775,6 @@ window.SYSTEM_STATE = {
   },
   "docker-variables-environnement": {
    "label": "Variables d'environnement (`ENV`, `.env`)",
-   "section": null,
-   "card": "docker",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "docker-compose-dependances": {
-   "label": "Dépendances et redémarrage dans le compose (`depends_on`, `restart`)",
    "section": null,
    "card": "docker",
    "last_practice": null,
@@ -8850,34 +10085,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "infographie-pixels-couleurs": {
-   "label": "Pixel, image, couleur RGBA et tampon d'image",
-   "section": null,
-   "card": "infographie-3d",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "infographie-vecteurs": {
    "label": "Vecteurs (somme, produit scalaire, norme)",
-   "section": null,
-   "card": "infographie-3d",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "infographie-reperes": {
-   "label": "Repères et coordonnées 2D et 3D",
    "section": null,
    "card": "infographie-3d",
    "last_practice": null,
@@ -8954,19 +10163,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "infographie-collisions": {
-   "label": "Collisions (boîtes alignées, réponse)",
-   "section": null,
-   "card": "infographie-3d",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "infographie-quaternions": {
    "label": "Quaternions",
    "section": null,
@@ -8995,19 +10191,6 @@ window.SYSTEM_STATE = {
   },
   "infographie-matrice-normales": {
    "label": "Matrice des normales",
-   "section": null,
-   "card": "infographie-3d",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "infographie-filtrage-textures": {
-   "label": "Filtrage des textures et mipmaps",
    "section": null,
    "card": "infographie-3d",
    "last_practice": null,
@@ -9448,34 +10631,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "js-async-await": {
-   "label": "`async` et `await`",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "js-boucle-evenements": {
    "label": "Boucle d'événements (pile, file de tâches, microtâches)",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "js-fetch": {
-   "label": "`fetch` et requêtes HTTP depuis le navigateur",
    "section": null,
    "card": "javascript",
    "last_practice": null,
@@ -10267,19 +11424,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "llm-api-parametres": {
-   "label": "Appeler un modèle par API (température, top-p, longueur maximale)",
-   "section": null,
-   "card": "llm",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "llm-fenetre-contexte": {
    "label": "Fenêtre de contexte",
    "section": null,
@@ -10607,19 +11751,6 @@ window.SYSTEM_STATE = {
   },
   "llm-quantification": {
    "label": "Quantification",
-   "section": null,
-   "card": "llm",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "llm-service-inference": {
-   "label": "Servir un modèle (serveur d'inférence, Triton, vLLM, conteneurs, Kubernetes)",
    "section": null,
    "card": "llm",
    "last_practice": null,
@@ -11205,32 +12336,6 @@ window.SYSTEM_STATE = {
   },
   "maths-tests-statistiques": {
    "label": "Tests d'hypothèse, p-valeur et intervalles de confiance",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-nombres-complexes": {
-   "label": "Nombres complexes (forme algébrique et exponentielle)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-interpolation-lineaire": {
-   "label": "Interpolation et combinaison linéaires",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -12919,19 +14024,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "python-expressions-regulieres": {
-   "label": "Expressions régulières",
-   "section": null,
-   "card": "python",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "python-formatage": {
    "label": "Formatage des chaînes et risques d'interpolation",
    "section": null,
@@ -13335,19 +14427,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-http-bases": {
-   "label": "HTTP (requête, réponse, méthodes, codes d'état, en-têtes)",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "reseau-outils-diagnostic": {
    "label": "Outils de diagnostic (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
    "section": null,
@@ -13400,19 +14479,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-routage-statique": {
-   "label": "Routage statique",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "reseau-synchronisation-heure": {
    "label": "Synchronisation de l'heure (NTP, chrony)",
    "section": null,
@@ -13426,34 +14492,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-tls-certificats": {
-   "label": "TLS et certificats (autorité, chaîne, `openssl`)",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "reseau-dhcp": {
    "label": "Attribution automatique d'adresse (DHCP)",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "reseau-serveur-web": {
-   "label": "Serveur web (nginx ou Apache, hôtes virtuels)",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -14364,19 +15404,6 @@ window.SYSTEM_STATE = {
   },
   "shell-tubes-filtres": {
    "label": "Tubes et filtres (`grep`, `sort`, `uniq`, `wc`, `head`, `cut`, `tr`, `tee`)",
-   "section": null,
-   "card": "shell",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "shell-code-retour": {
-   "label": "Code de retour, `&&`, `||`, `$?`",
    "section": null,
    "card": "shell",
    "last_practice": null,
@@ -31059,6 +32086,7 @@ window.SYSTEM_STATE = {
    "linux-tty-terminaux": "Terminals (`tty`: teletype, `/dev/tty0` console, `/dev/ttyS0` serial port, `/dev/pts/N` window; serial frame: idle `1`, start `0`, bits read mid-bit, stop `1`; `console=ttyS0`: kernel messages)",
    "linux-bus-usb-hote": "Bus and USB (a bus is a shared path, not a wire; `lsusb`; host commands, device answers; packets and acks, as on the internet (own analogy); USB 2.0: one wire pair in turns, 3.0: two more pairs)",
    "linux-ecran-virtuel": "Virtual screen (`Xvfb`: in-memory display, `DISPLAY` variable: a graphical program runs without a physical screen)",
+   "linux-parcours-repertoire": "Directory traversal with `opendir` and `readdir`",
    "linux-materiel-composants": "Computer components (motherboard, processor, RAM, storage, BIOS)",
    "linux-chaine-disque-reseau": "From disk to network (bits, bytes, RAM, network card)",
    "linux-modules-noyau": "Built-in or loadable module (`y`, `m`, `.ko` file)",
@@ -31092,10 +32120,15 @@ window.SYSTEM_STATE = {
    "shell-expressions-regulieres": "Regular expressions (BRE and ERE, `grep -E`)",
    "shell-sed-lignes-texte": "`sed`: deleting, adding, inserting and replacing output lines (`d`, `a`, `i`, `c`), file left intact without `-i`",
    "shell-variables-guillemets": "Shell variables and quoting (single and double quotes)",
+   "shell-code-retour": "Exit status, `&&`, `||`, `$?`",
    "linux-ssh-serveur": "SSH (server and client, keys, `scp` and `sftp` transfer, port forwarding)",
    "reseau-adresses-ip": "IPv4 and IPv6 addresses, masks and subnets",
    "reseau-dns-resolution": "Name resolution (DNS, `/etc/hosts`, `nsswitch.conf`)",
    "reseau-vnc-novnc": "Remote graphical access (VNC relays a screen's content, `x11vnc`; noVNC and `websockify` display it in a browser)",
+   "reseau-http-bases": "HTTP basics (request, response, methods, status codes, headers)",
+   "reseau-routage-statique": "Static routing",
+   "reseau-tls-certificats": "TLS and certificates (authority, chain, `openssl`)",
+   "reseau-serveur-web": "Web server (nginx or Apache, virtual hosts)",
    "cpp-compilation-edition-liens": "Compilation and linking (source, object, executable)",
    "c-gestion-memoire-echec": "Memory release on every failure path",
    "c-parseur-fichiers": "File parser and rejection of malformed input",
@@ -31126,6 +32159,14 @@ window.SYSTEM_STATE = {
    "c-qualificateurs": "Qualifiers `const`, `volatile`, `restrict`",
    "c-allocation-dynamique": "Dynamic allocation (`malloc`, `calloc`, `realloc`, `free`, leak)",
    "c-debordements-tampon": "Buffer overflows and bounded functions",
+   "c-threads-posix": "Creating and joining POSIX threads",
+   "c-mutex": "Mutexes and critical sections",
+   "c-fonctions-variadiques": "Variadic functions (`stdarg.h`, `vprintf` family)",
+   "c-controle-descripteurs": "File descriptor control (`fcntl`, `dup`, non-blocking modes)",
+   "c-processus-threads": "Processes and threads (Unix and Windows models, C11 `threads.h`, function thread safety)",
+   "c-tubes-posix": "Anonymous pipes between processes",
+   "c-semaphores-posix": "Named POSIX semaphores",
+   "c-ordre-verrous": "Lock acquisition order",
    "cpp-constexpr-portee": "`constexpr`, scope, namespaces and `::`",
    "cpp-exceptions-try-catch": "Exceptions (`throw`, `catch` handlers ordered by type)",
    "cpp-conversion-stricte-stoi": "Strict conversion of text to a number",
@@ -31144,6 +32185,15 @@ window.SYSTEM_STATE = {
    "cpp-casts": "Named casts (`static_cast`, `dynamic_cast`, `reinterpret_cast`, `const_cast`)",
    "cpp-conteneurs-sequence": "Sequence containers (`vector`, `deque`, `list`) and container adaptors (`stack`, `queue`, `priority_queue`)",
    "cpp-garanties-exceptions": "Exception guarantees and `noexcept`",
+   "cpp-raii": "RAII (resource tied to the lifetime of an object)",
+   "cpp-templates": "Function and class templates, nested templates",
+   "cpp-algorithmes-tri-recherche": "Sorting and binary search in the STL",
+   "cpp-flux-iostream": "Streams (`std::cout`, `std::cin`, `std::fstream`)",
+   "cpp-iterateurs": "Iterators (categories, ranges)",
+   "cpp-algorithmes-non-modifiants": "Non-modifying algorithms (traverse, search, count, compare)",
+   "cpp-conteneurs-associatifs": "Associative containers (`set`, `multiset`, `map`, `multimap`)",
+   "cpp-flux-formatage": "Advanced streams (format flags, manipulators)",
+   "cpp-lambdas": "Lambdas and captures",
    "cpp-boucle-de-jeu": "Game loop (events, update, render)",
    "cpp-double-tampon": "Double buffering",
    "cpp-vitesse-deltatime-diagonale": "Frame-rate-independent speed and normalization",
@@ -31152,10 +32202,20 @@ window.SYSTEM_STATE = {
    "c-pipeline-opengl": "OpenGL pipeline (shaders, VBO, EBO, VAO, render loop)",
    "c-eclairage-textures": "Flat shading (per-face lighting) and textures (UV coordinates)",
    "c-triangulation-ear-clipping": "Ear clipping triangulation",
+   "infographie-pixels-couleurs": "Pixel, image, RGBA color and image buffer",
+   "infographie-collisions": "Collisions (axis-aligned bounding boxes, response)",
+   "infographie-rotation-plane": "Rotation in a plane",
+   "infographie-camera-orbitale": "Orbital camera",
+   "infographie-reperes": "Coordinate frames and coordinates in 2D and 3D",
+   "infographie-filtrage-textures": "Texture filtering and mipmaps",
    "algorithmique-lois-de-morgan": "De Morgan's laws",
    "algorithmique-sat-clause-litteral": "Variable, literal, clause and satisfiability (SAT)",
    "algorithmique-sat-au-plus-un": "Forbidding a combination with a clause (\"at most one\")",
    "algorithmique-encodage-sat": "Encoding a problem in SAT (building block 1 of rush01)",
+   "algorithmique-arbres-binaires": "Binary trees and search trees",
+   "algorithmique-recursivite": "Recursion (base case, call stack)",
+   "algorithmique-prediction-trajectoire": "Trajectory prediction with bounces",
+   "algorithmique-tris-simples": "Simple sorts (selection, insertion)",
    "python-types-variables": "Types, variables and references",
    "python-operateurs-entrees-sorties": "Program structure, operators and expressions, console input and output (`print`, `input`) and type conversions",
    "python-conditions-boucles": "Conditions and loops (loop `else`, `match`)",
@@ -31175,6 +32235,7 @@ window.SYSTEM_STATE = {
    "python-lambda-fermetures": "`lambda`, `map`, `filter` and closures",
    "python-argparse": "`argparse` (command-line option, absent `default` gives `None`, `type`)",
    "python-sous-processus": "Child process (argument list: one argument per element, the value specific to each child)",
+   "python-expressions-regulieres": "Regular expressions",
    "sql-select-from-where": "Reading rows (`SELECT`, `FROM`, `WHERE`)",
    "sql-order-by-top": "Sorting and limiting results (`ORDER BY`, `TOP`, `FETCH FIRST`)",
    "sql-valeurs-absentes": "Missing values (`NULL`, `IS NULL`, replacement functions)",
@@ -31196,11 +32257,15 @@ window.SYSTEM_STATE = {
    "docker-compose-v1-v2": "`docker-compose` (v1, separate program) versus `docker compose` (v2, `docker` plugin), installed on Ubuntu by the `docker-compose-v2` package",
    "docker-monit-configuration": "Monit configuration (`set daemon`, `set httpd` + `allow`, `check host ... with address`, `if failed port ... then alert`; own language, no shell, no variable substitution; `-I` foreground, `-c` file)",
    "docker-modele-envsubst": "Configuration template filled at startup (`envsubst` with the variable list in quotes, file written to `conf.d`, `exec` last, `HTTP_HOST` without port with `$host`)",
+   "docker-dockerfile": "Dockerfile (`FROM`, `RUN`, `COPY`, `CMD`, `ENTRYPOINT`)",
+   "docker-compose-dependances": "Dependencies and restart in compose (`depends_on`, `restart`)",
    "drupal-multisite": "Drupal multisite, PHP website (one codebase, several sites and databases)",
    "drupal-module": "Drupal module (extension adding a feature)",
    "drupal-drush": "Drush (Drupal command-line tool)",
    "web-pilotage-cdp": "Browser control over CDP (debugging port, `connect_over_cdp`, context and tab; Chrome listens on `127.0.0.1` by default; `Host` header: only `localhost`, `*.localhost` or an IP address)",
    "web-api-contrat": "Web API and C API (same contract: name, arguments, result, errors; in-process call versus HTTP request; `GET`, JSON, status code; docs: `man 3`, OpenAPI file; `curl` on `libcurl.so`: two stacked APIs)",
+   "web-cookies-sessions-http": "HTTP cookies and sessions",
+   "js-async-await": "`async` and `await`",
    "principes-cycle-jusqu-a-arret": "Repeating a cycle until a stop condition (main loop, recursion)",
    "principes-ordre-non-garanti": "An order does not exist until it is requested or built explicitly (relying on arrival order is an unguaranteed assumption)",
    "principes-localiser-panne-chaine": "Locating a fault in a processing chain (check each link by counting, from upstream to downstream; isolate one condition at a time)",
@@ -31211,16 +32276,23 @@ window.SYSTEM_STATE = {
    "principes-separer-etat-processus": "Separating state from processes (the program is disposable, the data has its own durable storage)",
    "principes-idempotence": "Idempotence (rerunning an operation gives the same final result as a single run)",
    "principes-outil-construction-sur-build": "A build-time tool runs on the build machine (`build`), not the destination machine (`host`): a program compiled for `host` cannot run there, so a native version is built first (`tic` of Ncurses)",
+   "ml-supervise-principe": "Supervised learning (features, labels, training, prediction)",
+   "ml-numpy-vectorisation": "NumPy arrays and vectorized computation",
+   "ml-fonction-cout": "Cost function",
+   "ml-visualisation": "Visualization (Matplotlib: histogram, scatter plot)",
+   "web-televersement": "File uploads and storage",
+   "js-fetch": "`fetch` and HTTP requests from the browser",
+   "llm-api-parametres": "Calling a model via API (temperature, top-p, maximum length)",
+   "llm-service-inference": "Serving a model (inference server, Triton, vLLM, containers, Kubernetes)",
+   "maths-nombres-complexes": "Complex numbers (algebraic and exponential forms)",
+   "maths-interpolation-lineaire": "Interpolation and linear combinations",
    "algorithmique-logique-booleenne": "Boolean logic (AND, OR, NOT, truth tables)",
    "algorithmique-complexite": "Complexity (O notation, best and worst cases)",
    "algorithmique-recherches": "Linear and binary search",
-   "algorithmique-tris-simples": "Simple sorts (selection, insertion)",
-   "algorithmique-recursivite": "Recursion (base case, call stack)",
    "algorithmique-structures-lineaires": "Array, linked list, stack, queue",
    "algorithmique-invariant-boucle": "Loop invariant",
    "algorithmique-tris-efficaces": "Efficient sorts (merge, quick, heap)",
    "algorithmique-table-hachage": "Hash table (collisions, load factor)",
-   "algorithmique-arbres-binaires": "Binary trees and search trees",
    "algorithmique-graphes-parcours": "Graphs and traversal (breadth-first, depth-first)",
    "algorithmique-retour-sur-trace": "Backtracking and pruning",
    "algorithmique-diviser-regner": "Divide and conquer",
@@ -31244,14 +32316,10 @@ window.SYSTEM_STATE = {
    "algorithmique-approximation": "Approximation algorithms",
    "algorithmique-structures-cache": "Cache-aware data structures",
    "algorithmique-calculabilite": "Computability and the halting problem",
-   "ml-numpy-vectorisation": "NumPy arrays and vectorized computation",
    "ml-pandas-nettoyage": "Tabular data (pandas, cleaning, missing values)",
    "ml-statistiques-descriptives": "Descriptive statistics (mean, standard deviation, quartiles)",
-   "ml-visualisation": "Visualization (Matplotlib: histogram, scatter plot)",
    "ml-probabilites": "Basic probability",
-   "ml-supervise-principe": "Supervised learning (features, labels, training, prediction)",
    "ml-regression-lineaire": "Linear regression",
-   "ml-fonction-cout": "Cost function",
    "ml-descente-gradient": "Gradient descent",
    "ml-normalisation": "Normalization and standardization",
    "ml-entrainement-test": "Training, validation and test sets",
@@ -31297,11 +32365,8 @@ window.SYSTEM_STATE = {
    "c-comportement-indefini": "Undefined, unspecified and implementation-defined behavior",
    "c-alignement-remplissage": "Structure alignment and padding (`sizeof`)",
    "c-macros-avancees": "Advanced macros (`#`, `##`, variadic, double evaluation)",
-   "c-fonctions-variadiques": "Variadic functions (`stdarg.h`, `vprintf` family)",
    "c-symboles-sections": "Symbols, visibility and sections (`.text`, `.data`, `.bss`)",
-   "c-controle-descripteurs": "File descriptor control (`fcntl`, `dup`, non-blocking modes)",
    "c-caracteres-larges": "Wide characters and Unicode (`wchar_t`, UTF-8)",
-   "c-processus-threads": "Processes and threads (Unix and Windows models, C11 `threads.h`, function thread safety)",
    "c-flottants-ieee754": "IEEE 754 floating-point numbers (representation, precision, comparisons)",
    "c-sauts-non-locaux": "Non-local jumps (`setjmp`, `longjmp`)",
    "c-declarations-complexes": "Complex declarations (function pointer that returns an array, ...)",
@@ -31315,20 +32380,11 @@ window.SYSTEM_STATE = {
    "c-durcissement": "Hardening (`_FORTIFY_SOURCE`, canaries, PIE, RELRO)",
    "c-assembleur-en-ligne": "Inline assembly (constraints, clobbered registers)",
    "c-precision-arbitraire": "Arbitrary-precision arithmetic",
-   "cpp-flux-iostream": "Streams (`std::cout`, `std::cin`, `std::fstream`)",
-   "cpp-templates": "Function and class templates, nested templates",
-   "cpp-raii": "RAII (resource tied to the lifetime of an object)",
-   "cpp-conteneurs-associatifs": "Associative containers (`set`, `multiset`, `map`, `multimap`)",
-   "cpp-iterateurs": "Iterators (categories, ranges)",
-   "cpp-algorithmes-non-modifiants": "Non-modifying algorithms (traverse, search, count, compare)",
    "cpp-algorithmes-modifiants": "Modifying algorithms (copy, transform, replace, remove, reorder)",
-   "cpp-algorithmes-tri-recherche": "Sorting and binary search in the STL",
    "cpp-algorithmes-fusion-tas": "STL merging, set operations, heaps, minimum and maximum",
    "cpp-foncteurs-adaptateurs": "Function objects and function adapters",
-   "cpp-flux-formatage": "Advanced streams (format flags, manipulators)",
    "cpp-pointeurs-intelligents": "Smart pointers (`unique_ptr`, `shared_ptr`, `weak_ptr`)",
    "cpp-semantique-deplacement": "Move semantics",
-   "cpp-lambdas": "Lambdas and captures",
    "cpp-auto-inference": "`auto` and type deduction",
    "cpp-specialisation-templates": "Template specialization",
    "cpp-complexite-invalidation": "Container complexity and iterator invalidation",
@@ -31361,7 +32417,6 @@ window.SYSTEM_STATE = {
    "web-intergiciels": "Middleware and request processing pipeline",
    "web-securite-owasp": "Application security (injection, XSS, CSRF; the OWASP Top 10)",
    "web-cors": "Cross-origin resource sharing (CORS)",
-   "web-televersement": "File uploads and storage",
    "web-courriels": "Sending emails and email address verification",
    "web-tests-integration": "Functional and integration tests",
    "web-commandes-console": "Framework console commands",
@@ -31385,11 +32440,9 @@ window.SYSTEM_STATE = {
    "web-cqrs-evenements": "CQRS and event sourcing",
    "web-pubsub-distribue": "Distributed publish/subscribe for real-time features",
    "web-evolution-api": "API evolution (compatibility, deprecation)",
-   "docker-dockerfile": "Dockerfile (`FROM`, `RUN`, `COPY`, `CMD`, `ENTRYPOINT`)",
    "docker-cycle-vie": "Container lifecycle (`run`, `ps`, `stop`, `rm`, `logs`, `exec`)",
    "docker-publication-ports": "Port publishing",
    "docker-variables-environnement": "Environment variables (`ENV`, `.env`)",
-   "docker-compose-dependances": "Dependencies and restart in compose (`depends_on`, `restart`)",
    "docker-couches-cache": "Image layers and build cache",
    "docker-secrets": "Secrets (never in the image)",
    "docker-healthcheck": "Health check (`HEALTHCHECK`)",
@@ -31413,19 +32466,15 @@ window.SYSTEM_STATE = {
    "docker-demon-socket": "Daemon API and `docker.sock` risks",
    "docker-multi-architecture": "Multi-architecture images",
    "docker-debogage": "Container debugging (`nsenter`, images without shell)",
-   "infographie-pixels-couleurs": "Pixel, image, RGBA color and image buffer",
    "infographie-vecteurs": "Vectors (sum, dot product, norm)",
-   "infographie-reperes": "Coordinate frames and coordinates in 2D and 3D",
    "infographie-maillage": "Mesh (vertices, faces, triangles)",
    "infographie-glsl": "GLSL (vertex and fragment shaders, uniforms, attributes)",
    "infographie-tampon-profondeur": "Depth buffer and back-face culling",
    "infographie-modele-hierarchique": "Hierarchical model (matrix stack)",
    "infographie-images-cles": "Keyframe animation and interpolation",
-   "infographie-collisions": "Collisions (axis-aligned bounding boxes, response)",
    "infographie-quaternions": "Quaternions",
    "infographie-phong": "Phong and Blinn lighting (ambient, diffuse, specular)",
    "infographie-matrice-normales": "Normal matrix",
-   "infographie-filtrage-textures": "Texture filtering and mipmaps",
    "infographie-graphe-scene": "Scene graph and entity-component system",
    "infographie-squelette": "Skeletal animation",
    "infographie-instanciation": "Instancing and reduction of draw calls",
@@ -31459,9 +32508,7 @@ window.SYSTEM_STATE = {
    "js-objets-natifs": "Built-in objects (`Date`, `Math`, `Map`, `Set`, `RegExp`, `JSON`)",
    "js-iterateurs-generateurs": "Iterators and generators",
    "js-promesses": "Promises",
-   "js-async-await": "`async` and `await`",
    "js-boucle-evenements": "Event loop (call stack, task queue, microtasks)",
-   "js-fetch": "`fetch` and HTTP requests from the browser",
    "js-node-npm": "Node.js, npm and `package.json`",
    "ts-types-interfaces": "TypeScript: type annotations, interfaces, unions and narrowing",
    "ts-generiques": "TypeScript: generics",
@@ -31522,7 +32569,6 @@ window.SYSTEM_STATE = {
    "llm-prediction-jeton": "Language model: predicting the next token",
    "llm-tokenisation": "Tokenization and vocabulary",
    "llm-prompt-bases": "Prompt (role, instructions, context)",
-   "llm-api-parametres": "Calling a model via API (temperature, top-p, maximum length)",
    "llm-fenetre-contexte": "Context window",
    "llm-hallucinations": "Hallucinations and limitations",
    "llm-embeddings": "Text embeddings and similarity",
@@ -31549,7 +32595,6 @@ window.SYSTEM_STATE = {
    "llm-adaptation-domaine": "Adapting to a domain or to a new distribution",
    "llm-echantillonnage": "Advanced sampling (top-k, beam search, constrained decoding)",
    "llm-quantification": "Quantization",
-   "llm-service-inference": "Serving a model (inference server, Triton, vLLM, containers, Kubernetes)",
    "llm-batching-cache-kv": "Throughput and latency (continuous batching, KV cache)",
    "llm-surveillance-production": "Production monitoring (dashboards, anomalies, versions, retraining)",
    "llm-cadre-evaluation": "Designing an evaluation framework (error analysis, scale, agent comparison)",
@@ -31595,8 +32640,6 @@ window.SYSTEM_STATE = {
    "maths-convexite": "Convex functions, local and global minima",
    "maths-series-fourier": "Fourier series and Fourier transform (signal frequencies)",
    "maths-tests-statistiques": "Hypothesis testing, p-value and confidence intervals",
-   "maths-nombres-complexes": "Complex numbers (algebraic and exponential forms)",
-   "maths-interpolation-lineaire": "Interpolation and linear combinations",
    "maths-normes-matricielles": "Matrix norms and conditioning",
    "maths-algebre-ensembles": "Boolean algebra, sets and their correspondence (space-filling curve included)",
    "maths-calcul-tensoriel": "Tensors and differentiation of tensor-valued functions",
@@ -31726,7 +32769,6 @@ window.SYSTEM_STATE = {
    "python-gestionnaires-contexte": "Context managers (`with`)",
    "python-dataclasses-annotations": "Type annotations and `dataclasses`",
    "python-serialisation": "Identity, copying and serialization (JSON, CSV, XML, `pickle`)",
-   "python-expressions-regulieres": "Regular expressions",
    "python-formatage": "String formatting and interpolation risks",
    "python-conventions-qualite": "Conventions and code quality (PEP 8, 20, 257; Ruff, Pylint, Black; coverage)",
    "python-http-rest": "HTTP and REST APIs",
@@ -31758,16 +32800,12 @@ window.SYSTEM_STATE = {
    "reseau-modele-couches": "Layered model (link, network, transport, application)",
    "reseau-tcp-udp-ports": "TCP, UDP and ports",
    "reseau-configuration-ip": "Network configuration (interface, address, gateway, route; persistent)",
-   "reseau-http-bases": "HTTP basics (request, response, methods, status codes, headers)",
    "reseau-outils-diagnostic": "Diagnostic tools (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
    "reseau-client-serveur": "Client-server model (listening service, connecting client)",
    "reseau-pare-feu": "Firewall (nftables, iptables, firewalld: filtering, default policy)",
    "reseau-nat-redirection": "Network address translation (NAT) and port redirection",
-   "reseau-routage-statique": "Static routing",
    "reseau-synchronisation-heure": "Time synchronization (NTP, chrony)",
-   "reseau-tls-certificats": "TLS and certificates (authority, chain, `openssl`)",
    "reseau-dhcp": "Automatic address assignment (DHCP)",
-   "reseau-serveur-web": "Web server (nginx or Apache, virtual hosts)",
    "reseau-sockets": "Socket programming (`socket`, `bind`, `listen`, `accept`, `poll`, network endianness)",
    "reseau-capture-paquets": "Packet capture (`tcpdump`, Wireshark)",
    "reseau-proxy-inverse": "Reverse proxy and load balancing",
@@ -31838,7 +32876,6 @@ window.SYSTEM_STATE = {
    "shell-commandes-base": "Working with files from the command line (`cd`, `ls`, `cp`, `mv`, `rm`, `mkdir`, `cat`)",
    "shell-commande-options": "Commands, options and arguments; getting help (`man`, `--help`)",
    "shell-tubes-filtres": "Pipes and filters (`grep`, `sort`, `uniq`, `wc`, `head`, `cut`, `tr`, `tee`)",
-   "shell-code-retour": "Exit status, `&&`, `||`, `$?`",
    "shell-jokers": "Filename wildcards (`*`, `?`, `[...]`)",
    "shell-boucles": "Loops `for`, `while` and `read`",
    "shell-fonctions": "Functions (`$1`, `$@`, `local`, `return`)",
