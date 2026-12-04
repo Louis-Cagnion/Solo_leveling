@@ -132,18 +132,10 @@ function tierWindow(data, card, tier, order) {
   );
 }
 
-/** Phrase du prochain rang d'une carte, ou null ; condition en infobulle si chiffrée. */
+/** Phrase du prochain rang d'une carte, si elle existe. */
 function nextRankLine(card) {
-  const next = card.evaluated === true ? card.nextRank : null;
-  if (!next?.rank) return null;
-  const {text, counted} = nextRankText(next);
-  return el(
-    'p',
-    {className: 'section-next'},
-    el('span', {text}),
-    counted && next.condition
-      && info(t('section.condition_tip', {condition: nextCondition(next)})),
-  );
+  const text = nextRankText(card);
+  return text ? el('p', {className: 'section-next', text}) : null;
 }
 
 /**
@@ -185,7 +177,6 @@ function renderSection(root, data, card, origin, certId) {
       ),
       coverage && el('p', {className: 'section-coverage', text: coverage}),
     ),
-    nextRankLine(card),
   );
   const body = tiers.length
     ? el('div', {className: 'tiers'}, tiers.map((tier, index) => (
@@ -197,6 +188,7 @@ function renderSection(root, data, card, origin, certId) {
     {className: `section-view${origin ? ' from-sector' : ''}`},
     backLink('#/', t('section.back_to_wheel')),
     head,
+    nextRankLine(card),
     tiers.length && !['notions', 'rules'].some(name => lacksSection(data, name))
       ? stateLegend(data)
       : null,

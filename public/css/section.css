@@ -78,9 +78,8 @@
 }
 
 .section-next {
-  flex: 1 1 320px;
+  margin-bottom: var(--s4);
   color: var(--text-dim);
-  text-align: right;
 }
 
 .state-legend {

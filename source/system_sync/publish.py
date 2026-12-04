@@ -60,7 +60,14 @@ PUBLIC = {
         {
             **_keep("id", "name"),
             "rank": V,
-            "next_rank": {**_keep("rank", "condition", "total"), "progress": V},
+            "next_rank": {
+                **_keep("rank", "condition", "total"),
+                "progress": V,
+                "bench": {
+                    "ready": KEEP,
+                    "requirements": [_keep("tier", "at_least", "value", "total")],
+                },
+            },
             "tiers": [_keep("name", "notions")],
             "has_certifications": KEEP,
             "certifications": [
@@ -135,7 +142,7 @@ def _project(value, spec):
         return [_project(item, spec[0]) for item in value]
     if isinstance(spec, _Each):
         return {key: _project(item, spec.item) for key, item in value.items()}
-    return {key: _project(value[key], node) for key, node in spec.items()}
+    return {key: _project(value[key], node) for key, node in spec.items() if key in value}
 
 
 def _published_projects(projects):

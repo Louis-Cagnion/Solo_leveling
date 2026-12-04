@@ -30,9 +30,15 @@ level = "débutant"
 fallback_tier = "débutant"
 fallback_at_least = "comprise"
 
+# `bench` : états requis pour passer le banc du niveau (niveaux.md, « Validation d'un
+# niveau de domaine »). Le fait `niveau` enregistre la validation du banc.
 [ranks.C]
 type = "fact_level"
 level = "intermédiaire"
+bench = [
+    {tier = "débutant", at_least = "retenue"},
+    {tier = "intermédiaire", at_least = "appliquée"},
+]
 
 # La moitié vaut le plafond de n/2 ; un palier vide ne valide rien (A9).
 [ranks.B]
@@ -43,10 +49,21 @@ at_least = "appliquée"
 [ranks.A]
 type = "fact_level"
 level = "avancé"
+bench = [
+    {tier = "débutant", at_least = "retenue"},
+    {tier = "intermédiaire", at_least = "retenue"},
+    {tier = "avancé", at_least = "appliquée"},
+]
 
 [ranks.S]
 type = "fact_level"
 level = "transcendée"
+bench = [
+    {tier = "débutant", at_least = "transcendée"},
+    {tier = "intermédiaire", at_least = "transcendée"},
+    {tier = "avancé", at_least = "transcendée"},
+    {tier = "transcendée", at_least = "transcendée"},
+]
 
 # S suffit si la carte n'a aucune certification retenue (A2).
 [ranks.Nation]

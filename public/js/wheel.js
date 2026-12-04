@@ -55,28 +55,35 @@ function nextCondition(next) {
 }
 
 /**
- * Texte du prochain rang : son avancement chiffré, sinon sa condition et la raison.
+ * Texte du prochain rang d'une carte. La condition du rang E peut s'afficher avant que
+ * la carte soit évaluée.
  *
- * @param {{rank: string, condition?: string, progress?: Object, total?: number}} next
- * @returns {{text: string, counted: boolean}} counted : l'avancement est chiffré
+ * @param {Object} card carte adaptée par la page
+ * @returns {?string}
  */
-function nextRankText(next) {
+function nextRankText(card) {
+  const next = card.nextRank;
+  if (next?.rank === 'E') return firstRankText(card);
+  if (card.evaluated !== true || !next?.rank) return null;
   const {rank, progress, total} = next;
+  if (Array.isArray(next.bench?.requirements)) {
+    return benchText(next);
+  }
+  const condition = nextCondition(next);
   const measured = isMeasured(progress) && Number.isFinite(progress.value);
   if (measured && total > 0) {
-    const text = t('wheel.next_rank.counted', {rank, value: progress.value, total});
-    return {text, counted: true};
+    const values = {rank, value: progress.value, total};
+    return condition
+      ? t('wheel.next_rank.unlock', {...values, condition})
+      : t('wheel.next_rank.counted', values);
   }
   const reason = measured && !progress.reason
     ? t('wheel.next_rank.unknown_total')
     : reasonText(progress);
-  const condition = nextCondition(next);
-  const parts = [
-    t('wheel.next_rank.rank', {rank}),
-    condition && t('wheel.next_rank.condition', {condition}),
-    t('wheel.next_rank.uncounted', {reason}),
-  ];
-  return {text: `${parts.filter(Boolean).join('. ')}.`, counted: false};
+  const head = condition
+    ? t('wheel.next_rank.action', {rank, condition})
+    : t('wheel.next_rank.rank', {rank});
+  return `${head}. ${t('wheel.next_rank.uncounted', {reason})}.`;
 }
 
 /** Texte de couverture d'une carte évaluée, null pour une carte non évaluée. */
@@ -256,7 +263,7 @@ function readoutTier(data, tier) {
 
 /** Résumé d'une carte, affiché à côté de la roue au survol ou au focus de son secteur. */
 function buildReadout(data, card) {
-  const next = card.evaluated === true ? card.nextRank : null;
+  const next = nextRankText(card);
   const gap = countGap(data);
   const rank = shownRank(card);
   const coverage = evaluatedCoverage(card);
@@ -283,7 +290,7 @@ function buildReadout(data, card) {
       className: 'empty',
       text: t('progress.unmeasurable_reason', {reason: gap}),
     }),
-    next?.rank && el('p', {className: 'readout-next', text: nextRankText(next).text}),
+    next && el('p', {className: 'readout-next', text: next}),
   );
   chargeWindow(frame, rank);
   return frame;

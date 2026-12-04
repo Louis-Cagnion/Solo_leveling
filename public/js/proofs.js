@@ -13,6 +13,15 @@ const proofsI18n = typeof module !== 'undefined'
 const proofsDateKey = typeof module !== 'undefined'
   ? require('./model.js').dateKey
   : dateKey;
+const proofsIdentifierLabel = typeof module !== 'undefined'
+  ? require('./model.js').identifierLabel
+  : identifierLabel;
+/* Niveau jugé par le banc de chaque rang C, A ou S. */
+const BENCH_LEVEL_KEYS = {
+  C: 'wheel.bench_level.C',
+  A: 'wheel.bench_level.A',
+  S: 'wheel.bench_level.S',
+};
 
 /**
  * Preuves de la plus récente à la plus ancienne. À date égale, l'étape la plus haute
@@ -76,8 +85,56 @@ function cardCoverageText(card) {
   return coverageText({measured, total});
 }
 
+/** Action pour atteindre E et seuil d'affichage du rang si la carte reste non évaluée. */
+function firstRankText(card) {
+  const action = proofsI18n.t('wheel.next_rank.first');
+  const tiers = card.coverage?.tiers;
+  if (card.evaluated || !Array.isArray(tiers)) return action;
+  const beginner = tiers.find(tier => tier?.code === 'beginner');
+  if (!beginner || !(beginner.total > 0) || !Number.isFinite(beginner.measured)) return action;
+  const needed = Math.ceil(beginner.total / 2);
+  const threshold = proofsI18n.tn('wheel.next_rank.first_coverage', needed, {
+    coverage: coverageText(beginner),
+  });
+  return `${action} ${threshold}`;
+}
+
+/**
+ * Texte du rang suivant jugé par un banc : le banc à passer, puis s'il est disponible ou
+ * les états qu'il manque encore.
+ *
+ * @param {{rank: string, bench: {ready: boolean, requirements: Object[]}}} next
+ * @returns {string}
+ */
+function benchText(next) {
+  const {rank, bench} = next;
+  const level = Object.hasOwn(BENCH_LEVEL_KEYS, rank)
+    ? proofsI18n.t(BENCH_LEVEL_KEYS[rank])
+    : rank;
+  const head = proofsI18n.t('wheel.next_rank.bench', {rank, level});
+  if (bench.ready) return `${head}. ${proofsI18n.t('wheel.next_rank.bench_ready')}.`;
+  const missing = bench.requirements
+    .filter(({value, total}) => total === 0 || value < total)
+    .map(need => {
+      const tier = proofsIdentifierLabel(need.tier);
+      if (need.total === 0) return proofsI18n.t('wheel.next_rank.bench_empty', {tier});
+      return proofsI18n.t('wheel.next_rank.bench_requirement', {
+        tier,
+        value: need.value,
+        total: need.total,
+        state: proofsIdentifierLabel(need.at_least),
+      });
+    });
+  const status = proofsI18n.t('wheel.next_rank.bench_waiting', {
+    requirements: missing.join(', '),
+  });
+  return `${head}. ${status}.`;
+}
+
 if (typeof module !== 'undefined') {
   module.exports = {
+    benchText,
+    firstRankText,
     proofSourceLabel,
     coverageText,
     cardCoverageText,

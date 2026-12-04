@@ -139,6 +139,18 @@ def _records(items):
     return [item for item in items if isinstance(item, dict)]
 
 
+def _check_bench(name, bench, order):
+    """Vérifie que `bench` est une liste d'exigences `{tier, at_least}` d'états connus."""
+    valid = isinstance(bench, (list, tuple)) and all(
+        isinstance(need, dict)
+        and isinstance(need.get("tier"), str)
+        and need.get("at_least") in order
+        for need in bench
+    )
+    if not valid:
+        raise _Unusable(f"[ranks.{name}] : `bench` doit lister des {{tier, at_least}}")
+
+
 def _read_rules(rules):
     """Valide `rules` et en tire les tables de rang, les états et les niveaux.
 
@@ -165,6 +177,7 @@ def _read_rules(rules):
         kind = rule.get("type") if isinstance(rule, dict) else None
         if kind not in _EVALUATORS:
             raise _Unusable(f"[ranks.{name}] : type {kind!r} inconnu")
+        _check_bench(name, rule.get("bench", ()), states["order"])
     return _Rules(
         ranks=ranks,
         order=states["order"],
@@ -373,6 +386,38 @@ def _progress_any_notion(ctx, rule):
     )
 
 
+def _bench(ctx, rule):
+    """Dit si les états requis pour passer le banc du niveau de `rule` sont atteints.
+
+    Args:
+        ctx: contexte de la carte.
+        rule: règle de rang ; sa liste `bench` donne les exigences `{tier, at_least}`.
+
+    Returns:
+        `{ready, requirements}` (`requirements` : `{tier, at_least, value, total}` par
+        exigence, `ready` vrai si chaque palier est non vide et entièrement atteint) ;
+        `None` sans `bench`.
+    """
+    requirements = []
+    for need in rule.get("bench", ()):
+        ids = ctx.tier(need["tier"])
+        requirements.append(
+            {
+                "tier": need["tier"],
+                "at_least": need["at_least"],
+                "value": ctx.count_at_least(ids, need["at_least"]),
+                "total": len(ids),
+            },
+        )
+    if not requirements:
+        return None
+    ready = all(
+        item["total"] > 0 and item["value"] == item["total"]
+        for item in requirements
+    )
+    return {"ready": ready, "requirements": requirements}
+
+
 def _progress_fact_level(ctx, rule):
     """Progression vers `fact_level` : palier de repli, sinon fait `niveau` à attendre."""
     if "fallback_tier" in rule:
@@ -466,8 +511,9 @@ def next_rank(card, notions, facts, rules):
         rules: dictionnaire de `config.load_rules`.
 
     Returns:
-        Dictionnaire `rank`, `condition`, `progress` (`StatedValue`), `total` et `missing`
-        (liste de `{id, state}`) ; `None` au rang maximal ou pour une entrée inutilisable.
+        Dictionnaire `rank`, `condition`, `progress` (`StatedValue`), `total`, `missing`
+        (liste de `{id, state}`) et `bench` (`{ready, requirements}` pour un rang jugé
+        par un banc, sinon `None`) ; `None` au rang maximal ou pour une entrée inutilisable.
     """
     ctx = _build(card, notions, facts, rules)
     names = list(ctx.rules.ranks)
@@ -475,7 +521,11 @@ def next_rank(card, notions, facts, rules):
     if position >= len(names):
         return None
     rule = ctx.rules.ranks[names[position]]
-    return {"rank": names[position], **_PROGRESS[rule["type"]](ctx, rule)}
+    return {
+        "rank": names[position],
+        **_PROGRESS[rule["type"]](ctx, rule),
+        "bench": _bench(ctx, rule),
+    }
 
 
 def _citing_notions(cards, code):

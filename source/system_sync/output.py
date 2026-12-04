@@ -137,12 +137,17 @@ _CERTIFICATION = _obj(
     obtained_on=_nullable("date"),
     accessible=_stated("bool"),
 )
+_BENCH = _obj(
+    ready="bool",
+    requirements=_list(_obj(tier="text", at_least="text", value="count", total="count")),
+)
 _NEXT_RANK = _obj(
     rank="text",
     condition="text",
     progress=_stated(),
     total=_nullable("count"),
     missing=_list(_obj(id="text", state="text")),
+    bench=_optional(_nullable(_BENCH)),
 )
 _SOURCE = _obj(
     name="text",

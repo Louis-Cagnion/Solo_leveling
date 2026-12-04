@@ -74,9 +74,9 @@ window.STRINGS_EN = {
   'cert_state.accessible': 'accessible',
   'cert_state.obtained': 'obtained',
   'rank_condition.e': 'one concept of the card started',
-  'rank_condition.d': 'beginner tier validated',
+  'rank_condition.d': 'all beginner concepts at “understood” or higher',
   'rank_condition.c': 'intermediate tier validated',
-  'rank_condition.b': 'half of the advanced tier validated',
+  'rank_condition.b': 'at least half of advanced concepts at “applied” or higher',
   'rank_condition.a': 'advanced tier validated',
   'rank_condition.s': 'transcended tier validated',
   'rank_condition.nation': 'card certifications obtained; S is enough if the card has none',
@@ -131,8 +131,30 @@ window.STRINGS_EN = {
   'wheel.gap.rules': 'the tracking rules are unavailable',
   'wheel.gap.unreadable_states': 'the state of the tracked concepts is not measurable',
   'wheel.next_rank.counted': 'Next rank: {rank}, progress {value} / {total}',
+  'wheel.next_rank.unlock': 'To unlock rank {rank}: {condition} ({value} / {total})',
   'wheel.next_rank.rank': 'Next rank: {rank}',
-  'wheel.next_rank.condition': 'Condition: {condition}',
+  'wheel.next_rank.action': 'To unlock rank {rank}: {condition}',
+  'wheel.next_rank.first': 'To earn rank E: start learning at least one concept on this card.',
+  'wheel.next_rank.first_coverage.one': (
+    'To display it, assess at least {count} beginner concept ({coverage}).'
+  ),
+  'wheel.next_rank.first_coverage.other': (
+    'To display it, assess at least {count} beginner concepts ({coverage}).'
+  ),
+  'wheel.next_rank.bench': (
+    'To unlock rank {rank}: pass the {level} assessment (new exercises, no help or AI)'
+  ),
+  'wheel.next_rank.bench_ready': (
+    'You can take the assessment: all required thresholds are met'
+  ),
+  'wheel.next_rank.bench_waiting': 'Before taking the assessment: {requirements}',
+  'wheel.next_rank.bench_requirement': (
+    '{tier} tier, bring all concepts to “{state}” or higher ({value} of {total} meet it)'
+  ),
+  'wheel.next_rank.bench_empty': 'empty {tier} tier',
+  'wheel.bench_level.C': 'intermediate',
+  'wheel.bench_level.A': 'advanced',
+  'wheel.bench_level.S': 'transcended',
   'wheel.next_rank.uncounted': 'Progress not quantified: {reason}',
   'wheel.next_rank.unknown_total': 'unknown total',
   'wheel.rank.none': 'no rank',
@@ -170,7 +192,6 @@ window.STRINGS_EN = {
   'section.detail': 'Details',
   'section.empty_tier': 'No concept in this tier.',
   'section.notions_unavailable': 'Concepts unavailable.',
-  'section.condition_tip': 'Condition: {condition}.',
   'section.rank': 'Rank {rank}',
   'section.no_rank': 'No rank',
   'section.no_tier': 'No tier available for this domain.',

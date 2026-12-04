@@ -136,8 +136,32 @@ const STRINGS_FR = {
   'wheel.gap.rules': 'les règles du suivi ne sont pas disponibles',
   'wheel.gap.unreadable_states': 'l’état des notions du suivi n’est pas mesurable',
   'wheel.next_rank.counted': 'Prochain rang : {rank}, avancement {value} / {total}',
+  'wheel.next_rank.unlock': 'Pour débloquer le rang {rank} : {condition} ({value} / {total})',
   'wheel.next_rank.rank': 'Prochain rang : {rank}',
-  'wheel.next_rank.condition': 'Condition : {condition}',
+  'wheel.next_rank.action': 'Pour débloquer le rang {rank} : {condition}',
+  'wheel.next_rank.first': (
+    'Pour obtenir le rang E : commencer à travailler au moins une notion de la carte.'
+  ),
+  'wheel.next_rank.first_coverage.one': (
+    'Pour l’afficher, mesurer au moins {count} notion du palier débutant ({coverage}).'
+  ),
+  'wheel.next_rank.first_coverage.other': (
+    'Pour l’afficher, mesurer au moins {count} notions du palier débutant ({coverage}).'
+  ),
+  'wheel.next_rank.bench': (
+    'Pour débloquer le rang {rank} : réussir le banc du niveau « {level} »'
+    + ' (exercices neufs, sans aide ni IA)'
+  ),
+  'wheel.next_rank.bench_ready': 'Tu peux passer le banc : les notions sont au niveau requis',
+  'wheel.next_rank.bench_waiting': 'Avant de passer le banc : {requirements}',
+  'wheel.next_rank.bench_requirement': (
+    'palier {tier}, atteindre au moins l’état « {state} » pour toutes les notions'
+    + ' ({value} sur {total} au seuil)'
+  ),
+  'wheel.next_rank.bench_empty': 'palier {tier} vide',
+  'wheel.bench_level.C': 'intermédiaire',
+  'wheel.bench_level.A': 'avancé',
+  'wheel.bench_level.S': 'transcendée',
   'wheel.next_rank.uncounted': 'Avancement non chiffré : {reason}',
   'wheel.next_rank.unknown_total': 'total inconnu',
   'wheel.rank.none': 'aucun rang',
@@ -174,7 +198,6 @@ const STRINGS_FR = {
   'section.detail': 'Détail',
   'section.empty_tier': 'Aucune notion dans ce palier.',
   'section.notions_unavailable': 'Notions non disponibles.',
-  'section.condition_tip': 'Condition : {condition}.',
   'section.rank': 'Rang {rank}',
   'section.no_rank': 'Aucun rang',
   'section.no_tier': 'Aucun palier disponible pour ce domaine.',
