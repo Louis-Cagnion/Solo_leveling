@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 309,
+   "lines_read": 310,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 2313,
+   "lines_read": 2337,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 425,
+   "lines_read": 426,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 309,
+   "lines_read": 310,
    "observed_at": null
   },
   {
@@ -900,7 +900,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
     "progress": {
-     "value": 0,
+     "value": 1,
      "status": "observed",
      "reason_code": null
     }
@@ -1037,7 +1037,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 1,
       "total": 10
      },
      {
@@ -6409,12 +6409,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2026-01-29"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2026-01-29"
     }
    ]
   },
@@ -6768,12 +6768,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2026-01-29"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2026-01-29"
     }
    ]
   },
@@ -7380,12 +7380,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-29"
+     "date": "2025-04-28"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-29"
+     "date": "2025-04-28"
     },
     {
      "kind": "retenue",
@@ -8690,12 +8690,36 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-06-21"
+     "date": "2026-06-11"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-06-21"
+     "date": "2026-06-11"
+    }
+   ]
+  },
+  "web-gestion-erreurs": {
+   "label": "Gestion des erreurs et pages d'erreur de l'application",
+   "section": "Développement web",
+   "card": "developpement-web",
+   "last_practice": "2026-01-22",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -8964,12 +8988,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-06-21"
+     "date": "2026-06-11"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-06-21"
+     "date": "2026-06-11"
     }
    ]
   },
@@ -9253,12 +9277,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-06-21"
+     "date": "2026-06-07"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-06-21"
+     "date": "2026-06-07"
     }
    ]
   },
@@ -10930,19 +10954,6 @@ window.SYSTEM_STATE = {
   },
   "web-json-api": {
    "label": "Réponses JSON et premières API",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "web-gestion-erreurs": {
-   "label": "Gestion des erreurs et pages d'erreur de l'application",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -33329,6 +33340,7 @@ window.SYSTEM_STATE = {
    "web-api-contrat": "Web API and C API (same contract: name, arguments, result, errors; in-process call versus HTTP request; `GET`, JSON, status code; docs: `man 3`, OpenAPI file; `curl` on `libcurl.so`: two stacked APIs)",
    "web-cookies-sessions-http": "HTTP cookies and sessions",
    "js-async-await": "`async` and `await`",
+   "web-gestion-erreurs": "Error handling and application error pages",
    "principes-cycle-jusqu-a-arret": "Repeating a cycle until a stop condition (main loop, recursion)",
    "principes-ordre-non-garanti": "An order does not exist until it is requested or built explicitly (relying on arrival order is an unguaranteed assumption)",
    "principes-localiser-panne-chaine": "Locating a fault in a processing chain (check each link by counting, from upstream to downstream; isolate one condition at a time)",
@@ -33478,7 +33490,6 @@ window.SYSTEM_STATE = {
    "web-formulaires-validation": "Forms and server-side validation",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
    "web-json-api": "JSON responses and first APIs",
-   "web-gestion-erreurs": "Error handling and application error pages",
    "web-fichiers-statiques": "Static files and assets",
    "web-orm": "ORM (models, relations, queries, N+1 problem)",
    "web-migrations": "Schema migrations",
