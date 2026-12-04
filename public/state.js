@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 2208,
+   "lines_read": 2227,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 412,
+   "lines_read": 421,
    "observed_at": null
   },
   {
@@ -55,17 +55,17 @@ window.SYSTEM_STATE = {
    "name": "api42",
    "status": "cache",
    "lines_read": 0,
-   "observed_at": "2026-12-03"
+   "observed_at": "2026-12-04"
   }
  ],
  "level42": {
   "level": {
-   "value": 12.69,
+   "value": 13.12,
    "status": "observed",
    "reason_code": null
   },
   "xp": {
-   "value": 139168,
+   "value": 148680,
    "status": "estimated",
    "reason_code": "xp_interpolated"
   },
@@ -75,6 +75,14 @@ window.SYSTEM_STATE = {
    "reason_code": "xp_interpolated"
   },
   "projects": [
+   {
+    "name": "little-penguin-1",
+    "xp": {
+     "value": 9450,
+     "status": "estimated",
+     "reason_code": "third_party_table"
+    }
+   },
    {
     "name": "ft_linux",
     "xp": {
@@ -231,12 +239,12 @@ window.SYSTEM_STATE = {
  },
  "system": {
   "xp": {
-   "value": 152902,
+   "value": 162414,
    "status": "estimated",
    "reason_code": null
   },
   "level": {
-   "value": 13.29481758749338,
+   "value": 13.688689320972307,
    "status": "estimated",
    "reason_code": "third_party_table"
   }
@@ -1698,7 +1706,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
     "progress": {
-     "value": 1,
+     "value": 0,
      "status": "observed",
      "reason_code": null
     }
@@ -1778,7 +1786,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 1,
+      "measured": 0,
       "total": 10
      },
      {
@@ -1788,7 +1796,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "avancé",
-      "measured": 1,
+      "measured": 0,
       "total": 14
      },
      {
@@ -5384,7 +5392,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-23",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -5398,6 +5406,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2024-11-08"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2024-12-31"
     }
    ]
   },
@@ -5809,12 +5822,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-03-05"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-03-05"
     }
    ]
   },
@@ -5921,7 +5934,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2024-11-08",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -5935,6 +5948,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2024-11-08"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-01-06"
     }
    ]
   },
@@ -5977,12 +5995,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-09-11"
+     "date": "2025-04-18"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-09-11"
+     "date": "2025-04-18"
     }
    ]
   },
@@ -8652,12 +8670,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-06-21"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-06-21"
     }
    ]
   },
@@ -8926,12 +8944,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-06-21"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-06-21"
     }
    ]
   },
@@ -9378,48 +9396,26 @@ window.SYSTEM_STATE = {
    "section": "LLM",
    "card": "llm",
    "last_practice": "2026-12-03",
-   "measured": true,
+   "measured": false,
    "state": {
-    "value": "appliquée",
+    "value": "découverte",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": [
-    {
-     "kind": "comprise",
-     "source": "projet",
-     "date": "2026-04-18"
-    },
-    {
-     "kind": "appliquee",
-     "source": "projet",
-     "date": "2026-04-18"
-    }
-   ]
+   "proofs": []
   },
   "llm-service-inference": {
    "label": "Servir un modèle (serveur d'inférence, Triton, vLLM, conteneurs, Kubernetes)",
    "section": "LLM",
    "card": "llm",
    "last_practice": "2026-12-03",
-   "measured": true,
+   "measured": false,
    "state": {
-    "value": "appliquée",
+    "value": "découverte",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": [
-    {
-     "kind": "comprise",
-     "source": "projet",
-     "date": "2026-04-18"
-    },
-    {
-     "kind": "appliquee",
-     "source": "projet",
-     "date": "2026-04-18"
-    }
-   ]
+   "proofs": []
   },
   "maths-nombres-complexes": {
    "label": "Nombres complexes (forme algébrique et exponentielle)",
@@ -18136,7 +18132,7 @@ window.SYSTEM_STATE = {
     "reason_code": null
    },
    "progress": {
-    "value": 12.69,
+    "value": 13.12,
     "status": "observed",
     "reason_code": null
    }
