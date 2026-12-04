@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 353,
+   "lines_read": 390,
    "observed_at": null
   },
   {
@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 2737,
+   "lines_read": 2832,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 353,
+   "lines_read": 390,
    "observed_at": null
   },
   {
@@ -263,10 +263,11 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 5,
+     "value": 7,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -332,17 +333,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 5,
+      "measured": 7,
       "total": 8
      },
      {
       "name": "intermédiaire",
-      "measured": 6,
+      "measured": 8,
       "total": 11
      },
      {
       "name": "avancé",
-      "measured": 2,
+      "measured": 3,
       "total": 9
      },
      {
@@ -367,10 +368,11 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 12,
     "progress": {
-     "value": 4,
+     "value": 6,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -447,7 +449,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 4,
+      "measured": 6,
       "total": 12
      },
      {
@@ -467,7 +469,7 @@ window.SYSTEM_STATE = {
      }
     ]
    },
-   "evaluated": false
+   "evaluated": true
   },
   {
    "id": "c",
@@ -485,6 +487,23 @@ window.SYSTEM_STATE = {
      "value": null,
      "status": "insufficient",
      "reason_code": "level_fact_missing"
+    },
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 7,
+       "total": 9
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 16,
+       "total": 17
+      }
+     ]
     }
    },
    "tiers": [
@@ -682,12 +701,12 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 14,
+      "measured": 16,
       "total": 17
      },
      {
       "name": "avancé",
-      "measured": 10,
+      "measured": 12,
       "total": 15
      },
      {
@@ -715,6 +734,23 @@ window.SYSTEM_STATE = {
      "value": null,
      "status": "insufficient",
      "reason_code": "level_fact_missing"
+    },
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 1,
+       "total": 10
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 14,
+       "total": 14
+      }
+     ]
     }
    },
    "tiers": [
@@ -875,7 +911,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "avancé",
-      "measured": 7,
+      "measured": 10,
       "total": 13
      },
      {
@@ -900,10 +936,11 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
     "progress": {
-     "value": 4,
+     "value": 6,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -1037,7 +1074,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 4,
+      "measured": 6,
       "total": 10
      },
      {
@@ -1057,7 +1094,7 @@ window.SYSTEM_STATE = {
      }
     ]
    },
-   "evaluated": false
+   "evaluated": true
   },
   {
    "id": "docker",
@@ -1075,6 +1112,23 @@ window.SYSTEM_STATE = {
      "value": null,
      "status": "insufficient",
      "reason_code": "level_fact_missing"
+    },
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 0,
+       "total": 8
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 8,
+       "total": 11
+      }
+     ]
     }
    },
    "tiers": [
@@ -1180,6 +1234,23 @@ window.SYSTEM_STATE = {
      "value": null,
      "status": "insufficient",
      "reason_code": "level_fact_missing"
+    },
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 3,
+       "total": 9
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 9,
+       "total": 10
+      }
+     ]
     }
    },
    "tiers": [
@@ -1272,18 +1343,35 @@ window.SYSTEM_STATE = {
    "id": "javascript",
    "name": "JavaScript et TypeScript",
    "rank": {
-    "value": "E",
-    "status": "observed",
-    "reason_code": null
+    "value": "D",
+    "status": "estimated",
+    "reason_code": "tier_fallback"
    },
    "next_rank": {
-    "rank": "D",
-    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
-    "total": 12,
+    "rank": "C",
+    "condition": "fait niveau « intermédiaire »",
+    "total": null,
     "progress": {
-     "value": 11,
-     "status": "observed",
-     "reason_code": null
+     "value": null,
+     "status": "insufficient",
+     "reason_code": "level_fact_missing"
+    },
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 5,
+       "total": 12
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 9,
+       "total": 14
+      }
+     ]
     }
    },
    "tiers": [
@@ -1415,17 +1503,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 11,
+      "measured": 12,
       "total": 12
      },
      {
       "name": "intermédiaire",
-      "measured": 6,
+      "measured": 9,
       "total": 14
      },
      {
       "name": "avancé",
-      "measured": 2,
+      "measured": 3,
       "total": 12
      },
      {
@@ -1453,7 +1541,8 @@ window.SYSTEM_STATE = {
      "value": 7,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -1709,7 +1798,8 @@ window.SYSTEM_STATE = {
      "value": 0,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -1821,10 +1911,11 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
     "progress": {
-     "value": 0,
+     "value": 3,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -1898,12 +1989,12 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 3,
       "total": 10
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
+      "measured": 2,
       "total": 12
      },
      {
@@ -1913,7 +2004,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "transcendée",
-      "measured": 0,
+      "measured": 1,
       "total": 11
      }
     ]
@@ -1936,7 +2027,8 @@ window.SYSTEM_STATE = {
      "value": 8,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -2050,7 +2142,8 @@ window.SYSTEM_STATE = {
      "value": 0,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -2155,10 +2248,11 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 9,
     "progress": {
-     "value": 0,
+     "value": 2,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -2226,12 +2320,12 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 2,
       "total": 9
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
+      "measured": 4,
       "total": 11
      },
      {
@@ -2264,7 +2358,8 @@ window.SYSTEM_STATE = {
      "value": 12,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -2469,12 +2564,12 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 6,
+      "measured": 9,
       "total": 15
      },
      {
       "name": "avancé",
-      "measured": 1,
+      "measured": 2,
       "total": 15
      },
      {
@@ -2502,7 +2597,8 @@ window.SYSTEM_STATE = {
      "value": 2,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -2605,7 +2701,8 @@ window.SYSTEM_STATE = {
      "value": 0,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -2721,6 +2818,23 @@ window.SYSTEM_STATE = {
      "value": null,
      "status": "insufficient",
      "reason_code": "level_fact_missing"
+    },
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 0,
+       "total": 8
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 12,
+       "total": 13
+      }
+     ]
     }
    },
    "tiers": [
@@ -2826,7 +2940,8 @@ window.SYSTEM_STATE = {
      "value": 5,
      "status": "observed",
      "reason_code": null
-    }
+    },
+    "bench": null
    },
    "tiers": [
     {
@@ -4559,13 +4674,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "mesure",
-     "date": "2026-11-29"
+     "source": "projet",
+     "date": "2025-12-28"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-29"
+     "date": "2025-12-28"
     }
    ]
   },
@@ -4656,12 +4771,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-28"
+     "date": "2025-03-05"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-28"
+     "date": "2025-03-05"
     }
    ]
   },
@@ -5817,11 +5932,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-18"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-18"
+    }
+   ]
   },
   "c-allocation-dynamique": {
    "label": "Allocation dynamique (`malloc`, `calloc`, `realloc`, `free`, fuite)",
@@ -6371,6 +6497,102 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "c-debogage-outils": {
+   "label": "Outils de débogage (`gdb`, Valgrind, sanitizers)",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-10-20"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-10-20"
+    }
+   ]
+  },
+  "c-tri-recherche-stdlib": {
+   "label": "Fonctions de chaînes et de mémoire, `qsort` et `bsearch`",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-26"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-26"
+    }
+   ]
+  },
+  "c-macros-avancees": {
+   "label": "Macros avancées (`#`, `##`, variadiques, double évaluation)",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-04-25"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-04-25"
+    }
+   ]
+  },
+  "c-caracteres-larges": {
+   "label": "Caractères larges et Unicode (`wchar_t`, UTF-8)",
+   "section": "C",
+   "card": "c",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-04-25"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-04-25"
+    }
+   ]
+  },
   "cpp-constexpr-portee": {
    "label": "`constexpr`, portée, espaces de noms et `::`",
    "section": "C++",
@@ -6801,11 +7023,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-09-18"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-09-18"
+    }
+   ]
   },
   "cpp-raii": {
    "label": "RAII (ressource liée à la durée de vie d'un objet)",
@@ -7198,6 +7431,78 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-06-12"
+    }
+   ]
+  },
+  "cpp-algorithmes-fusion-tas": {
+   "label": "Fusion, opérations d'ensemble, tas, minimum et maximum de la STL",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-04-25"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-04-25"
+    }
+   ]
+  },
+  "cpp-foncteurs-adaptateurs": {
+   "label": "Objets fonctions et adaptateurs de fonctions",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-04-25"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-04-25"
+    }
+   ]
+  },
+  "cpp-semantique-deplacement": {
+   "label": "Sémantique de déplacement",
+   "section": "C++",
+   "card": "cpp",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-04-25"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-04-25"
     }
    ]
   },
@@ -8188,6 +8493,126 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "algorithmique-recherches": {
+   "label": "Recherche linéaire et dichotomique",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-04-25"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-04-25"
+    }
+   ]
+  },
+  "algorithmique-structures-lineaires": {
+   "label": "Tableau, liste chaînée, pile, file",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-13"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-13"
+    }
+   ]
+  },
+  "algorithmique-graphes-parcours": {
+   "label": "Graphes et parcours (largeur, profondeur)",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-10"
+    }
+   ]
+  },
+  "algorithmique-retour-sur-trace": {
+   "label": "Retour sur trace et élagage",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-18"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-18"
+    }
+   ]
+  },
+  "algorithmique-programmation-dynamique": {
+   "label": "Programmation dynamique",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-19"
+    }
+   ]
+  },
   "python-types-variables": {
    "label": "Types, variables et références",
    "section": "Python",
@@ -8453,15 +8878,20 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-01",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
    "proofs": [
     {
      "kind": "comprise",
-     "source": "mesure",
-     "date": "2026-11-23"
+     "source": "projet",
+     "date": "2026-01-06"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-06"
     }
    ]
   },
@@ -8749,6 +9179,102 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-21"
+    }
+   ]
+  },
+  "python-methodes-speciales": {
+   "label": "Méthodes spéciales et extension des types natifs",
+   "section": "Python",
+   "card": "python",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "python-dataclasses-annotations": {
+   "label": "Annotations de type et `dataclasses`",
+   "section": "Python",
+   "card": "python",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-10"
+    }
+   ]
+  },
+  "python-serialisation": {
+   "label": "Identité, copie et sérialisation (JSON, CSV, XML, `pickle`)",
+   "section": "Python",
+   "card": "python",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-10"
+    }
+   ]
+  },
+  "python-generateurs-pipelines": {
+   "label": "Générateurs et chaînes de traitement (`yield from`, `itertools`, `functools`)",
+   "section": "Python",
+   "card": "python",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-06"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-06"
     }
    ]
   },
@@ -9970,6 +10496,54 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "ml-statistiques-descriptives": {
+   "label": "Statistiques descriptives (moyenne, écart-type, quartiles)",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-02"
+    }
+   ]
+  },
+  "ml-normalisation": {
+   "label": "Normalisation et standardisation",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2024-12-31"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2024-12-31"
+    }
+   ]
+  },
   "fonctionnel-eliom-client-serveur": {
    "label": "Application client-serveur avec Ocsigen et Eliom",
    "section": "Programmation fonctionnelle",
@@ -9996,6 +10570,150 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "fonctionnel-fonctions-valeurs": {
+   "label": "Fonctions comme valeurs, curryfication, application partielle",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-18"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-18"
+    }
+   ]
+  },
+  "fonctionnel-recursivite-terminale": {
+   "label": "Récursivité et appel terminal",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-03"
+    }
+   ]
+  },
+  "fonctionnel-ordre-superieur": {
+   "label": "Fonctions d'ordre supérieur (`map`, `filter`, `fold`)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2024-11-08"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2024-11-08"
+    }
+   ]
+  },
+  "fonctionnel-purete-transparence": {
+   "label": "Fonction pure et transparence référentielle",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-28"
+    }
+   ]
+  },
+  "fonctionnel-sequences-paresse": {
+   "label": "Séquences et évaluation paresseuse (`Seq`, `lazy`)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-10"
+    }
+   ]
+  },
+  "fonctionnel-types-recursifs": {
+   "label": "Types récursifs et arbres",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-03"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-03"
+    }
+   ]
+  },
   "web-televersement": {
    "label": "Téléversement et stockage de fichiers",
    "section": "Développement web (serveur)",
@@ -10017,6 +10735,54 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-11-22"
+    }
+   ]
+  },
+  "web-routage": {
+   "label": "Routage (adresse vers contrôleur, paramètres de route)",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "web-configuration": {
+   "label": "Configuration et environnements (variables d'environnement, développement contre production)",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
     }
    ]
   },
@@ -10482,6 +11248,126 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "js-exceptions-debogage": {
+   "label": "Exceptions (`try`, `catch`, `finally`, `throw`) et débogage",
+   "section": "JavaScript et TypeScript",
+   "card": "javascript",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "js-classes": {
+   "label": "Classes (constructeur, héritage, accesseurs, champs privés, membres statiques)",
+   "section": "JavaScript et TypeScript",
+   "card": "javascript",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "js-promesses": {
+   "label": "Promesses",
+   "section": "JavaScript et TypeScript",
+   "card": "javascript",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "js-erreurs-asynchrones": {
+   "label": "Erreurs asynchrones (rejets non gérés, annulation par `AbortController`)",
+   "section": "JavaScript et TypeScript",
+   "card": "javascript",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "ts-types-interfaces": {
+   "label": "TypeScript : annotations, interfaces, unions et rétrécissement",
+   "section": "JavaScript et TypeScript",
+   "card": "javascript",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
   "llm-api-parametres": {
    "label": "Appeler un modèle par API (température, top-p, longueur maximale)",
    "section": "LLM",
@@ -10547,40 +11433,158 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-03"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-03"
     }
    ]
   },
-  "algorithmique-recherches": {
-   "label": "Recherche linéaire et dichotomique",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
+  "maths-matrices": {
+   "label": "Matrices (dimensions, addition, transposée)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-04",
+   "measured": true,
    "state": {
-    "value": "non rencontrée",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-05-04"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-05-04"
+    }
+   ]
   },
-  "algorithmique-structures-lineaires": {
-   "label": "Tableau, liste chaînée, pile, file",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
+  "maths-produit-scalaire": {
+   "label": "Produit scalaire, norme et angle",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-04",
+   "measured": true,
    "state": {
-    "value": "non rencontrée",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-01-16"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-01-16"
+    }
+   ]
+  },
+  "maths-produit-matriciel": {
+   "label": "Produit matriciel et composition d'applications linéaires",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-09-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-09-10"
+    }
+   ]
+  },
+  "maths-projections": {
+   "label": "Projections et matrices de projection (perspective comprise)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "maths-esperance-variance": {
+   "label": "Espérance, variance et écart-type d'une variable aléatoire",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-10"
+    }
+   ]
+  },
+  "maths-stabilite-numerique": {
+   "label": "Stabilité numérique (flottants, annulation, log-somme-exp)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-04",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-09-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-09-28"
+    }
+   ]
   },
   "algorithmique-invariant-boucle": {
    "label": "Invariant de boucle",
@@ -10608,32 +11612,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "algorithmique-graphes-parcours": {
-   "label": "Graphes et parcours (largeur, profondeur)",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-retour-sur-trace": {
-   "label": "Retour sur trace et élagage",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "algorithmique-diviser-regner": {
    "label": "Diviser pour régner",
    "section": null,
@@ -10649,19 +11627,6 @@ window.SYSTEM_STATE = {
   },
   "algorithmique-file-priorite": {
    "label": "Tas et file de priorité",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-programmation-dynamique": {
-   "label": "Programmation dynamique",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -10868,19 +11833,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-statistiques-descriptives": {
-   "label": "Statistiques descriptives (moyenne, écart-type, quartiles)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-probabilites": {
    "label": "Probabilités de base",
    "section": null,
@@ -10909,19 +11861,6 @@ window.SYSTEM_STATE = {
   },
   "ml-descente-gradient": {
    "label": "Descente de gradient",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-normalisation": {
-   "label": "Normalisation et standardisation",
    "section": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
@@ -11414,32 +12353,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "c-debogage-outils": {
-   "label": "Outils de débogage (`gdb`, Valgrind, sanitizers)",
-   "section": null,
-   "card": "c",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "c-tri-recherche-stdlib": {
-   "label": "Fonctions de chaînes et de mémoire, `qsort` et `bsearch`",
-   "section": null,
-   "card": "c",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "c-alignement-remplissage": {
    "label": "Alignement et remplissage des structures (`sizeof`)",
    "section": null,
@@ -11453,34 +12366,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "c-macros-avancees": {
-   "label": "Macros avancées (`#`, `##`, variadiques, double évaluation)",
-   "section": null,
-   "card": "c",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "c-symboles-sections": {
    "label": "Symboles, visibilité et sections (`.text`, `.data`, `.bss`)",
-   "section": null,
-   "card": "c",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "c-caracteres-larges": {
-   "label": "Caractères larges et Unicode (`wchar_t`, UTF-8)",
    "section": null,
    "card": "c",
    "last_practice": null,
@@ -11583,47 +12470,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "cpp-algorithmes-fusion-tas": {
-   "label": "Fusion, opérations d'ensemble, tas, minimum et maximum de la STL",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-foncteurs-adaptateurs": {
-   "label": "Objets fonctions et adaptateurs de fonctions",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "cpp-pointeurs-intelligents": {
    "label": "Pointeurs intelligents (`unique_ptr`, `shared_ptr`, `weak_ptr`)",
-   "section": null,
-   "card": "cpp",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "cpp-semantique-deplacement": {
-   "label": "Sémantique de déplacement",
    "section": null,
    "card": "cpp",
    "last_practice": null,
@@ -11739,19 +12587,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-routage": {
-   "label": "Routage (adresse vers contrôleur, paramètres de route)",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "web-mvc": {
    "label": "Modèle, vue, contrôleur",
    "section": null,
@@ -11780,19 +12615,6 @@ window.SYSTEM_STATE = {
   },
   "web-gabarits": {
    "label": "Gabarits et échappement automatique",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "web-configuration": {
-   "label": "Configuration et environnements (variables d'environnement, développement contre production)",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -12610,19 +13432,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "js-exceptions-debogage": {
-   "label": "Exceptions (`try`, `catch`, `finally`, `throw`) et débogage",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "js-this-liaison": {
    "label": "`this` et sa liaison (`call`, `apply`, `bind`, fonctions fléchées)",
    "section": null,
@@ -12649,19 +13458,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "js-classes": {
-   "label": "Classes (constructeur, héritage, accesseurs, champs privés, membres statiques)",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "js-iterateurs-generateurs": {
    "label": "Itérateurs et générateurs",
    "section": null,
@@ -12675,34 +13471,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "js-promesses": {
-   "label": "Promesses",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "js-node-npm": {
    "label": "Node.js, npm et `package.json`",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ts-types-interfaces": {
-   "label": "TypeScript : annotations, interfaces, unions et rétrécissement",
    "section": null,
    "card": "javascript",
    "last_practice": null,
@@ -12807,19 +13577,6 @@ window.SYSTEM_STATE = {
   },
   "js-canvas-animation": {
    "label": "Canvas 2D et animation (`requestAnimationFrame`)",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "js-erreurs-asynchrones": {
-   "label": "Erreurs asynchrones (rejets non gérés, annulation par `AbortController`)",
    "section": null,
    "card": "javascript",
    "last_practice": null,
@@ -13975,32 +14732,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "maths-matrices": {
-   "label": "Matrices (dimensions, addition, transposée)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-produit-scalaire": {
-   "label": "Produit scalaire, norme et angle",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "maths-fonctions-usuelles": {
    "label": "Fonctions usuelles (affine, polynôme, exponentielle, logarithme)",
    "section": null,
@@ -14040,19 +14771,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "maths-esperance-variance": {
-   "label": "Espérance, variance et écart-type d'une variable aléatoire",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "maths-logique-booleenne": {
    "label": "Logique booléenne (tables de vérité, lois de De Morgan, formes normales)",
    "section": null,
@@ -14068,19 +14786,6 @@ window.SYSTEM_STATE = {
   },
   "maths-ensembles": {
    "label": "Ensembles (union, intersection, complémentaire, produit cartésien)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-produit-matriciel": {
-   "label": "Produit matriciel et composition d'applications linéaires",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -14211,19 +14916,6 @@ window.SYSTEM_STATE = {
   },
   "maths-entropie-croisee": {
    "label": "Entropie et entropie croisée (perte logarithmique)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-projections": {
-   "label": "Projections et matrices de projection (perspective comprise)",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -14393,19 +15085,6 @@ window.SYSTEM_STATE = {
   },
   "maths-optimisation-contrainte": {
    "label": "Optimisation sous contrainte (multiplicateurs de Lagrange, dualité)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-stabilite-numerique": {
-   "label": "Stabilité numérique (flottants, annulation, log-somme-exp)",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -15431,32 +16110,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-fonctions-valeurs": {
-   "label": "Fonctions comme valeurs, curryfication, application partielle",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-recursivite-terminale": {
-   "label": "Récursivité et appel terminal",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-listes": {
    "label": "Listes (construction, tête et queue)",
    "section": null,
@@ -15522,19 +16175,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-ordre-superieur": {
-   "label": "Fonctions d'ordre supérieur (`map`, `filter`, `fold`)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-polymorphisme": {
    "label": "Polymorphisme paramétrique (`'a`)",
    "section": null,
@@ -15587,19 +16227,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-purete-transparence": {
-   "label": "Fonction pure et transparence référentielle",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-json-parsing": {
    "label": "Lire un JSON vers ses propres types",
    "section": null,
@@ -15626,34 +16253,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-types-recursifs": {
-   "label": "Types récursifs et arbres",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-opam-bibliotheques": {
    "label": "Paquets et bibliothèques (opam)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-sequences-paresse": {
-   "label": "Séquences et évaluation paresseuse (`Seq`, `lazy`)",
    "section": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
@@ -15873,19 +16474,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "python-methodes-speciales": {
-   "label": "Méthodes spéciales et extension des types natifs",
-   "section": null,
-   "card": "python",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "python-decorateurs": {
    "label": "Décorateurs",
    "section": null,
@@ -15901,32 +16489,6 @@ window.SYSTEM_STATE = {
   },
   "python-methodes-classe": {
    "label": "Méthodes de classe et statiques, objets appelables",
-   "section": null,
-   "card": "python",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "python-dataclasses-annotations": {
-   "label": "Annotations de type et `dataclasses`",
-   "section": null,
-   "card": "python",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "python-serialisation": {
-   "label": "Identité, copie et sérialisation (JSON, CSV, XML, `pickle`)",
    "section": null,
    "card": "python",
    "last_practice": null,
@@ -16018,19 +16580,6 @@ window.SYSTEM_STATE = {
   },
   "python-protocoles-variance": {
    "label": "Protocoles, typage structurel et variance",
-   "section": null,
-   "card": "python",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "python-generateurs-pipelines": {
-   "label": "Générateurs et chaînes de traitement (`yield from`, `itertools`, `functools`)",
    "section": null,
    "card": "python",
    "last_practice": null,
@@ -33874,6 +34423,10 @@ window.SYSTEM_STATE = {
    "c-precision-arbitraire": "Arbitrary-precision arithmetic",
    "c-comportement-indefini": "Undefined, unspecified and implementation-defined behavior",
    "c-optimiseur": "What the optimizer assumes (undefined behavior exploited, inlining, LTO)",
+   "c-debogage-outils": "Debugging tools (`gdb`, Valgrind, sanitizers)",
+   "c-tri-recherche-stdlib": "String and memory functions, `qsort` and `bsearch`",
+   "c-macros-avancees": "Advanced macros (`#`, `##`, variadic, double evaluation)",
+   "c-caracteres-larges": "Wide characters and Unicode (`wchar_t`, UTF-8)",
    "cpp-constexpr-portee": "`constexpr`, scope, namespaces and `::`",
    "cpp-exceptions-try-catch": "Exceptions (`throw`, `catch` handlers ordered by type)",
    "cpp-conversion-stricte-stoi": "Strict conversion of text to a number",
@@ -33907,6 +34460,9 @@ window.SYSTEM_STATE = {
    "cpp-odr-liaison": "One Definition Rule and template linkage",
    "cpp-complexite-invalidation": "Container complexity and iterator invalidation",
    "cpp-modele-objet": "Object model (vtable, memory layout, cost of virtual)",
+   "cpp-algorithmes-fusion-tas": "STL merging, set operations, heaps, minimum and maximum",
+   "cpp-foncteurs-adaptateurs": "Function objects and function adapters",
+   "cpp-semantique-deplacement": "Move semantics",
    "cpp-boucle-de-jeu": "Game loop (events, update, render)",
    "cpp-double-tampon": "Double buffering",
    "cpp-vitesse-deltatime-diagonale": "Frame-rate-independent speed and normalization",
@@ -33945,6 +34501,11 @@ window.SYSTEM_STATE = {
    "algorithmique-masques-bits": "Bit masks",
    "algorithmique-tris-efficaces": "Efficient sorts (merge, quick, heap)",
    "algorithmique-analyse-amortie": "Amortized analysis",
+   "algorithmique-recherches": "Linear and binary search",
+   "algorithmique-structures-lineaires": "Array, linked list, stack, queue",
+   "algorithmique-graphes-parcours": "Graphs and traversal (breadth-first, depth-first)",
+   "algorithmique-retour-sur-trace": "Backtracking and pruning",
+   "algorithmique-programmation-dynamique": "Dynamic programming",
    "python-types-variables": "Types, variables and references",
    "python-operateurs-entrees-sorties": "Program structure, operators and expressions, console input and output (`print`, `input`) and type conversions",
    "python-conditions-boucles": "Conditions and loops (loop `else`, `match`)",
@@ -33970,6 +34531,10 @@ window.SYSTEM_STATE = {
    "python-conventions-qualite": "Conventions and code quality (PEP 8, 20, 257; Ruff, Pylint, Black; coverage)",
    "python-architecture-modules": "Module architecture (lazy imports, explicit public API)",
    "python-ast-metaprogrammation": "AST metaprogramming and `inspect`",
+   "python-methodes-speciales": "Special methods and extending built-in types",
+   "python-dataclasses-annotations": "Type annotations and `dataclasses`",
+   "python-serialisation": "Identity, copying and serialization (JSON, CSV, XML, `pickle`)",
+   "python-generateurs-pipelines": "Generators and processing pipelines (`yield from`, `itertools`, `functools`)",
    "sql-select-from-where": "Reading rows (`SELECT`, `FROM`, `WHERE`)",
    "sql-order-by-top": "Sorting and limiting results (`ORDER BY`, `TOP`, `FETCH FIRST`)",
    "sql-valeurs-absentes": "Missing values (`NULL`, `IS NULL`, replacement functions)",
@@ -34028,9 +34593,19 @@ window.SYSTEM_STATE = {
    "ml-numpy-vectorisation": "NumPy arrays and vectorized computation",
    "ml-fonction-cout": "Cost function",
    "ml-visualisation": "Visualization (Matplotlib: histogram, scatter plot)",
+   "ml-statistiques-descriptives": "Descriptive statistics (mean, standard deviation, quartiles)",
+   "ml-normalisation": "Normalization and standardization",
    "fonctionnel-eliom-client-serveur": "Client-server application with Ocsigen and Eliom",
    "fonctionnel-js-of-ocaml": "Compiling to JavaScript and typed DOM (js_of_ocaml, TyXML)",
+   "fonctionnel-fonctions-valeurs": "Functions as values, currying, partial application",
+   "fonctionnel-recursivite-terminale": "Recursion and tail calls",
+   "fonctionnel-ordre-superieur": "Higher-order functions (`map`, `filter`, `fold`)",
+   "fonctionnel-purete-transparence": "Pure functions and referential transparency",
+   "fonctionnel-sequences-paresse": "Sequences and lazy evaluation (`Seq`, `lazy`)",
+   "fonctionnel-types-recursifs": "Recursive types and trees",
    "web-televersement": "File uploads and storage",
+   "web-routage": "Routing (URL to controller, route parameters)",
+   "web-configuration": "Configuration and environments (environment variables, development vs production)",
    "js-fetch": "`fetch` and HTTP requests from the browser",
    "js-types-valeurs": "Primitive types, objects and values (`typeof`, `null`, `undefined`)",
    "js-portee-declarations": "`let`, `const`, `var`, block scope and hoisting",
@@ -34049,19 +34624,25 @@ window.SYSTEM_STATE = {
    "js-boucle-evenements": "Event loop (call stack, task queue, microtasks)",
    "js-fonctionnel": "Functional style (pure functions, immutability, composition)",
    "js-securite-navigateur": "Browser security (DOM-based XSS, CSP, token storage)",
+   "js-exceptions-debogage": "Exceptions (`try`, `catch`, `finally`, `throw`) and debugging",
+   "js-classes": "Classes (constructor, inheritance, accessors, private fields, static members)",
+   "js-promesses": "Promises",
+   "js-erreurs-asynchrones": "Asynchronous errors (unhandled rejections, cancellation with `AbortController`)",
+   "ts-types-interfaces": "TypeScript: type annotations, interfaces, unions and narrowing",
    "llm-api-parametres": "Calling a model via API (temperature, top-p, maximum length)",
    "llm-service-inference": "Serving a model (inference server, Triton, vLLM, containers, Kubernetes)",
    "maths-nombres-complexes": "Complex numbers (algebraic and exponential forms)",
    "maths-interpolation-lineaire": "Interpolation and linear combinations",
-   "algorithmique-recherches": "Linear and binary search",
-   "algorithmique-structures-lineaires": "Array, linked list, stack, queue",
+   "maths-matrices": "Matrices (dimensions, addition, transpose)",
+   "maths-produit-scalaire": "Dot product, norm and angle",
+   "maths-produit-matriciel": "Matrix product and composition of linear maps",
+   "maths-projections": "Projections and projection matrices (perspective included)",
+   "maths-esperance-variance": "Expectation, variance and standard deviation of a random variable",
+   "maths-stabilite-numerique": "Numerical stability (floating point, cancellation, log-sum-exp)",
    "algorithmique-invariant-boucle": "Loop invariant",
    "algorithmique-table-hachage": "Hash table (collisions, load factor)",
-   "algorithmique-graphes-parcours": "Graphs and traversal (breadth-first, depth-first)",
-   "algorithmique-retour-sur-trace": "Backtracking and pruning",
    "algorithmique-diviser-regner": "Divide and conquer",
    "algorithmique-file-priorite": "Heap and priority queue",
-   "algorithmique-programmation-dynamique": "Dynamic programming",
    "algorithmique-plus-courts-chemins": "Shortest paths (Dijkstra, A*)",
    "algorithmique-arbres-equilibres": "Balanced trees",
    "algorithmique-automates": "Finite automata and Turing machine",
@@ -34077,11 +34658,9 @@ window.SYSTEM_STATE = {
    "algorithmique-structures-cache": "Cache-aware data structures",
    "algorithmique-calculabilite": "Computability and the halting problem",
    "ml-pandas-nettoyage": "Tabular data (pandas, cleaning, missing values)",
-   "ml-statistiques-descriptives": "Descriptive statistics (mean, standard deviation, quartiles)",
    "ml-probabilites": "Basic probability",
    "ml-regression-lineaire": "Linear regression",
    "ml-descente-gradient": "Gradient descent",
-   "ml-normalisation": "Normalization and standardization",
    "ml-entrainement-test": "Training, validation and test sets",
    "ml-surapprentissage": "Overfitting and underfitting",
    "ml-regression-logistique": "Logistic regression and multiclass classification",
@@ -34119,12 +34698,8 @@ window.SYSTEM_STATE = {
    "ml-inference-bayesienne": "Bayesian inference",
    "ml-auto-supervise": "Self-supervised learning",
    "ml-robustesse-adversariale": "Robustness to adversarial examples",
-   "c-debogage-outils": "Debugging tools (`gdb`, Valgrind, sanitizers)",
-   "c-tri-recherche-stdlib": "String and memory functions, `qsort` and `bsearch`",
    "c-alignement-remplissage": "Structure alignment and padding (`sizeof`)",
-   "c-macros-avancees": "Advanced macros (`#`, `##`, variadic, double evaluation)",
    "c-symboles-sections": "Symbols, visibility and sections (`.text`, `.data`, `.bss`)",
-   "c-caracteres-larges": "Wide characters and Unicode (`wchar_t`, UTF-8)",
    "c-sauts-non-locaux": "Non-local jumps (`setjmp`, `longjmp`)",
    "c-aliasing-strict": "Strict aliasing rule",
    "c-atomiques-modele-memoire": "Atomics and the C11 memory model",
@@ -34132,10 +34707,7 @@ window.SYSTEM_STATE = {
    "c-performance-cache": "Performance and cache (locality, measurement)",
    "c-durcissement": "Hardening (`_FORTIFY_SOURCE`, canaries, PIE, RELRO)",
    "c-assembleur-en-ligne": "Inline assembly (constraints, clobbered registers)",
-   "cpp-algorithmes-fusion-tas": "STL merging, set operations, heaps, minimum and maximum",
-   "cpp-foncteurs-adaptateurs": "Function objects and function adapters",
    "cpp-pointeurs-intelligents": "Smart pointers (`unique_ptr`, `shared_ptr`, `weak_ptr`)",
-   "cpp-semantique-deplacement": "Move semantics",
    "cpp-specialisation-templates": "Template specialization",
    "cpp-threads": "Standard concurrency (`std::thread`, `std::mutex`)",
    "cpp-sfinae-concepts": "SFINAE and concepts",
@@ -34144,11 +34716,9 @@ window.SYSTEM_STATE = {
    "cpp-atomiques": "Atomics and memory model",
    "cpp-allocateurs": "Allocators",
    "cpp-ranges-coroutines": "Ranges and coroutines (C++20)",
-   "web-routage": "Routing (URL to controller, route parameters)",
    "web-mvc": "Model, view, controller (MVC)",
    "web-structure-framework": "Anatomy of a framework project (Django, Rails, Symfony)",
    "web-gabarits": "Templates and automatic escaping",
-   "web-configuration": "Configuration and environments (environment variables, development vs production)",
    "web-json-api": "JSON responses and first APIs",
    "web-orm": "ORM (models, relations, queries, N+1 problem)",
    "web-migrations": "Schema migrations",
@@ -34211,14 +34781,10 @@ window.SYSTEM_STATE = {
    "infographie-elimination-lod": "Frustum culling and levels of detail (LOD)",
    "infographie-api-bas-niveau": "Low-level APIs (Vulkan: commands, explicit synchronization)",
    "infographie-pas-fixe": "Fixed simulation timestep and render interpolation",
-   "js-exceptions-debogage": "Exceptions (`try`, `catch`, `finally`, `throw`) and debugging",
    "js-this-liaison": "`this` and its binding (`call`, `apply`, `bind`, arrow functions)",
    "js-prototypes": "Prototypes, prototype chain and `Object.create`",
-   "js-classes": "Classes (constructor, inheritance, accessors, private fields, static members)",
    "js-iterateurs-generateurs": "Iterators and generators",
-   "js-promesses": "Promises",
    "js-node-npm": "Node.js, npm and `package.json`",
-   "ts-types-interfaces": "TypeScript: type annotations, interfaces, unions and narrowing",
    "ts-generiques": "TypeScript: generics",
    "js-composants-interface": "Component-based UI (React: components, props, state, hooks)",
    "js-etat-application": "Application state (Redux: store, actions, pure reducers)",
@@ -34227,7 +34793,6 @@ window.SYSTEM_STATE = {
    "ts-types-avances": "TypeScript: conditional and mapped types, inference, type guards",
    "ts-configuration": "TypeScript: `tsconfig` and strict mode",
    "js-canvas-animation": "Canvas 2D and animation (`requestAnimationFrame`)",
-   "js-erreurs-asynchrones": "Asynchronous errors (unhandled rejections, cancellation with `AbortController`)",
    "js-mobile-multiplateforme": "Cross-platform mobile apps (React Native)",
    "js-proxy-reflect": "`Proxy`, `Reflect` and metaprogramming",
    "js-moteur-jit": "Engine and just-in-time compilation (V8: hidden classes, inline caches)",
@@ -34316,15 +34881,11 @@ window.SYSTEM_STATE = {
    "llm-modeles-raisonnement": "Reasoning models (reinforcement learning, test-time compute)",
    "maths-notations": "Notation: Σ, Π, subscripts and functions",
    "maths-vecteurs": "Vectors (components, addition, scalar multiplication)",
-   "maths-matrices": "Matrices (dimensions, addition, transpose)",
-   "maths-produit-scalaire": "Dot product, norm and angle",
    "maths-fonctions-usuelles": "Common functions (affine, polynomial, exponential, logarithm)",
    "maths-derivee": "Derivative of a single-variable function (slope, differentiation rules)",
    "maths-pourcentages-erreurs": "Errors and deviations (absolute, relative, squared, mean)",
-   "maths-esperance-variance": "Expectation, variance and standard deviation of a random variable",
    "maths-logique-booleenne": "Boolean logic (truth tables, De Morgan's laws, normal forms)",
    "maths-ensembles": "Sets (union, intersection, complement, Cartesian product)",
-   "maths-produit-matriciel": "Matrix product and composition of linear maps",
    "maths-systemes-lineaires": "Linear systems and Gaussian elimination",
    "maths-determinant-inverse": "Determinant, rank and inverse of a matrix",
    "maths-derivees-partielles": "Partial derivatives and gradient of a multivariable function",
@@ -34335,7 +34896,6 @@ window.SYSTEM_STATE = {
    "maths-vraisemblance": "Likelihood and maximum likelihood estimation",
    "maths-sigmoide-softmax": "Sigmoid, softmax and their derivatives",
    "maths-entropie-croisee": "Entropy and cross-entropy (log loss)",
-   "maths-projections": "Projections and projection matrices (perspective included)",
    "maths-espaces-vectoriels": "Vector spaces, bases and change of basis",
    "maths-valeurs-propres": "Eigenvalues and eigenvectors, diagonalization",
    "maths-svd": "Singular value decomposition (SVD)",
@@ -34349,7 +34909,6 @@ window.SYSTEM_STATE = {
    "maths-theorie-information": "Information theory (Kullback-Leibler divergence, mutual information)",
    "maths-chaines-markov": "Markov chains and Markov decision processes",
    "maths-optimisation-contrainte": "Constrained optimization (Lagrange multipliers, duality)",
-   "maths-stabilite-numerique": "Numerical stability (floating point, cancellation, log-sum-exp)",
    "maths-convergence": "Rate of convergence of iterative methods",
    "maths-noyaux": "Kernels and feature spaces (kernel trick)",
    "maths-geometrie-grande-dimension": "High-dimensional geometry (curse of dimensionality, concentration of measure)",
@@ -34428,24 +34987,18 @@ window.SYSTEM_STATE = {
    "php-jit": "JIT compiler",
    "fonctionnel-expressions-liaisons": "Everything is an expression: `let` bindings and immutability",
    "fonctionnel-types-inference": "Basic types and type inference",
-   "fonctionnel-fonctions-valeurs": "Functions as values, currying, partial application",
-   "fonctionnel-recursivite-terminale": "Recursion and tail calls",
    "fonctionnel-listes": "Lists (construction, head and tail)",
    "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
    "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
    "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
    "fonctionnel-compilation-dune": "Compiling (`ocamlc`, `ocamlopt`, `dune`, toplevel)",
-   "fonctionnel-ordre-superieur": "Higher-order functions (`map`, `filter`, `fold`)",
    "fonctionnel-polymorphisme": "Parametric polymorphism (`'a`)",
    "fonctionnel-modules-signatures": "Modules and signatures (`.mli` interface, abstract type)",
    "fonctionnel-exceptions": "Exceptions",
    "fonctionnel-references-mutables": "Side effects and mutability (`ref`, arrays, `mutable` fields)",
-   "fonctionnel-purete-transparence": "Pure functions and referential transparency",
    "fonctionnel-json-parsing": "Parsing JSON into your own types",
    "fonctionnel-collections-stdlib": "Standard library collections (`Map`, `Set`, `Hashtbl`)",
-   "fonctionnel-types-recursifs": "Recursive types and trees",
    "fonctionnel-opam-bibliotheques": "Packages and libraries (opam)",
-   "fonctionnel-sequences-paresse": "Sequences and lazy evaluation (`Seq`, `lazy`)",
    "fonctionnel-foncteurs": "Functors (parameterized modules)",
    "fonctionnel-concurrence-lwt": "Cooperative concurrency (Lwt promises and threads)",
    "fonctionnel-variants-polymorphes": "Polymorphic variants",
@@ -34462,11 +35015,8 @@ window.SYSTEM_STATE = {
    "fonctionnel-lambda-calcul": "Lambda calculus",
    "fonctionnel-optimisation-flambda": "Compiler optimization (flambda, inlining)",
    "fonctionnel-structures-persistantes": "Persistent data structures and sharing",
-   "python-methodes-speciales": "Special methods and extending built-in types",
    "python-decorateurs": "Decorators",
    "python-methodes-classe": "Class and static methods, callable objects",
-   "python-dataclasses-annotations": "Type annotations and `dataclasses`",
-   "python-serialisation": "Identity, copying and serialization (JSON, CSV, XML, `pickle`)",
    "python-http-rest": "HTTP and REST APIs",
    "python-sqlite": "SQLite from Python",
    "python-journalisation": "Logging (`logging`, handlers, propagation, JSON)",
@@ -34474,7 +35024,6 @@ window.SYSTEM_STATE = {
    "python-abc-metaclasses": "Abstract base classes, metaclasses, `__init_subclass__`, registries",
    "python-groupes-exceptions": "Chained exceptions, notes, `ExceptionGroup` and `except*`",
    "python-protocoles-variance": "Protocols, structural typing and variance",
-   "python-generateurs-pipelines": "Generators and processing pipelines (`yield from`, `itertools`, `functools`)",
    "python-memoisation": "Memoization and cache policies",
    "python-packaging": "Building and distributing (wheels, `pyproject.toml`, Poetry, `uv`, lock files, Conda)",
    "python-profilage": "Debugging and profiling (`pdb`, post-mortem, `cProfile`, `tracemalloc`)",
