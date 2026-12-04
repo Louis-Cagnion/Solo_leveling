@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 2227,
+   "lines_read": 2273,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 421,
+   "lines_read": 425,
    "observed_at": null
   },
   {
@@ -3040,7 +3040,7 @@ window.SYSTEM_STATE = {
    "label": "Partition et montage (point de montage)",
    "section": "Linux (système)",
    "card": "linux-systeme",
-   "last_practice": "2026-11-29",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -3114,7 +3114,7 @@ window.SYSTEM_STATE = {
    "label": "`fstab` (six champs, montage par UUID ou étiquette au démarrage)",
    "section": "Linux (système)",
    "card": "linux-systeme",
-   "last_practice": "2026-11-20",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -3193,7 +3193,7 @@ window.SYSTEM_STATE = {
    "label": "GRUB (installation du chargeur, `grub.cfg`, options du noyau)",
    "section": "Linux (système)",
    "card": "linux-systeme",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -3753,7 +3753,7 @@ window.SYSTEM_STATE = {
    "label": "Port série d'une VM (`-serial file:NOM`, fichier vidé à chaque lancement, `stdio` en direct, `console=ttyS0` côté noyau)",
    "section": "Linux (système)",
    "card": null,
-   "last_practice": "2026-11-20",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -4070,7 +4070,7 @@ window.SYSTEM_STATE = {
    "label": "Écrire un module (`init` et `exit`, `printk`, Kbuild, `insmod`, `rmmod`)",
    "section": "Noyau et assembleur",
    "card": "noyau-assembleur",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -4118,7 +4118,7 @@ window.SYSTEM_STATE = {
    "label": "Chargement automatique d'un module (`MODULE_DEVICE_TABLE`, hotplug)",
    "section": "Noyau et assembleur",
    "card": "noyau-assembleur",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -4131,7 +4131,7 @@ window.SYSTEM_STATE = {
    "label": "Pilote de périphérique caractère (misc device, `file_operations`, `copy_to_user`)",
    "section": "Noyau et assembleur",
    "card": "noyau-assembleur",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -4144,7 +4144,7 @@ window.SYSTEM_STATE = {
    "label": "Interfaces noyau-utilisateur (debugfs, sysfs, procfs, `ioctl`)",
    "section": "Noyau et assembleur",
    "card": "noyau-assembleur",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -5215,7 +5215,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-12",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -5223,12 +5223,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-04-10"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-04-10"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-02-18"
     }
    ]
   },
@@ -5260,7 +5265,7 @@ window.SYSTEM_STATE = {
    "label": "Lexique (jetons et séparateurs, identifiants et règles de nommage, mots-clés, constantes)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-11-19",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -5529,7 +5534,7 @@ window.SYSTEM_STATE = {
    "label": "Entrées-sorties (`stdio` : `printf` et ses formats, `fopen`, `fprintf`, `fscanf` ; appels `open`, `read`, `write` ; interfaces POSIX, API, ABI et WINAPI)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-11-19",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -5846,12 +5851,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-10"
+     "date": "2025-02-19"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-10"
+     "date": "2025-02-19"
     }
    ]
   },
@@ -7981,10 +7986,10 @@ window.SYSTEM_STATE = {
    "label": "Trier et limiter le résultat (`ORDER BY`, `TOP`, `FETCH FIRST`)",
    "section": "SQL",
    "card": "sql",
-   "last_practice": "2026-11-13",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -7998,6 +8003,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "transfert",
      "date": "2026-10-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-04"
     }
    ]
   },
@@ -8029,10 +8039,10 @@ window.SYSTEM_STATE = {
    "label": "Types de colonne et valeurs cohérentes",
    "section": "SQL",
    "card": "sql",
-   "last_practice": "2026-11-13",
+   "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8046,6 +8056,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "mesure",
      "date": "2026-10-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-04"
     }
    ]
   },
