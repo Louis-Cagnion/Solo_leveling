@@ -135,11 +135,16 @@ window.STRINGS_EN = {
   'wheel.next_rank.rank': 'Next rank: {rank}',
   'wheel.next_rank.action': 'To unlock rank {rank}: {condition}',
   'wheel.next_rank.first': 'To earn rank E: start learning at least one concept on this card.',
-  'wheel.next_rank.first_coverage.one': (
-    'To display it, assess at least {count} beginner concept ({coverage}).'
+  'wheel.next_rank.coverage.one': (
+    'To display {target}, assess at least {count} beginner concept ({coverage}).'
   ),
-  'wheel.next_rank.first_coverage.other': (
-    'To display it, assess at least {count} beginner concepts ({coverage}).'
+  'wheel.next_rank.coverage.other': (
+    'To display {target}, assess at least {count} beginner concepts ({coverage}).'
+  ),
+  'wheel.next_rank.coverage_rank': 'rank {rank}',
+  'wheel.next_rank.coverage_any_rank': 'a rank',
+  'wheel.next_rank.unavailable': (
+    'The next rank requirement is unavailable. Check the tracking data.'
   ),
   'wheel.next_rank.bench': (
     'To unlock rank {rank}: pass the {level} assessment (new exercises, no help or AI)'

@@ -142,11 +142,16 @@ const STRINGS_FR = {
   'wheel.next_rank.first': (
     'Pour obtenir le rang E : commencer à travailler au moins une notion de la carte.'
   ),
-  'wheel.next_rank.first_coverage.one': (
-    'Pour l’afficher, mesurer au moins {count} notion du palier débutant ({coverage}).'
+  'wheel.next_rank.coverage.one': (
+    'Pour afficher {target}, mesurer au moins {count} notion du palier débutant ({coverage}).'
   ),
-  'wheel.next_rank.first_coverage.other': (
-    'Pour l’afficher, mesurer au moins {count} notions du palier débutant ({coverage}).'
+  'wheel.next_rank.coverage.other': (
+    'Pour afficher {target}, mesurer au moins {count} notions du palier débutant ({coverage}).'
+  ),
+  'wheel.next_rank.coverage_rank': 'le rang {rank}',
+  'wheel.next_rank.coverage_any_rank': 'un rang',
+  'wheel.next_rank.unavailable': (
+    'La condition du prochain rang est indisponible. Vérifier les données du suivi.'
   ),
   'wheel.next_rank.bench': (
     'Pour débloquer le rang {rank} : réussir le banc du niveau « {level} »'

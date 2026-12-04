@@ -85,18 +85,21 @@ function cardCoverageText(card) {
   return coverageText({measured, total});
 }
 
-/** Action pour atteindre E et seuil d'affichage du rang si la carte reste non évaluée. */
-function firstRankText(card) {
-  const action = proofsI18n.t('wheel.next_rank.first');
+/** Seuil de mesure pour afficher le rang d'une carte non évaluée. */
+function rankAssessmentText(card) {
   const tiers = card.coverage?.tiers;
-  if (card.evaluated || !Array.isArray(tiers)) return action;
+  if (card.evaluated === true || !Array.isArray(tiers)) return null;
   const beginner = tiers.find(tier => tier?.code === 'beginner');
-  if (!beginner || !(beginner.total > 0) || !Number.isFinite(beginner.measured)) return action;
+  if (!beginner || !(beginner.total > 0) || !Number.isFinite(beginner.measured)) return null;
+  const rank = card.rank?.value;
+  const target = rank
+    ? proofsI18n.t('wheel.next_rank.coverage_rank', {rank})
+    : proofsI18n.t('wheel.next_rank.coverage_any_rank');
   const needed = Math.ceil(beginner.total / 2);
-  const threshold = proofsI18n.tn('wheel.next_rank.first_coverage', needed, {
+  return proofsI18n.tn('wheel.next_rank.coverage', needed, {
+    target,
     coverage: coverageText(beginner),
   });
-  return `${action} ${threshold}`;
 }
 
 /**
@@ -134,7 +137,7 @@ function benchText(next) {
 if (typeof module !== 'undefined') {
   module.exports = {
     benchText,
-    firstRankText,
+    rankAssessmentText,
     proofSourceLabel,
     coverageText,
     cardCoverageText,

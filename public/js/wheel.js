@@ -54,18 +54,10 @@ function nextCondition(next) {
   return RANK_LADDER.find(step => step.rank === next.rank)?.condition;
 }
 
-/**
- * Texte du prochain rang d'une carte. La condition du rang E peut s'afficher avant que
- * la carte soit évaluée.
- *
- * @param {Object} card carte adaptée par la page
- * @returns {?string}
- */
-function nextRankText(card) {
-  const next = card.nextRank;
-  if (next?.rank === 'E') return firstRankText(card);
-  if (card.evaluated !== true || !next?.rank) return null;
+/** Condition du prochain rang et, si elle est mesurée, progression vers ce rang. */
+function nextRankRequirement(next) {
   const {rank, progress, total} = next;
+  if (rank === 'E') return t('wheel.next_rank.first');
   if (Array.isArray(next.bench?.requirements)) {
     return benchText(next);
   }
@@ -84,6 +76,17 @@ function nextRankText(card) {
     ? t('wheel.next_rank.action', {rank, condition})
     : t('wheel.next_rank.rank', {rank});
   return `${head}. ${t('wheel.next_rank.uncounted', {reason})}.`;
+}
+
+/** Indication commune à la roue et à la carte, absente au rang maximal. */
+function nextRankText(card) {
+  if (isMeasured(card.rank) && card.rank.value === RANK_LADDER.at(-1).rank) return null;
+  const assessment = rankAssessmentText(card);
+  const next = card.nextRank;
+  const requirement = next?.rank
+    ? nextRankRequirement(next)
+    : t('wheel.next_rank.unavailable');
+  return assessment ? `${assessment} ${requirement}` : requirement;
 }
 
 /** Texte de couverture d'une carte évaluée, null pour une carte non évaluée. */
