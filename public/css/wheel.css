@@ -452,6 +452,7 @@
 
   .domain-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--s3);
     min-height: 56px;
@@ -461,7 +462,9 @@
   }
 
   .domain-name {
-    flex: 1;
+    flex: 1 1 8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-family: var(--font-display);
     font-weight: 600;
   }

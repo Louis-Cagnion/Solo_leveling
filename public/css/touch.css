@@ -39,3 +39,13 @@
     inset: -12px;
   }
 }
+
+/* Texte agrandi sur petit écran : un titre ou un nom long se coupe au lieu de déborder. */
+@media (max-width: 620px) {
+  .window-title,
+  .section-name,
+  .tier-count,
+  .stated-value {
+    overflow-wrap: anywhere;
+  }
+}

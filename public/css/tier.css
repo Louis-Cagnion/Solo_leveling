@@ -127,6 +127,11 @@
 }
 
 @container (max-width: 640px) {
+  .notion-table,
+  .notion-table tbody {
+    display: block;
+  }
+
   .notion-table thead {
     display: none;
   }
@@ -153,8 +158,10 @@
 
   .notion-table tbody th,
   .notion-table td {
+    min-width: 0;
     padding: 0;
     border: 0;
+    overflow-wrap: anywhere;
     text-align: left;
   }
 
@@ -164,5 +171,9 @@
 
   .proofs li {
     justify-content: flex-start;
+  }
+
+  .proofs-older summary {
+    white-space: normal;
   }
 }
