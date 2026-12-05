@@ -49,7 +49,6 @@ Chaque valeur porte un statut, avec ses sources ou la raison de l'absence de mes
 - Le réseau 3D des notions et de leurs relations (`network.html`).
 - La boîte « Événements », qui compare la visite à la précédente. Le réglage « Synchronisation » partage cette mémoire entre navigateurs : une clé personnelle, collée une fois par navigateur, la relie au Worker (`EXTERNAL.md`). La page s'affiche d'abord avec la mémoire locale ; l'annonce des nouveautés attend le Worker 3 s au plus, puis la page marche comme sans clé.
 - L'adresse `index.html?demo` montre des données fictives pour juger les effets.
-- Un écran tactile sans souris (téléphone, tablette) est renvoyé vers `unsupported.html` : la page vise l'ordinateur.
 
 En local (`file://`, `localhost`, `127.0.0.1`, `[::1]`), la page lit `data/state.js` ; ailleurs, elle lit `public/state.js`, le fichier publié. Un fichier absent, illisible ou de schéma inconnu affiche « Chargement impossible » et un bouton « Réessayer ».
 
@@ -79,7 +78,7 @@ source/system_sync/
                        xp_table.py, project_catalogue.py, pinned_file.py, atomic_file.py
   rules/               xp.py, calibration.py, ranks.py, titles.py, network.py, guard.py
 public/                site publié par GitHub Pages
-  *.html               index, network, unsupported, 404
+  *.html               index, network, 404
   state.js             données publiées, écrites par `publish`
   js/, css/            scripts et styles ; textes dans js/strings-fr.js et strings-en.js
                        succès de 42 en français dans js/achievements-fr.js (généré)

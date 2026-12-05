@@ -529,12 +529,6 @@ const STRINGS_FR = {
     'Cette adresse n’existe pas sur le site. Elle a peut-être été mal saisie : '
       + 'l’accueil donne accès à toutes les pages.',
   'notfound.home': 'Retour à l’accueil',
-  'unsupported.page_title':
-    'Page indisponible sur téléphone, Système de progression',
-  'unsupported.title': 'Disponible sur ordinateur uniquement',
-  'unsupported.message':
-    'Cette page n’est pas disponible sur téléphone ni sur tablette. Ouvrez cette '
-      + 'adresse sur un ordinateur pour explorer le réseau de compétences :',
   'certinfo.CLA.name': 'C Certified Associate Programmer',
   'certinfo.CLA.attests':
     'Atteste la capacité à écrire des programmes C corrects et efficaces : types, '

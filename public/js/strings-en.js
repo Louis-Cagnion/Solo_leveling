@@ -516,12 +516,6 @@ window.STRINGS_EN = {
     'This address does not exist on the site. It may have been mistyped: '
       + 'the home page gives access to every page.',
   'notfound.home': 'Back to the home page',
-  'unsupported.page_title':
-    'Page unavailable on phones, Progression system',
-  'unsupported.title': 'Available on computers only',
-  'unsupported.message':
-    'This page is not available on phones or tablets. Open this address on a '
-      + 'computer to explore the skill network:',
   'certinfo.CLA.name': 'C Certified Associate Programmer',
   'certinfo.CLA.attests':
     'Validates the ability to write correct, efficient C programs: data types, control '
