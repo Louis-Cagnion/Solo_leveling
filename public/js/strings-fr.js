@@ -199,6 +199,10 @@ const STRINGS_FR = {
   'section.notion_tip':
     '{label}.\nÉtat : {state}.',
   'section.detail': 'Détail',
+  'section.page_previous': 'Précédent',
+  'section.page_next': 'Suivant',
+  'section.page_range': '{from} à {to} sur {total}',
+  'section.pager_label': 'Notions du palier {title}',
   'section.empty_tier': 'Aucune notion dans ce palier.',
   'section.notions_unavailable': 'Notions non disponibles.',
   'section.rank': 'Rang {rank}',

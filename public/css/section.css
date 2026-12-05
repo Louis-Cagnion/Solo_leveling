@@ -114,6 +114,51 @@
   padding: var(--s4);
 }
 
+.notions {
+  position: relative;
+}
+
+.notion[hidden] {
+  display: none;
+}
+
+/* ───── Téléphone : paliers de même taille, pagination comprise (tier-fit.js) ───── */
+
+@media (max-width: 620px) {
+  .tier-window {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.notion-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: auto;
+  padding-top: var(--s3);
+}
+
+.notion-pager .button {
+  justify-content: center;
+}
+
+.notion-pager .button:disabled {
+  border: 1px dashed var(--flux-faint);
+  color: var(--text-faint);
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  scale: 1;
+}
+
+.notion-pager-live {
+  flex: 1 1 100%;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+
 .tier-open {
   display: grid;
   grid-template-columns: 1fr auto;

@@ -125,11 +125,13 @@ function tierWindow(data, card, tier, order) {
   } else if (ids.length) {
     body = el('ul', {className: 'notions'}, ids.map(id => notionRow(data, id)));
   }
-  return systemWindow(
+  const win = systemWindow(
     {title: tier.label || tier.code, level: 'h3', className: 'tier-window', order, tone},
     ids.length && !unknown ? open : null,
     body,
   );
+  win.dataset.tier = tier.code;
+  return win;
 }
 
 /** Phrase du prochain rang d'une carte, si elle existe. */
@@ -198,6 +200,8 @@ function renderSection(root, data, card, origin, certId) {
   );
   view.dataset.card = card.id;
   root.replaceChildren(view);
+  const grid = view.querySelector('.tiers');
+  if (grid) watchTierWindows(grid, card.id);
   syncCertDialog(root, data, context, certId);
   if (origin) {
     const box = view.getBoundingClientRect();

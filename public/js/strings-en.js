@@ -193,6 +193,10 @@ window.STRINGS_EN = {
   'section.notion_tip':
     '{label}.\nState: {state}.',
   'section.detail': 'Details',
+  'section.page_previous': 'Previous',
+  'section.page_next': 'Next',
+  'section.page_range': '{from} to {to} of {total}',
+  'section.pager_label': 'Notions of the {title} tier',
   'section.empty_tier': 'No concept in this tier.',
   'section.notions_unavailable': 'Concepts unavailable.',
   'section.rank': 'Rank {rank}',
