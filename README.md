@@ -47,6 +47,7 @@ Chaque valeur porte un statut, avec ses sources ou la raison de l'absence de mes
 
 - La roue des domaines, les paliers, les certifications et le statut (`index.html`).
 - Le réseau 3D des notions et de leurs relations (`network.html`).
+- Téléphones et tablettes ouvrent la même page : sous 1 100 px la barre du haut se replie en un menu, les cibles tactiles font 44 px au moins, et sous 620 px les quatre paliers d'un domaine ont la même taille, les plus grands se paginant.
 - La boîte « Événements », qui compare la visite à la précédente. Le réglage « Synchronisation » partage cette mémoire entre navigateurs : une clé personnelle, collée une fois par navigateur, la relie au Worker (`EXTERNAL.md`). La page s'affiche d'abord avec la mémoire locale ; l'annonce des nouveautés attend le Worker 3 s au plus, puis la page marche comme sans clé.
 - L'adresse `index.html?demo` montre des données fictives pour juger les effets.
 
