@@ -352,7 +352,7 @@
   position: absolute;
   top: 50%;
   left: calc(100% + var(--s6));
-  width: min(300px, calc((100vw - var(--size)) / 2 - var(--s8)));
+  width: min(560px, calc((100vw - var(--size)) / 2 - var(--s8)));
   translate: 0 -50%;
   pointer-events: none;
 }
