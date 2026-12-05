@@ -508,6 +508,7 @@ const STRINGS_FR = {
   'scene.no_canvas': 'Le canevas 2D est indisponible pour dessiner les nœuds.',
   'page.skip_content': 'Aller au contenu',
   'page.main_nav': 'Navigation principale',
+  'page.menu': 'Menu',
   'lang.group': 'Langue',
   'lang.fr': 'FR, français',
   'lang.en': 'EN, anglais',

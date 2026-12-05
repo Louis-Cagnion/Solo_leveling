@@ -499,7 +499,7 @@ function startNetwork({data, error}) {
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const choice = readChoice(location.hash);
-    if (inbox.isOpen() || inbox.dismiss()) return;
+    if (inbox.isOpen() || isTopMenuOpen() || inbox.dismiss()) return;
     if (tips.isOpen()) tips.hide();
     else if (choice.link !== null) go({link: null});
     else if (choice.node) go({node: null});

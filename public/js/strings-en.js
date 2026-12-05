@@ -495,6 +495,7 @@ window.STRINGS_EN = {
   'scene.no_canvas': 'The 2D canvas is unavailable to draw the nodes.',
   'page.skip_content': 'Skip to content',
   'page.main_nav': 'Main navigation',
+  'page.menu': 'Menu',
   'lang.group': 'Language',
   'lang.fr': 'FR, French',
   'lang.en': 'EN, English',

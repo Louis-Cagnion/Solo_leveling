@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/inbox.css">
   <link rel="stylesheet" href="css/wheel-fx.css">
+  <link rel="stylesheet" href="css/topbar.css">
   <link rel="stylesheet" href="css/touch.css">
 </head>
 <script defer src="js/strings-fr.js"></script>
@@ -59,6 +60,7 @@
 <script defer src="js/sync-control.js"></script>
 <script defer src="js/sync-setting.js"></script>
 <script defer src="js/inbox.js"></script>
+<script defer src="js/topbar.js"></script>
 <script defer src="js/demo.js"></script>
 <script defer src="js/achievements-fr.js"></script>
 <script defer src="js/state-adapter.js"></script>
@@ -69,8 +71,14 @@
   <header class="topbar">
     <h1 class="brand"><a href="#/" data-i18n="app.title"></a></h1>
     <nav class="topnav" data-i18n-label="page.main_nav">
-      <a class="button" id="nav-status" href="#/status" data-i18n="status_view.heading"></a>
-      <a class="button" href="network.html" data-i18n="network.page.name"></a>
+      <a
+        class="button"
+        id="nav-status"
+        href="#/status"
+        data-menu-item
+        data-i18n="status_view.heading"
+      ></a>
+      <a class="button" href="network.html" data-menu-item data-i18n="network.page.name"></a>
       <button
         class="button inbox-toggle"
         type="button"
@@ -91,7 +99,13 @@
         </svg>
         <span class="sound-label" data-i18n="sound.on"></span>
       </button>
-      <div class="lang-switch" role="group" data-i18n-label="lang.group" hidden>
+      <div
+        class="lang-switch"
+        role="group"
+        data-menu-item
+        data-i18n-label="lang.group"
+        hidden
+      >
         <button
           class="button"
           type="button"
@@ -105,6 +119,17 @@
           data-i18n-label="lang.en"
         >EN</button>
       </div>
+      <button
+        class="button menu-toggle"
+        type="button"
+        popovertarget="topmenu"
+        data-i18n-label="page.menu"
+      >
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 4h12M2 8h12M2 12h12"/>
+        </svg>
+      </button>
+      <div class="window topmenu" id="topmenu" popover></div>
     </nav>
   </header>
   <main id="view" tabindex="-1"></main>

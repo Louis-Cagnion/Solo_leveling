@@ -1,0 +1,82 @@
+/*
+ * Barre du haut compacte (topbar.js) : sous 1 100 px de large, une seule rangée avec la
+ * marque, les boutons « Événements » et « Son » en icônes et le bouton « Menu », dont le
+ * panneau s'ouvre sous lui, du même côté.
+ */
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --topbar: 60px;
+  }
+
+  .topbar {
+    flex-wrap: nowrap;
+    gap: var(--s3);
+    padding: var(--s2) var(--s4);
+  }
+
+  .brand {
+    min-width: 0;
+    font-size: var(--fs-sm);
+    letter-spacing: 0.1em;
+  }
+
+  .topnav {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  .sound-toggle {
+    position: relative;
+  }
+
+  .topbar[data-compact] .topnav .button {
+    padding-inline: var(--s3);
+  }
+
+  /* Libellé gardé pour les lecteurs d'écran, retiré de l'affichage. */
+  .topbar[data-compact] .inbox-toggle > span:not(.inbox-count),
+  .topbar[data-compact] .sound-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ───── Panneau du menu : sous le bouton, aligné sur son bord droit ───── */
+
+.window.topmenu {
+  position: fixed;
+  inset: calc(var(--topbar) - var(--s1)) var(--s4) auto auto;
+  width: min(240px, 100vw - 2 * var(--s4));
+  margin: 0;
+  padding: var(--s3);
+  overflow: visible;
+  color: var(--text);
+  background-color: var(--veil-solid);
+}
+
+.window.topmenu:popover-open {
+  display: grid;
+  gap: var(--s2);
+}
+
+.topmenu .button {
+  justify-content: center;
+}
+
+.topmenu .lang-switch {
+  justify-content: center;
+}

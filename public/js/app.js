@@ -171,7 +171,7 @@ function startApp({data: source, error}) {
       tips.hide();
       return;
     }
-    if (inbox.isOpen() || inbox.dismiss()) return;
+    if (inbox.isOpen() || isTopMenuOpen() || inbox.dismiss()) return;
     const parent = parentHash(parseRoute(location.hash));
     if (parent) location.hash = parent;
   });
