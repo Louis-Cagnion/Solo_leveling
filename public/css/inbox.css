@@ -171,3 +171,70 @@
     }
   }
 }
+
+/* ───── Réglage « Synchronisation » : clé collée une fois, état du service ───── */
+
+.sync-setting {
+  border-top: 1px solid var(--flux-faint);
+}
+
+.sync-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 44px;
+  padding: var(--s2) var(--s2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.sync-state {
+  font-size: var(--fs-xs);
+}
+
+.sync-body {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s2) var(--s2) var(--s3);
+}
+
+.sync-form {
+  display: grid;
+  gap: var(--s2);
+}
+
+.sync-label {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
+.sync-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--flux-faint);
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: rgb(3 8 20 / 0.6);
+}
+
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.sync-actions [hidden] {
+  display: none;
+}
+
+.sync-hint,
+.sync-status {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}

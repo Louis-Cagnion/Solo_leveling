@@ -365,6 +365,7 @@ function startNetwork({data, error}) {
     isCompleteData(data)
       ? visitStore(VISIT_KEY)
       : memoryStore({snapshot: snapshotOf(data), events: [], unread: 0}),
+    isCompleteData(data) ? pageSync() : null,
   );
   const parts = {
     kinds: byId('kinds'),

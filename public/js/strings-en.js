@@ -392,6 +392,39 @@ window.STRINGS_EN = {
   'inbox.total.other': '{count} unlocks since your last visit.',
   'inbox.more.one': 'And {count} more in the “Events” box.',
   'inbox.more.other': 'And {count} more in the “Events” box.',
+  'sync.title': 'Synchronization',
+  'sync.state.off': 'off',
+  'sync.state.ok': 'on',
+  'sync.state.check': 'to check',
+  'sync.label': 'Synchronization key',
+  'sync.hint':
+    'Paste the key once per browser: your events then follow you from one browser '
+      + 'to another. The key is never displayed.',
+  'sync.save': 'Save the key',
+  'sync.remove': 'Remove the key',
+  'sync.retry': 'Try again',
+  'sync.malformed':
+    'Malformed key: 20 to 128 characters, letters, digits, hyphen or underscore.',
+  'sync.storage_refused': 'The browser refuses to keep the key: synchronization stays off.',
+  'sync.status.off': 'No key in this browser: events stay here.',
+  'sync.status.checking': 'Checking with the synchronization service…',
+  'sync.status.idle': 'Key saved, not checked yet.',
+  'sync.status.ok': 'Events follow you from one browser to another.',
+  'sync.status.unauthorized':
+    'The service refuses this key. Paste the right key or remove it; this browser’s '
+      + 'events are kept.',
+  'sync.status.unreachable':
+    'The synchronization service is unreachable. This browser’s events are kept; '
+      + 'try again, or wait for the next visit.',
+  'sync.status.timeout':
+    'The synchronization service did not answer within 3 seconds. This browser’s '
+      + 'events are kept; try again, or wait for the next visit.',
+  'sync.status.invalid':
+    'The synchronization service’s answer is unreadable. This browser’s events are '
+      + 'kept; try again later.',
+  'sync.status.too_large':
+    'The memory is too large for the synchronization service. Events stay in this '
+      + 'browser.',
   'network.layout.clusters.label': 'Clusters',
   'network.layout.clusters.meaning': 'concepts grouped by domain, without a root',
   'network.layout.tree.label': 'Tree',

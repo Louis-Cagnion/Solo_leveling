@@ -142,6 +142,7 @@ function startApp({data: source, error}) {
     },
     snapshot,
     visitStoreFor(params.get('demo'), snapshot, isCompleteData(source)),
+    params.get('demo') === null && isCompleteData(source) ? pageSync() : null,
   );
   const session = {origin: null, introPlayed: false, started: false, depth: 0, view: null};
   const statusLink = byId('nav-status');

@@ -10,7 +10,8 @@
  * événement. Stockage indisponible : la boîte le dit, la page fonctionne. Un événement
  * déjà dans la boîte n'est jamais annoncé deux fois. L'annonce joue un son (sound.js) à
  * l'ouverture ou au premier geste du visiteur : celui d'un niveau gagné si elle en
- * compte un, celui d'une notification sinon. Chargé après dom.js, sound.js et events.js.
+ * compte un, celui d'une notification sinon. Mémoire partagée entre navigateurs : cf.
+ * sync-control.js. Chargé après dom.js, sound.js, events.js et sync-control.js.
  */
 
 const VISIT_KEY = 'progression-system:visit';
@@ -88,6 +89,21 @@ function isStoredEvent(event) {
 }
 
 /**
+ * Événements affichables et non lus d'une mémoire lue du stockage.
+ *
+ * @param {?Object} state mémoire de visite, de forme quelconque
+ * @returns {{known: boolean, events: Object[], unread: number}} known : faux si la mémoire
+ *   n'a pas de snapshot lisible (aucun événement ni non lu n'est alors repris)
+ */
+function pastOf(state) {
+  const known = isSnapshot(state?.snapshot);
+  const listed = known && Array.isArray(state.events);
+  const events = listed ? state.events.filter(isStoredEvent) : [];
+  const unread = known && Number.isInteger(state.unread) ? Math.max(0, state.unread) : 0;
+  return {known, events, unread};
+}
+
+/**
  * Compare la visite courante à la précédente et enregistre la courante.
  *
  * @param {Object} store résultat de visitStore ou de memoryStore
@@ -98,20 +114,33 @@ function isStoredEvent(event) {
  */
 function recordVisit(store, snapshot) {
   const {available, state} = store.read();
-  const known = isSnapshot(state?.snapshot);
-  const past = known && Array.isArray(state.events) ? state.events.filter(isStoredEvent) : [];
-  const told = new Set(past.map(eventIdentity));
+  const past = pastOf(state);
+  const told = new Set(past.events.map(eventIdentity));
   const at = Date.now();
-  const fresh = (known ? detectEvents(state.snapshot, snapshot) : [])
+  const fresh = (past.known ? detectEvents(state.snapshot, snapshot) : [])
     .filter(event => !eventIdentities(event, snapshot).some(id => told.has(id)))
     .map(event => ({...event, at}));
-  const events = [...fresh, ...past].slice(0, INBOX_LIMIT);
-  const unread = Math.min(
-    events.length,
-    fresh.length + (known && Number.isInteger(state.unread) ? Math.max(0, state.unread) : 0),
-  );
-  const saved = available && store.write({snapshot, events, unread});
+  const events = [...fresh, ...past.events].slice(0, INBOX_LIMIT);
+  const unread = Math.min(events.length, fresh.length + past.unread);
+  const saved = available && store.write({snapshot, events, unread, visitedAt: at});
   return {available: saved, fresh, events, unread};
+}
+
+/** Boîte telle qu'elle est gardée, sans enregistrer de visite ; même forme que recordVisit. */
+function storedVisit(store) {
+  const {available, state} = store.read();
+  const {events, unread} = pastOf(state);
+  return {available, fresh: [], events, unread: Math.min(events.length, unread)};
+}
+
+/** Mémoire de visite sans ses événements illisibles, null si ce n'est pas une mémoire. */
+function cleanVisitState(state) {
+  return isVisitState(state) ? {...state, events: state.events.filter(isStoredEvent)} : null;
+}
+
+/** Client de synchronisation de la page, inactif sans adresse de Worker ni clé. */
+function pageSync() {
+  return createSync({url: SYNC_URL, keyStore: syncKeyStore()});
 }
 
 /** Pictogramme d'alerte du Système : un point d'exclamation dans un hexagone. */
@@ -150,9 +179,9 @@ function inboxRow(event, text, isNew) {
 
 /**
  * Remplit le panneau de la boîte selon visit (résultat de recordVisit) ; snapshot nomme
- * ce que désignent les événements.
+ * ce que désignent les événements ; setting (facultatif) est le réglage de synchronisation.
  */
-function renderInbox(panel, visit, snapshot) {
+function renderInbox(panel, visit, snapshot, setting) {
   const empty = visit.available ? t('inbox.empty') : t('inbox.unavailable');
   panel.replaceChildren(
     el(
@@ -169,6 +198,7 @@ function renderInbox(panel, visit, snapshot) {
         )),
       )
       : el('p', {className: 'empty', text: empty}),
+    setting,
   );
 }
 
@@ -262,30 +292,71 @@ function announce(parts, fresh, snapshot) {
 /**
  * Branche la boîte d'événements et annonce ce qui a progressé depuis la dernière visite.
  *
+ * Avec une synchronisation active, la page s'affiche tout de suite avec la mémoire locale ;
+ * la visite s'enregistre, et l'annonce part, quand le Worker a répondu ou après son délai.
+ *
  * @param {{button: HTMLElement, count: HTMLElement, panel: HTMLElement, layer:
  *   HTMLElement}} parts bouton de la barre, sa pastille, son panneau (popover) et la zone
  *   d'annonce
  * @param {Object} snapshot résultat de snapshotOf pour la visite courante
  * @param {Object} store résultat de visitStore ou de memoryStore
+ * @param {?Object} sync résultat de pageSync ; nul pour une mémoire qui ne se partage pas
  * @returns {{dismiss: function(): boolean, isOpen: function(): boolean}} dismiss ferme
  *   l'annonce (faux si elle l'était déjà) ; isOpen : panneau de la boîte ouvert
  */
-function initInbox(parts, snapshot, store) {
-  const visit = recordVisit(store, snapshot);
+function initInbox(parts, snapshot, store, sync = null) {
+  const waiting = Boolean(sync?.enabled());
+  const visit = waiting ? storedVisit(store) : recordVisit(store, snapshot);
   let dismiss = () => false;
-  renderInbox(parts.panel, visit, snapshot);
-  showCount(parts, visit.unread);
+  const join = () => reconcileVisit({
+    store,
+    sync,
+    cleanState: cleanVisitState,
+    identityOf: eventIdentity,
+    record: () => storedVisit(store),
+  }).then(({visit: stored}) => {
+    Object.assign(visit, stored);
+    refresh();
+  });
+  const setting = sync?.configured() ? syncSetting({sync, join}) : null;
+  const refresh = () => {
+    renderInbox(parts.panel, visit, snapshot, setting);
+    showCount(parts, visit.unread);
+  };
+  refresh();
   parts.button.hidden = false;
   parts.panel.addEventListener('toggle', event => {
     if (event.newState !== 'closed' || !visit.unread) return;
     visit.unread = 0;
-    store.write({snapshot, events: visit.events, unread: 0});
-    renderInbox(parts.panel, visit, snapshot);
-    showCount(parts, 0);
+    const {state} = store.read();
+    const read = {
+      ...state,
+      snapshot: state?.snapshot ?? snapshot,
+      events: visit.events,
+      unread: 0,
+      visitedAt: Date.now(),
+    };
+    store.write(read);
+    sync?.push(read);
+    refresh();
   });
   parts.panel.addEventListener('click', event => {
     if (event.target.closest('a')) parts.panel.hidePopover();
   });
-  if (visit.fresh.length) dismiss = announce(parts, visit.fresh, snapshot);
+  if (waiting) {
+    reconcileVisit({
+      store,
+      sync,
+      cleanState: cleanVisitState,
+      identityOf: eventIdentity,
+      record: () => recordVisit(store, snapshot),
+    }).then(({visit: recorded}) => {
+      Object.assign(visit, recorded);
+      refresh();
+      if (recorded.fresh.length) dismiss = announce(parts, recorded.fresh, snapshot);
+    });
+  } else if (visit.fresh.length) {
+    dismiss = announce(parts, visit.fresh, snapshot);
+  }
   return {dismiss: () => dismiss(), isOpen: () => parts.panel.matches(':popover-open')};
 }

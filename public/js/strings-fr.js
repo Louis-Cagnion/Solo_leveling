@@ -403,6 +403,40 @@ const STRINGS_FR = {
   'inbox.total.other': '{count} déblocages depuis votre dernière visite.',
   'inbox.more.one': 'Et {count} autre dans la boîte « Événements ».',
   'inbox.more.other': 'Et {count} autres dans la boîte « Événements ».',
+  'sync.title': 'Synchronisation',
+  'sync.state.off': 'désactivée',
+  'sync.state.ok': 'active',
+  'sync.state.check': 'à vérifier',
+  'sync.label': 'Clé de synchronisation',
+  'sync.hint':
+    'Collez la clé une fois par navigateur : vos événements suivent alors d’un '
+      + 'navigateur à l’autre. La clé n’est jamais affichée.',
+  'sync.save': 'Enregistrer la clé',
+  'sync.remove': 'Retirer la clé',
+  'sync.retry': 'Réessayer',
+  'sync.malformed':
+    'Clé mal formée : 20 à 128 caractères, lettres, chiffres, tiret ou tiret bas.',
+  'sync.storage_refused':
+    'Le navigateur refuse de garder la clé : la synchronisation reste désactivée.',
+  'sync.status.off': 'Aucune clé dans ce navigateur : les événements restent ici.',
+  'sync.status.checking': 'Vérification auprès du service de synchronisation…',
+  'sync.status.idle': 'Clé enregistrée, pas encore vérifiée.',
+  'sync.status.ok': 'Les événements suivent d’un navigateur à l’autre.',
+  'sync.status.unauthorized':
+    'Le service refuse cette clé. Collez la bonne clé ou retirez-la ; les '
+      + 'événements de ce navigateur sont conservés.',
+  'sync.status.unreachable':
+    'Le service de synchronisation est injoignable. Les événements de ce navigateur '
+      + 'sont conservés ; réessayez, ou attendez la prochaine visite.',
+  'sync.status.timeout':
+    'Le service de synchronisation n’a pas répondu en 3 secondes. Les événements de '
+      + 'ce navigateur sont conservés ; réessayez, ou attendez la prochaine visite.',
+  'sync.status.invalid':
+    'La réponse du service de synchronisation est illisible. Les événements de ce '
+      + 'navigateur sont conservés ; réessayez plus tard.',
+  'sync.status.too_large':
+    'La mémoire est trop volumineuse pour le service de synchronisation. Les '
+      + 'événements restent dans ce navigateur.',
   'network.layout.clusters.label': 'Amas',
   'network.layout.clusters.meaning': 'les notions regroupées par domaine, sans racine',
   'network.layout.tree.label': 'Arbre',
