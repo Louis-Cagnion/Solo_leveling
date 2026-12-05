@@ -154,14 +154,12 @@ const STRINGS_FR = {
     'La condition du prochain rang est indisponible. Vérifier les données du suivi.'
   ),
   'wheel.next_rank.bench': (
-    'Pour débloquer le rang {rank} : réussir le banc du niveau « {level} »'
-    + ' (exercices neufs, sans aide ni IA)'
+    'Rang {rank} : réussir le banc « {level} » (exercices neufs, sans IA)'
   ),
-  'wheel.next_rank.bench_ready': 'Tu peux passer le banc : les notions sont au niveau requis',
-  'wheel.next_rank.bench_waiting': 'Avant de passer le banc : {requirements}',
+  'wheel.next_rank.bench_ready': 'Banc accessible : les notions sont au niveau requis',
+  'wheel.next_rank.bench_waiting': 'Avant le banc : {requirements}',
   'wheel.next_rank.bench_requirement': (
-    'palier {tier}, atteindre au moins l’état « {state} » pour toutes les notions'
-    + ' ({value} sur {total} au seuil)'
+    '{value} / {total} notions du palier {tier} au moins « {state} »'
   ),
   'wheel.next_rank.bench_empty': 'palier {tier} vide',
   'wheel.bench_level.C': 'intermédiaire',

@@ -147,14 +147,12 @@ window.STRINGS_EN = {
     'The next rank requirement is unavailable. Check the tracking data.'
   ),
   'wheel.next_rank.bench': (
-    'To unlock rank {rank}: pass the {level} assessment (new exercises, no help or AI)'
+    'Rank {rank}: pass the {level} assessment (new exercises, no AI)'
   ),
-  'wheel.next_rank.bench_ready': (
-    'You can take the assessment: all required thresholds are met'
-  ),
-  'wheel.next_rank.bench_waiting': 'Before taking the assessment: {requirements}',
+  'wheel.next_rank.bench_ready': 'Assessment available: all required thresholds are met',
+  'wheel.next_rank.bench_waiting': 'Before the assessment: {requirements}',
   'wheel.next_rank.bench_requirement': (
-    '{tier} tier, bring all concepts to “{state}” or higher ({value} of {total} meet it)'
+    '{value} of {total} concepts in the {tier} tier at “{state}” or higher'
   ),
   'wheel.next_rank.bench_empty': 'empty {tier} tier',
   'wheel.bench_level.C': 'intermediate',
