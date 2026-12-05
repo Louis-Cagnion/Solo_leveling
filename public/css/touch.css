@@ -1,0 +1,41 @@
+/*
+ * Cibles tactiles : sur un écran tactile ou une fenêtre étroite, chaque contrôle offre une
+ * zone d'au moins 44 px (frontend.md), sans changer la mise en page de l'ordinateur.
+ * Chargé en dernier : il l'emporte à spécificité égale.
+ */
+
+@media (pointer: coarse), (max-width: 900px) {
+  .button,
+  .project-pages .button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  summary,
+  .layout-mode,
+  .legend-kind,
+  .legend-status,
+  .connection,
+  .skip-link {
+    min-height: 44px;
+  }
+
+  .brand a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Zone de toucher élargie, sans déplacer l'icône ni l'étiquette. */
+  .info,
+  .tag[tabindex="0"] {
+    position: relative;
+  }
+
+  .info::before,
+  .tag[tabindex="0"]::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+}
