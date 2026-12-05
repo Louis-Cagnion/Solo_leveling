@@ -91,11 +91,13 @@ function renderRoute(root, data, route, session) {
 
 /** Signale les données fictives dans la barre du haut, avec le lien qui rend les vraies. */
 function showDemoNotice() {
-  document.querySelector('.topnav').prepend(el('a', {
+  const link = el('a', {
     className: 'button',
     text: t('app.demo_notice'),
-    attrs: {href: 'index.html'},
-  }));
+    attrs: {href: 'index.html', 'data-menu-item': ''},
+  });
+  document.querySelector('.topnav').prepend(link);
+  registerMenuItem(link);
 }
 
 /**

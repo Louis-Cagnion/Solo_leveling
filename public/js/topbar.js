@@ -15,20 +15,39 @@ function isTopMenuOpen() {
   return Boolean(document.getElementById(MENU_ID)?.matches(':popover-open'));
 }
 
+const menuState = {items: [], menu: null, compact: false};
+
+/**
+ * Ajoute à la barre un lien posé avant les autres (data-menu-item) : il suit le menu replié
+ * comme les liens du départ. Sans menu dans la page, ne fait rien.
+ *
+ * @param {HTMLElement} node lien déjà inséré en tête de la barre
+ */
+function registerMenuItem(node) {
+  const {items, menu, compact} = menuState;
+  if (!menu) return;
+  const mark = document.createComment('menu');
+  node.before(mark);
+  items.unshift({node, mark});
+  if (compact) menu.prepend(node);
+}
+
 /** Branche le menu replié ; sans barre ou sans menu dans la page, ne fait rien. */
 function initTopbar() {
   const topbar = document.querySelector('.topbar');
   const menu = document.getElementById(MENU_ID);
   if (!topbar || !menu) return;
-  const items = [...topbar.querySelectorAll('[data-menu-item]')].map(node => ({
+  menuState.menu = menu;
+  menuState.items = [...topbar.querySelectorAll('[data-menu-item]')].map(node => ({
     node,
     mark: document.createComment('menu'),
   }));
-  for (const {node, mark} of items) node.before(mark);
+  for (const {node, mark} of menuState.items) node.before(mark);
   const fit = compact => {
     if (!compact && isTopMenuOpen()) menu.hidePopover();
+    menuState.compact = compact;
     topbar.toggleAttribute('data-compact', compact);
-    for (const {node, mark} of items) {
+    for (const {node, mark} of menuState.items) {
       if (compact) menu.append(node);
       else mark.before(node);
     }

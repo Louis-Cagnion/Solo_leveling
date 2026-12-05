@@ -118,6 +118,23 @@
   pointer-events: auto;
 }
 
+/* Petit écran : l'annonce reste dans l'écran et défile, « Fermer » reste atteignable. */
+@media (max-width: 620px) {
+  .unlock-window {
+    max-height: calc(100dvh - var(--topbar) - var(--s6));
+    overflow: hidden auto;
+  }
+
+  /* « Fermer » reste en bas de la fenêtre, sur toute sa largeur, pendant le défilement. */
+  .unlock-window > .button {
+    position: sticky;
+    bottom: 0;
+    justify-content: center;
+    width: 100%;
+    background: var(--veil-solid);
+  }
+}
+
 .unlock-window .window-head {
   gap: var(--s2);
   color: var(--rail);
