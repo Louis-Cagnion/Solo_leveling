@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 424,
+   "lines_read": 462,
    "observed_at": null
   },
   {
@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 2938,
+   "lines_read": 3162,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 424,
+   "lines_read": 462,
    "observed_at": null
   },
   {
@@ -1538,7 +1538,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 13,
     "progress": {
-     "value": 7,
+     "value": 12,
      "status": "observed",
      "reason_code": null
     },
@@ -1760,17 +1760,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 9,
+      "measured": 12,
       "total": 13
      },
      {
       "name": "intermédiaire",
-      "measured": 7,
+      "measured": 10,
       "total": 16
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 3,
       "total": 15
      },
      {
@@ -2024,7 +2024,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 11,
     "progress": {
-     "value": 8,
+     "value": 10,
      "status": "observed",
      "reason_code": null
     },
@@ -2104,17 +2104,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 8,
+      "measured": 10,
       "total": 11
      },
      {
       "name": "intermédiaire",
-      "measured": 4,
+      "measured": 5,
       "total": 15
      },
      {
       "name": "avancé",
-      "measured": 1,
+      "measured": 5,
       "total": 12
      },
      {
@@ -2130,16 +2130,16 @@ window.SYSTEM_STATE = {
    "id": "php",
    "name": "PHP",
    "rank": {
-    "value": "none",
+    "value": "E",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "E",
-    "condition": "au moins une notion suivie",
-    "total": 1,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 8,
     "progress": {
-     "value": 0,
+     "value": 5,
      "status": "observed",
      "reason_code": null
     },
@@ -2213,27 +2213,27 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 5,
       "total": 8
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
+      "measured": 7,
       "total": 14
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 1,
       "total": 10
      },
      {
       "name": "transcendée",
-      "measured": 0,
+      "measured": 1,
       "total": 8
      }
     ]
    },
-   "evaluated": false
+   "evaluated": true
   },
   {
    "id": "programmation-fonctionnelle",
@@ -2248,7 +2248,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 9,
     "progress": {
-     "value": 2,
+     "value": 3,
      "status": "observed",
      "reason_code": null
     },
@@ -2320,12 +2320,12 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 2,
+      "measured": 3,
       "total": 9
      },
      {
       "name": "intermédiaire",
-      "measured": 4,
+      "measured": 7,
       "total": 11
      },
      {
@@ -2594,7 +2594,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 5,
+     "value": 6,
      "status": "observed",
      "reason_code": null
     },
@@ -2663,7 +2663,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 5,
+      "measured": 6,
       "total": 8
      },
      {
@@ -2689,16 +2689,16 @@ window.SYSTEM_STATE = {
    "id": "securite-binaire",
    "name": "Sécurité binaire",
    "rank": {
-    "value": "none",
+    "value": "E",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "E",
-    "condition": "au moins une notion suivie",
-    "total": 1,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 10,
     "progress": {
-     "value": 0,
+     "value": 4,
      "status": "observed",
      "reason_code": null
     },
@@ -2780,17 +2780,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 0,
+      "measured": 4,
       "total": 10
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
+      "measured": 3,
       "total": 14
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 1,
       "total": 14
      },
      {
@@ -2937,7 +2937,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 5,
+     "value": 6,
      "status": "observed",
      "reason_code": null
     },
@@ -3013,12 +3013,12 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 5,
+      "measured": 6,
       "total": 8
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
+      "measured": 2,
       "total": 13
      },
      {
@@ -3073,11 +3073,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-16",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
   },
   "linux-processus": {
    "label": "Processus (programme en cours d'exécution, PID, mémoire propre)",
@@ -3158,24 +3169,46 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
   },
   "linux-gestion-paquets": {
    "label": "Gestion de paquets (dépôts, dépendances ; `apt` et `dpkg`, `dnf` et `rpm`, Flatpak)",
    "section": "Linux (système)",
    "card": "linux-systeme",
    "last_practice": "2026-11-09",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
   },
   "linux-somme-de-controle": {
    "label": "Somme de contrôle (empreinte comparée à une référence de confiance)",
@@ -3254,26 +3287,48 @@ window.SYSTEM_STATE = {
    "section": "Linux (système)",
    "card": "linux-systeme",
    "last_practice": "2026-11-12",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-30"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-30"
+    }
+   ]
   },
   "linux-udev-devtmpfs": {
    "label": "`devtmpfs` et `udev` (fichiers de périphériques créés à la détection)",
    "section": "Linux (système)",
    "card": "linux-systeme",
    "last_practice": "2026-11-11",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-02"
+    }
+   ]
   },
   "linux-demarrage": {
    "label": "Démarrage de la machine (BIOS ou UEFI, chargeur, noyau, init)",
@@ -3333,13 +3388,24 @@ window.SYSTEM_STATE = {
    "section": "Linux (système)",
    "card": "linux-systeme",
    "last_practice": "2026-11-12",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-09-07"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-09-07"
+    }
+   ]
   },
   "linux-chroot": {
    "label": "Chroot (changer la racine d'un processus, isolement partiel)",
@@ -3372,13 +3438,24 @@ window.SYSTEM_STATE = {
    "section": "Linux (système)",
    "card": "linux-systeme",
    "last_practice": "2026-11-10",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-01-16"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-01-16"
+    }
+   ]
   },
   "linux-compilation-croisee": {
    "label": "Compilation croisée (pourquoi la chaîne de l'hôte ne suffit pas)",
@@ -4038,6 +4115,102 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "linux-archives-compression": {
+   "label": "Archives et compression (`tar`, `gzip`, `bzip2`, `xz`)",
+   "section": "Linux (système)",
+   "card": "linux-systeme",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "linux-journaux-systeme": {
+   "label": "Journaux du système (`journalctl`, journal persistant, syslog, `dmesg`)",
+   "section": "Linux (système)",
+   "card": "linux-systeme",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-13"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-13"
+    }
+   ]
+  },
+  "linux-localisation": {
+   "label": "Localisation (locale, fuseau horaire, encodage)",
+   "section": "Linux (système)",
+   "card": "linux-systeme",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "linux-peripheriques-detection": {
+   "label": "Matériel détecté (`lspci`, `lsusb`, `lsmod`, `/proc`, `/sys`)",
+   "section": "Linux (système)",
+   "card": "linux-systeme",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-02"
+    }
+   ]
+  },
   "linux-materiel-composants": {
    "label": "Composants d'un ordinateur (carte mère, processeur, RAM, stockage, BIOS)",
    "section": "Noyau et assembleur",
@@ -4076,13 +4249,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "mesure",
-     "date": "2026-11-03"
+     "source": "projet",
+     "date": "2026-01-22"
     },
     {
      "kind": "appliquee",
-     "source": "mesure",
-     "date": "2026-11-03"
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -4091,13 +4264,24 @@ window.SYSTEM_STATE = {
    "section": "Noyau et assembleur",
    "card": "noyau-assembleur",
    "last_practice": "2026-11-10",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-13"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-13"
+    }
+   ]
   },
   "linux-noyau-configuration": {
    "label": "Configurer, compiler et installer un noyau",
@@ -4236,11 +4420,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-02"
+    }
+   ]
   },
   "noyau-pilote-caractere": {
    "label": "Pilote de périphérique caractère (misc device, `file_operations`, `copy_to_user`)",
@@ -4249,11 +4444,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-30"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-30"
+    }
+   ]
   },
   "noyau-interfaces-utilisateur": {
    "label": "Interfaces noyau-utilisateur (debugfs, sysfs, procfs, `ioctl`)",
@@ -4262,37 +4468,70 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-30"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-30"
+    }
+   ]
   },
   "noyau-concurrence": {
    "label": "Concurrence dans le noyau (spinlock, mutex, contexte d'interruption)",
    "section": "Noyau et assembleur",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-01",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-30"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-30"
+    }
+   ]
   },
   "noyau-allocateur-memoire": {
    "label": "Allocation physique et virtuelle (cadres de pages, `kmalloc`, `kfree`)",
    "section": "Noyau et assembleur",
    "card": "noyau-assembleur",
    "last_practice": "2026-12-01",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-01"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-01"
+    }
+   ]
   },
   "noyau-version-noyau": {
    "label": "Version du noyau (`VERSION`, `EXTRAVERSION`, `LOCALVERSION`, suffixe du dépôt)",
@@ -4450,6 +4689,102 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-18"
+    }
+   ]
+  },
+  "noyau-api-modules": {
+   "label": "API de modules d'un noyau (enregistrement, rappels, symboles exportés)",
+   "section": "Noyau et assembleur",
+   "card": "noyau-assembleur",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-30"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  "noyau-espace-noyau-utilisateur": {
+   "label": "Espace noyau et espace utilisateur (anneaux de protection)",
+   "section": "Noyau et assembleur",
+   "card": "noyau-assembleur",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-11-30"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  "noyau-ipc-sockets": {
+   "label": "Communication entre processus (sockets, descripteurs partagés)",
+   "section": "Noyau et assembleur",
+   "card": "noyau-assembleur",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-03-05"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-03-05"
+    }
+   ]
+  },
+  "noyau-vfs": {
+   "label": "Couche VFS (inode générique, montages, dossier courant par processus)",
+   "section": "Noyau et assembleur",
+   "card": "noyau-assembleur",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-01"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-01"
     }
    ]
   },
@@ -5410,6 +5745,30 @@ window.SYSTEM_STATE = {
   },
   "reseau-proxy-inverse": {
    "label": "Proxy inverse et équilibrage de charge",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "reseau-tcp-udp-ports": {
+   "label": "TCP, UDP et ports",
    "section": "Réseau",
    "card": "reseau",
    "last_practice": "2026-12-05",
@@ -9436,13 +9795,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "mesure",
-     "date": "2026-10-29"
+     "source": "projet",
+     "date": "2026-06-26"
     },
     {
      "kind": "appliquee",
-     "source": "transfert",
-     "date": "2026-10-29"
+     "source": "projet",
+     "date": "2026-06-26"
     },
     {
      "kind": "retenue",
@@ -9608,6 +9967,78 @@ window.SYSTEM_STATE = {
     "reason_code": null
    },
    "proofs": []
+  },
+  "sql-insert-update-delete": {
+   "label": "Écrire (`INSERT`, `UPDATE`, `DELETE`)",
+   "section": "SQL",
+   "card": "sql",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
+  },
+  "sql-privileges": {
+   "label": "Droits d'accès (`GRANT`, `REVOKE`, rôles)",
+   "section": "SQL",
+   "card": "sql",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "sql-requetes-parametrees": {
+   "label": "Requêtes paramétrées contre injection SQL",
+   "section": "SQL",
+   "card": "sql",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
   },
   "docker-image-conteneur": {
    "label": "Image et conteneur",
@@ -10123,6 +10554,342 @@ window.SYSTEM_STATE = {
     "reason_code": null
    },
    "proofs": []
+  },
+  "php-classes-objets": {
+   "label": "Classes et objets",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
+  },
+  "php-closures": {
+   "label": "Fermetures et appelables",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
+  },
+  "php-conditions-boucles": {
+   "label": "Conditions et boucles",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-22"
+    }
+   ]
+  },
+  "php-formulaires-en-tetes": {
+   "label": "Formulaires, en-têtes HTTP et téléversement de fichiers",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
+  },
+  "php-fpm": {
+   "label": "PHP-FPM et modèle de processus",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "php-framework-cms": {
+   "label": "Framework et CMS (routage, modules, hooks)",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "php-inclusion": {
+   "label": "Inclusion de fichiers (`include`, `require`)",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-26"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-26"
+    }
+   ]
+  },
+  "php-mots-de-passe": {
+   "label": "Hachage des mots de passe (`password_hash`, `password_verify`)",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-26"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-26"
+    }
+   ]
+  },
+  "php-pdo-requetes-preparees": {
+   "label": "PDO, requêtes préparées et transactions",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
+  },
+  "php-requete-reponse": {
+   "label": "Cycle requête-réponse et superglobales (`$_GET`, `$_POST`)",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "php-sessions-cookies": {
+   "label": "Sessions et cookies",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-26"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-26"
+    }
+   ]
+  },
+  "php-tableaux": {
+   "label": "Tableaux indexés et associatifs, fonctions de tableaux",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
+  },
+  "php-variables-types": {
+   "label": "Syntaxe, variables et types",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-22"
+    }
+   ]
+  },
+  "php-xss-csrf": {
+   "label": "Échappement des sorties, protection CSRF, injection SQL",
+   "section": "PHP",
+   "card": "php",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
   },
   "web-pilotage-cdp": {
    "label": "Pilotage d'un navigateur par CDP (port de débogage, `connect_over_cdp`, contexte et onglet ; Chrome écoute par défaut sur `127.0.0.1` et refuse dans l'en-tête `Host` un nom autre que `localhost` ou `*.localhost` (une adresse IP passe))",
@@ -10999,6 +11766,102 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-03"
+    }
+   ]
+  },
+  "fonctionnel-collections-stdlib": {
+   "label": "Collections de la bibliothèque standard (`Map`, `Set`, `Hashtbl`)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-10"
+    }
+   ]
+  },
+  "fonctionnel-compilation-dune": {
+   "label": "Compiler (`ocamlc`, `ocamlopt`, `dune`, toplevel)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-08-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-08-02"
+    }
+   ]
+  },
+  "fonctionnel-exceptions": {
+   "label": "Exceptions",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "fonctionnel-opam-bibliotheques": {
+   "label": "Paquets et bibliothèques (opam)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-08-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-08-02"
     }
    ]
   },
@@ -12399,6 +13262,198 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-10-07"
+    }
+   ]
+  },
+  "secu-conditions-course": {
+   "label": "Situation de compétition entre vérification et usage (TOCTOU)",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-01"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  "secu-debordement-entier": {
+   "label": "Débordement et troncature d'entiers",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2024-11-11"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2024-11-11"
+    }
+   ]
+  },
+  "secu-debordement-pile": {
+   "label": "Débordement de tampon sur la pile",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-18"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-18"
+    }
+   ]
+  },
+  "secu-encodages-hachage": {
+   "label": "Encodages, hachage et chiffrement faible (les reconnaître ; décoder, casser)",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-06"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  "secu-format-string": {
+   "label": "Chaîne de format (lecture et écriture arbitraires)",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-18"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-18"
+    }
+   ]
+  },
+  "secu-injection-commande": {
+   "label": "Injection de commande (entrée non validée passée à un shell, `PATH` détourné)",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-06"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-06"
+    }
+   ]
+  },
+  "secu-off-by-one": {
+   "label": "Débordement d'un octet",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2024-11-08"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2024-11-08"
+    }
+   ]
+  },
+  "secu-use-after-free": {
+   "label": "Utilisation après libération",
+   "section": "Sécurité binaire",
+   "card": "securite-binaire",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2024-11-08"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2024-11-08"
     }
    ]
   },
@@ -14365,34 +15420,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "linux-archives-compression": {
-   "label": "Archives et compression (`tar`, `gzip`, `bzip2`, `xz`)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "linux-editeur-texte": {
    "label": "Éditer un fichier en console (`vi`)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-peripheriques-detection": {
-   "label": "Matériel détecté (`lspci`, `lsusb`, `lsmod`, `/proc`, `/sys`)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -14419,19 +15448,6 @@ window.SYSTEM_STATE = {
   },
   "linux-init-systemd": {
    "label": "Gestion centrale du démarrage : systemd (unités, cibles, cible par défaut, activation au démarrage) et System V (`/etc/inittab`, niveaux d'exécution, scripts `rc`)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-journaux-systeme": {
-   "label": "Journaux du système (`journalctl`, journal persistant, syslog, `dmesg`)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -14601,19 +15617,6 @@ window.SYSTEM_STATE = {
   },
   "linux-git-administration": {
    "label": "Git pour l'administration (dépôt, commit, branche, configuration versionnée)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-localisation": {
-   "label": "Localisation (locale, fuseau horaire, encodage)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -15639,19 +16642,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "noyau-espace-noyau-utilisateur": {
-   "label": "Espace noyau et espace utilisateur (anneaux de protection)",
-   "section": null,
-   "card": "noyau-assembleur",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "noyau-convention-appel": {
    "label": "Conventions d'appel et cadre de pile (arguments, registres sauvegardés, ABI)",
    "section": null,
@@ -15860,47 +16850,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "noyau-vfs": {
-   "label": "Couche VFS (inode générique, montages, dossier courant par processus)",
-   "section": null,
-   "card": "noyau-assembleur",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "noyau-ipc-sockets": {
-   "label": "Communication entre processus (sockets, descripteurs partagés)",
-   "section": null,
-   "card": "noyau-assembleur",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "noyau-elf-chargeur": {
    "label": "Format ELF et chargeur (en-têtes, segments, `execve`)",
-   "section": null,
-   "card": "noyau-assembleur",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "noyau-api-modules": {
-   "label": "API de modules d'un noyau (enregistrement, rappels, symboles exportés)",
    "section": null,
    "card": "noyau-assembleur",
    "last_practice": null,
@@ -16016,47 +16967,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-variables-types": {
-   "label": "Syntaxe, variables et types",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-tableaux": {
-   "label": "Tableaux indexés et associatifs, fonctions de tableaux",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "php-fonctions": {
    "label": "Fonctions",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-conditions-boucles": {
-   "label": "Conditions et boucles",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -16081,47 +16993,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-requete-reponse": {
-   "label": "Cycle requête-réponse et superglobales (`$_GET`, `$_POST`)",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-inclusion": {
-   "label": "Inclusion de fichiers (`include`, `require`)",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "php-erreurs": {
    "label": "Erreurs, avertissements et journaux",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-classes-objets": {
-   "label": "Classes et objets",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -16159,32 +17032,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-pdo-requetes-preparees": {
-   "label": "PDO, requêtes préparées et transactions",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-sessions-cookies": {
-   "label": "Sessions et cookies",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "php-exceptions": {
    "label": "Exceptions",
    "section": null,
@@ -16198,34 +17045,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-xss-csrf": {
-   "label": "Échappement des sorties, protection CSRF, injection SQL",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "php-typage-strict": {
    "label": "Déclarations de types et `strict_types`",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-framework-cms": {
-   "label": "Framework et CMS (routage, modules, hooks)",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -16263,34 +17084,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-formulaires-en-tetes": {
-   "label": "Formulaires, en-têtes HTTP et téléversement de fichiers",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "php-expressions-regulieres": {
    "label": "Expressions régulières (PCRE)",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-mots-de-passe": {
-   "label": "Hachage des mots de passe (`password_hash`, `password_verify`)",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -16367,19 +17162,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-closures": {
-   "label": "Fermetures et appelables",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "php-nouveautes-8": {
    "label": "Apports de PHP 8 (`enum`, `readonly`, `match`, arguments nommés)",
    "section": null,
@@ -16434,19 +17216,6 @@ window.SYSTEM_STATE = {
   },
   "php-moteur-zend": {
    "label": "Moteur Zend (zval, comptage de références, ramasse-miettes)",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-fpm": {
-   "label": "PHP-FPM et modèle de processus",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -16614,19 +17383,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-compilation-dune": {
-   "label": "Compiler (`ocamlc`, `ocamlopt`, `dune`, toplevel)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-polymorphisme": {
    "label": "Polymorphisme paramétrique (`'a`)",
    "section": null,
@@ -16653,19 +17409,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-exceptions": {
-   "label": "Exceptions",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-references-mutables": {
    "label": "Effets de bord et mutabilité (`ref`, tableaux, champs `mutable`)",
    "section": null,
@@ -16681,32 +17424,6 @@ window.SYSTEM_STATE = {
   },
   "fonctionnel-json-parsing": {
    "label": "Lire un JSON vers ses propres types",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-collections-stdlib": {
-   "label": "Collections de la bibliothèque standard (`Map`, `Set`, `Hashtbl`)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-opam-bibliotheques": {
-   "label": "Paquets et bibliothèques (opam)",
    "section": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
@@ -17264,19 +17981,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-tcp-udp-ports": {
-   "label": "TCP, UDP et ports",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "reseau-outils-diagnostic": {
    "label": "Outils de diagnostic (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
    "section": null,
@@ -17589,19 +18293,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "secu-debordement-pile": {
-   "label": "Débordement de tampon sur la pile",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "secu-memoire-shellcode-bases": {
    "label": "Mémoire d'exécution et principe du shellcode (code injecté exécuté par le processus)",
    "section": null,
@@ -17628,45 +18319,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "secu-injection-commande": {
-   "label": "Injection de commande (entrée non validée passée à un shell, `PATH` détourné)",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-encodages-hachage": {
-   "label": "Encodages, hachage et chiffrement faible (les reconnaître ; décoder, casser)",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-conditions-course": {
-   "label": "Situation de compétition entre vérification et usage (TOCTOU)",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "secu-controle-flot": {
    "label": "Détourner le flot d'exécution (adresse de retour, fonction cachée)",
    "section": null,
@@ -17682,45 +18334,6 @@ window.SYSTEM_STATE = {
   },
   "secu-shellcode-ecriture": {
    "label": "Écrire un shellcode de zéro (appels système, octets interdits)",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-format-string": {
-   "label": "Chaîne de format (lecture et écriture arbitraires)",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-debordement-entier": {
-   "label": "Débordement et troncature d'entiers",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-off-by-one": {
-   "label": "Débordement d'un octet",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -17877,19 +18490,6 @@ window.SYSTEM_STATE = {
   },
   "secu-tas-agencement": {
    "label": "Agencement du tas (blocs, listes libres de glibc)",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-use-after-free": {
-   "label": "Utilisation après libération",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -18356,19 +18956,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "sql-insert-update-delete": {
-   "label": "Écrire (`INSERT`, `UPDATE`, `DELETE`)",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "sql-jointures": {
    "label": "Jointures (interne, externes, croisée, auto-jointure)",
    "section": null,
@@ -18499,34 +19086,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "sql-requetes-parametrees": {
-   "label": "Requêtes paramétrées contre injection SQL",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "sql-definition-tables": {
    "label": "Définir les tables (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`)",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "sql-privileges": {
-   "label": "Droits d'accès (`GRANT`, `REVOKE`, rôles)",
    "section": null,
    "card": "sql",
    "last_practice": null,
@@ -34693,6 +35254,10 @@ window.SYSTEM_STATE = {
    "linux-liens-physiques-symboliques": "Hard and symbolic links (same inode versus path)",
    "linux-signaux-processus": "Signals and process control (`kill`, `top`, `nice` and `renice` priority)",
    "linux-utilisateurs-groupes": "Accounts and groups (`/etc/passwd`, `/etc/shadow`, password aging, `sudo`)",
+   "linux-archives-compression": "Archives and compression (`tar`, `gzip`, `bzip2`, `xz`)",
+   "linux-journaux-systeme": "System logs (`journalctl`, persistent journal, syslog, `dmesg`)",
+   "linux-localisation": "Localization (locale, time zone, encoding)",
+   "linux-peripheriques-detection": "Detected hardware (`lspci`, `lsusb`, `lsmod`, `/proc`, `/sys`)",
    "linux-materiel-composants": "Computer components (motherboard, processor, RAM, storage, BIOS)",
    "linux-chaine-disque-reseau": "From disk to network (bits, bytes, RAM, network card)",
    "linux-modules-noyau": "Built-in or loadable module (`y`, `m`, `.ko` file)",
@@ -34716,6 +35281,10 @@ window.SYSTEM_STATE = {
    "noyau-liste-intrusive": "Kernel intrusive list (`list_head` embedded in the structure itself, walking the elements and getting back to the structure, versus a libft `t_list` that points to separate data)",
    "noyau-binaire-hexadecimal": "Binary, hexadecimal, bytes and endianness",
    "noyau-instructions-base": "Basic instructions (`mov`, `add`, `cmp`, conditional jumps, `call`, `ret`)",
+   "noyau-api-modules": "Kernel module API (registration, callbacks, exported symbols)",
+   "noyau-espace-noyau-utilisateur": "Kernel space and user space (protection rings)",
+   "noyau-ipc-sockets": "Interprocess communication (sockets, shared file descriptors)",
+   "noyau-vfs": "VFS layer (generic inode, mounts, per-process current directory)",
    "linux-redirections-shell": "Redirections `<`, `>`, `>>`, `2>` (file given to `>` emptied before the command runs)",
    "linux-script-shell": "Executable script (shebang, execute bit, `./` versus `PATH`)",
    "linux-shell-test-substitution": "Test `[ ... ]` (`[` command, spaces, quotes)",
@@ -34757,6 +35326,7 @@ window.SYSTEM_STATE = {
    "reseau-http-securise": "HTTPS, HTTP/2, cookies and security headers",
    "reseau-pont-agregation": "Bridge and link aggregation (bridge, bonding)",
    "reseau-proxy-inverse": "Reverse proxy and load balancing",
+   "reseau-tcp-udp-ports": "TCP, UDP and ports",
    "cpp-compilation-edition-liens": "Compilation and linking (source, object, executable)",
    "c-gestion-memoire-echec": "Memory release on every failure path",
    "c-parseur-fichiers": "File parser and rejection of malformed input",
@@ -34924,6 +35494,9 @@ window.SYSTEM_STATE = {
    "sql-jointure-left-join": "Relating two tables (`JOIN` keeps matching pairs, `LEFT JOIN` keeps all left rows with `NULL` on the right, matches in `ON`, `WHERE ... IS NULL` for unmatched rows, `database.schema.table` names)",
    "sql-coalesce": "Fallback value (`COALESCE(a, b)`: first non-NULL value, read left to right; `0` is not NULL; all NULL gives NULL; used as a column in `SELECT`, `WHERE` and `GROUP BY`)",
    "sql-sous-requete-table-derivee": "Subquery and derived table (`(SELECT COUNT(*) ...)` usable as a number, `FROM (SELECT ...) AS a` with a mandatory name (SQL Server, MySQL), a `SELECT` alias not visible in the same `SELECT`)",
+   "sql-insert-update-delete": "Writing data (`INSERT`, `UPDATE`, `DELETE`)",
+   "sql-privileges": "Access rights (`GRANT`, `REVOKE`, roles)",
+   "sql-requetes-parametrees": "Parameterized queries against SQL injection",
    "docker-image-conteneur": "Image and container",
    "docker-conteneur-processus-isole": "Container: isolated process sharing the host kernel",
    "docker-bind-mount": "Bind mount",
@@ -34948,6 +35521,20 @@ window.SYSTEM_STATE = {
    "drupal-multisite": "Drupal multisite, PHP website (one codebase, several sites and databases)",
    "drupal-module": "Drupal module (extension adding a feature)",
    "drupal-drush": "Drush (Drupal command-line tool)",
+   "php-classes-objets": "Classes and objects",
+   "php-closures": "Closures and callables",
+   "php-conditions-boucles": "Conditions and loops",
+   "php-formulaires-en-tetes": "Forms, HTTP headers and file uploads",
+   "php-fpm": "PHP-FPM and the process model",
+   "php-framework-cms": "Framework and CMS (routing, modules, hooks)",
+   "php-inclusion": "Including files (`include`, `require`)",
+   "php-mots-de-passe": "Password hashing (`password_hash`, `password_verify`)",
+   "php-pdo-requetes-preparees": "PDO, prepared statements and transactions",
+   "php-requete-reponse": "Request-response cycle and superglobals (`$_GET`, `$_POST`)",
+   "php-sessions-cookies": "Sessions and cookies",
+   "php-tableaux": "Indexed and associative arrays, array functions",
+   "php-variables-types": "Syntax, variables and types",
+   "php-xss-csrf": "Output escaping, CSRF protection, SQL injection",
    "web-pilotage-cdp": "Browser control over CDP (debugging port, `connect_over_cdp`, context and tab; Chrome listens on `127.0.0.1` by default; `Host` header: only `localhost`, `*.localhost` or an IP address)",
    "web-api-contrat": "Web API and C API (same contract: name, arguments, result, errors; in-process call versus HTTP request; `GET`, JSON, status code; docs: `man 3`, OpenAPI file; `curl` on `libcurl.so`: two stacked APIs)",
    "web-cookies-sessions-http": "HTTP cookies and sessions",
@@ -34989,6 +35576,10 @@ window.SYSTEM_STATE = {
    "fonctionnel-purete-transparence": "Pure functions and referential transparency",
    "fonctionnel-sequences-paresse": "Sequences and lazy evaluation (`Seq`, `lazy`)",
    "fonctionnel-types-recursifs": "Recursive types and trees",
+   "fonctionnel-collections-stdlib": "Standard library collections (`Map`, `Set`, `Hashtbl`)",
+   "fonctionnel-compilation-dune": "Compiling (`ocamlc`, `ocamlopt`, `dune`, toplevel)",
+   "fonctionnel-exceptions": "Exceptions",
+   "fonctionnel-opam-bibliotheques": "Packages and libraries (opam)",
    "web-televersement": "File uploads and storage",
    "web-routage": "Routing (URL to controller, route parameters)",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
@@ -35047,6 +35638,14 @@ window.SYSTEM_STATE = {
    "maths-series-fourier": "Fourier series and Fourier transform (signal frequencies)",
    "maths-sigmoide-softmax": "Sigmoid, softmax and their derivatives",
    "maths-vecteurs": "Vectors (components, addition, scalar multiplication)",
+   "secu-conditions-course": "Race condition between check and use (TOCTOU)",
+   "secu-debordement-entier": "Integer overflow and truncation",
+   "secu-debordement-pile": "Stack buffer overflow",
+   "secu-encodages-hachage": "Encodings, hashing and weak encryption (recognizing them; decoding, breaking)",
+   "secu-format-string": "Format string (arbitrary read and write)",
+   "secu-injection-commande": "Command injection (unvalidated input passed to a shell, hijacked `PATH`)",
+   "secu-off-by-one": "One-byte overflow (off-by-one)",
+   "secu-use-after-free": "Use-after-free",
    "algorithmique-invariant-boucle": "Loop invariant",
    "algorithmique-table-hachage": "Hash table (collisions, load factor)",
    "algorithmique-diviser-regner": "Divide and conquer",
@@ -35198,12 +35797,9 @@ window.SYSTEM_STATE = {
    "js-interop-modules": "Interoperability between CommonJS and ES modules",
    "ts-compilateur": "TypeScript: compiler API and transformations",
    "js-webassembly": "WebAssembly from JavaScript",
-   "linux-archives-compression": "Archives and compression (`tar`, `gzip`, `bzip2`, `xz`)",
    "linux-editeur-texte": "Editing a file in the console (`vi`)",
-   "linux-peripheriques-detection": "Detected hardware (`lspci`, `lsusb`, `lsmod`, `/proc`, `/sys`)",
    "linux-systemes-fichiers": "File systems (ext4, XFS, vfat; inode, block, journal; `mkfs`, `fsck`, `df`, `du`)",
    "linux-init-systemd": "Boot management: systemd (units, targets, default target, enabling at boot) and System V (`/etc/inittab`, runlevels, `rc` scripts)",
-   "linux-journaux-systeme": "System logs (`journalctl`, persistent journal, syslog, `dmesg`)",
    "linux-planification-taches": "Scheduled tasks (`at`, cron, systemd timers)",
    "linux-swap": "Swap space (partition or file, `mkswap`, `swapon`)",
    "linux-tables-partitions": "Partition tables MBR and GPT (`fdisk`, `gdisk`, `parted`)",
@@ -35217,7 +35813,6 @@ window.SYSTEM_STATE = {
    "linux-limites-ressources": "Resource limits (`ulimit`, `limits.conf`)",
    "linux-acl": "Access control lists (`getfacl`, `setfacl`)",
    "linux-git-administration": "Git for administration (repository, commit, branch, versioned configuration)",
-   "linux-localisation": "Localization (locale, time zone, encoding)",
    "linux-gpg-chiffrement": "Encrypting and signing data (GPG)",
    "linux-securite-mac": "Custom MAC policies (SELinux module, AppArmor profile)",
    "linux-ordonnanceur-priorites": "Scheduler from the administrator's view (CFS, real-time, CPU affinity)",
@@ -35296,7 +35891,6 @@ window.SYSTEM_STATE = {
    "maths-differentiation-automatique": "Automatic differentiation (forward and reverse modes, computational graph)",
    "maths-transformee-discrete": "Discrete and fast Fourier transform (FFT), complexity",
    "noyau-registres-pile-x86": "x86 registers and stack (`eip`, `esp`, `ebp`, `push`, `pop`)",
-   "noyau-espace-noyau-utilisateur": "Kernel space and user space (protection rings)",
    "noyau-convention-appel": "Calling conventions and stack frame (arguments, saved registers, ABI)",
    "noyau-multiboot-grub": "Multiboot boot (header, GRUB loads the kernel, assembly entry point)",
    "noyau-script-edition-liens": "Linker script (sections, load address)",
@@ -35313,10 +35907,7 @@ window.SYSTEM_STATE = {
    "noyau-signaux": "Signals on the kernel side (queue, delivery at next tick)",
    "noyau-ata-ide": "Reading and writing an ATA disk in PIO mode",
    "noyau-ext2": "ext2 (superblock, block groups, inodes, blocks)",
-   "noyau-vfs": "VFS layer (generic inode, mounts, per-process current directory)",
-   "noyau-ipc-sockets": "Interprocess communication (sockets, shared file descriptors)",
    "noyau-elf-chargeur": "ELF format and loader (headers, segments, `execve`)",
-   "noyau-api-modules": "Kernel module API (registration, callbacks, exported symbols)",
    "noyau-copie-sur-ecriture": "Copy-on-write and page fault",
    "noyau-tlb-caches": "TLB, caches and their invalidation",
    "noyau-mode-long": "Switching to protected mode then long mode (x86-64, 4-level paging)",
@@ -35325,40 +35916,26 @@ window.SYSTEM_STATE = {
    "noyau-dma-pilotes-bloc": "DMA, block drivers and I/O scheduler",
    "noyau-debogage": "Kernel debugging (oops, panic, QEMU and `gdb`)",
    "noyau-protections": "Kernel protections (KASLR, SMEP, SMAP)",
-   "php-variables-types": "Syntax, variables and types",
-   "php-tableaux": "Indexed and associative arrays, array functions",
    "php-fonctions": "Functions",
-   "php-conditions-boucles": "Conditions and loops",
    "php-chaines": "Strings, interpolation and formatting",
-   "php-requete-reponse": "Request-response cycle and superglobals (`$_GET`, `$_POST`)",
-   "php-inclusion": "Including files (`include`, `require`)",
    "php-erreurs": "Errors, warnings and logs",
-   "php-classes-objets": "Classes and objects",
    "php-espaces-noms-autoload": "Namespaces and autoloading (PSR-4)",
    "php-composer": "Composer and dependencies",
-   "php-pdo-requetes-preparees": "PDO, prepared statements and transactions",
-   "php-sessions-cookies": "Sessions and cookies",
    "php-exceptions": "Exceptions",
-   "php-xss-csrf": "Output escaping, CSRF protection, SQL injection",
    "php-typage-strict": "Type declarations and `strict_types`",
-   "php-framework-cms": "Framework and CMS (routing, modules, hooks)",
    "php-tests-phpunit": "Testing with PHPUnit",
    "php-formats-donnees": "Data formats (JSON, XML, dates with `DateTime`)",
-   "php-formulaires-en-tetes": "Forms, HTTP headers and file uploads",
    "php-expressions-regulieres": "Regular expressions (PCRE)",
-   "php-mots-de-passe": "Password hashing (`password_hash`, `password_verify`)",
    "php-interfaces-traits": "Interfaces, abstract classes and traits",
    "php-injection-dependances": "Dependency injection",
    "php-generateurs": "Generators and iterators",
    "php-psr": "PSR recommendations (HTTP, logging, style)",
    "php-opcache": "OPcache and application caching",
-   "php-closures": "Closures and callables",
    "php-nouveautes-8": "PHP 8 features (`enum`, `readonly`, `match`, named arguments)",
    "php-api-rest": "REST API in PHP",
    "php-flux-fichiers": "Files, streams and stream contexts",
    "php-spl": "Standard library (SPL: data structures, iterators, exceptions)",
    "php-moteur-zend": "Zend engine (zval, reference counting, garbage collector)",
-   "php-fpm": "PHP-FPM and the process model",
    "php-profilage": "Profiling (Xdebug, Blackfire)",
    "php-reflexion-attributs": "Reflection and attributes",
    "php-analyse-statique": "Static analysis (PHPStan, Psalm)",
@@ -35371,14 +35948,10 @@ window.SYSTEM_STATE = {
    "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
    "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
    "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
-   "fonctionnel-compilation-dune": "Compiling (`ocamlc`, `ocamlopt`, `dune`, toplevel)",
    "fonctionnel-polymorphisme": "Parametric polymorphism (`'a`)",
    "fonctionnel-modules-signatures": "Modules and signatures (`.mli` interface, abstract type)",
-   "fonctionnel-exceptions": "Exceptions",
    "fonctionnel-references-mutables": "Side effects and mutability (`ref`, arrays, `mutable` fields)",
    "fonctionnel-json-parsing": "Parsing JSON into your own types",
-   "fonctionnel-collections-stdlib": "Standard library collections (`Map`, `Set`, `Hashtbl`)",
-   "fonctionnel-opam-bibliotheques": "Packages and libraries (opam)",
    "fonctionnel-foncteurs": "Functors (parameterized modules)",
    "fonctionnel-concurrence-lwt": "Cooperative concurrency (Lwt promises and threads)",
    "fonctionnel-variants-polymorphes": "Polymorphic variants",
@@ -35421,7 +35994,6 @@ window.SYSTEM_STATE = {
    "python-typage-avance": "Advanced typing (generics, `TypeVar`, `ParamSpec`, mypy)",
    "python-strategies-livraison": "Release strategies (rebase, cherry-pick, versions, feature flags, decision tracking)",
    "reseau-modele-couches": "Layered model (link, network, transport, application)",
-   "reseau-tcp-udp-ports": "TCP, UDP and ports",
    "reseau-outils-diagnostic": "Diagnostic tools (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
    "reseau-pare-feu": "Firewall (nftables, iptables, firewalld: filtering, default policy)",
    "reseau-nat-redirection": "Network address translation (NAT) and port redirection",
@@ -35446,17 +36018,10 @@ window.SYSTEM_STATE = {
    "secu-desassemblage-lecture": "Reading disassembly (`objdump`, functions, jumps, calls)",
    "secu-debogueur-analyse": "Dynamic analysis with a debugger (`gdb`, WinDbg: breakpoints, memory, crash)",
    "secu-pile-appels-exploitation": "Call stack from an attacker's view (local variables, saved frame, return address)",
-   "secu-debordement-pile": "Stack buffer overflow",
    "secu-memoire-shellcode-bases": "Executable memory and the shellcode principle (injected code run by the process)",
    "secu-escalade-suid": "Privilege escalation through a SUID program",
-   "secu-injection-commande": "Command injection (unvalidated input passed to a shell, hijacked `PATH`)",
-   "secu-encodages-hachage": "Encodings, hashing and weak encryption (recognizing them; decoding, breaking)",
-   "secu-conditions-course": "Race condition between check and use (TOCTOU)",
    "secu-controle-flot": "Hijacking control flow (return address, hidden function)",
    "secu-shellcode-ecriture": "Writing a shellcode from scratch (system calls, forbidden bytes)",
-   "secu-format-string": "Format string (arbitrary read and write)",
-   "secu-debordement-entier": "Integer overflow and truncation",
-   "secu-off-by-one": "One-byte overflow (off-by-one)",
    "secu-ret2libc": "Return-to-libc (ret2libc)",
    "secu-rop-chaines": "Return-oriented programming (gadgets, chains, payload decoders)",
    "secu-nx-dep": "Non-executable stack (NX, DEP)",
@@ -35469,7 +36034,6 @@ window.SYSTEM_STATE = {
    "secu-fuite-adresse": "Address leak and base address calculation",
    "secu-stack-pivot": "Stack pivot (moving the stack)",
    "secu-tas-agencement": "Heap layout (chunks, glibc free lists)",
-   "secu-use-after-free": "Use-after-free",
    "secu-tcache-fastbin": "tcache and fastbin attacks",
    "secu-exploitation-distance": "Blind remote exploitation of a service",
    "secu-ret2dlresolve": "Hijacking the dynamic resolver (ret2dlresolve)",
@@ -35505,7 +36069,6 @@ window.SYSTEM_STATE = {
    "shell-securite-scripts": "Script security (`eval`, untrusted input, `mktemp`)",
    "sql-tables-cle-primaire": "Table, row, column, primary key: link with an entity-relationship diagram",
    "sql-filtres-courants": "Common filters (`LIKE`, `IN`, `BETWEEN`, `DISTINCT`, aliases)",
-   "sql-insert-update-delete": "Writing data (`INSERT`, `UPDATE`, `DELETE`)",
    "sql-jointures": "Joins (inner, outer, cross, self-join)",
    "sql-having": "Filtering groups (`HAVING`)",
    "sql-sous-requetes": "Subqueries (correlated or not, `EXISTS`)",
@@ -35516,9 +36079,7 @@ window.SYSTEM_STATE = {
    "sql-vues": "Views",
    "sql-case-fonctions": "`CASE`, text, number and date functions, type conversions",
    "sql-ensembles": "Set operations (`UNION`, `INTERSECT`, `EXCEPT`)",
-   "sql-requetes-parametrees": "Parameterized queries against SQL injection",
    "sql-definition-tables": "Defining tables (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`)",
-   "sql-privileges": "Access rights (`GRANT`, `REVOKE`, roles)",
    "sql-fenetrage": "Window functions (`OVER`, `PARTITION BY`)",
    "sql-cte-recursives": "Common table expressions, including recursive ones",
    "sql-plans-execution": "Execution plans",
