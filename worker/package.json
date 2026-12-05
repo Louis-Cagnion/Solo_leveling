@@ -1,5 +1,15 @@
 {
   "name": "progression-system-sync",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "beta",
+    "cf": "^1.0.0-beta.28",
+    "vite": "^8.3.0"
+  }
 }

@@ -9,3 +9,4 @@ __pycache__/
 tools/snapshot-mask.txt
 tests/
 docs/design/tests-local.md
+.cloudflare/

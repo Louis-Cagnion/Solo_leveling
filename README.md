@@ -47,7 +47,7 @@ Chaque valeur porte un statut, avec ses sources ou la raison de l'absence de mes
 
 - La roue des domaines, les paliers, les certifications et le statut (`index.html`).
 - Le réseau 3D des notions et de leurs relations (`network.html`).
-- La boîte « Événements », qui compare la visite à la précédente.
+- La boîte « Événements », qui compare la visite à la précédente. Le réglage « Synchronisation » partage cette mémoire entre navigateurs : une clé personnelle, collée une fois par navigateur, la relie au Worker (`EXTERNAL.md`). La page s'affiche d'abord avec la mémoire locale ; l'annonce des nouveautés attend le Worker 3 s au plus, puis la page marche comme sans clé.
 - L'adresse `index.html?demo` montre des données fictives pour juger les effets.
 - Un écran tactile sans souris (téléphone, tablette) est renvoyé vers `unsupported.html` : la page vise l'ordinateur.
 
@@ -57,7 +57,7 @@ Le détail des règles se trouve dans `docs/design/conception.md`.
 
 ## Architecture
 
-Python 3.12 avec la bibliothèque standard seulement ; pages en HTML, CSS et JavaScript sans paquet npm, avec three.js copié dans `public/vendor/`.
+Python 3.12 avec la bibliothèque standard seulement ; pages en HTML, CSS et JavaScript sans paquet npm, avec three.js copié dans `public/vendor/` ; seul `worker/` a des outils npm (build de son déploiement).
 
 ```
 config/
@@ -85,6 +85,7 @@ public/                site publié par GitHub Pages
                        succès de 42 en français dans js/achievements-fr.js (généré)
   fonts/, vendor/      polices et three.js, avec leurs licences
   favicon.svg
+worker/                Worker Cloudflare de la mémoire des visites (src/index.js), config du déploiement
 tools/
   git-hooks/           pre-commit, commit-msg, pre-push : refusent les chaînes masquées
   snapshot-mask.txt    chaînes à masquer, fichier local ignoré par Git

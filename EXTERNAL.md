@@ -1,6 +1,6 @@
 # Dépendances externes
 
-`sync` lit le niveau, les projets et les achievements de l'utilisateur dans l'API de l'intranet 42. Ce fichier décrit la connexion, les requêtes envoyées et leurs limites, la table XP et le catalogue de projets lus à distance, et l'hébergement du site sur GitHub Pages. Aucune valeur réelle n'y figure : les identifiants vivent dans `.env`, ignoré par Git.
+`sync` lit le niveau, les projets et les achievements de l'utilisateur dans l'API de l'intranet 42. Ce fichier décrit la connexion, les requêtes envoyées et leurs limites, la table XP et le catalogue de projets lus à distance, l'hébergement du site sur GitHub Pages et le Worker Cloudflare de la mémoire des visites. Aucune valeur réelle n'y figure : les identifiants vivent dans `.env`, ignoré par Git.
 
 ## API de l'intranet 42
 
@@ -119,3 +119,38 @@ L'adresse, le commit et le sha256 sont épinglés dans la section `[projects_cat
 | `GET https://<propriétaire>.github.io/<dépôt>/state.js` | même sha256 que `public/state.js` |
 
 Après un échec, la version précédente reste en ligne. Le cache de GitHub Pages peut garder l'ancienne version jusqu'à 10 minutes. La procédure complète se trouve dans la section « Publication » du `README.md`.
+
+## Worker de la mémoire des visites (Cloudflare)
+
+La page appelle ce Worker pour partager la mémoire de la boîte « Événements » entre navigateurs. Sans clé dans le navigateur, ou sans réponse en 3 s, elle utilise sa mémoire locale.
+
+### Requêtes
+
+| Requête | Contenu | Réponse |
+|---|---|---|
+| `GET /state` | en-tête `Authorization: Bearer <clé>` | 200 `{state}` (`state` nul si rien n'est écrit) |
+| `PUT /state` | même en-tête, JSON `{snapshot, events, unread, visitedAt}` | 204 |
+| `OPTIONS /state` | préparation CORS, sans clé | 204 |
+
+Refus : 401 clé absente ou fausse, 403 origine non permise, 400 corps de mauvaise forme, 413 au-delà de 512 Ko ou de 100 événements, 503 KV ou configuration indisponible. Aucune réponse ne contient la clé.
+
+### Configuration
+
+| Nom | Contenu |
+|---|---|
+| `SYNC_URL` (`public/js/sync-config.js`) | adresse du Worker ; vide, la synchronisation est désactivée |
+| `VISITS` | liaison KV du Worker, une seule entrée |
+| `ALLOWED_ORIGINS` | origines de la page permises, séparées par des virgules : la page publiée et `http://localhost:8765` pour les essais locaux |
+| `SYNC_KEY` | secret du Worker, la clé personnelle ; jamais dans le dépôt, téléversé avec `cf deploy --secrets-file` |
+
+La clé fait 43 caractères aléatoires. Elle vit hors dépôt (`~/.config/progression-system/sync-key`, droits 0600) et se colle une fois par navigateur dans le réglage « Synchronisation » ; elle est gardée dans le `localStorage` du navigateur, sous `progression-system:sync-key`, et jamais affichée. Les pages `index.html` et `network.html` ouvrent `connect-src` à l'adresse du Worker ; les autres pages n'y ont pas accès.
+
+### Limites et repli
+
+- Délai de 3 s par appel ; ni reprise ni attente de la page : une panne laisse la mémoire locale.
+- Une écriture n'a lieu qu'après une lecture réussie dans la page, une à la fois et dans l'ordre. Deux navigateurs qui écrivent ensemble : la dernière écriture l'emporte côté Worker, chaque navigateur refusionne à sa prochaine lecture, sans doublon d'événement.
+- Pas de limite de débit : la clé aléatoire de 43 caractères rend la devinette impraticable.
+
+### Déploiement
+
+Dans `worker/` : `npm install --ignore-scripts`, puis `cf deploy --secrets-file <fichier JSON ou .env hors dépôt>`. `cf deploy --dry-run` construit sans envoyer. Le KV se crée avec `cf kv namespaces create`.
