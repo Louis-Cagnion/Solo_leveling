@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 390,
+   "lines_read": 424,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 2832,
+   "lines_read": 2938,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 428,
+   "lines_read": 436,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 390,
+   "lines_read": 424,
    "observed_at": null
   },
   {
@@ -368,7 +368,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 12,
     "progress": {
-     "value": 6,
+     "value": 10,
      "status": "observed",
      "reason_code": null
     },
@@ -449,17 +449,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 6,
+      "measured": 10,
       "total": 12
      },
      {
       "name": "intermédiaire",
-      "measured": 0,
+      "measured": 1,
       "total": 14
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 1,
       "total": 13
      },
      {
@@ -936,7 +936,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
     "progress": {
-     "value": 6,
+     "value": 7,
      "status": "observed",
      "reason_code": null
     },
@@ -1074,17 +1074,17 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 6,
+      "measured": 7,
       "total": 10
      },
      {
       "name": "intermédiaire",
-      "measured": 4,
+      "measured": 8,
       "total": 14
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 2,
       "total": 12
      },
      {
@@ -1247,7 +1247,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "intermédiaire",
        "at_least": "appliquée",
-       "value": 9,
+       "value": 8,
        "total": 10
       }
      ]
@@ -1911,7 +1911,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
     "progress": {
-     "value": 3,
+     "value": 9,
      "status": "observed",
      "reason_code": null
     },
@@ -1989,27 +1989,27 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 3,
+      "measured": 9,
       "total": 10
      },
      {
       "name": "intermédiaire",
-      "measured": 2,
+      "measured": 5,
       "total": 12
      },
      {
       "name": "avancé",
-      "measured": 2,
+      "measured": 5,
       "total": 11
      },
      {
       "name": "transcendée",
-      "measured": 1,
+      "measured": 4,
       "total": 11
      }
     ]
    },
-   "evaluated": false
+   "evaluated": true
   },
   {
    "id": "noyau-assembleur",
@@ -2594,7 +2594,7 @@ window.SYSTEM_STATE = {
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
     "progress": {
-     "value": 2,
+     "value": 5,
      "status": "observed",
      "reason_code": null
     },
@@ -2663,7 +2663,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 2,
+      "measured": 5,
       "total": 8
      },
      {
@@ -2673,7 +2673,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 4,
       "total": 9
      },
      {
@@ -2683,7 +2683,7 @@ window.SYSTEM_STATE = {
      }
     ]
    },
-   "evaluated": false
+   "evaluated": true
   },
   {
    "id": "securite-binaire",
@@ -3229,7 +3229,7 @@ window.SYSTEM_STATE = {
    "label": "`fstab` (six champs, montage par UUID ou étiquette au démarrage)",
    "section": "Linux (système)",
    "card": "linux-systeme",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-05",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -3384,7 +3384,7 @@ window.SYSTEM_STATE = {
    "label": "Compilation croisée (pourquoi la chaîne de l'hôte ne suffit pas)",
    "section": "Linux (système)",
    "card": "linux-systeme",
-   "last_practice": "2026-11-14",
+   "last_practice": "2026-12-05",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -3768,7 +3768,7 @@ window.SYSTEM_STATE = {
    "label": "System V : `init` (PID 1) lit `/etc/inittab`, niveaux d'exécution (0, 1, 3, 5, 6), scripts de `/etc/rc.d/init.d`, liens `S10…` et `K80…` dans `rcN.d`",
    "section": "Linux (système)",
    "card": null,
-   "last_practice": "2026-11-21",
+   "last_practice": "2026-12-05",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -5121,13 +5121,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "usage",
-     "date": "2026-11-13"
+     "source": "projet",
+     "date": "2025-04-28"
     },
     {
      "kind": "appliquee",
-     "source": "usage",
-     "date": "2026-11-13"
+     "source": "projet",
+     "date": "2025-04-28"
     }
    ]
   },
@@ -5160,13 +5160,24 @@ window.SYSTEM_STATE = {
    "section": "Réseau",
    "card": "reseau",
    "last_practice": "2026-11-12",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
   },
   "reseau-vnc-novnc": {
    "label": "Accès graphique à distance (VNC relaie le contenu d'un écran, `x11vnc` ; noVNC et `websockify` l'affichent dans un navigateur)",
@@ -5274,6 +5285,150 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-22"
+    }
+   ]
+  },
+  "reseau-client-serveur": {
+   "label": "Modèle client-serveur (service qui écoute, client qui se connecte)",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "reseau-configuration-ip": {
+   "label": "Configuration réseau (interface, adresse, passerelle, route ; persistante)",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-28"
+    }
+   ]
+  },
+  "reseau-espaces-noms": {
+   "label": "Espaces de noms réseau (`veth`, `netns`)",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "reseau-http-securise": {
+   "label": "HTTPS, HTTP/2, cookies et en-têtes de sécurité",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "reseau-pont-agregation": {
+   "label": "Pont et agrégation de liens (bridge, bonding)",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
+    }
+   ]
+  },
+  "reseau-proxy-inverse": {
+   "label": "Proxy inverse et équilibrage de charge",
+   "section": "Réseau",
+   "card": "reseau",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-12-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-12-28"
     }
    ]
   },
@@ -5421,7 +5576,7 @@ window.SYSTEM_STATE = {
    "label": "Chargeur dynamique (`ld.so`, résolution au lancement)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-11-22",
+   "last_practice": "2026-12-05",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -5669,7 +5824,7 @@ window.SYSTEM_STATE = {
    "label": "Pointeurs (adresse, déréférencement)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-11-28",
+   "last_practice": "2026-12-05",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -6876,7 +7031,7 @@ window.SYSTEM_STATE = {
    "label": "Forme canonique (copie, affectation, règle de trois et de cinq)",
    "section": "C++",
    "card": "cpp",
-   "last_practice": "2026-11-21",
+   "last_practice": "2026-12-05",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -7621,25 +7776,14 @@ window.SYSTEM_STATE = {
    "label": "Matrices de transformation (translation, rotation, échelle, caméra, perspective)",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-11-21",
+   "last_practice": "2026-12-05",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "en cours",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": [
-    {
-     "kind": "comprise",
-     "source": "projet",
-     "date": "2025-10-07"
-    },
-    {
-     "kind": "appliquee",
-     "source": "projet",
-     "date": "2025-10-07"
-    }
-   ]
+   "proofs": []
   },
   "c-pipeline-opengl": {
    "label": "Pipeline OpenGL (shaders, VBO, EBO, VAO, boucle de rendu)",
@@ -10544,6 +10688,150 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "ml-descente-gradient": {
+   "label": "Descente de gradient",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-19"
+    }
+   ]
+  },
+  "ml-optimiseurs": {
+   "label": "Optimiseurs (SGD, momentum, Adam)",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-19"
+    }
+   ]
+  },
+  "ml-pandas-nettoyage": {
+   "label": "Données tabulaires (pandas, nettoyage, valeurs manquantes)",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-10"
+    }
+   ]
+  },
+  "ml-probabilites": {
+   "label": "Probabilités de base",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "ml-regression-lineaire": {
+   "label": "Régression linéaire",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-19"
+    }
+   ]
+  },
+  "ml-traitement-signal": {
+   "label": "Traitement du signal (filtres, transformée de Fourier, EEG)",
+   "section": "Apprentissage automatique",
+   "card": "apprentissage-automatique",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-10"
+    }
+   ]
+  },
   "fonctionnel-eliom-client-serveur": {
    "label": "Application client-serveur avec Ocsigen et Eliom",
    "section": "Programmation fonctionnelle",
@@ -10783,6 +11071,174 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-12-28"
+    }
+   ]
+  },
+  "web-json-api": {
+   "label": "Réponses JSON et premières API",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-21"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-21"
+    }
+   ]
+  },
+  "web-intergiciels": {
+   "label": "Intergiciels et cycle de traitement d'une requête",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "web-limitation-debit": {
+   "label": "Limitation de débit et protection contre les abus",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "web-mots-de-passe": {
+   "label": "Stockage des mots de passe (hachage lent, sel)",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-06-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-06-24"
+    }
+   ]
+  },
+  "web-rendu-serveur-spa": {
+   "label": "Rendu serveur contre application monopage",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "web-sessions-authentification": {
+   "label": "Authentification par session ou par jeton",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
+    }
+   ]
+  },
+  "web-securite-owasp": {
+   "label": "Sécurité applicative (injection, XSS, CSRF ; le top 10 d'OWASP)",
+   "section": "Développement web (serveur)",
+   "card": "developpement-web",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -11586,6 +12042,366 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "maths-algebre-ensembles": {
+   "label": "Algèbre de Boole, ensembles et leur correspondance (courbe remplissant l'espace comprise)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-11"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-11"
+    }
+   ]
+  },
+  "maths-ensembles": {
+   "label": "Ensembles (union, intersection, complémentaire, produit cartésien)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-11"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-11"
+    }
+   ]
+  },
+  "maths-calcul-tensoriel": {
+   "label": "Tenseurs et dérivation de fonctions à valeurs tensorielles",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-10"
+    }
+   ]
+  },
+  "maths-convergence": {
+   "label": "Vitesse de convergence des méthodes itératives",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2024-12-31"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2024-12-31"
+    }
+   ]
+  },
+  "maths-determinant-inverse": {
+   "label": "Déterminant, rang et inverse d'une matrice",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-10-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-10-19"
+    }
+   ]
+  },
+  "maths-espaces-vectoriels": {
+   "label": "Espaces vectoriels, bases et changement de base",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "maths-fonctions-usuelles": {
+   "label": "Fonctions usuelles (affine, polynôme, exponentielle, logarithme)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-01-16"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-01-16"
+    }
+   ]
+  },
+  "maths-logique-booleenne": {
+   "label": "Logique booléenne (tables de vérité, lois de De Morgan, formes normales)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-02"
+    }
+   ]
+  },
+  "maths-lois-probabilite": {
+   "label": "Lois de probabilité (Bernoulli, binomiale, uniforme, normale)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "maths-matrices-aleatoires": {
+   "label": "Matrices aléatoires et initialisation des poids (variance conservée d'une couche à l'autre)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-10"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-10"
+    }
+   ]
+  },
+  "maths-notations": {
+   "label": "Notations Σ, Π, indices et fonctions",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-28"
+    }
+   ]
+  },
+  "maths-pourcentages-erreurs": {
+   "label": "Erreurs et écarts (absolu, relatif, carré, moyenne)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "maths-series-fourier": {
+   "label": "Séries et transformée de Fourier (fréquences d'un signal)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-10-01"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-10-01"
+    }
+   ]
+  },
+  "maths-sigmoide-softmax": {
+   "label": "Sigmoïde, softmax et leurs dérivées",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-10-02"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-10-02"
+    }
+   ]
+  },
+  "maths-vecteurs": {
+   "label": "Vecteurs (composantes, addition, multiplication par un scalaire)",
+   "section": "Mathématiques pour l'IA",
+   "card": "mathematiques-ia",
+   "last_practice": "2026-12-05",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-10-07"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-10-07"
+    }
+   ]
+  },
   "algorithmique-invariant-boucle": {
    "label": "Invariant de boucle",
    "section": null,
@@ -11820,58 +12636,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-pandas-nettoyage": {
-   "label": "Données tabulaires (pandas, nettoyage, valeurs manquantes)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-probabilites": {
-   "label": "Probabilités de base",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-regression-lineaire": {
-   "label": "Régression linéaire",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-descente-gradient": {
-   "label": "Descente de gradient",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-entrainement-test": {
    "label": "Jeux d'entraînement, de validation et de test",
    "section": null,
@@ -12028,19 +12792,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-optimiseurs": {
-   "label": "Optimiseurs (SGD, momentum, Adam)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-scikit-learn": {
    "label": "scikit-learn",
    "section": null,
@@ -12082,19 +12833,6 @@ window.SYSTEM_STATE = {
   },
   "ml-apprentissage-renforcement": {
    "label": "Apprentissage par renforcement (récompense, exploration, Q-learning)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-traitement-signal": {
-   "label": "Traitement du signal (filtres, transformée de Fourier, EEG)",
    "section": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
@@ -12626,19 +13364,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-json-api": {
-   "label": "Réponses JSON et premières API",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "web-orm": {
    "label": "ORM (modèles, relations, requêtes, problème N+1)",
    "section": null,
@@ -12654,58 +13379,6 @@ window.SYSTEM_STATE = {
   },
   "web-migrations": {
    "label": "Migrations de schéma",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "web-sessions-authentification": {
-   "label": "Authentification par session ou par jeton",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "web-mots-de-passe": {
-   "label": "Stockage des mots de passe (hachage lent, sel)",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "web-intergiciels": {
-   "label": "Intergiciels et cycle de traitement d'une requête",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "web-securite-owasp": {
-   "label": "Sécurité applicative (injection, XSS, CSRF ; le top 10 d'OWASP)",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -12847,34 +13520,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-limitation-debit": {
-   "label": "Limitation de débit et protection contre les abus",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "web-graphql": {
    "label": "GraphQL",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "web-rendu-serveur-spa": {
-   "label": "Rendu serveur contre application monopage",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -14706,45 +15353,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "maths-notations": {
-   "label": "Notations Σ, Π, indices et fonctions",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-vecteurs": {
-   "label": "Vecteurs (composantes, addition, multiplication par un scalaire)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-fonctions-usuelles": {
-   "label": "Fonctions usuelles (affine, polynôme, exponentielle, logarithme)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "maths-derivee": {
    "label": "Dérivée d'une fonction d'une variable (pente, règles de calcul)",
    "section": null,
@@ -14758,60 +15366,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "maths-pourcentages-erreurs": {
-   "label": "Erreurs et écarts (absolu, relatif, carré, moyenne)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-logique-booleenne": {
-   "label": "Logique booléenne (tables de vérité, lois de De Morgan, formes normales)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-ensembles": {
-   "label": "Ensembles (union, intersection, complémentaire, produit cartésien)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "maths-systemes-lineaires": {
    "label": "Systèmes linéaires et élimination de Gauss",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-determinant-inverse": {
-   "label": "Déterminant, rang et inverse d'une matrice",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -14838,19 +15394,6 @@ window.SYSTEM_STATE = {
   },
   "maths-regle-chaine": {
    "label": "Règle de dérivation en chaîne (fonctions composées)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-lois-probabilite": {
-   "label": "Lois de probabilité (Bernoulli, binomiale, uniforme, normale)",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -14901,34 +15444,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "maths-sigmoide-softmax": {
-   "label": "Sigmoïde, softmax et leurs dérivées",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "maths-entropie-croisee": {
    "label": "Entropie et entropie croisée (perte logarithmique)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-espaces-vectoriels": {
-   "label": "Espaces vectoriels, bases et changement de base",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -14992,19 +15509,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "maths-series-fourier": {
-   "label": "Séries et transformée de Fourier (fréquences d'un signal)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "maths-tests-statistiques": {
    "label": "Tests d'hypothèse, p-valeur et intervalles de confiance",
    "section": null,
@@ -15020,32 +15524,6 @@ window.SYSTEM_STATE = {
   },
   "maths-normes-matricielles": {
    "label": "Normes de matrices et conditionnement",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-algebre-ensembles": {
-   "label": "Algèbre de Boole, ensembles et leur correspondance (courbe remplissant l'espace comprise)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-calcul-tensoriel": {
-   "label": "Tenseurs et dérivation de fonctions à valeurs tensorielles",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -15085,19 +15563,6 @@ window.SYSTEM_STATE = {
   },
   "maths-optimisation-contrainte": {
    "label": "Optimisation sous contrainte (multiplicateurs de Lagrange, dualité)",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-convergence": {
-   "label": "Vitesse de convergence des méthodes itératives",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -15150,19 +15615,6 @@ window.SYSTEM_STATE = {
   },
   "maths-transformee-discrete": {
    "label": "Transformée de Fourier discrète et rapide (FFT), complexité",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-matrices-aleatoires": {
-   "label": "Matrices aléatoires et initialisation des poids (variance conservée d'une couche à l'autre)",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -16825,34 +17277,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-configuration-ip": {
-   "label": "Configuration réseau (interface, adresse, passerelle, route ; persistante)",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "reseau-outils-diagnostic": {
    "label": "Outils de diagnostic (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "reseau-client-serveur": {
-   "label": "Modèle client-serveur (service qui écoute, client qui se connecte)",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -16942,32 +17368,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-proxy-inverse": {
-   "label": "Proxy inverse et équilibrage de charge",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "reseau-pont-agregation": {
-   "label": "Pont et agrégation de liens (bridge, bonding)",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "reseau-partages-nfs-autofs": {
    "label": "Systèmes de fichiers distants et montage automatique (NFS, autofs, périphériques bloc réseau)",
    "section": null,
@@ -17020,34 +17420,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-http-securise": {
-   "label": "HTTPS, HTTP/2, cookies et en-têtes de sécurité",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "reseau-vlan": {
    "label": "VLAN",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "reseau-espaces-noms": {
-   "label": "Espaces de noms réseau (`veth`, `netns`)",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -34377,6 +34751,12 @@ window.SYSTEM_STATE = {
    "reseau-routage-statique": "Static routing",
    "reseau-tls-certificats": "TLS and certificates (authority, chain, `openssl`)",
    "reseau-serveur-web": "Web server (nginx or Apache, virtual hosts)",
+   "reseau-client-serveur": "Client-server model (listening service, connecting client)",
+   "reseau-configuration-ip": "Network configuration (interface, address, gateway, route; persistent)",
+   "reseau-espaces-noms": "Network namespaces (`veth`, `netns`)",
+   "reseau-http-securise": "HTTPS, HTTP/2, cookies and security headers",
+   "reseau-pont-agregation": "Bridge and link aggregation (bridge, bonding)",
+   "reseau-proxy-inverse": "Reverse proxy and load balancing",
    "cpp-compilation-edition-liens": "Compilation and linking (source, object, executable)",
    "c-gestion-memoire-echec": "Memory release on every failure path",
    "c-parseur-fichiers": "File parser and rejection of malformed input",
@@ -34595,6 +34975,12 @@ window.SYSTEM_STATE = {
    "ml-visualisation": "Visualization (Matplotlib: histogram, scatter plot)",
    "ml-statistiques-descriptives": "Descriptive statistics (mean, standard deviation, quartiles)",
    "ml-normalisation": "Normalization and standardization",
+   "ml-descente-gradient": "Gradient descent",
+   "ml-optimiseurs": "Optimizers (SGD, momentum, Adam)",
+   "ml-pandas-nettoyage": "Tabular data (pandas, cleaning, missing values)",
+   "ml-probabilites": "Basic probability",
+   "ml-regression-lineaire": "Linear regression",
+   "ml-traitement-signal": "Signal processing (filters, Fourier transform, EEG)",
    "fonctionnel-eliom-client-serveur": "Client-server application with Ocsigen and Eliom",
    "fonctionnel-js-of-ocaml": "Compiling to JavaScript and typed DOM (js_of_ocaml, TyXML)",
    "fonctionnel-fonctions-valeurs": "Functions as values, currying, partial application",
@@ -34606,6 +34992,13 @@ window.SYSTEM_STATE = {
    "web-televersement": "File uploads and storage",
    "web-routage": "Routing (URL to controller, route parameters)",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
+   "web-json-api": "JSON responses and first APIs",
+   "web-intergiciels": "Middleware and request processing pipeline",
+   "web-limitation-debit": "Rate limiting and abuse protection",
+   "web-mots-de-passe": "Password storage (slow hashing, salt)",
+   "web-rendu-serveur-spa": "Server-side rendering vs single-page applications (SPA)",
+   "web-sessions-authentification": "Session or token-based authentication",
+   "web-securite-owasp": "Application security (injection, XSS, CSRF; the OWASP Top 10)",
    "js-fetch": "`fetch` and HTTP requests from the browser",
    "js-types-valeurs": "Primitive types, objects and values (`typeof`, `null`, `undefined`)",
    "js-portee-declarations": "`let`, `const`, `var`, block scope and hoisting",
@@ -34639,6 +35032,21 @@ window.SYSTEM_STATE = {
    "maths-projections": "Projections and projection matrices (perspective included)",
    "maths-esperance-variance": "Expectation, variance and standard deviation of a random variable",
    "maths-stabilite-numerique": "Numerical stability (floating point, cancellation, log-sum-exp)",
+   "maths-algebre-ensembles": "Boolean algebra, sets and their correspondence (space-filling curve included)",
+   "maths-ensembles": "Sets (union, intersection, complement, Cartesian product)",
+   "maths-calcul-tensoriel": "Tensors and differentiation of tensor-valued functions",
+   "maths-convergence": "Rate of convergence of iterative methods",
+   "maths-determinant-inverse": "Determinant, rank and inverse of a matrix",
+   "maths-espaces-vectoriels": "Vector spaces, bases and change of basis",
+   "maths-fonctions-usuelles": "Common functions (affine, polynomial, exponential, logarithm)",
+   "maths-logique-booleenne": "Boolean logic (truth tables, De Morgan's laws, normal forms)",
+   "maths-lois-probabilite": "Probability distributions (Bernoulli, binomial, uniform, normal)",
+   "maths-matrices-aleatoires": "Random matrices and weight initialization (variance preserved across layers)",
+   "maths-notations": "Notation: Σ, Π, subscripts and functions",
+   "maths-pourcentages-erreurs": "Errors and deviations (absolute, relative, squared, mean)",
+   "maths-series-fourier": "Fourier series and Fourier transform (signal frequencies)",
+   "maths-sigmoide-softmax": "Sigmoid, softmax and their derivatives",
+   "maths-vecteurs": "Vectors (components, addition, scalar multiplication)",
    "algorithmique-invariant-boucle": "Loop invariant",
    "algorithmique-table-hachage": "Hash table (collisions, load factor)",
    "algorithmique-diviser-regner": "Divide and conquer",
@@ -34657,10 +35065,6 @@ window.SYSTEM_STATE = {
    "algorithmique-approximation": "Approximation algorithms",
    "algorithmique-structures-cache": "Cache-aware data structures",
    "algorithmique-calculabilite": "Computability and the halting problem",
-   "ml-pandas-nettoyage": "Tabular data (pandas, cleaning, missing values)",
-   "ml-probabilites": "Basic probability",
-   "ml-regression-lineaire": "Linear regression",
-   "ml-descente-gradient": "Gradient descent",
    "ml-entrainement-test": "Training, validation and test sets",
    "ml-surapprentissage": "Overfitting and underfitting",
    "ml-regression-logistique": "Logistic regression and multiclass classification",
@@ -34673,12 +35077,10 @@ window.SYSTEM_STATE = {
    "ml-perceptron-multicouche": "Multilayer perceptron (layers, activations)",
    "ml-retropropagation": "Backpropagation",
    "ml-regularisation": "Regularization (L1, L2, dropout, early stopping)",
-   "ml-optimiseurs": "Optimizers (SGD, momentum, Adam)",
    "ml-scikit-learn": "scikit-learn",
    "ml-cnn-images": "Convolutional networks and image augmentation",
    "ml-ia-responsable": "Responsible AI (bias, fairness, privacy and consent)",
    "ml-apprentissage-renforcement": "Reinforcement learning (reward, exploration, Q-learning)",
-   "ml-traitement-signal": "Signal processing (filters, Fourier transform, EEG)",
    "ml-reseaux-recurrents": "Recurrent neural networks (RNN, LSTM)",
    "ml-pytorch": "Deep learning frameworks (PyTorch)",
    "ml-entrainement-gpu": "GPU training (batches, mixed precision)",
@@ -34719,13 +35121,8 @@ window.SYSTEM_STATE = {
    "web-mvc": "Model, view, controller (MVC)",
    "web-structure-framework": "Anatomy of a framework project (Django, Rails, Symfony)",
    "web-gabarits": "Templates and automatic escaping",
-   "web-json-api": "JSON responses and first APIs",
    "web-orm": "ORM (models, relations, queries, N+1 problem)",
    "web-migrations": "Schema migrations",
-   "web-sessions-authentification": "Session or token-based authentication",
-   "web-mots-de-passe": "Password storage (slow hashing, salt)",
-   "web-intergiciels": "Middleware and request processing pipeline",
-   "web-securite-owasp": "Application security (injection, XSS, CSRF; the OWASP Top 10)",
    "web-cors": "Cross-origin resource sharing (CORS)",
    "web-courriels": "Sending emails and email address verification",
    "web-tests-integration": "Functional and integration tests",
@@ -34736,9 +35133,7 @@ window.SYSTEM_STATE = {
    "web-taches-fond": "Background jobs and message queues",
    "web-cache": "Caching (HTTP, application, Redis)",
    "web-streaming-media": "Media streaming (range requests, video streams)",
-   "web-limitation-debit": "Rate limiting and abuse protection",
    "web-graphql": "GraphQL",
-   "web-rendu-serveur-spa": "Server-side rendering vs single-page applications (SPA)",
    "web-deploiement": "Deployment (twelve-factor app, reverse proxy, containers)",
    "web-observabilite": "Application logs and metrics",
    "web-tests-bout-en-bout": "End-to-end tests",
@@ -34879,42 +35274,27 @@ window.SYSTEM_STATE = {
    "llm-interpretabilite-mecaniste": "Mechanistic interpretability",
    "llm-compilation-inference": "Compiling for inference (TensorRT-LLM)",
    "llm-modeles-raisonnement": "Reasoning models (reinforcement learning, test-time compute)",
-   "maths-notations": "Notation: Σ, Π, subscripts and functions",
-   "maths-vecteurs": "Vectors (components, addition, scalar multiplication)",
-   "maths-fonctions-usuelles": "Common functions (affine, polynomial, exponential, logarithm)",
    "maths-derivee": "Derivative of a single-variable function (slope, differentiation rules)",
-   "maths-pourcentages-erreurs": "Errors and deviations (absolute, relative, squared, mean)",
-   "maths-logique-booleenne": "Boolean logic (truth tables, De Morgan's laws, normal forms)",
-   "maths-ensembles": "Sets (union, intersection, complement, Cartesian product)",
    "maths-systemes-lineaires": "Linear systems and Gaussian elimination",
-   "maths-determinant-inverse": "Determinant, rank and inverse of a matrix",
    "maths-derivees-partielles": "Partial derivatives and gradient of a multivariable function",
    "maths-regle-chaine": "Chain rule (composite functions)",
-   "maths-lois-probabilite": "Probability distributions (Bernoulli, binomial, uniform, normal)",
    "maths-probabilites-conditionnelles": "Conditional probability and Bayes' theorem",
    "maths-covariance-correlation": "Covariance and correlation",
    "maths-vraisemblance": "Likelihood and maximum likelihood estimation",
-   "maths-sigmoide-softmax": "Sigmoid, softmax and their derivatives",
    "maths-entropie-croisee": "Entropy and cross-entropy (log loss)",
-   "maths-espaces-vectoriels": "Vector spaces, bases and change of basis",
    "maths-valeurs-propres": "Eigenvalues and eigenvectors, diagonalization",
    "maths-svd": "Singular value decomposition (SVD)",
    "maths-jacobienne-hessienne": "Jacobian matrix and Hessian matrix",
    "maths-convexite": "Convex functions, local and global minima",
-   "maths-series-fourier": "Fourier series and Fourier transform (signal frequencies)",
    "maths-tests-statistiques": "Hypothesis testing, p-value and confidence intervals",
    "maths-normes-matricielles": "Matrix norms and conditioning",
-   "maths-algebre-ensembles": "Boolean algebra, sets and their correspondence (space-filling curve included)",
-   "maths-calcul-tensoriel": "Tensors and differentiation of tensor-valued functions",
    "maths-theorie-information": "Information theory (Kullback-Leibler divergence, mutual information)",
    "maths-chaines-markov": "Markov chains and Markov decision processes",
    "maths-optimisation-contrainte": "Constrained optimization (Lagrange multipliers, duality)",
-   "maths-convergence": "Rate of convergence of iterative methods",
    "maths-noyaux": "Kernels and feature spaces (kernel trick)",
    "maths-geometrie-grande-dimension": "High-dimensional geometry (curse of dimensionality, concentration of measure)",
    "maths-differentiation-automatique": "Automatic differentiation (forward and reverse modes, computational graph)",
    "maths-transformee-discrete": "Discrete and fast Fourier transform (FFT), complexity",
-   "maths-matrices-aleatoires": "Random matrices and weight initialization (variance preserved across layers)",
    "noyau-registres-pile-x86": "x86 registers and stack (`eip`, `esp`, `ebp`, `push`, `pop`)",
    "noyau-espace-noyau-utilisateur": "Kernel space and user space (protection rings)",
    "noyau-convention-appel": "Calling conventions and stack frame (arguments, saved registers, ABI)",
@@ -35042,24 +35422,18 @@ window.SYSTEM_STATE = {
    "python-strategies-livraison": "Release strategies (rebase, cherry-pick, versions, feature flags, decision tracking)",
    "reseau-modele-couches": "Layered model (link, network, transport, application)",
    "reseau-tcp-udp-ports": "TCP, UDP and ports",
-   "reseau-configuration-ip": "Network configuration (interface, address, gateway, route; persistent)",
    "reseau-outils-diagnostic": "Diagnostic tools (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
-   "reseau-client-serveur": "Client-server model (listening service, connecting client)",
    "reseau-pare-feu": "Firewall (nftables, iptables, firewalld: filtering, default policy)",
    "reseau-nat-redirection": "Network address translation (NAT) and port redirection",
    "reseau-synchronisation-heure": "Time synchronization (NTP, chrony)",
    "reseau-dhcp": "Automatic address assignment (DHCP)",
    "reseau-sockets": "Socket programming (`socket`, `bind`, `listen`, `accept`, `poll`, network endianness)",
    "reseau-capture-paquets": "Packet capture (`tcpdump`, Wireshark)",
-   "reseau-proxy-inverse": "Reverse proxy and load balancing",
-   "reseau-pont-agregation": "Bridge and link aggregation (bridge, bonding)",
    "reseau-partages-nfs-autofs": "Remote file systems and automounting (NFS, autofs, network block devices)",
    "reseau-mta-courrier": "Mail (mail transfer agent, SMTP)",
    "reseau-vpn-tunnels": "VPN and tunnels (WireGuard, SSH tunnels)",
    "reseau-annuaire-ldap": "Accounts from an LDAP directory",
-   "reseau-http-securise": "HTTPS, HTTP/2, cookies and security headers",
    "reseau-vlan": "VLAN",
-   "reseau-espaces-noms": "Network namespaces (`veth`, `netns`)",
    "reseau-congestion-tcp": "TCP congestion control",
    "reseau-ipv6-avance": "Advanced IPv6 (autoconfiguration, neighbor discovery)",
    "reseau-routage-dynamique": "Dynamic routing (BGP, OSPF)",
