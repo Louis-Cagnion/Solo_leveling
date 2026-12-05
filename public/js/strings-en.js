@@ -486,6 +486,7 @@ window.STRINGS_EN = {
   'network.no_root': 'No root: concepts grouped by domain.',
   'network.stage_unavailable':
     '3D view unavailable: {message} The “Connections” list remains usable.',
+  'network.stage_back': 'View the domain wheel',
   'scene.no_three':
     'The three.js library was not loaded: vendor/three.min.js is missing or unreadable.',
   'scene.no_controls':
@@ -513,6 +514,9 @@ window.STRINGS_EN = {
   'network.page.show_all': 'Show all',
   'network.page.reset_view': 'Reset the view',
   'network.page.hint': 'Drag to rotate, scroll to zoom, right-click to pan.',
+  'network.page.hint_touch':
+    'One finger to rotate, two fingers to zoom and move. To scroll the page, swipe '
+      + 'outside the scene.',
   'network.page.connections': 'Connections',
   'network.page.center_node': 'Center the tree on this concept',
   'notfound.page_title': 'Address not found, Progression system',

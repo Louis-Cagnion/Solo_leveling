@@ -86,11 +86,28 @@
   opacity: 0.35;
 }
 
+.hint-touch {
+  display: none;
+}
+
+/* Écran tactile : les gestes au doigt remplacent ceux de la souris dans l'aide. */
+@media (pointer: coarse) {
+  .hint-touch {
+    display: block;
+  }
+
+  .hint-pointer {
+    display: none;
+  }
+}
+
 .stage-message {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s4);
   padding: var(--s8) 340px;
   color: var(--text-dim);
   text-align: center;

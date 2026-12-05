@@ -510,16 +510,23 @@ function startNetwork({data, error}) {
 }
 
 /**
- * Affiche dans stage un message stylé quand le rendu 3D est impossible ou vide ; la
- * couche des étiquettes reste en place pour une scène montée plus tard.
+ * Affiche dans stage un message stylé quand le rendu 3D est impossible ou vide, avec un lien
+ * vers la roue des domaines ; la couche des étiquettes reste en place pour une scène montée
+ * plus tard.
  */
 function showStageMessage(stage, message) {
   stage.querySelector('.stage-message')?.remove();
   stage.querySelector('canvas')?.remove();
-  stage.append(el('p', {
-    className: 'stage-message',
-    text: t('network.stage_unavailable', {message}),
-  }));
+  stage.append(el(
+    'div',
+    {className: 'stage-message'},
+    el('p', {text: t('network.stage_unavailable', {message})}),
+    el('a', {
+      className: 'button',
+      text: t('network.stage_back'),
+      attrs: {href: 'index.html'},
+    }),
+  ));
 }
 
 document.addEventListener('DOMContentLoaded', () => loadPageData(startNetwork));

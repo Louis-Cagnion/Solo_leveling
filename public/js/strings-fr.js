@@ -496,6 +496,7 @@ const STRINGS_FR = {
   'network.no_root': 'Sans racine : notions groupées par domaine.',
   'network.stage_unavailable':
     'Vue 3D indisponible : {message} La liste « Connexions » reste utilisable.',
+  'network.stage_back': 'Voir la roue des domaines',
   'scene.no_three':
     'La bibliothèque three.js n’a pas été chargée : vendor/three.min.js est absent ou '
       + 'illisible.',
@@ -526,6 +527,9 @@ const STRINGS_FR = {
   'network.page.show_all': 'Tout afficher',
   'network.page.reset_view': 'Recadrer la vue',
   'network.page.hint': 'Glisser pour tourner, molette pour zoomer, clic droit pour déplacer.',
+  'network.page.hint_touch':
+    'Un doigt pour tourner, deux doigts pour zoomer et déplacer. Pour faire défiler la '
+      + 'page, glissez en dehors de la scène.',
   'network.page.connections': 'Connexions',
   'network.page.center_node': 'Centrer l’arbre sur cette notion',
   'notfound.page_title': 'Adresse introuvable, Système de progression',
