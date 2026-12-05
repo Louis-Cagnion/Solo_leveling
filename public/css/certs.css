@@ -23,6 +23,7 @@
 .cert-window,
 .cert-dialog-window {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s3);
   padding: var(--s4);
   color: var(--text);
@@ -206,6 +207,7 @@
   z-index: 1;
   background: var(--veil-solid);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s3);
   padding-block: var(--s3);

@@ -45,7 +45,12 @@
   .window-title,
   .section-name,
   .tier-count,
-  .stated-value {
+  .stated-value,
+  .cert-dialog-window :where(p, dd, dt, summary, a, span) {
     overflow-wrap: anywhere;
+  }
+
+  .cert-tier summary {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
   }
 }
