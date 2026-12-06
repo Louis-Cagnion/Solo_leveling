@@ -873,6 +873,8 @@
 "fonctionnel-variants-records" = "Sum types (variants) and product types (records)"
 "fonctionnel-option-result" = "Absence and errors as values (`option`, `result`)"
 "fonctionnel-compilation-dune" = "Compiling (`ocamlc`, `ocamlopt`, `dune`, toplevel)"
+"fonctionnel-module-open" = "Modules (`module Name = struct … end`), dot access and `open`"
+"fonctionnel-unit-effets" = "The `()` value (unit), functions with only effects, `let () = …`"
 "fonctionnel-ordre-superieur" = "Higher-order functions (`map`, `filter`, `fold`)"
 "fonctionnel-polymorphisme" = "Parametric polymorphism (`'a`)"
 "fonctionnel-modules-signatures" = "Modules and signatures (`.mli` interface, abstract type)"
