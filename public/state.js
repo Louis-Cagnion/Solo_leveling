@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 462,
+   "lines_read": 467,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3162,
+   "lines_read": 3242,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 436,
+   "lines_read": 475,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 462,
+   "lines_read": 467,
    "observed_at": null
   },
   {
@@ -494,7 +494,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "débutant",
        "at_least": "retenue",
-       "value": 7,
+       "value": 9,
        "total": 9
       },
       {
@@ -701,7 +701,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 16,
+      "measured": 17,
       "total": 17
      },
      {
@@ -2246,9 +2246,9 @@ window.SYSTEM_STATE = {
    "next_rank": {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
-    "total": 9,
+    "total": 11,
     "progress": {
-     "value": 3,
+     "value": 6,
      "status": "observed",
      "reason_code": null
     },
@@ -2266,7 +2266,9 @@ window.SYSTEM_STATE = {
       "fonctionnel-filtrage-motif",
       "fonctionnel-variants-records",
       "fonctionnel-option-result",
-      "fonctionnel-compilation-dune"
+      "fonctionnel-compilation-dune",
+      "fonctionnel-module-open",
+      "fonctionnel-unit-effets"
      ]
     },
     {
@@ -2320,8 +2322,8 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 3,
-      "total": 9
+      "measured": 7,
+      "total": 11
      },
      {
       "name": "intermédiaire",
@@ -2340,7 +2342,7 @@ window.SYSTEM_STATE = {
      }
     ]
    },
-   "evaluated": false
+   "evaluated": true
   },
   {
    "id": "python",
@@ -5877,14 +5879,20 @@ window.SYSTEM_STATE = {
    "label": "Bibliothèque partagée contre statique",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-11-26",
-   "measured": false,
+   "last_practice": "2026-12-11",
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "comprise",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-11"
+    }
+   ]
   },
   "linux-api-abi": {
    "label": "API et ABI (API : contrat du texte C, noms et types du `.h` ; ABI : contrat des octets, registres, tailles, positions des champs, nom du symbole ; ABI changée sans changer l'API : résultat faux sans erreur ; mise à jour d'un `.so` contre d'un `.a`)",
@@ -6014,10 +6022,10 @@ window.SYSTEM_STATE = {
    "label": "Lexique (jetons et séparateurs, identifiants et règles de nommage, mots-clés, constantes)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-07",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6031,6 +6039,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-07"
     }
    ]
   },
@@ -6183,10 +6196,10 @@ window.SYSTEM_STATE = {
    "label": "Pointeurs (adresse, déréférencement)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-05",
+   "last_practice": "2026-12-07",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6200,6 +6213,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2024-11-08"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-07"
     }
    ]
   },
@@ -8135,7 +8153,7 @@ window.SYSTEM_STATE = {
    "label": "Matrices de transformation (translation, rotation, échelle, caméra, perspective)",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-12-05",
+   "last_practice": "2026-12-10",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -9325,23 +9343,18 @@ window.SYSTEM_STATE = {
    "label": "Modules et paquets (import, chemins de recherche, `pip`, modules `math` et `random`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-30",
+   "last_practice": "2026-12-10",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "comprise",
     "status": "observed",
     "reason_code": null
    },
    "proofs": [
     {
      "kind": "comprise",
-     "source": "projet",
-     "date": "2026-01-21"
-    },
-    {
-     "kind": "appliquee",
-     "source": "projet",
-     "date": "2026-01-21"
+     "source": "mesure",
+     "date": "2026-11-22"
     }
    ]
   },
@@ -9378,7 +9391,7 @@ window.SYSTEM_STATE = {
    "label": "Tests et débogage (`unittest`, `assert`, trace d'appels)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-01",
+   "last_practice": "2026-12-11",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9496,9 +9509,9 @@ window.SYSTEM_STATE = {
    "section": "Python",
    "card": null,
    "last_practice": "2026-11-24",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "en cours",
     "status": "observed",
     "reason_code": null
    },
@@ -9509,9 +9522,9 @@ window.SYSTEM_STATE = {
    "section": "Python",
    "card": null,
    "last_practice": "2026-11-24",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "en cours",
     "status": "observed",
     "reason_code": null
    },
@@ -9781,6 +9794,19 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "python-requete-http": {
+   "label": "Requête HTTP depuis Python (urllib.request : adresse, en-têtes, corps, code de réponse, HTTPError)",
+   "section": "Python",
+   "card": null,
+   "last_practice": "2026-12-10",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "sql-select-from-where": {
    "label": "Lire des lignes (`SELECT`, `FROM`, `WHERE`)",
    "section": "SQL",
@@ -9896,10 +9922,10 @@ window.SYSTEM_STATE = {
    "label": "Agréger et regrouper (`GROUP BY`)",
    "section": "SQL",
    "card": "sql",
-   "last_practice": "2026-11-17",
+   "last_practice": "2026-12-10",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9913,6 +9939,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "transfert",
      "date": "2026-10-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "mesure",
+     "date": "2026-12-10"
     }
    ]
   },
@@ -11864,6 +11895,76 @@ window.SYSTEM_STATE = {
      "date": "2026-08-02"
     }
    ]
+  },
+  "fonctionnel-expressions-liaisons": {
+   "label": "Tout est expression ; liaison `let` et immuabilité",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-06",
+   "measured": true,
+   "state": {
+    "value": "comprise",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  "fonctionnel-types-inference": {
+   "label": "Types de base et inférence de type",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-06",
+   "measured": true,
+   "state": {
+    "value": "comprise",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  "fonctionnel-module-open": {
+   "label": "Modules (module Nom = struct … end, accès par point) et open",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-06",
+   "measured": true,
+   "state": {
+    "value": "comprise",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  "fonctionnel-unit-effets": {
+   "label": "Valeur () (unit), fonction à effets, let () = …",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-06",
+   "measured": true,
+   "state": {
+    "value": "en cours",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
   },
   "web-televersement": {
    "label": "Téléversement et stockage de fichiers",
@@ -17296,32 +17397,6 @@ window.SYSTEM_STATE = {
    "label": "Compilateur JIT",
    "section": null,
    "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-expressions-liaisons": {
-   "label": "Tout est expression ; liaison `let` et immuabilité",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-types-inference": {
-   "label": "Types de base et inférence de type",
-   "section": null,
-   "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
    "state": {
@@ -35580,6 +35655,10 @@ window.SYSTEM_STATE = {
    "fonctionnel-compilation-dune": "Compiling (`ocamlc`, `ocamlopt`, `dune`, toplevel)",
    "fonctionnel-exceptions": "Exceptions",
    "fonctionnel-opam-bibliotheques": "Packages and libraries (opam)",
+   "fonctionnel-expressions-liaisons": "Everything is an expression: `let` bindings and immutability",
+   "fonctionnel-types-inference": "Basic types and type inference",
+   "fonctionnel-module-open": "Modules (`module Name = struct … end`), dot access and `open`",
+   "fonctionnel-unit-effets": "The `()` value (unit), functions with only effects, `let () = …`",
    "web-televersement": "File uploads and storage",
    "web-routage": "Routing (URL to controller, route parameters)",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
@@ -35942,8 +36021,6 @@ window.SYSTEM_STATE = {
    "php-asynchrone": "Asynchronous programming (Fibers, event loop)",
    "php-deserialisation": "Unsafe deserialization and object injection",
    "php-jit": "JIT compiler",
-   "fonctionnel-expressions-liaisons": "Everything is an expression: `let` bindings and immutability",
-   "fonctionnel-types-inference": "Basic types and type inference",
    "fonctionnel-listes": "Lists (construction, head and tail)",
    "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
    "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
