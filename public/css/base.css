@@ -75,12 +75,13 @@
   --gold: #f2c14e;
   --warn: #ffb45e;
 
-  /* Échelle de rareté, du plus commun au plus rare : gris, vert, bleu, orange, rouge, */
+  /* Échelle de rareté, du plus commun au plus rare : gris, vert, bleu électrique (distinct */
+  /* du bleu ciel du Système, celui des fenêtres), orange, rouge, */
   /* or, violet. États « découverte » à « transcendée » ; rangs E à Nation, A et S */
   /* échangés (A en or, S en rouge, choix de Louis). */
   --rarity-1: #a9bbd3;
   --rarity-2: #5fdc8f;
-  --rarity-3: #4db5ff;
+  --rarity-3: #3355ff;
   --rarity-4: #ff9a4d;
   --rarity-5: #ff5f6d;
   --rarity-6: var(--gold);
