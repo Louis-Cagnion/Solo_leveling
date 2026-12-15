@@ -21,6 +21,11 @@
   margin-left: var(--s2);
 }
 
+.tier-head .tier-order {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
 .tier-head .bar {
   max-width: 480px;
 }

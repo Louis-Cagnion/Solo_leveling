@@ -134,7 +134,7 @@ function pageCount(shown, total) {
  * la page courante se lit.
  */
 function notionPages(data, ids, tier) {
-  const pages = paginate(ids);
+  const pages = paginate(displayOrder(data, ids));
   const lists = pages.map(
     page => el('ul', {className: 'notions'}, page.map(id => notionRow(data, id))),
   );
@@ -410,6 +410,7 @@ function renderTier(root, data, card, tier) {
           : rankLineNodes(line),
       ),
       counted && !gap && bar(counted.value / counted.total, tone),
+      el('p', {className: 'tier-order', text: t('section.tier_order')}),
     ),
     systemWindow(
       {title: t('section.tier_notions'), level: 'h3', className: 'table-window', tone},

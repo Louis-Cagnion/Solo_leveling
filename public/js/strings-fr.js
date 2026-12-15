@@ -203,6 +203,10 @@ const STRINGS_FR = {
   'section.rank_bench_count': 'Banc {rank} : {value}/{total}',
   'section.rank_state': 'au moins « {state} »',
   'section.rank_none': 'Rang {rank} : palier non exigé',
+  'section.tier_order': (
+    'Notions dans l\'ordre fixe de la carte : il ne change pas avec leur état, contrairement '
+    + 'à la vue du domaine, qui place les notions colorées d\'abord.'
+  ),
   'section.pager': 'Pages du palier {tier}',
   'section.page_prev': 'Page précédente',
   'section.page_next': 'Page suivante',

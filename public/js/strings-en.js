@@ -197,6 +197,10 @@ window.STRINGS_EN = {
   'section.rank_bench_count': 'Bench {rank}: {value}/{total}',
   'section.rank_state': 'at least “{state}”',
   'section.rank_none': 'Rank {rank}: tier not required',
+  'section.tier_order': (
+    'Concepts in the fixed order of the card: it does not change with their state, unlike '
+    + 'the domain view, which puts the coloured concepts first.'
+  ),
   'section.pager': 'Pages of the {tier} tier',
   'section.page_prev': 'Previous page',
   'section.page_next': 'Next page',

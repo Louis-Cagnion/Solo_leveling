@@ -157,6 +157,20 @@ function tierNotions(tier) {
   return Array.isArray(tier?.notions) ? tier.notions : [];
 }
 
+/**
+ * Notions d'un palier dans l'ordre d'affichage du niveau 2 : les notions colorées d'abord
+ * (un état de proofOrder, de « découverte » à « transcendée »), les autres ensuite, chaque
+ * groupe gardant l'ordre du cours.
+ *
+ * @param {Object} data données de la page (proofOrder, notions)
+ * @param {string[]} ids notions du palier dans l'ordre du cours
+ * @returns {string[]} copie réordonnée
+ */
+function displayOrder(data, ids) {
+  const shown = id => stateLevel(data, data.notions?.[id]?.state) > 0;
+  return [...ids.filter(shown), ...ids.filter(id => !shown(id))];
+}
+
 /** Notions affichées au plus par page dans un palier du niveau 2. */
 const TIER_PAGE_SIZE = 10;
 /** Notions au moins sur la dernière page d'un palier : la page d'avant lui en cède. */
@@ -663,6 +677,7 @@ if (typeof module !== 'undefined') {
     cardTiers,
     tierNotions,
     tierProgress,
+    displayOrder,
     paginate,
     TIER_PAGE_SIZE,
     TIER_PAGE_MIN,
