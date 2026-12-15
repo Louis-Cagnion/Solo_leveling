@@ -148,6 +148,8 @@ _NEXT_RANK = _obj(
     total=_nullable("count"),
     missing=_list(_obj(id="text", state="text")),
     bench=_optional(_nullable(_BENCH)),
+    tier=_optional(_nullable("text")),
+    at_least=_optional(_nullable("text")),
 )
 _SOURCE = _obj(
     name="text",

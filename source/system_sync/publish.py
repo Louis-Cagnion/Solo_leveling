@@ -61,7 +61,7 @@ PUBLIC = {
             **_keep("id", "name"),
             "rank": V,
             "next_rank": {
-                **_keep("rank", "condition", "total"),
+                **_keep("rank", "condition", "total", "tier", "at_least"),
                 "progress": V,
                 "bench": {
                     "ready": KEEP,

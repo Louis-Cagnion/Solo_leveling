@@ -347,13 +347,19 @@ def _reached(ctx):
     return found
 
 
-def _progress(condition, progress, total, missing):
-    """Assemble les quatre champs de `next_rank` qui varient d'un type de condition."""
+def _progress(condition, progress, total, missing, tier=None, at_least=None):
+    """Assemble les champs de `next_rank` qui varient d'un type de condition.
+
+    `tier` et `at_least` nomment le palier compté et l'état exigé de ses notions ; tous
+    deux valent `None` pour une condition qui ne compte aucun palier.
+    """
     return {
         "condition": condition,
         "progress": progress,
         "total": total,
         "missing": missing,
+        "tier": tier,
+        "at_least": at_least,
     }
 
 
@@ -364,13 +370,15 @@ def _tier_progress(ctx, key, state, scope):
     ids = ctx.tier(key)
     if not ids:
         reason = f"le palier {key} de la carte est vide"
-        return _progress(condition, insufficient(reason, "empty_tier"), 0, [])
+        return _progress(condition, insufficient(reason, "empty_tier"), 0, [], key, state)
     done = [note_id for note_id in ids if ctx.at_least(note_id, state)]
     return _progress(
         condition,
         observed(len(done), (NOTIONS,)),
         needed(len(ids)),
         ctx.items([note_id for note_id in ids if note_id not in done]),
+        key,
+        state,
     )
 
 
