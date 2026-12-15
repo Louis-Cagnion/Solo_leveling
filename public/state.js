@@ -30,7 +30,7 @@ window.SYSTEM_STATE = {
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 496,
+   "lines_read": 498,
    "observed_at": null
   },
   {
@@ -277,27 +277,27 @@ window.SYSTEM_STATE = {
      "notions": [
       "algorithmique-logique-booleenne",
       "algorithmique-lois-de-morgan",
-      "algorithmique-complexite",
+      "algorithmique-structures-lineaires",
       "algorithmique-recherches",
       "algorithmique-tris-simples",
+      "algorithmique-complexite",
       "algorithmique-recursivite",
-      "algorithmique-structures-lineaires",
       "algorithmique-invariant-boucle"
      ]
     },
     {
      "name": "intermédiaire",
      "notions": [
-      "algorithmique-tris-efficaces",
       "algorithmique-table-hachage",
       "algorithmique-arbres-binaires",
       "algorithmique-graphes-parcours",
-      "algorithmique-retour-sur-trace",
-      "algorithmique-diviser-regner",
-      "algorithmique-glouton",
       "algorithmique-file-priorite",
-      "algorithmique-sat-clause-litteral",
+      "algorithmique-diviser-regner",
+      "algorithmique-tris-efficaces",
+      "algorithmique-glouton",
+      "algorithmique-retour-sur-trace",
       "algorithmique-masques-bits",
+      "algorithmique-sat-clause-litteral",
       "algorithmique-prediction-trajectoire"
      ]
     },
@@ -306,26 +306,26 @@ window.SYSTEM_STATE = {
      "notions": [
       "algorithmique-programmation-dynamique",
       "algorithmique-plus-courts-chemins",
-      "algorithmique-arbres-equilibres",
-      "algorithmique-contraintes",
-      "algorithmique-automates",
-      "algorithmique-minimax",
       "algorithmique-union-find",
+      "algorithmique-arbres-equilibres",
       "algorithmique-analyse-amortie",
+      "algorithmique-contraintes",
+      "algorithmique-minimax",
+      "algorithmique-automates",
       "algorithmique-reduction-sat"
      ]
     },
     {
      "name": "transcendée",
      "notions": [
+      "algorithmique-calculabilite",
       "algorithmique-np-completude",
       "algorithmique-solveurs-sat",
+      "algorithmique-approximation",
+      "algorithmique-probabilistes",
       "algorithmique-flots",
       "algorithmique-chaines",
-      "algorithmique-probabilistes",
-      "algorithmique-approximation",
-      "algorithmique-structures-cache",
-      "algorithmique-calculabilite"
+      "algorithmique-structures-cache"
      ]
     }
    ],
@@ -403,6 +403,7 @@ window.SYSTEM_STATE = {
       "ml-metriques-classification",
       "ml-validation-croisee",
       "ml-ingenierie-caracteristiques",
+      "ml-scikit-learn",
       "ml-arbres-forets",
       "ml-clustering",
       "ml-reduction-dimension",
@@ -410,7 +411,6 @@ window.SYSTEM_STATE = {
       "ml-retropropagation",
       "ml-regularisation",
       "ml-optimiseurs",
-      "ml-scikit-learn",
       "ml-cnn-images",
       "ml-ia-responsable"
      ]
@@ -418,17 +418,17 @@ window.SYSTEM_STATE = {
     {
      "name": "avancé",
      "notions": [
-      "ml-apprentissage-renforcement",
-      "ml-traitement-signal",
-      "ml-reseaux-recurrents",
       "ml-pytorch",
       "ml-entrainement-gpu",
       "ml-hyperparametres",
       "ml-desequilibre-classes",
+      "ml-reseaux-recurrents",
+      "ml-traitement-signal",
+      "ml-apprentissage-renforcement",
+      "ml-suivi-experiences",
       "ml-pipelines-mlops",
       "ml-service-modeles",
       "ml-surveillance-derive",
-      "ml-suivi-experiences",
       "ml-feature-store",
       "ml-solutions-low-code"
      ]
@@ -438,11 +438,11 @@ window.SYSTEM_STATE = {
      "notions": [
       "ml-biais-variance",
       "ml-optimisation-convexe",
-      "ml-entrainement-distribue",
       "ml-interpretabilite",
       "ml-modeles-generatifs",
       "ml-inference-bayesienne",
       "ml-auto-supervise",
+      "ml-entrainement-distribue",
       "ml-robustesse-adversariale"
      ]
     }
@@ -530,20 +530,20 @@ window.SYSTEM_STATE = {
     {
      "name": "intermédiaire",
      "notions": [
+      "c-structures-unions-enum",
+      "c-arithmetique-pointeurs",
       "c-allocation-dynamique",
       "c-gestion-memoire-echec",
-      "c-structures-unions-enum",
       "c-pointeurs-fonction",
-      "c-arithmetique-pointeurs",
+      "c-classes-stockage",
       "c-entrees-sorties",
       "c-parseur-fichiers",
-      "c-classes-stockage",
+      "c-tri-recherche-stdlib",
+      "c-debordements-tampon",
       "c-makefile",
       "c-makefile-cibles-factices",
       "c-debogage-outils",
       "linux-bibliotheque-partagee",
-      "c-debordements-tampon",
-      "c-tri-recherche-stdlib",
       "c-versions-norme",
       "c-threads-posix",
       "c-mutex"
@@ -553,33 +553,33 @@ window.SYSTEM_STATE = {
      "name": "avancé",
      "notions": [
       "c-comportement-indefini",
-      "c-alignement-remplissage",
       "c-qualificateurs",
       "c-operations-bits",
+      "c-alignement-remplissage",
+      "c-memoire-processus",
+      "c-symboles-sections",
+      "linux-chargeur-dynamique",
       "c-macros-avancees",
       "c-fonctions-variadiques",
-      "linux-chargeur-dynamique",
-      "c-symboles-sections",
-      "c-memoire-processus",
-      "c-controle-descripteurs",
-      "c-caracteres-larges",
-      "c-processus-threads",
+      "c-declarations-complexes",
       "c-flottants-ieee754",
+      "c-caracteres-larges",
+      "c-controle-descripteurs",
       "c-sauts-non-locaux",
-      "c-declarations-complexes"
+      "c-processus-threads"
      ]
     },
     {
      "name": "transcendée",
      "notions": [
-      "c-aliasing-strict",
-      "c-atomiques-modele-memoire",
       "c-promotions-entieres",
       "c-points-sequence",
+      "c-aliasing-strict",
       "c-optimiseur",
-      "c-allocateur-maison",
-      "c-performance-cache",
+      "c-atomiques-modele-memoire",
       "c-durcissement",
+      "c-performance-cache",
+      "c-allocateur-maison",
       "c-assembleur-en-ligne",
       "c-precision-arbitraire"
      ]
@@ -600,8 +600,8 @@ window.SYSTEM_STATE = {
       "c-preprocesseur-entetes",
       "c-structures-unions-enum",
       "c-arithmetique-pointeurs",
-      "c-entrees-sorties",
       "c-classes-stockage",
+      "c-entrees-sorties",
       "c-operations-bits",
       "c-memoire-processus"
      ],
@@ -628,20 +628,20 @@ window.SYSTEM_STATE = {
       "c-pointeurs",
       "c-preprocesseur-entetes",
       "c-structures-unions-enum",
-      "c-pointeurs-fonction",
       "c-arithmetique-pointeurs",
+      "c-pointeurs-fonction",
       "c-classes-stockage",
       "c-qualificateurs",
       "c-operations-bits",
       "cpp-types-litteraux",
+      "cpp-string",
+      "cpp-references",
       "cpp-classes-objets",
       "cpp-constructeurs-destructeur",
-      "cpp-references",
-      "cpp-surcharge",
-      "cpp-constexpr-portee",
-      "cpp-new-delete",
-      "cpp-string",
       "cpp-membres-const-amis",
+      "cpp-surcharge",
+      "cpp-new-delete",
+      "cpp-constexpr-portee",
       "cpp-forme-canonique",
       "cpp-heritage-polymorphisme",
       "cpp-classes-abstraites",
@@ -670,18 +670,18 @@ window.SYSTEM_STATE = {
       "c-allocation-dynamique",
       "c-pointeurs-fonction",
       "c-entrees-sorties",
-      "c-debordements-tampon",
       "c-tri-recherche-stdlib",
+      "c-debordements-tampon",
       "c-versions-norme",
       "c-comportement-indefini",
       "c-qualificateurs",
       "c-fonctions-variadiques",
-      "c-controle-descripteurs",
-      "c-caracteres-larges",
-      "c-processus-threads",
-      "c-flottants-ieee754",
-      "c-sauts-non-locaux",
       "c-declarations-complexes",
+      "c-flottants-ieee754",
+      "c-caracteres-larges",
+      "c-controle-descripteurs",
+      "c-sauts-non-locaux",
+      "c-processus-threads",
       "c-points-sequence",
       "c-precision-arbitraire"
      ],
@@ -766,29 +766,29 @@ window.SYSTEM_STATE = {
      "name": "débutant",
      "notions": [
       "cpp-types-litteraux",
+      "cpp-flux-iostream",
+      "cpp-string",
+      "cpp-references",
       "cpp-classes-objets",
       "cpp-constructeurs-destructeur",
-      "cpp-references",
+      "cpp-membres-const-amis",
       "cpp-surcharge",
-      "cpp-flux-iostream",
-      "cpp-constexpr-portee",
       "cpp-new-delete",
-      "cpp-string",
-      "cpp-membres-const-amis"
+      "cpp-constexpr-portee"
      ]
     },
     {
      "name": "intermédiaire",
      "notions": [
       "cpp-forme-canonique",
+      "cpp-raii",
       "cpp-heritage-polymorphisme",
       "cpp-classes-abstraites",
       "cpp-heritage-multiple",
       "cpp-exceptions-try-catch",
       "cpp-conversion-stricte-stoi",
-      "cpp-templates",
       "cpp-casts",
-      "cpp-raii",
+      "cpp-templates",
       "cpp-conteneurs-sequence",
       "cpp-conteneurs-associatifs",
       "cpp-iterateurs",
@@ -799,14 +799,14 @@ window.SYSTEM_STATE = {
     {
      "name": "avancé",
      "notions": [
-      "cpp-algorithmes-tri-recherche",
-      "cpp-algorithmes-fusion-tas",
-      "cpp-foncteurs-adaptateurs",
-      "cpp-flux-formatage",
       "cpp-pointeurs-intelligents",
       "cpp-semantique-deplacement",
       "cpp-lambdas",
       "cpp-auto-inference",
+      "cpp-foncteurs-adaptateurs",
+      "cpp-algorithmes-tri-recherche",
+      "cpp-algorithmes-fusion-tas",
+      "cpp-flux-formatage",
       "cpp-specialisation-templates",
       "cpp-garanties-exceptions",
       "cpp-complexite-invalidation",
@@ -841,20 +841,20 @@ window.SYSTEM_STATE = {
       "c-pointeurs",
       "c-preprocesseur-entetes",
       "c-structures-unions-enum",
-      "c-pointeurs-fonction",
       "c-arithmetique-pointeurs",
+      "c-pointeurs-fonction",
       "c-classes-stockage",
       "c-qualificateurs",
       "c-operations-bits",
       "cpp-types-litteraux",
+      "cpp-string",
+      "cpp-references",
       "cpp-classes-objets",
       "cpp-constructeurs-destructeur",
-      "cpp-references",
-      "cpp-surcharge",
-      "cpp-constexpr-portee",
-      "cpp-new-delete",
-      "cpp-string",
       "cpp-membres-const-amis",
+      "cpp-surcharge",
+      "cpp-new-delete",
+      "cpp-constexpr-portee",
       "cpp-forme-canonique",
       "cpp-heritage-polymorphisme",
       "cpp-classes-abstraites",
@@ -886,9 +886,9 @@ window.SYSTEM_STATE = {
       "cpp-iterateurs",
       "cpp-algorithmes-non-modifiants",
       "cpp-algorithmes-modifiants",
+      "cpp-foncteurs-adaptateurs",
       "cpp-algorithmes-tri-recherche",
       "cpp-algorithmes-fusion-tas",
-      "cpp-foncteurs-adaptateurs",
       "cpp-flux-formatage",
       "cpp-specialisation-templates"
      ],
@@ -963,9 +963,9 @@ window.SYSTEM_STATE = {
       "web-gabarits",
       "web-formulaires-validation",
       "web-configuration",
+      "web-fichiers-statiques",
       "web-json-api",
-      "web-gestion-erreurs",
-      "web-fichiers-statiques"
+      "web-gestion-erreurs"
      ]
     },
     {
@@ -973,32 +973,32 @@ window.SYSTEM_STATE = {
      "notions": [
       "web-orm",
       "web-migrations",
+      "web-cookies-sessions-http",
       "web-sessions-authentification",
       "web-mots-de-passe",
       "web-autorisation",
-      "web-api-rest",
       "web-intergiciels",
+      "web-api-rest",
       "web-securite-owasp",
       "web-cors",
       "web-televersement",
       "web-courriels",
-      "web-tests-integration",
       "web-commandes-console",
-      "web-cookies-sessions-http"
+      "web-tests-integration"
      ]
     },
     {
      "name": "avancé",
      "notions": [
-      "web-oauth-oidc",
       "web-jwt",
-      "web-temps-reel",
+      "web-oauth-oidc",
       "web-taches-fond",
       "web-cache",
-      "web-streaming-media",
-      "web-limitation-debit",
+      "web-temps-reel",
       "web-graphql",
       "web-rendu-serveur-spa",
+      "web-limitation-debit",
+      "web-streaming-media",
       "web-deploiement",
       "web-observabilite",
       "web-tests-bout-en-bout"
@@ -1036,8 +1036,8 @@ window.SYSTEM_STATE = {
       "web-autorisation",
       "web-intergiciels",
       "web-securite-owasp",
-      "web-tests-integration",
       "web-commandes-console",
+      "web-tests-integration",
       "web-taches-fond",
       "web-cache"
      ],
@@ -1062,8 +1062,8 @@ window.SYSTEM_STATE = {
       "web-gestion-erreurs",
       "web-sessions-authentification",
       "web-mots-de-passe",
-      "web-api-rest",
       "web-intergiciels",
+      "web-api-rest",
       "web-securite-owasp",
       "web-temps-reel"
      ],
@@ -1163,9 +1163,9 @@ window.SYSTEM_STATE = {
       "docker-reseau-isole",
       "docker-service-reseau-volume",
       "docker-compose-dependances",
+      "docker-couches-cache",
       "docker-pid1-init",
       "docker-idempotence-demarrage",
-      "docker-couches-cache",
       "docker-conteneur-root-defaut",
       "docker-secrets",
       "docker-healthcheck",
@@ -1178,12 +1178,12 @@ window.SYSTEM_STATE = {
      "notions": [
       "docker-multi-etapes",
       "docker-image-minimale",
+      "docker-construction-reproductible",
       "docker-pilotes-reseau",
       "docker-pilotes-stockage",
       "docker-limites-ressources",
       "docker-rootless-capacites",
       "docker-journalisation",
-      "docker-construction-reproductible",
       "docker-swarm",
       "docker-kubernetes-bases"
      ]
@@ -1274,12 +1274,12 @@ window.SYSTEM_STATE = {
       "infographie-pixels-couleurs",
       "infographie-vecteurs",
       "infographie-reperes",
+      "infographie-rotation-plane",
       "infographie-maillage",
       "cpp-boucle-de-jeu",
       "cpp-double-tampon",
       "cpp-vitesse-deltatime-diagonale",
-      "c-entrees-clavier-souris",
-      "infographie-rotation-plane"
+      "c-entrees-clavier-souris"
      ]
     },
     {
@@ -1288,27 +1288,27 @@ window.SYSTEM_STATE = {
       "c-matrices-transformation",
       "c-pipeline-opengl",
       "infographie-glsl",
-      "c-eclairage-textures",
       "infographie-tampon-profondeur",
+      "c-eclairage-textures",
       "c-triangulation-ear-clipping",
       "infographie-modele-hierarchique",
+      "infographie-camera-orbitale",
       "infographie-images-cles",
-      "infographie-collisions",
-      "infographie-camera-orbitale"
+      "infographie-collisions"
      ]
     },
     {
      "name": "avancé",
      "notions": [
       "infographie-quaternions",
-      "infographie-phong",
       "infographie-matrice-normales",
+      "infographie-phong",
       "infographie-filtrage-textures",
-      "infographie-graphe-scene",
-      "infographie-squelette",
-      "infographie-instanciation",
       "infographie-transparence",
-      "infographie-ombres"
+      "infographie-instanciation",
+      "infographie-graphe-scene",
+      "infographie-ombres",
+      "infographie-squelette"
      ]
     },
     {
@@ -1412,15 +1412,15 @@ window.SYSTEM_STATE = {
      "name": "intermédiaire",
      "notions": [
       "js-fermetures",
+      "js-destructuration",
+      "js-objets-natifs",
       "js-this-liaison",
       "js-prototypes",
       "js-classes",
-      "js-destructuration",
-      "js-objets-natifs",
       "js-iterateurs-generateurs",
+      "js-boucle-evenements",
       "js-promesses",
       "js-async-await",
-      "js-boucle-evenements",
       "js-fetch",
       "js-node-npm",
       "ts-types-interfaces",
@@ -1431,17 +1431,17 @@ window.SYSTEM_STATE = {
      "name": "avancé",
      "notions": [
       "js-fonctionnel",
-      "js-composants-interface",
-      "js-etat-application",
       "js-tests",
       "js-outils-construction",
-      "ts-types-avances",
-      "ts-configuration",
-      "js-securite-navigateur",
-      "js-canvas-animation",
+      "js-composants-interface",
+      "js-etat-application",
       "js-erreurs-asynchrones",
-      "js-mobile-multiplateforme",
-      "js-proxy-reflect"
+      "js-canvas-animation",
+      "js-securite-navigateur",
+      "ts-configuration",
+      "ts-types-avances",
+      "js-proxy-reflect",
+      "js-mobile-multiplateforme"
      ]
     },
     {
@@ -1492,11 +1492,11 @@ window.SYSTEM_STATE = {
       "js-tableaux",
       "js-objets-litteraux",
       "js-fermetures",
+      "js-destructuration",
+      "js-objets-natifs",
       "js-this-liaison",
       "js-prototypes",
       "js-classes",
-      "js-destructuration",
-      "js-objets-natifs",
       "js-iterateurs-generateurs",
       "js-promesses",
       "js-async-await",
@@ -1568,6 +1568,7 @@ window.SYSTEM_STATE = {
      "notions": [
       "linux-noyau-distribution",
       "linux-hierarchie-fichiers",
+      "linux-editeur-texte",
       "linux-utilisateur-droits",
       "linux-processus",
       "linux-variable-environnement",
@@ -1575,51 +1576,50 @@ window.SYSTEM_STATE = {
       "linux-liens-physiques-symboliques",
       "linux-partition",
       "linux-gestion-paquets",
-      "linux-somme-de-controle",
       "linux-archives-compression",
-      "linux-editeur-texte",
+      "linux-somme-de-controle",
       "linux-peripheriques-detection"
      ]
     },
     {
      "name": "intermédiaire",
      "notions": [
+      "linux-utilisateurs-groupes",
+      "linux-umask-bits-speciaux",
+      "linux-signaux-processus",
+      "linux-tables-partitions",
+      "linux-systemes-fichiers",
       "linux-montage-ordre-visibilite",
       "linux-fstab",
-      "linux-systemes-fichiers",
+      "linux-swap",
       "linux-systemes-fichiers-virtuels",
       "linux-udev-devtmpfs",
-      "linux-signaux-processus",
       "linux-demarrage",
       "linux-grub-amorcage",
       "linux-init-systemd",
       "linux-journaux-systeme",
       "linux-planification-taches",
-      "linux-utilisateurs-groupes",
-      "linux-swap",
-      "linux-tables-partitions",
-      "linux-umask-bits-speciaux",
       "linux-parcours-repertoire"
      ]
     },
     {
      "name": "avancé",
      "notions": [
-      "linux-configure-script",
+      "linux-acl",
+      "linux-setuid-capacites",
+      "linux-limites-ressources",
+      "linux-diagnostic-performance",
+      "linux-namespaces-cgroups",
       "linux-chroot",
       "linux-lvm-raid",
-      "linux-namespaces-cgroups",
-      "linux-setuid-capacites",
-      "linux-diagnostic-performance",
       "linux-virtualisation-hote-invite",
       "linux-recuperation-demarrage",
       "linux-selinux-administration",
-      "linux-limites-ressources",
-      "linux-acl",
+      "linux-gpg-chiffrement",
       "linux-git-administration",
-      "linux-affichage-x11",
       "linux-localisation",
-      "linux-gpg-chiffrement"
+      "linux-affichage-x11",
+      "linux-configure-script"
      ]
     },
     {
@@ -1649,6 +1649,7 @@ window.SYSTEM_STATE = {
      "code": "LPIC-1",
      "notions": [
       "linux-hierarchie-fichiers",
+      "linux-editeur-texte",
       "linux-utilisateur-droits",
       "linux-processus",
       "linux-variable-environnement",
@@ -1656,32 +1657,31 @@ window.SYSTEM_STATE = {
       "linux-liens-physiques-symboliques",
       "linux-partition",
       "linux-gestion-paquets",
-      "linux-somme-de-controle",
       "linux-archives-compression",
-      "linux-editeur-texte",
+      "linux-somme-de-controle",
       "linux-peripheriques-detection",
+      "linux-utilisateurs-groupes",
+      "linux-umask-bits-speciaux",
+      "linux-signaux-processus",
+      "linux-tables-partitions",
+      "linux-systemes-fichiers",
       "linux-montage-ordre-visibilite",
       "linux-fstab",
-      "linux-systemes-fichiers",
+      "linux-swap",
       "linux-systemes-fichiers-virtuels",
       "linux-udev-devtmpfs",
-      "linux-signaux-processus",
       "linux-demarrage",
       "linux-grub-amorcage",
       "linux-init-systemd",
       "linux-journaux-systeme",
       "linux-planification-taches",
-      "linux-utilisateurs-groupes",
-      "linux-swap",
-      "linux-tables-partitions",
-      "linux-umask-bits-speciaux",
-      "linux-lvm-raid",
       "linux-setuid-capacites",
-      "linux-virtualisation-hote-invite",
       "linux-limites-ressources",
-      "linux-affichage-x11",
+      "linux-lvm-raid",
+      "linux-virtualisation-hote-invite",
+      "linux-gpg-chiffrement",
       "linux-localisation",
-      "linux-gpg-chiffrement"
+      "linux-affichage-x11"
      ],
      "obtained_on": null,
      "obtained": {
@@ -1698,28 +1698,28 @@ window.SYSTEM_STATE = {
     {
      "code": "RHCSA",
      "notions": [
+      "linux-editeur-texte",
       "linux-utilisateur-droits",
       "linux-processus",
       "linux-liens-physiques-symboliques",
       "linux-partition",
       "linux-gestion-paquets",
       "linux-archives-compression",
-      "linux-editeur-texte",
+      "linux-utilisateurs-groupes",
+      "linux-umask-bits-speciaux",
+      "linux-signaux-processus",
+      "linux-tables-partitions",
+      "linux-systemes-fichiers",
       "linux-montage-ordre-visibilite",
       "linux-fstab",
-      "linux-systemes-fichiers",
-      "linux-signaux-processus",
+      "linux-swap",
       "linux-demarrage",
       "linux-grub-amorcage",
       "linux-init-systemd",
       "linux-journaux-systeme",
       "linux-planification-taches",
-      "linux-utilisateurs-groupes",
-      "linux-swap",
-      "linux-tables-partitions",
-      "linux-umask-bits-speciaux",
-      "linux-lvm-raid",
       "linux-diagnostic-performance",
+      "linux-lvm-raid",
       "linux-recuperation-demarrage",
       "linux-selinux-administration",
       "linux-ordonnanceur-priorites"
@@ -1743,20 +1743,20 @@ window.SYSTEM_STATE = {
       "linux-variable-environnement",
       "linux-partition",
       "linux-gestion-paquets",
-      "linux-systemes-fichiers",
-      "linux-systemes-fichiers-virtuels",
+      "linux-utilisateurs-groupes",
       "linux-signaux-processus",
+      "linux-systemes-fichiers",
+      "linux-swap",
+      "linux-systemes-fichiers-virtuels",
       "linux-init-systemd",
       "linux-planification-taches",
-      "linux-utilisateurs-groupes",
-      "linux-swap",
-      "linux-lvm-raid",
+      "linux-acl",
+      "linux-limites-ressources",
       "linux-diagnostic-performance",
+      "linux-lvm-raid",
       "linux-virtualisation-hote-invite",
       "linux-recuperation-demarrage",
       "linux-selinux-administration",
-      "linux-limites-ressources",
-      "linux-acl",
       "linux-git-administration",
       "linux-securite-mac",
       "linux-sysctl-reglages"
@@ -1841,18 +1841,18 @@ window.SYSTEM_STATE = {
      "name": "intermédiaire",
      "notions": [
       "llm-chaine-pensee",
+      "llm-appel-outils",
+      "llm-agents",
       "llm-rag",
       "llm-bases-vectorielles",
       "llm-decoupage-curation",
-      "llm-appel-outils",
-      "llm-agents",
       "llm-evaluation",
+      "llm-garde-fous",
+      "llm-cout-latence",
+      "llm-bibliotheques-nlp",
       "llm-transformeur",
       "llm-attention",
-      "llm-preparation-donnees",
-      "llm-garde-fous",
-      "llm-bibliotheques-nlp",
-      "llm-cout-latence"
+      "llm-preparation-donnees"
      ]
     },
     {
@@ -1944,15 +1944,15 @@ window.SYSTEM_STATE = {
      "name": "débutant",
      "notions": [
       "maths-notations",
+      "maths-ensembles",
+      "maths-logique-booleenne",
+      "maths-fonctions-usuelles",
+      "maths-derivee",
       "maths-vecteurs",
       "maths-matrices",
       "maths-produit-scalaire",
-      "maths-fonctions-usuelles",
-      "maths-derivee",
       "maths-pourcentages-erreurs",
-      "maths-esperance-variance",
-      "maths-logique-booleenne",
-      "maths-ensembles"
+      "maths-esperance-variance"
      ]
     },
     {
@@ -1961,6 +1961,7 @@ window.SYSTEM_STATE = {
       "maths-produit-matriciel",
       "maths-systemes-lineaires",
       "maths-determinant-inverse",
+      "maths-projections",
       "maths-derivees-partielles",
       "maths-regle-chaine",
       "maths-lois-probabilite",
@@ -1968,8 +1969,7 @@ window.SYSTEM_STATE = {
       "maths-covariance-correlation",
       "maths-vraisemblance",
       "maths-sigmoide-softmax",
-      "maths-entropie-croisee",
-      "maths-projections"
+      "maths-entropie-croisee"
      ]
     },
     {
@@ -1978,13 +1978,13 @@ window.SYSTEM_STATE = {
       "maths-espaces-vectoriels",
       "maths-valeurs-propres",
       "maths-svd",
+      "maths-normes-matricielles",
       "maths-jacobienne-hessienne",
       "maths-convexite",
-      "maths-series-fourier",
-      "maths-tests-statistiques",
       "maths-nombres-complexes",
+      "maths-series-fourier",
       "maths-interpolation-lineaire",
-      "maths-normes-matricielles",
+      "maths-tests-statistiques",
       "maths-algebre-ensembles"
      ]
     },
@@ -2064,10 +2064,10 @@ window.SYSTEM_STATE = {
       "noyau-registres-pile-x86",
       "noyau-instructions-base",
       "noyau-espace-noyau-utilisateur",
-      "linux-modules-noyau",
       "linux-noyau-configuration",
       "noyau-module-premier",
       "noyau-module-kbuild",
+      "linux-modules-noyau",
       "noyau-version-noyau"
      ]
     },
@@ -2075,9 +2075,9 @@ window.SYSTEM_STATE = {
      "name": "intermédiaire",
      "notions": [
       "noyau-convention-appel",
-      "noyau-multiboot-grub",
-      "noyau-script-edition-liens",
       "noyau-compilation-autonome",
+      "noyau-script-edition-liens",
+      "noyau-multiboot-grub",
       "noyau-memoire-video-texte",
       "noyau-ports-entree-sortie",
       "noyau-gdt-segmentation",
@@ -2176,9 +2176,9 @@ window.SYSTEM_STATE = {
      "name": "débutant",
      "notions": [
       "php-variables-types",
-      "php-tableaux",
-      "php-fonctions",
       "php-conditions-boucles",
+      "php-fonctions",
+      "php-tableaux",
       "php-chaines",
       "php-requete-reponse",
       "php-inclusion",
@@ -2191,32 +2191,32 @@ window.SYSTEM_STATE = {
       "php-classes-objets",
       "php-espaces-noms-autoload",
       "php-composer",
+      "php-exceptions",
+      "php-typage-strict",
+      "php-formats-donnees",
+      "php-expressions-regulieres",
       "php-pdo-requetes-preparees",
       "php-sessions-cookies",
-      "php-exceptions",
-      "php-xss-csrf",
-      "php-typage-strict",
-      "php-framework-cms",
-      "php-tests-phpunit",
-      "php-formats-donnees",
       "php-formulaires-en-tetes",
-      "php-expressions-regulieres",
-      "php-mots-de-passe"
+      "php-xss-csrf",
+      "php-mots-de-passe",
+      "php-framework-cms",
+      "php-tests-phpunit"
      ]
     },
     {
      "name": "avancé",
      "notions": [
       "php-interfaces-traits",
-      "php-injection-dependances",
-      "php-generateurs",
-      "php-psr",
-      "php-opcache",
       "php-closures",
-      "php-nouveautes-8",
-      "php-api-rest",
+      "php-generateurs",
+      "php-spl",
       "php-flux-fichiers",
-      "php-spl"
+      "php-nouveautes-8",
+      "php-injection-dependances",
+      "php-psr",
+      "php-api-rest",
+      "php-opcache"
      ]
     },
     {
@@ -2289,14 +2289,14 @@ window.SYSTEM_STATE = {
       "fonctionnel-expressions-liaisons",
       "fonctionnel-types-inference",
       "fonctionnel-fonctions-valeurs",
-      "fonctionnel-recursivite-terminale",
       "fonctionnel-listes",
+      "fonctionnel-recursivite-terminale",
       "fonctionnel-filtrage-motif",
       "fonctionnel-variants-records",
       "fonctionnel-option-result",
-      "fonctionnel-compilation-dune",
+      "fonctionnel-unit-effets",
       "fonctionnel-module-open",
-      "fonctionnel-unit-effets"
+      "fonctionnel-compilation-dune"
      ]
     },
     {
@@ -2304,13 +2304,13 @@ window.SYSTEM_STATE = {
      "notions": [
       "fonctionnel-ordre-superieur",
       "fonctionnel-polymorphisme",
-      "fonctionnel-modules-signatures",
       "fonctionnel-exceptions",
       "fonctionnel-references-mutables",
       "fonctionnel-purete-transparence",
-      "fonctionnel-json-parsing",
-      "fonctionnel-collections-stdlib",
       "fonctionnel-types-recursifs",
+      "fonctionnel-collections-stdlib",
+      "fonctionnel-modules-signatures",
+      "fonctionnel-json-parsing",
       "fonctionnel-opam-bibliotheques",
       "fonctionnel-sequences-paresse"
      ]
@@ -2319,15 +2319,15 @@ window.SYSTEM_STATE = {
      "name": "avancé",
      "notions": [
       "fonctionnel-foncteurs",
-      "fonctionnel-concurrence-lwt",
-      "fonctionnel-eliom-client-serveur",
-      "fonctionnel-js-of-ocaml",
-      "fonctionnel-variants-polymorphes",
-      "fonctionnel-objets",
       "fonctionnel-monades",
       "fonctionnel-modules-premiere-classe",
+      "fonctionnel-variants-polymorphes",
+      "fonctionnel-objets",
+      "fonctionnel-types-fantomes",
       "fonctionnel-continuations",
-      "fonctionnel-types-fantomes"
+      "fonctionnel-concurrence-lwt",
+      "fonctionnel-eliom-client-serveur",
+      "fonctionnel-js-of-ocaml"
      ]
     },
     {
@@ -2404,10 +2404,10 @@ window.SYSTEM_STATE = {
       "python-listes-tuples",
       "python-dictionnaires-ensembles",
       "python-chaines",
-      "python-fichiers-flux",
-      "python-modules-paquets",
-      "python-exceptions",
       "python-comprehensions",
+      "python-fichiers-flux",
+      "python-exceptions",
+      "python-modules-paquets",
       "python-environnements-virtuels",
       "python-tests-debogage",
       "python-developpement-collaboratif"
@@ -2417,20 +2417,20 @@ window.SYSTEM_STATE = {
      "name": "intermédiaire",
      "notions": [
       "python-classes-objets",
+      "python-methodes-classe",
+      "python-methodes-speciales",
       "python-heritage-mro",
       "python-lambda-fermetures",
-      "python-methodes-speciales",
       "python-decorateurs",
-      "python-methodes-classe",
       "python-gestionnaires-contexte",
       "python-dataclasses-annotations",
-      "python-serialisation",
-      "python-expressions-regulieres",
       "python-formatage",
+      "python-expressions-regulieres",
+      "python-serialisation",
+      "python-journalisation",
       "python-conventions-qualite",
       "python-http-rest",
-      "python-sqlite",
-      "python-journalisation"
+      "python-sqlite"
      ]
     },
     {
@@ -2480,8 +2480,8 @@ window.SYSTEM_STATE = {
       "python-dictionnaires-ensembles",
       "python-chaines",
       "python-fichiers-flux",
-      "python-modules-paquets",
-      "python-exceptions"
+      "python-exceptions",
+      "python-modules-paquets"
      ],
      "obtained_on": null,
      "obtained": {
@@ -2500,10 +2500,10 @@ window.SYSTEM_STATE = {
      "notions": [
       "python-conditions-boucles",
       "python-chaines",
-      "python-fichiers-flux",
-      "python-modules-paquets",
-      "python-exceptions",
       "python-comprehensions",
+      "python-fichiers-flux",
+      "python-exceptions",
+      "python-modules-paquets",
       "python-tests-debogage",
       "python-developpement-collaboratif",
       "python-classes-objets",
@@ -2557,18 +2557,18 @@ window.SYSTEM_STATE = {
      "code": "PCPP1",
      "notions": [
       "python-developpement-collaboratif",
+      "python-methodes-classe",
       "python-methodes-speciales",
       "python-decorateurs",
-      "python-methodes-classe",
       "python-gestionnaires-contexte",
       "python-dataclasses-annotations",
-      "python-serialisation",
-      "python-expressions-regulieres",
       "python-formatage",
+      "python-expressions-regulieres",
+      "python-serialisation",
+      "python-journalisation",
       "python-conventions-qualite",
       "python-http-rest",
       "python-sqlite",
-      "python-journalisation",
       "python-descripteurs",
       "python-abc-metaclasses",
       "python-groupes-exceptions",
@@ -2641,40 +2641,40 @@ window.SYSTEM_STATE = {
       "reseau-modele-couches",
       "reseau-adresses-ip",
       "reseau-tcp-udp-ports",
-      "reseau-dns-resolution",
+      "reseau-client-serveur",
       "reseau-configuration-ip",
+      "reseau-dns-resolution",
       "reseau-http-bases",
-      "reseau-outils-diagnostic",
-      "reseau-client-serveur"
+      "reseau-outils-diagnostic"
      ]
     },
     {
      "name": "intermédiaire",
      "notions": [
-      "linux-ssh-serveur",
-      "reseau-pare-feu",
-      "reseau-nat-redirection",
-      "reseau-routage-statique",
-      "reseau-synchronisation-heure",
-      "reseau-tls-certificats",
       "reseau-dhcp",
+      "reseau-routage-statique",
+      "reseau-nat-redirection",
+      "reseau-pare-feu",
+      "linux-ssh-serveur",
+      "reseau-tls-certificats",
       "reseau-serveur-web",
       "reseau-sockets",
-      "reseau-capture-paquets"
+      "reseau-capture-paquets",
+      "reseau-synchronisation-heure"
      ]
     },
     {
      "name": "avancé",
      "notions": [
-      "reseau-proxy-inverse",
-      "reseau-pont-agregation",
-      "reseau-partages-nfs-autofs",
-      "reseau-mta-courrier",
-      "reseau-vpn-tunnels",
-      "reseau-annuaire-ldap",
-      "reseau-http-securise",
       "reseau-vlan",
-      "reseau-espaces-noms"
+      "reseau-pont-agregation",
+      "reseau-espaces-noms",
+      "reseau-proxy-inverse",
+      "reseau-http-securise",
+      "reseau-vpn-tunnels",
+      "reseau-partages-nfs-autofs",
+      "reseau-annuaire-ldap",
+      "reseau-mta-courrier"
      ]
     },
     {
@@ -2747,12 +2747,12 @@ window.SYSTEM_STATE = {
       "secu-outils-inspection",
       "secu-desassemblage-lecture",
       "secu-debogueur-analyse",
+      "secu-encodages-hachage",
+      "secu-memoire-shellcode-bases",
       "secu-pile-appels-exploitation",
       "secu-debordement-pile",
-      "secu-memoire-shellcode-bases",
       "secu-escalade-suid",
       "secu-injection-commande",
-      "secu-encodages-hachage",
       "secu-conditions-course"
      ]
     },
@@ -2761,15 +2761,15 @@ window.SYSTEM_STATE = {
      "notions": [
       "secu-controle-flot",
       "secu-shellcode-ecriture",
-      "secu-format-string",
-      "secu-debordement-entier",
-      "secu-off-by-one",
+      "secu-nx-dep",
       "secu-ret2libc",
       "secu-rop-chaines",
-      "secu-nx-dep",
       "secu-canari",
       "secu-aslr-pie",
       "secu-plt-got",
+      "secu-format-string",
+      "secu-debordement-entier",
+      "secu-off-by-one",
       "secu-scripts-offensifs",
       "secu-reverse-desassembleur",
       "secu-recherche-bugs"
@@ -2780,18 +2780,18 @@ window.SYSTEM_STATE = {
      "notions": [
       "secu-fuite-adresse",
       "secu-stack-pivot",
+      "secu-ret2dlresolve",
+      "secu-one-gadget-relro",
       "secu-tas-agencement",
       "secu-use-after-free",
       "secu-tcache-fastbin",
       "secu-exploitation-distance",
-      "secu-ret2dlresolve",
-      "secu-one-gadget-relro",
+      "secu-fuzzing",
+      "secu-environnements-restreints",
       "secu-windows-execution-memoire",
       "secu-seh",
       "secu-egghunter",
-      "secu-windows-dep-aslr",
-      "secu-fuzzing",
-      "secu-environnements-restreints"
+      "secu-windows-dep-aslr"
      ]
     },
     {
@@ -2898,26 +2898,26 @@ window.SYSTEM_STATE = {
       "shell-fonctions",
       "shell-substitution-commande",
       "linux-shell-set-eu",
-      "linux-sed-adresses",
-      "shell-sed-lignes-texte",
+      "shell-controle-taches",
+      "shell-environnement-alias",
       "shell-expressions-regulieres",
       "shell-find-xargs",
-      "shell-awk",
-      "shell-controle-taches",
-      "shell-environnement-alias"
+      "linux-sed-adresses",
+      "shell-sed-lignes-texte",
+      "shell-awk"
      ]
     },
     {
      "name": "avancé",
      "notions": [
       "shell-expansions-parametres",
+      "shell-decoupage-mots",
       "shell-tableaux-bash",
       "shell-trap",
       "shell-here-doc-sous-shell",
       "shell-getopts",
       "shell-portabilite-posix",
-      "shell-sed-avance",
-      "shell-decoupage-mots"
+      "shell-sed-avance"
      ]
     },
     {
@@ -2991,8 +2991,8 @@ window.SYSTEM_STATE = {
       "sql-select-from-where",
       "sql-order-by-top",
       "sql-filtres-courants",
-      "sql-valeurs-absentes",
       "sql-types-valeurs",
+      "sql-valeurs-absentes",
       "sql-agregation-group-by",
       "sql-insert-update-delete"
      ]
@@ -3001,17 +3001,17 @@ window.SYSTEM_STATE = {
      "name": "intermédiaire",
      "notions": [
       "sql-jointures",
-      "sql-having",
       "sql-sous-requetes",
-      "sql-contraintes",
-      "sql-normalisation",
-      "sql-transactions-acid",
-      "sql-index",
-      "sql-vues",
+      "sql-having",
       "sql-case-fonctions",
       "sql-ensembles",
-      "sql-requetes-parametrees",
       "sql-definition-tables",
+      "sql-contraintes",
+      "sql-normalisation",
+      "sql-vues",
+      "sql-index",
+      "sql-transactions-acid",
+      "sql-requetes-parametrees",
       "sql-privileges"
      ]
     },
@@ -3020,12 +3020,12 @@ window.SYSTEM_STATE = {
      "notions": [
       "sql-fenetrage",
       "sql-cte-recursives",
-      "sql-plans-execution",
-      "sql-niveaux-isolation",
-      "sql-procedures-declencheurs",
       "sql-modelisation",
+      "sql-plans-execution",
       "sql-optimisation-requetes",
+      "sql-niveaux-isolation",
       "sql-verrous-interblocages",
+      "sql-procedures-declencheurs",
       "sql-sequences-synonymes",
       "sql-dictionnaire-donnees",
       "sql-fuseaux-horaires",
@@ -13688,8 +13688,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "algorithmique-diviser-regner": {
-   "label": "Diviser pour régner",
+  "algorithmique-file-priorite": {
+   "label": "Tas et file de priorité",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -13701,8 +13701,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "algorithmique-file-priorite": {
-   "label": "Tas et file de priorité",
+  "algorithmique-diviser-regner": {
+   "label": "Diviser pour régner",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -13727,8 +13727,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "algorithmique-arbres-equilibres": {
-   "label": "Arbres équilibrés",
+  "algorithmique-union-find": {
+   "label": "Union-find et arbre couvrant minimal",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -13740,8 +13740,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "algorithmique-automates": {
-   "label": "Automates finis et machine de Turing",
+  "algorithmique-arbres-equilibres": {
+   "label": "Arbres équilibrés",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -13766,8 +13766,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "algorithmique-union-find": {
-   "label": "Union-find et arbre couvrant minimal",
+  "algorithmique-automates": {
+   "label": "Automates finis et machine de Turing",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -13781,6 +13781,19 @@ window.SYSTEM_STATE = {
   },
   "algorithmique-reduction-sat": {
    "label": "Réduire un problème à SAT",
+   "section": null,
+   "card": "algorithmique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "algorithmique-calculabilite": {
+   "label": "Calculabilité et problème de l'arrêt",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -13818,6 +13831,32 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "algorithmique-approximation": {
+   "label": "Algorithmes d'approximation",
+   "section": null,
+   "card": "algorithmique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "algorithmique-probabilistes": {
+   "label": "Algorithmes probabilistes",
+   "section": null,
+   "card": "algorithmique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "algorithmique-flots": {
    "label": "Flots dans un réseau",
    "section": null,
@@ -13844,47 +13883,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "algorithmique-probabilistes": {
-   "label": "Algorithmes probabilistes",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-approximation": {
-   "label": "Algorithmes d'approximation",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "algorithmique-structures-cache": {
    "label": "Structures adaptées au cache",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-calculabilite": {
-   "label": "Calculabilité et problème de l'arrêt",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -13974,6 +13974,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "ml-scikit-learn": {
+   "label": "scikit-learn",
+   "section": null,
+   "card": "apprentissage-automatique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "ml-arbres-forets": {
    "label": "Arbres de décision, forêts et boosting (XGBoost)",
    "section": null,
@@ -14052,19 +14065,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-scikit-learn": {
-   "label": "scikit-learn",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-cnn-images": {
    "label": "Réseaux convolutifs et augmentation d'images",
    "section": null,
@@ -14080,32 +14080,6 @@ window.SYSTEM_STATE = {
   },
   "ml-ia-responsable": {
    "label": "IA responsable (biais, équité, confidentialité et consentement)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-apprentissage-renforcement": {
-   "label": "Apprentissage par renforcement (récompense, exploration, Q-learning)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-reseaux-recurrents": {
-   "label": "Réseaux récurrents (RNN, LSTM)",
    "section": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
@@ -14169,6 +14143,45 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "ml-reseaux-recurrents": {
+   "label": "Réseaux récurrents (RNN, LSTM)",
+   "section": null,
+   "card": "apprentissage-automatique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "ml-apprentissage-renforcement": {
+   "label": "Apprentissage par renforcement (récompense, exploration, Q-learning)",
+   "section": null,
+   "card": "apprentissage-automatique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "ml-suivi-experiences": {
+   "label": "Suivi des expériences, registre de modèles, versions des données",
+   "section": null,
+   "card": "apprentissage-automatique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "ml-pipelines-mlops": {
    "label": "Pipelines automatisés et entraînement continu (Kubeflow, Vertex AI Pipelines)",
    "section": null,
@@ -14197,19 +14210,6 @@ window.SYSTEM_STATE = {
   },
   "ml-surveillance-derive": {
    "label": "Surveillance en production et dérive des données",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "ml-suivi-experiences": {
-   "label": "Suivi des expériences, registre de modèles, versions des données",
    "section": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
@@ -14273,19 +14273,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ml-entrainement-distribue": {
-   "label": "Entraînement distribué (parallélisme de données et de modèle)",
-   "section": null,
-   "card": "apprentissage-automatique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "ml-interpretabilite": {
    "label": "Interprétabilité (SHAP, attributions)",
    "section": null,
@@ -14327,6 +14314,19 @@ window.SYSTEM_STATE = {
   },
   "ml-auto-supervise": {
    "label": "Apprentissage auto-supervisé",
+   "section": null,
+   "card": "apprentissage-automatique",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "ml-entrainement-distribue": {
+   "label": "Entraînement distribué (parallélisme de données et de modèle)",
    "section": null,
    "card": "apprentissage-automatique",
    "last_practice": null,
@@ -14416,8 +14416,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "c-allocateur-maison": {
-   "label": "Écrire un allocateur (listes libres, fragmentation)",
+  "c-durcissement": {
+   "label": "Durcissement (`_FORTIFY_SOURCE`, canaris, PIE, RELRO)",
    "section": null,
    "card": "c",
    "last_practice": null,
@@ -14442,8 +14442,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "c-durcissement": {
-   "label": "Durcissement (`_FORTIFY_SOURCE`, canaris, PIE, RELRO)",
+  "c-allocateur-maison": {
+   "label": "Écrire un allocateur (listes libres, fragmentation)",
    "section": null,
    "card": "c",
    "last_practice": null,
@@ -14676,19 +14676,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-tests-integration": {
-   "label": "Tests fonctionnels et d'intégration",
-   "section": null,
-   "card": "developpement-web",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "web-commandes-console": {
    "label": "Commandes en console du framework",
    "section": null,
@@ -14702,8 +14689,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-oauth-oidc": {
-   "label": "Connexion par un fournisseur tiers (OAuth 2.0, OpenID Connect)",
+  "web-tests-integration": {
+   "label": "Tests fonctionnels et d'intégration",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -14728,8 +14715,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-temps-reel": {
-   "label": "Temps réel (WebSockets, événements envoyés par le serveur)",
+  "web-oauth-oidc": {
+   "label": "Connexion par un fournisseur tiers (OAuth 2.0, OpenID Connect)",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -14767,8 +14754,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "web-streaming-media": {
-   "label": "Diffusion de médias (requêtes par plages, flux vidéo)",
+  "web-temps-reel": {
+   "label": "Temps réel (WebSockets, événements envoyés par le serveur)",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -14782,6 +14769,19 @@ window.SYSTEM_STATE = {
   },
   "web-graphql": {
    "label": "GraphQL",
+   "section": null,
+   "card": "developpement-web",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "web-streaming-media": {
+   "label": "Diffusion de médias (requêtes par plages, flux vidéo)",
    "section": null,
    "card": "developpement-web",
    "last_practice": null,
@@ -14975,6 +14975,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "docker-construction-reproductible": {
+   "label": "Construction reproductible (versions épinglées, BuildKit)",
+   "section": null,
+   "card": "docker",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "docker-pilotes-stockage": {
    "label": "Pilotes de stockage (overlayfs, couche d'écriture)",
    "section": null,
@@ -15016,19 +15029,6 @@ window.SYSTEM_STATE = {
   },
   "docker-journalisation": {
    "label": "Journalisation et supervision",
-   "section": null,
-   "card": "docker",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "docker-construction-reproductible": {
-   "label": "Construction reproductible (versions épinglées, BuildKit)",
    "section": null,
    "card": "docker",
    "last_practice": null,
@@ -15209,19 +15209,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "infographie-squelette": {
-   "label": "Animation squelettale",
-   "section": null,
-   "card": "infographie-3d",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "infographie-instanciation": {
    "label": "Instanciation et réduction des appels de dessin",
    "section": null,
@@ -15237,6 +15224,19 @@ window.SYSTEM_STATE = {
   },
   "infographie-ombres": {
    "label": "Ombres par carte de profondeur",
+   "section": null,
+   "card": "infographie-3d",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "infographie-squelette": {
+   "label": "Animation squelettale",
    "section": null,
    "card": "infographie-3d",
    "last_practice": null,
@@ -15404,32 +15404,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "js-composants-interface": {
-   "label": "Interface à composants (React : composants, propriétés, état, hooks)",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "js-etat-application": {
-   "label": "État d'application (Redux : magasin, actions, réducteurs purs)",
-   "section": null,
-   "card": "javascript",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "js-tests": {
    "label": "Tests (Jest ou Vitest, simulations, couverture)",
    "section": null,
@@ -15456,8 +15430,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ts-types-avances": {
-   "label": "TypeScript : types conditionnels et mappés, inférence, gardes de type",
+  "js-composants-interface": {
+   "label": "Interface à composants (React : composants, propriétés, état, hooks)",
    "section": null,
    "card": "javascript",
    "last_practice": null,
@@ -15469,8 +15443,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "ts-configuration": {
-   "label": "TypeScript : `tsconfig` et mode strict",
+  "js-etat-application": {
+   "label": "État d'application (Redux : magasin, actions, réducteurs purs)",
    "section": null,
    "card": "javascript",
    "last_practice": null,
@@ -15495,8 +15469,21 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "js-mobile-multiplateforme": {
-   "label": "Application mobile multiplateforme (React Native)",
+  "ts-configuration": {
+   "label": "TypeScript : `tsconfig` et mode strict",
+   "section": null,
+   "card": "javascript",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "ts-types-avances": {
+   "label": "TypeScript : types conditionnels et mappés, inférence, gardes de type",
    "section": null,
    "card": "javascript",
    "last_practice": null,
@@ -15510,6 +15497,19 @@ window.SYSTEM_STATE = {
   },
   "js-proxy-reflect": {
    "label": "`Proxy`, `Reflect` et métaprogrammation",
+   "section": null,
+   "card": "javascript",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "js-mobile-multiplateforme": {
+   "label": "Application mobile multiplateforme (React Native)",
    "section": null,
    "card": "javascript",
    "last_practice": null,
@@ -15638,8 +15638,47 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "linux-umask-bits-speciaux": {
+   "label": "Droits par défaut (`umask`) et bits spéciaux (setgid sur dossier, sticky bit)",
+   "section": null,
+   "card": "linux-systeme",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "linux-tables-partitions": {
+   "label": "Tables de partitions MBR et GPT (`fdisk`, `gdisk`, `parted`)",
+   "section": null,
+   "card": "linux-systeme",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "linux-systemes-fichiers": {
    "label": "Systèmes de fichiers (ext4, XFS, vfat ; inode, bloc, journal ; `mkfs`, `fsck`, `df`, `du`)",
+   "section": null,
+   "card": "linux-systeme",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "linux-swap": {
+   "label": "Espace d'échange (partition ou fichier, `mkswap`, `swapon`)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -15677,60 +15716,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "linux-swap": {
-   "label": "Espace d'échange (partition ou fichier, `mkswap`, `swapon`)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-tables-partitions": {
-   "label": "Tables de partitions MBR et GPT (`fdisk`, `gdisk`, `parted`)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-umask-bits-speciaux": {
-   "label": "Droits par défaut (`umask`) et bits spéciaux (setgid sur dossier, sticky bit)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-lvm-raid": {
-   "label": "Volumes logiques (LVM : volumes physiques, groupes, extension) et RAID logiciel",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-namespaces-cgroups": {
-   "label": "Espaces de noms et cgroups (base des conteneurs)",
+  "linux-acl": {
+   "label": "Listes de contrôle d'accès (`getfacl`, `setfacl`)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -15755,8 +15742,47 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "linux-limites-ressources": {
+   "label": "Limites de ressources (`ulimit`, `limits.conf`)",
+   "section": null,
+   "card": "linux-systeme",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "linux-diagnostic-performance": {
    "label": "Diagnostic (charge, `vmstat`, `iostat`, `strace`, `lsof`, profils `tuned`)",
+   "section": null,
+   "card": "linux-systeme",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "linux-namespaces-cgroups": {
+   "label": "Espaces de noms et cgroups (base des conteneurs)",
+   "section": null,
+   "card": "linux-systeme",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "linux-lvm-raid": {
+   "label": "Volumes logiques (LVM : volumes physiques, groupes, extension) et RAID logiciel",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -15794,21 +15820,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "linux-limites-ressources": {
-   "label": "Limites de ressources (`ulimit`, `limits.conf`)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-acl": {
-   "label": "Listes de contrôle d'accès (`getfacl`, `setfacl`)",
+  "linux-gpg-chiffrement": {
+   "label": "Chiffrer et signer des données (GPG)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -15822,19 +15835,6 @@ window.SYSTEM_STATE = {
   },
   "linux-git-administration": {
    "label": "Git pour l'administration (dépôt, commit, branche, configuration versionnée)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-gpg-chiffrement": {
-   "label": "Chiffrer et signer des données (GPG)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -16106,6 +16106,32 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "llm-appel-outils": {
+   "label": "Appel d'outils",
+   "section": null,
+   "card": "llm",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "llm-agents": {
+   "label": "Agents (boucle, planification, mémoire)",
+   "section": null,
+   "card": "llm",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "llm-rag": {
    "label": "Génération augmentée par récupération (RAG)",
    "section": null,
@@ -16145,34 +16171,47 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "llm-appel-outils": {
-   "label": "Appel d'outils",
-   "section": null,
-   "card": "llm",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "llm-agents": {
-   "label": "Agents (boucle, planification, mémoire)",
-   "section": null,
-   "card": "llm",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "llm-evaluation": {
    "label": "Évaluation (métriques quantitatives et qualitatives, benchmarks, modèle juge)",
+   "section": null,
+   "card": "llm",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "llm-garde-fous": {
+   "label": "Garde-fous et injection de prompt",
+   "section": null,
+   "card": "llm",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "llm-cout-latence": {
+   "label": "Coût par jeton, latence et cache de prompt",
+   "section": null,
+   "card": "llm",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "llm-bibliotheques-nlp": {
+   "label": "Bibliothèques NLP en Python (Hugging Face `transformers`, `tokenizers`, spaCy)",
    "section": null,
    "card": "llm",
    "last_practice": null,
@@ -16212,45 +16251,6 @@ window.SYSTEM_STATE = {
   },
   "llm-preparation-donnees": {
    "label": "Préparer des données d'entraînement (nettoyage, déduplication, collecte)",
-   "section": null,
-   "card": "llm",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "llm-garde-fous": {
-   "label": "Garde-fous et injection de prompt",
-   "section": null,
-   "card": "llm",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "llm-bibliotheques-nlp": {
-   "label": "Bibliothèques NLP en Python (Hugging Face `transformers`, `tokenizers`, spaCy)",
-   "section": null,
-   "card": "llm",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "llm-cout-latence": {
-   "label": "Coût par jeton, latence et cache de prompt",
    "section": null,
    "card": "llm",
    "last_practice": null,
@@ -16691,6 +16691,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "maths-normes-matricielles": {
+   "label": "Normes de matrices et conditionnement",
+   "section": null,
+   "card": "mathematiques-ia",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "maths-jacobienne-hessienne": {
    "label": "Matrice jacobienne et matrice hessienne",
    "section": null,
@@ -16719,19 +16732,6 @@ window.SYSTEM_STATE = {
   },
   "maths-tests-statistiques": {
    "label": "Tests d'hypothèse, p-valeur et intervalles de confiance",
-   "section": null,
-   "card": "mathematiques-ia",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "maths-normes-matricielles": {
-   "label": "Normes de matrices et conditionnement",
    "section": null,
    "card": "mathematiques-ia",
    "last_practice": null,
@@ -16860,8 +16860,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "noyau-multiboot-grub": {
-   "label": "Amorçage multiboot (en-tête, GRUB charge le noyau, point d'entrée en assembleur)",
+  "noyau-compilation-autonome": {
+   "label": "Compilation autonome (`-ffreestanding`, `-nostdlib`, compilateur croisé i386)",
    "section": null,
    "card": "noyau-assembleur",
    "last_practice": null,
@@ -16886,8 +16886,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "noyau-compilation-autonome": {
-   "label": "Compilation autonome (`-ffreestanding`, `-nostdlib`, compilateur croisé i386)",
+  "noyau-multiboot-grub": {
+   "label": "Amorçage multiboot (en-tête, GRUB charge le noyau, point d'entrée en assembleur)",
    "section": null,
    "card": "noyau-assembleur",
    "last_practice": null,
@@ -17263,19 +17263,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-tests-phpunit": {
-   "label": "Tests avec PHPUnit",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "php-formats-donnees": {
    "label": "Formats de données (JSON, XML, dates avec `DateTime`)",
    "section": null,
@@ -17302,8 +17289,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-interfaces-traits": {
-   "label": "Interfaces, classes abstraites et traits",
+  "php-tests-phpunit": {
+   "label": "Tests avec PHPUnit",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -17315,8 +17302,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-injection-dependances": {
-   "label": "Injection de dépendances",
+  "php-interfaces-traits": {
+   "label": "Interfaces, classes abstraites et traits",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -17341,47 +17328,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-psr": {
-   "label": "Recommandations PSR (HTTP, journaux, style)",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-opcache": {
-   "label": "OPcache et cache d'application",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-nouveautes-8": {
-   "label": "Apports de PHP 8 (`enum`, `readonly`, `match`, arguments nommés)",
-   "section": null,
-   "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "php-api-rest": {
-   "label": "API REST en PHP",
+  "php-spl": {
+   "label": "Bibliothèque standard (SPL : structures, itérateurs, exceptions)",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -17406,8 +17354,60 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "php-spl": {
-   "label": "Bibliothèque standard (SPL : structures, itérateurs, exceptions)",
+  "php-nouveautes-8": {
+   "label": "Apports de PHP 8 (`enum`, `readonly`, `match`, arguments nommés)",
+   "section": null,
+   "card": "php",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "php-injection-dependances": {
+   "label": "Injection de dépendances",
+   "section": null,
+   "card": "php",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "php-psr": {
+   "label": "Recommandations PSR (HTTP, journaux, style)",
+   "section": null,
+   "card": "php",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "php-api-rest": {
+   "label": "API REST en PHP",
+   "section": null,
+   "card": "php",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "php-opcache": {
+   "label": "OPcache et cache d'application",
    "section": null,
    "card": "php",
    "last_practice": null,
@@ -17614,32 +17614,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-variants-polymorphes": {
-   "label": "Variants polymorphes",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-objets": {
-   "label": "Objets et classes d'OCaml",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-monades": {
    "label": "Monades et opérateurs `let*`",
    "section": null,
@@ -17666,8 +17640,21 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-continuations": {
-   "label": "Style par passage de continuations",
+  "fonctionnel-variants-polymorphes": {
+   "label": "Variants polymorphes",
+   "section": null,
+   "card": "programmation-fonctionnelle",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "fonctionnel-objets": {
+   "label": "Objets et classes d'OCaml",
    "section": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
@@ -17681,6 +17668,19 @@ window.SYSTEM_STATE = {
   },
   "fonctionnel-types-fantomes": {
    "label": "Types fantômes et types abstraits pour imposer des invariants",
+   "section": null,
+   "card": "programmation-fonctionnelle",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "fonctionnel-continuations": {
+   "label": "Style par passage de continuations",
    "section": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
@@ -17796,6 +17796,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "python-methodes-classe": {
+   "label": "Méthodes de classe et statiques, objets appelables",
+   "section": null,
+   "card": "python",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "python-decorateurs": {
    "label": "Décorateurs",
    "section": null,
@@ -17809,8 +17822,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "python-methodes-classe": {
-   "label": "Méthodes de classe et statiques, objets appelables",
+  "python-journalisation": {
+   "label": "Journalisation (`logging`, gestionnaires, propagation, JSON)",
    "section": null,
    "card": "python",
    "last_practice": null,
@@ -17837,19 +17850,6 @@ window.SYSTEM_STATE = {
   },
   "python-sqlite": {
    "label": "SQLite depuis Python",
-   "section": null,
-   "card": "python",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "python-journalisation": {
-   "label": "Journalisation (`logging`, gestionnaires, propagation, JSON)",
    "section": null,
    "card": "python",
    "last_practice": null,
@@ -18147,8 +18147,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-pare-feu": {
-   "label": "Pare-feu (nftables, iptables, firewalld : filtrage, politique par défaut)",
+  "reseau-dhcp": {
+   "label": "Attribution automatique d'adresse (DHCP)",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -18173,21 +18173,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-synchronisation-heure": {
-   "label": "Synchronisation de l'heure (NTP, chrony)",
-   "section": null,
-   "card": "reseau",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "reseau-dhcp": {
-   "label": "Attribution automatique d'adresse (DHCP)",
+  "reseau-pare-feu": {
+   "label": "Pare-feu (nftables, iptables, firewalld : filtrage, politique par défaut)",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -18225,8 +18212,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-partages-nfs-autofs": {
-   "label": "Systèmes de fichiers distants et montage automatique (NFS, autofs, périphériques bloc réseau)",
+  "reseau-synchronisation-heure": {
+   "label": "Synchronisation de l'heure (NTP, chrony)",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -18238,8 +18225,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-mta-courrier": {
-   "label": "Courrier (agent de transfert, SMTP)",
+  "reseau-vlan": {
+   "label": "VLAN",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -18264,6 +18251,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "reseau-partages-nfs-autofs": {
+   "label": "Systèmes de fichiers distants et montage automatique (NFS, autofs, périphériques bloc réseau)",
+   "section": null,
+   "card": "reseau",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "reseau-annuaire-ldap": {
    "label": "Comptes depuis un annuaire LDAP",
    "section": null,
@@ -18277,8 +18277,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "reseau-vlan": {
-   "label": "VLAN",
+  "reseau-mta-courrier": {
+   "label": "Courrier (agent de transfert, SMTP)",
    "section": null,
    "card": "reseau",
    "last_practice": null,
@@ -18433,8 +18433,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "secu-pile-appels-exploitation": {
-   "label": "Pile d'un appel vue par l'attaquant (variables locales, cadre sauvegardé, adresse de retour)",
+  "secu-memoire-shellcode-bases": {
+   "label": "Mémoire d'exécution et principe du shellcode (code injecté exécuté par le processus)",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -18446,8 +18446,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "secu-memoire-shellcode-bases": {
-   "label": "Mémoire d'exécution et principe du shellcode (code injecté exécuté par le processus)",
+  "secu-pile-appels-exploitation": {
+   "label": "Pile d'un appel vue par l'attaquant (variables locales, cadre sauvegardé, adresse de retour)",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -18498,6 +18498,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "secu-nx-dep": {
+   "label": "Pile non exécutable (NX, DEP)",
+   "section": null,
+   "card": "securite-binaire",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "secu-ret2libc": {
    "label": "Retour dans la libc",
    "section": null,
@@ -18513,19 +18526,6 @@ window.SYSTEM_STATE = {
   },
   "secu-rop-chaines": {
    "label": "Programmation orientée retour (gadgets, chaînes, décodeurs de charge)",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-nx-dep": {
-   "label": "Pile non exécutable (NX, DEP)",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -18641,6 +18641,32 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "secu-ret2dlresolve": {
+   "label": "Détourner le résolveur dynamique (ret2dlresolve)",
+   "section": null,
+   "card": "securite-binaire",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "secu-one-gadget-relro": {
+   "label": "One-gadget et RELRO",
+   "section": null,
+   "card": "securite-binaire",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "secu-tas-agencement": {
    "label": "Agencement du tas (blocs, listes libres de glibc)",
    "section": null,
@@ -18680,8 +18706,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "secu-ret2dlresolve": {
-   "label": "Détourner le résolveur dynamique (ret2dlresolve)",
+  "secu-fuzzing": {
+   "label": "Fuzzing, avec et sans code source",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -18693,8 +18719,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "secu-one-gadget-relro": {
-   "label": "One-gadget et RELRO",
+  "secu-environnements-restreints": {
+   "label": "Sortir d'un environnement restreint (shell restreint, kiosque)",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -18747,32 +18773,6 @@ window.SYSTEM_STATE = {
   },
   "secu-windows-dep-aslr": {
    "label": "Contourner DEP et ASLR sous Windows",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-fuzzing": {
-   "label": "Fuzzing, avec et sans code source",
-   "section": null,
-   "card": "securite-binaire",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "secu-environnements-restreints": {
-   "label": "Sortir d'un environnement restreint (shell restreint, kiosque)",
    "section": null,
    "card": "securite-binaire",
    "last_practice": null,
@@ -18914,6 +18914,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "shell-decoupage-mots": {
+   "label": "Découpage des mots et pièges de citation (`IFS`, `\"$@\"`)",
+   "section": null,
+   "card": "shell",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "shell-tableaux-bash": {
    "label": "Tableaux de Bash (indexés et associatifs)",
    "section": null,
@@ -18955,19 +18968,6 @@ window.SYSTEM_STATE = {
   },
   "shell-portabilite-posix": {
    "label": "POSIX sh contre Bash (bashismes, `dash`)",
-   "section": null,
-   "card": "shell",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "shell-decoupage-mots": {
-   "label": "Découpage des mots et pièges de citation (`IFS`, `\"$@\"`)",
    "section": null,
    "card": "shell",
    "last_practice": null,
@@ -19122,19 +19122,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "sql-having": {
-   "label": "Filtrer les groupes (`HAVING`)",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "sql-sous-requetes": {
    "label": "Sous-requêtes (corrélées ou non, `EXISTS`)",
    "section": null,
@@ -19148,60 +19135,8 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "sql-contraintes": {
-   "label": "Contraintes (clé étrangère, `UNIQUE`, `CHECK`)",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "sql-normalisation": {
-   "label": "Normalisation (première à troisième forme normale)",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "sql-transactions-acid": {
-   "label": "Transactions et ACID (`COMMIT`, `ROLLBACK`, `SAVEPOINT`)",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "sql-index": {
-   "label": "Index (principe, coût en écriture)",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "sql-vues": {
-   "label": "Vues",
+  "sql-having": {
+   "label": "Filtrer les groupes (`HAVING`)",
    "section": null,
    "card": "sql",
    "last_practice": null,
@@ -19252,6 +19187,71 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "sql-contraintes": {
+   "label": "Contraintes (clé étrangère, `UNIQUE`, `CHECK`)",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "sql-normalisation": {
+   "label": "Normalisation (première à troisième forme normale)",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "sql-vues": {
+   "label": "Vues",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "sql-index": {
+   "label": "Index (principe, coût en écriture)",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "sql-transactions-acid": {
+   "label": "Transactions et ACID (`COMMIT`, `ROLLBACK`, `SAVEPOINT`)",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "sql-fenetrage": {
    "label": "Fonctions de fenêtrage (`OVER`, `PARTITION BY`)",
    "section": null,
@@ -19278,47 +19278,21 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "sql-plans-execution": {
-   "label": "Plans d'exécution",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "sql-niveaux-isolation": {
-   "label": "Niveaux d'isolation",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "sql-procedures-declencheurs": {
-   "label": "Procédures stockées, fonctions et déclencheurs",
-   "section": null,
-   "card": "sql",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "sql-modelisation": {
    "label": "Modélisation (cardinalités, dénormalisation volontaire)",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "sql-plans-execution": {
+   "label": "Plans d'exécution",
    "section": null,
    "card": "sql",
    "last_practice": null,
@@ -19343,8 +19317,34 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "sql-niveaux-isolation": {
+   "label": "Niveaux d'isolation",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "sql-verrous-interblocages": {
    "label": "Verrous et interblocages",
+   "section": null,
+   "card": "sql",
+   "last_practice": null,
+   "measured": false,
+   "state": {
+    "value": "non rencontrée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "sql-procedures-declencheurs": {
+   "label": "Procédures stockées, fonctions et déclencheurs",
    "section": null,
    "card": "sql",
    "last_practice": null,
@@ -35807,65 +35807,65 @@ window.SYSTEM_STATE = {
    "secu-use-after-free": "Use-after-free",
    "algorithmique-invariant-boucle": "Loop invariant",
    "algorithmique-table-hachage": "Hash table (collisions, load factor)",
-   "algorithmique-diviser-regner": "Divide and conquer",
    "algorithmique-file-priorite": "Heap and priority queue",
+   "algorithmique-diviser-regner": "Divide and conquer",
    "algorithmique-plus-courts-chemins": "Shortest paths (Dijkstra, A*)",
-   "algorithmique-arbres-equilibres": "Balanced trees",
-   "algorithmique-automates": "Finite automata and Turing machine",
-   "algorithmique-minimax": "Minimax and alpha-beta pruning",
    "algorithmique-union-find": "Union-find and minimum spanning tree",
+   "algorithmique-arbres-equilibres": "Balanced trees",
+   "algorithmique-minimax": "Minimax and alpha-beta pruning",
+   "algorithmique-automates": "Finite automata and Turing machine",
    "algorithmique-reduction-sat": "Reducing a problem to SAT",
+   "algorithmique-calculabilite": "Computability and the halting problem",
    "algorithmique-np-completude": "NP-completeness and reductions",
    "algorithmique-solveurs-sat": "SAT solvers (DPLL, CDCL)",
+   "algorithmique-approximation": "Approximation algorithms",
+   "algorithmique-probabilistes": "Randomized algorithms",
    "algorithmique-flots": "Network flows",
    "algorithmique-chaines": "String algorithms (KMP, suffix arrays)",
-   "algorithmique-probabilistes": "Randomized algorithms",
-   "algorithmique-approximation": "Approximation algorithms",
    "algorithmique-structures-cache": "Cache-aware data structures",
-   "algorithmique-calculabilite": "Computability and the halting problem",
    "ml-entrainement-test": "Training, validation and test sets",
    "ml-surapprentissage": "Overfitting and underfitting",
    "ml-regression-logistique": "Logistic regression and multiclass classification",
    "ml-metriques-classification": "Metrics (precision, recall, F1, confusion matrix, ROC; explained variance)",
    "ml-validation-croisee": "Cross-validation and model comparison",
    "ml-ingenierie-caracteristiques": "Feature engineering",
+   "ml-scikit-learn": "scikit-learn",
    "ml-arbres-forets": "Decision trees, forests and boosting (XGBoost)",
    "ml-clustering": "Clustering (k-means)",
    "ml-reduction-dimension": "Dimensionality reduction (PCA)",
    "ml-perceptron-multicouche": "Multilayer perceptron (layers, activations)",
    "ml-retropropagation": "Backpropagation",
    "ml-regularisation": "Regularization (L1, L2, dropout, early stopping)",
-   "ml-scikit-learn": "scikit-learn",
    "ml-cnn-images": "Convolutional networks and image augmentation",
    "ml-ia-responsable": "Responsible AI (bias, fairness, privacy and consent)",
-   "ml-apprentissage-renforcement": "Reinforcement learning (reward, exploration, Q-learning)",
-   "ml-reseaux-recurrents": "Recurrent neural networks (RNN, LSTM)",
    "ml-pytorch": "Deep learning frameworks (PyTorch)",
    "ml-entrainement-gpu": "GPU training (batches, mixed precision)",
    "ml-hyperparametres": "Hyperparameter search",
    "ml-desequilibre-classes": "Imbalanced classes",
+   "ml-reseaux-recurrents": "Recurrent neural networks (RNN, LSTM)",
+   "ml-apprentissage-renforcement": "Reinforcement learning (reward, exploration, Q-learning)",
+   "ml-suivi-experiences": "Experiment tracking, model registry, data versioning",
    "ml-pipelines-mlops": "Automated pipelines and continuous training (Kubeflow, Vertex AI Pipelines)",
    "ml-service-modeles": "Model serving (online, batch, scaling)",
    "ml-surveillance-derive": "Production monitoring and data drift",
-   "ml-suivi-experiences": "Experiment tracking, model registry, data versioning",
    "ml-feature-store": "Feature store",
    "ml-solutions-low-code": "Low-code cloud solutions (BigQuery ML, AutoML, Vertex AI)",
    "ml-biais-variance": "Bias-variance tradeoff and learning theory",
    "ml-optimisation-convexe": "Convex optimization",
-   "ml-entrainement-distribue": "Distributed training (data and model parallelism)",
    "ml-interpretabilite": "Interpretability (SHAP, attributions)",
    "ml-modeles-generatifs": "Generative models (VAE, GAN, diffusion)",
    "ml-inference-bayesienne": "Bayesian inference",
    "ml-auto-supervise": "Self-supervised learning",
+   "ml-entrainement-distribue": "Distributed training (data and model parallelism)",
    "ml-robustesse-adversariale": "Robustness to adversarial examples",
    "c-alignement-remplissage": "Structure alignment and padding (`sizeof`)",
    "c-symboles-sections": "Symbols, visibility and sections (`.text`, `.data`, `.bss`)",
    "c-sauts-non-locaux": "Non-local jumps (`setjmp`, `longjmp`)",
    "c-aliasing-strict": "Strict aliasing rule",
    "c-atomiques-modele-memoire": "Atomics and the C11 memory model",
-   "c-allocateur-maison": "Writing an allocator (free lists, fragmentation)",
-   "c-performance-cache": "Performance and cache (locality, measurement)",
    "c-durcissement": "Hardening (`_FORTIFY_SOURCE`, canaries, PIE, RELRO)",
+   "c-performance-cache": "Performance and cache (locality, measurement)",
+   "c-allocateur-maison": "Writing an allocator (free lists, fragmentation)",
    "c-assembleur-en-ligne": "Inline assembly (constraints, clobbered registers)",
    "cpp-pointeurs-intelligents": "Smart pointers (`unique_ptr`, `shared_ptr`, `weak_ptr`)",
    "cpp-specialisation-templates": "Template specialization",
@@ -35883,15 +35883,15 @@ window.SYSTEM_STATE = {
    "web-migrations": "Schema migrations",
    "web-cors": "Cross-origin resource sharing (CORS)",
    "web-courriels": "Sending emails and email address verification",
-   "web-tests-integration": "Functional and integration tests",
    "web-commandes-console": "Framework console commands",
-   "web-oauth-oidc": "Third-party sign-in (OAuth 2.0, OpenID Connect)",
+   "web-tests-integration": "Functional and integration tests",
    "web-jwt": "JWT tokens (signature, expiration, revocation)",
-   "web-temps-reel": "Real-time communication (WebSockets, server-sent events)",
+   "web-oauth-oidc": "Third-party sign-in (OAuth 2.0, OpenID Connect)",
    "web-taches-fond": "Background jobs and message queues",
    "web-cache": "Caching (HTTP, application, Redis)",
-   "web-streaming-media": "Media streaming (range requests, video streams)",
+   "web-temps-reel": "Real-time communication (WebSockets, server-sent events)",
    "web-graphql": "GraphQL",
+   "web-streaming-media": "Media streaming (range requests, video streams)",
    "web-deploiement": "Deployment (twelve-factor app, reverse proxy, containers)",
    "web-observabilite": "Application logs and metrics",
    "web-tests-bout-en-bout": "End-to-end tests",
@@ -35906,11 +35906,11 @@ window.SYSTEM_STATE = {
    "docker-registre-etiquettes": "Registry and tags (`login`, `push`, `pull`, `tag`, deletion)",
    "docker-installation-demon": "Installing and configuring the engine (`daemon.json`, logging drivers, backup)",
    "docker-multi-etapes": "Multi-stage build",
+   "docker-construction-reproductible": "Reproducible builds (pinned versions, BuildKit)",
    "docker-pilotes-stockage": "Storage drivers (overlayfs, writable layer)",
    "docker-limites-ressources": "Resource limits (CPU, memory)",
    "docker-rootless-capacites": "Rootless mode, capabilities and user namespaces",
    "docker-journalisation": "Logging and monitoring",
-   "docker-construction-reproductible": "Reproducible builds (pinned versions, BuildKit)",
    "docker-swarm": "Swarm (services, stacks, nodes, scaling)",
    "docker-kubernetes-bases": "Kubernetes basics (pods, deployments, services, persistent volumes, ConfigMap)",
    "docker-oci-runtime": "OCI standard and runtime (runc, containerd)",
@@ -35924,9 +35924,9 @@ window.SYSTEM_STATE = {
    "infographie-modele-hierarchique": "Hierarchical model (matrix stack)",
    "infographie-quaternions": "Quaternions",
    "infographie-matrice-normales": "Normal matrix",
-   "infographie-squelette": "Skeletal animation",
    "infographie-instanciation": "Instancing and reduction of draw calls",
    "infographie-ombres": "Shadows using depth maps (shadow mapping)",
+   "infographie-squelette": "Skeletal animation",
    "infographie-pbr": "Physically based rendering (PBR)",
    "infographie-rendu-differe": "Deferred rendering",
    "infographie-gpu-internes": "GPU internals and CPU-GPU synchronization",
@@ -35939,15 +35939,15 @@ window.SYSTEM_STATE = {
    "js-iterateurs-generateurs": "Iterators and generators",
    "js-node-npm": "Node.js, npm and `package.json`",
    "ts-generiques": "TypeScript: generics",
-   "js-composants-interface": "Component-based UI (React: components, props, state, hooks)",
-   "js-etat-application": "Application state (Redux: store, actions, pure reducers)",
    "js-tests": "Testing (Jest or Vitest, mocks, coverage)",
    "js-outils-construction": "Build tools (Vite or webpack, transpilation, source maps)",
-   "ts-types-avances": "TypeScript: conditional and mapped types, inference, type guards",
-   "ts-configuration": "TypeScript: `tsconfig` and strict mode",
+   "js-composants-interface": "Component-based UI (React: components, props, state, hooks)",
+   "js-etat-application": "Application state (Redux: store, actions, pure reducers)",
    "js-canvas-animation": "Canvas 2D and animation (`requestAnimationFrame`)",
-   "js-mobile-multiplateforme": "Cross-platform mobile apps (React Native)",
+   "ts-configuration": "TypeScript: `tsconfig` and strict mode",
+   "ts-types-avances": "TypeScript: conditional and mapped types, inference, type guards",
    "js-proxy-reflect": "`Proxy`, `Reflect` and metaprogramming",
+   "js-mobile-multiplateforme": "Cross-platform mobile apps (React Native)",
    "js-moteur-jit": "Engine and just-in-time compilation (V8: hidden classes, inline caches)",
    "js-specification": "ECMAScript specification (abstract operations)",
    "js-node-libuv": "Node.js event loop (libuv, phases)",
@@ -35957,22 +35957,22 @@ window.SYSTEM_STATE = {
    "ts-compilateur": "TypeScript: compiler API and transformations",
    "js-webassembly": "WebAssembly from JavaScript",
    "linux-editeur-texte": "Editing a file in the console (`vi`)",
+   "linux-umask-bits-speciaux": "Default permissions (`umask`) and special bits (setgid on directory, sticky bit)",
+   "linux-tables-partitions": "Partition tables MBR and GPT (`fdisk`, `gdisk`, `parted`)",
    "linux-systemes-fichiers": "File systems (ext4, XFS, vfat; inode, block, journal; `mkfs`, `fsck`, `df`, `du`)",
+   "linux-swap": "Swap space (partition or file, `mkswap`, `swapon`)",
    "linux-init-systemd": "Boot management: systemd (units, targets, default target, enabling at boot) and System V (`/etc/inittab`, runlevels, `rc` scripts)",
    "linux-planification-taches": "Scheduled tasks (`at`, cron, systemd timers)",
-   "linux-swap": "Swap space (partition or file, `mkswap`, `swapon`)",
-   "linux-tables-partitions": "Partition tables MBR and GPT (`fdisk`, `gdisk`, `parted`)",
-   "linux-umask-bits-speciaux": "Default permissions (`umask`) and special bits (setgid on directory, sticky bit)",
-   "linux-lvm-raid": "Logical volumes (LVM: physical volumes, volume groups, extension) and software RAID",
-   "linux-namespaces-cgroups": "Namespaces and cgroups (basis of containers)",
+   "linux-acl": "Access control lists (`getfacl`, `setfacl`)",
    "linux-setuid-capacites": "`setuid` and POSIX capabilities (partial privilege for a program)",
+   "linux-limites-ressources": "Resource limits (`ulimit`, `limits.conf`)",
    "linux-diagnostic-performance": "Diagnostics (load, `vmstat`, `iostat`, `strace`, `lsof`, `tuned` profiles)",
+   "linux-namespaces-cgroups": "Namespaces and cgroups (basis of containers)",
+   "linux-lvm-raid": "Logical volumes (LVM: physical volumes, volume groups, extension) and software RAID",
    "linux-recuperation-demarrage": "Recovering control at boot (rescue mode, forgotten root password, repair)",
    "linux-selinux-administration": "SELinux in practice (modes, contexts, restoring, port labels, booleans)",
-   "linux-limites-ressources": "Resource limits (`ulimit`, `limits.conf`)",
-   "linux-acl": "Access control lists (`getfacl`, `setfacl`)",
-   "linux-git-administration": "Git for administration (repository, commit, branch, versioned configuration)",
    "linux-gpg-chiffrement": "Encrypting and signing data (GPG)",
+   "linux-git-administration": "Git for administration (repository, commit, branch, versioned configuration)",
    "linux-securite-mac": "Custom MAC policies (SELinux module, AppArmor profile)",
    "linux-ordonnanceur-priorites": "Scheduler from the administrator's view (CFS, real-time, CPU affinity)",
    "linux-memoire-virtuelle-admin": "Memory under load (page cache, overcommit, OOM killer)",
@@ -35993,18 +35993,18 @@ window.SYSTEM_STATE = {
    "llm-sorties-structurees": "Controlling output (format, JSON)",
    "llm-cas-usage": "Use cases (conversational assistant, summarization, extraction)",
    "llm-chaine-pensee": "Chain of thought",
+   "llm-appel-outils": "Tool calling",
+   "llm-agents": "Agents (loop, planning, memory)",
    "llm-rag": "Retrieval-augmented generation (RAG)",
    "llm-bases-vectorielles": "Vector databases",
    "llm-decoupage-curation": "Preparing a corpus for RAG (curation, chunking, indexing)",
-   "llm-appel-outils": "Tool calling",
-   "llm-agents": "Agents (loop, planning, memory)",
    "llm-evaluation": "Evaluation (quantitative and qualitative metrics, benchmarks, judge model)",
+   "llm-garde-fous": "Guardrails and prompt injection",
+   "llm-cout-latence": "Cost per token, latency and prompt caching",
+   "llm-bibliotheques-nlp": "NLP libraries in Python (Hugging Face `transformers`, `tokenizers`, spaCy)",
    "llm-transformeur": "Transformer architecture (encoder, decoder)",
    "llm-attention": "Attention mechanism (self-attention, heads, positions)",
    "llm-preparation-donnees": "Preparing training data (cleaning, deduplication, collection)",
-   "llm-garde-fous": "Guardrails and prompt injection",
-   "llm-bibliotheques-nlp": "NLP libraries in Python (Hugging Face `transformers`, `tokenizers`, spaCy)",
-   "llm-cout-latence": "Cost per token, latency and prompt caching",
    "llm-pre-entrainement": "Pretraining",
    "llm-fine-tuning": "Supervised fine-tuning",
    "llm-peft-lora": "Parameter-efficient fine-tuning (LoRA)",
@@ -36038,10 +36038,10 @@ window.SYSTEM_STATE = {
    "maths-entropie-croisee": "Entropy and cross-entropy (log loss)",
    "maths-valeurs-propres": "Eigenvalues and eigenvectors, diagonalization",
    "maths-svd": "Singular value decomposition (SVD)",
+   "maths-normes-matricielles": "Matrix norms and conditioning",
    "maths-jacobienne-hessienne": "Jacobian matrix and Hessian matrix",
    "maths-convexite": "Convex functions, local and global minima",
    "maths-tests-statistiques": "Hypothesis testing, p-value and confidence intervals",
-   "maths-normes-matricielles": "Matrix norms and conditioning",
    "maths-theorie-information": "Information theory (Kullback-Leibler divergence, mutual information)",
    "maths-chaines-markov": "Markov chains and Markov decision processes",
    "maths-optimisation-contrainte": "Constrained optimization (Lagrange multipliers, duality)",
@@ -36051,9 +36051,9 @@ window.SYSTEM_STATE = {
    "maths-transformee-discrete": "Discrete and fast Fourier transform (FFT), complexity",
    "noyau-registres-pile-x86": "x86 registers and stack (`eip`, `esp`, `ebp`, `push`, `pop`)",
    "noyau-convention-appel": "Calling conventions and stack frame (arguments, saved registers, ABI)",
-   "noyau-multiboot-grub": "Multiboot boot (header, GRUB loads the kernel, assembly entry point)",
-   "noyau-script-edition-liens": "Linker script (sections, load address)",
    "noyau-compilation-autonome": "Freestanding build (`-ffreestanding`, `-nostdlib`, i386 cross-compiler)",
+   "noyau-script-edition-liens": "Linker script (sections, load address)",
+   "noyau-multiboot-grub": "Multiboot boot (header, GRUB loads the kernel, assembly entry point)",
    "noyau-memoire-video-texte": "Text mode display (`0xB8000` memory, character and attribute)",
    "noyau-ports-entree-sortie": "I/O ports (`in`, `out`) and PS/2 keyboard (scancodes)",
    "noyau-gdt-segmentation": "Segmentation and GDT (descriptors, selectors, `lgdt`)",
@@ -36082,18 +36082,18 @@ window.SYSTEM_STATE = {
    "php-composer": "Composer and dependencies",
    "php-exceptions": "Exceptions",
    "php-typage-strict": "Type declarations and `strict_types`",
-   "php-tests-phpunit": "Testing with PHPUnit",
    "php-formats-donnees": "Data formats (JSON, XML, dates with `DateTime`)",
    "php-expressions-regulieres": "Regular expressions (PCRE)",
+   "php-tests-phpunit": "Testing with PHPUnit",
    "php-interfaces-traits": "Interfaces, abstract classes and traits",
-   "php-injection-dependances": "Dependency injection",
    "php-generateurs": "Generators and iterators",
-   "php-psr": "PSR recommendations (HTTP, logging, style)",
-   "php-opcache": "OPcache and application caching",
-   "php-nouveautes-8": "PHP 8 features (`enum`, `readonly`, `match`, named arguments)",
-   "php-api-rest": "REST API in PHP",
-   "php-flux-fichiers": "Files, streams and stream contexts",
    "php-spl": "Standard library (SPL: data structures, iterators, exceptions)",
+   "php-flux-fichiers": "Files, streams and stream contexts",
+   "php-nouveautes-8": "PHP 8 features (`enum`, `readonly`, `match`, named arguments)",
+   "php-injection-dependances": "Dependency injection",
+   "php-psr": "PSR recommendations (HTTP, logging, style)",
+   "php-api-rest": "REST API in PHP",
+   "php-opcache": "OPcache and application caching",
    "php-moteur-zend": "Zend engine (zval, reference counting, garbage collector)",
    "php-profilage": "Profiling (Xdebug, Blackfire)",
    "php-reflexion-attributs": "Reflection and attributes",
@@ -36109,12 +36109,12 @@ window.SYSTEM_STATE = {
    "fonctionnel-modules-signatures": "Modules and signatures (`.mli` interface, abstract type)",
    "fonctionnel-json-parsing": "Parsing JSON into your own types",
    "fonctionnel-foncteurs": "Functors (parameterized modules)",
-   "fonctionnel-variants-polymorphes": "Polymorphic variants",
-   "fonctionnel-objets": "OCaml objects and classes",
    "fonctionnel-monades": "Monads and `let*` binding operators",
    "fonctionnel-modules-premiere-classe": "First-class modules",
-   "fonctionnel-continuations": "Continuation-passing style",
+   "fonctionnel-variants-polymorphes": "Polymorphic variants",
+   "fonctionnel-objets": "OCaml objects and classes",
    "fonctionnel-types-fantomes": "Phantom types and abstract types to enforce invariants",
+   "fonctionnel-continuations": "Continuation-passing style",
    "fonctionnel-gadt": "Generalized algebraic data types (GADTs)",
    "fonctionnel-hindley-milner": "Hindley-Milner type inference algorithm",
    "fonctionnel-effets-ocaml5": "Effect handlers and OCaml 5 domains",
@@ -36123,11 +36123,11 @@ window.SYSTEM_STATE = {
    "fonctionnel-lambda-calcul": "Lambda calculus",
    "fonctionnel-optimisation-flambda": "Compiler optimization (flambda, inlining)",
    "fonctionnel-structures-persistantes": "Persistent data structures and sharing",
-   "python-decorateurs": "Decorators",
    "python-methodes-classe": "Class and static methods, callable objects",
+   "python-decorateurs": "Decorators",
+   "python-journalisation": "Logging (`logging`, handlers, propagation, JSON)",
    "python-http-rest": "HTTP and REST APIs",
    "python-sqlite": "SQLite from Python",
-   "python-journalisation": "Logging (`logging`, handlers, propagation, JSON)",
    "python-descripteurs": "Descriptors and attribute lookup rules",
    "python-abc-metaclasses": "Abstract base classes, metaclasses, `__init_subclass__`, registries",
    "python-groupes-exceptions": "Chained exceptions, notes, `ExceptionGroup` and `except*`",
@@ -36150,17 +36150,17 @@ window.SYSTEM_STATE = {
    "python-strategies-livraison": "Release strategies (rebase, cherry-pick, versions, feature flags, decision tracking)",
    "reseau-modele-couches": "Layered model (link, network, transport, application)",
    "reseau-outils-diagnostic": "Diagnostic tools (`ping`, `ip`, `ss`, `traceroute`, `dig`)",
-   "reseau-pare-feu": "Firewall (nftables, iptables, firewalld: filtering, default policy)",
-   "reseau-nat-redirection": "Network address translation (NAT) and port redirection",
-   "reseau-synchronisation-heure": "Time synchronization (NTP, chrony)",
    "reseau-dhcp": "Automatic address assignment (DHCP)",
+   "reseau-nat-redirection": "Network address translation (NAT) and port redirection",
+   "reseau-pare-feu": "Firewall (nftables, iptables, firewalld: filtering, default policy)",
    "reseau-sockets": "Socket programming (`socket`, `bind`, `listen`, `accept`, `poll`, network endianness)",
    "reseau-capture-paquets": "Packet capture (`tcpdump`, Wireshark)",
-   "reseau-partages-nfs-autofs": "Remote file systems and automounting (NFS, autofs, network block devices)",
-   "reseau-mta-courrier": "Mail (mail transfer agent, SMTP)",
-   "reseau-vpn-tunnels": "VPN and tunnels (WireGuard, SSH tunnels)",
-   "reseau-annuaire-ldap": "Accounts from an LDAP directory",
+   "reseau-synchronisation-heure": "Time synchronization (NTP, chrony)",
    "reseau-vlan": "VLAN",
+   "reseau-vpn-tunnels": "VPN and tunnels (WireGuard, SSH tunnels)",
+   "reseau-partages-nfs-autofs": "Remote file systems and automounting (NFS, autofs, network block devices)",
+   "reseau-annuaire-ldap": "Accounts from an LDAP directory",
+   "reseau-mta-courrier": "Mail (mail transfer agent, SMTP)",
    "reseau-congestion-tcp": "TCP congestion control",
    "reseau-ipv6-avance": "Advanced IPv6 (autoconfiguration, neighbor discovery)",
    "reseau-routage-dynamique": "Dynamic routing (BGP, OSPF)",
@@ -36172,14 +36172,14 @@ window.SYSTEM_STATE = {
    "secu-outils-inspection": "Inspecting a binary (`file`, `strings`, `readelf`, `ltrace`, `strace`)",
    "secu-desassemblage-lecture": "Reading disassembly (`objdump`, functions, jumps, calls)",
    "secu-debogueur-analyse": "Dynamic analysis with a debugger (`gdb`, WinDbg: breakpoints, memory, crash)",
-   "secu-pile-appels-exploitation": "Call stack from an attacker's view (local variables, saved frame, return address)",
    "secu-memoire-shellcode-bases": "Executable memory and the shellcode principle (injected code run by the process)",
+   "secu-pile-appels-exploitation": "Call stack from an attacker's view (local variables, saved frame, return address)",
    "secu-escalade-suid": "Privilege escalation through a SUID program",
    "secu-controle-flot": "Hijacking control flow (return address, hidden function)",
    "secu-shellcode-ecriture": "Writing a shellcode from scratch (system calls, forbidden bytes)",
+   "secu-nx-dep": "Non-executable stack (NX, DEP)",
    "secu-ret2libc": "Return-to-libc (ret2libc)",
    "secu-rop-chaines": "Return-oriented programming (gadgets, chains, payload decoders)",
-   "secu-nx-dep": "Non-executable stack (NX, DEP)",
    "secu-canari": "Stack canary and how to bypass it",
    "secu-aslr-pie": "Address randomization (ASLR, PIE)",
    "secu-plt-got": "PLT and GOT (dynamic resolution, GOT overwrite)",
@@ -36188,17 +36188,17 @@ window.SYSTEM_STATE = {
    "secu-recherche-bugs": "Finding a vulnerability by reading a binary",
    "secu-fuite-adresse": "Address leak and base address calculation",
    "secu-stack-pivot": "Stack pivot (moving the stack)",
+   "secu-ret2dlresolve": "Hijacking the dynamic resolver (ret2dlresolve)",
+   "secu-one-gadget-relro": "One-gadget and RELRO",
    "secu-tas-agencement": "Heap layout (chunks, glibc free lists)",
    "secu-tcache-fastbin": "tcache and fastbin attacks",
    "secu-exploitation-distance": "Blind remote exploitation of a service",
-   "secu-ret2dlresolve": "Hijacking the dynamic resolver (ret2dlresolve)",
-   "secu-one-gadget-relro": "One-gadget and RELRO",
+   "secu-fuzzing": "Fuzzing, with and without source code",
+   "secu-environnements-restreints": "Escaping a restricted environment (restricted shell, kiosk)",
    "secu-windows-execution-memoire": "Execution and memory on Windows (PE format, processes, modules)",
    "secu-seh": "Overflow overwriting the Windows exception handler (SEH)",
    "secu-egghunter": "Payload too large for the available space: egghunter",
    "secu-windows-dep-aslr": "Bypassing DEP and ASLR on Windows",
-   "secu-fuzzing": "Fuzzing, with and without source code",
-   "secu-environnements-restreints": "Escaping a restricted environment (restricted shell, kiosk)",
    "secu-house-of": "House-of techniques (heap metadata corruption)",
    "secu-fsop": "Hijacking `FILE` structures (FSOP)",
    "secu-srop": "Return via `sigreturn` (SROP)",
@@ -36209,11 +36209,11 @@ window.SYSTEM_STATE = {
    "secu-evasion-poste": "Evading host controls and escalating privileges on the machine",
    "secu-acces-reseau": "Gaining network access and manipulating infrastructure (network access control, routing)",
    "secu-allocateurs-durcis": "Hardened allocators and their limits",
+   "shell-decoupage-mots": "Word splitting and quoting pitfalls (`IFS`, `\"$@\"`)",
    "shell-tableaux-bash": "Bash arrays (indexed and associative)",
    "shell-trap": "`trap` (cleanup on exit, signals)",
    "shell-getopts": "Reading script options (`getopts`)",
    "shell-portabilite-posix": "POSIX sh versus Bash (bashisms, `dash`)",
-   "shell-decoupage-mots": "Word splitting and quoting pitfalls (`IFS`, `\"$@\"`)",
    "shell-ordre-expansions": "Order of expansions (braces, tilde, parameters, command, splitting, globbing)",
    "shell-descripteurs-avances": "Advanced file descriptors (`exec 3>`, order of `2>&1`, `<( )`)",
    "shell-fifo-coproc": "Named FIFOs and `coproc`",
@@ -36225,24 +36225,24 @@ window.SYSTEM_STATE = {
    "sql-tables-cle-primaire": "Table, row, column, primary key: link with an entity-relationship diagram",
    "sql-filtres-courants": "Common filters (`LIKE`, `IN`, `BETWEEN`, `DISTINCT`, aliases)",
    "sql-jointures": "Joins (inner, outer, cross, self-join)",
-   "sql-having": "Filtering groups (`HAVING`)",
    "sql-sous-requetes": "Subqueries (correlated or not, `EXISTS`)",
-   "sql-contraintes": "Constraints (foreign key, `UNIQUE`, `CHECK`)",
-   "sql-normalisation": "Normalization (first to third normal form)",
-   "sql-transactions-acid": "Transactions and ACID (`COMMIT`, `ROLLBACK`, `SAVEPOINT`)",
-   "sql-index": "Indexes (principles, write cost)",
-   "sql-vues": "Views",
+   "sql-having": "Filtering groups (`HAVING`)",
    "sql-case-fonctions": "`CASE`, text, number and date functions, type conversions",
    "sql-ensembles": "Set operations (`UNION`, `INTERSECT`, `EXCEPT`)",
    "sql-definition-tables": "Defining tables (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`)",
+   "sql-contraintes": "Constraints (foreign key, `UNIQUE`, `CHECK`)",
+   "sql-normalisation": "Normalization (first to third normal form)",
+   "sql-vues": "Views",
+   "sql-index": "Indexes (principles, write cost)",
+   "sql-transactions-acid": "Transactions and ACID (`COMMIT`, `ROLLBACK`, `SAVEPOINT`)",
    "sql-fenetrage": "Window functions (`OVER`, `PARTITION BY`)",
    "sql-cte-recursives": "Common table expressions, including recursive ones",
-   "sql-plans-execution": "Execution plans",
-   "sql-niveaux-isolation": "Isolation levels",
-   "sql-procedures-declencheurs": "Stored procedures, functions and triggers",
    "sql-modelisation": "Modeling (cardinalities, deliberate denormalization)",
+   "sql-plans-execution": "Execution plans",
    "sql-optimisation-requetes": "Query optimization (sargability, covering indexes)",
+   "sql-niveaux-isolation": "Isolation levels",
    "sql-verrous-interblocages": "Locks and deadlocks",
+   "sql-procedures-declencheurs": "Stored procedures, functions and triggers",
    "sql-sequences-synonymes": "Sequences and synonyms",
    "sql-dictionnaire-donnees": "Data dictionary (catalog views)",
    "sql-fuseaux-horaires": "Dates and time zones",
