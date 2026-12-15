@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 467,
+   "lines_read": 470,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3242,
+   "lines_read": 3299,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 475,
+   "lines_read": 495,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 467,
+   "lines_read": 470,
    "observed_at": null
   },
   {
@@ -489,7 +489,7 @@ window.SYSTEM_STATE = {
      "reason_code": "level_fact_missing"
     },
     "bench": {
-     "ready": false,
+     "ready": true,
      "requirements": [
       {
        "tier": "débutant",
@@ -500,7 +500,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "intermédiaire",
        "at_least": "appliquée",
-       "value": 16,
+       "value": 17,
        "total": 17
       }
      ]
@@ -2327,12 +2327,12 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 7,
+      "measured": 8,
       "total": 11
      },
      {
       "name": "avancé",
-      "measured": 0,
+      "measured": 3,
       "total": 10
      },
      {
@@ -5879,10 +5879,10 @@ window.SYSTEM_STATE = {
    "label": "Bibliothèque partagée contre statique",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-11",
+   "last_practice": "2026-12-12",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -5891,6 +5891,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-12-11"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-13"
     }
    ]
   },
@@ -11212,6 +11217,19 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "web-placement-css": {
+   "label": "Placement CSS (repère `relative`, élément `absolute`, hauteur en `vh`)",
+   "section": "Développement web",
+   "card": null,
+   "last_practice": "2026-12-14",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "principes-cycle-jusqu-a-arret": {
    "label": "Répéter un cycle jusqu'à une condition d'arrêt (boucle principale, récursion)",
    "section": "Principes",
@@ -11635,9 +11653,9 @@ window.SYSTEM_STATE = {
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
    "last_practice": "2026-12-04",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "en cours",
     "status": "observed",
     "reason_code": null
    },
@@ -11648,9 +11666,9 @@ window.SYSTEM_STATE = {
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
    "last_practice": "2026-12-04",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "en cours",
     "status": "observed",
     "reason_code": null
    },
@@ -11965,6 +11983,54 @@ window.SYSTEM_STATE = {
     "reason_code": null
    },
    "proofs": []
+  },
+  "fonctionnel-references-mutables": {
+   "label": "Effets de bord et mutabilité (`ref`, tableaux, champs `mutable`)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-14",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-14"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  "fonctionnel-concurrence-lwt": {
+   "label": "Concurrence coopérative (promesses et threads de Lwt)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-14",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "usage",
+     "date": "2026-12-14"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-14"
+    }
+   ]
   },
   "web-televersement": {
    "label": "Téléversement et stockage de fichiers",
@@ -17484,19 +17550,6 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
-  "fonctionnel-references-mutables": {
-   "label": "Effets de bord et mutabilité (`ref`, tableaux, champs `mutable`)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "fonctionnel-json-parsing": {
    "label": "Lire un JSON vers ses propres types",
    "section": null,
@@ -17512,19 +17565,6 @@ window.SYSTEM_STATE = {
   },
   "fonctionnel-foncteurs": {
    "label": "Foncteurs (modules paramétrés)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-concurrence-lwt": {
-   "label": "Concurrence coopérative (promesses et threads de Lwt)",
    "section": null,
    "card": "programmation-fonctionnelle",
    "last_practice": null,
@@ -35659,6 +35699,8 @@ window.SYSTEM_STATE = {
    "fonctionnel-types-inference": "Basic types and type inference",
    "fonctionnel-module-open": "Modules (`module Name = struct … end`), dot access and `open`",
    "fonctionnel-unit-effets": "The `()` value (unit), functions with only effects, `let () = …`",
+   "fonctionnel-references-mutables": "Side effects and mutability (`ref`, arrays, `mutable` fields)",
+   "fonctionnel-concurrence-lwt": "Cooperative concurrency (Lwt promises and threads)",
    "web-televersement": "File uploads and storage",
    "web-routage": "Routing (URL to controller, route parameters)",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
@@ -36027,10 +36069,8 @@ window.SYSTEM_STATE = {
    "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
    "fonctionnel-polymorphisme": "Parametric polymorphism (`'a`)",
    "fonctionnel-modules-signatures": "Modules and signatures (`.mli` interface, abstract type)",
-   "fonctionnel-references-mutables": "Side effects and mutability (`ref`, arrays, `mutable` fields)",
    "fonctionnel-json-parsing": "Parsing JSON into your own types",
    "fonctionnel-foncteurs": "Functors (parameterized modules)",
-   "fonctionnel-concurrence-lwt": "Cooperative concurrency (Lwt promises and threads)",
    "fonctionnel-variants-polymorphes": "Polymorphic variants",
    "fonctionnel-objets": "OCaml objects and classes",
    "fonctionnel-monades": "Monads and `let*` binding operators",
