@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 470,
+   "lines_read": 473,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3299,
+   "lines_read": 3327,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 498,
+   "lines_read": 505,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 470,
+   "lines_read": 473,
    "observed_at": null
   },
   {
@@ -55,7 +55,7 @@ window.SYSTEM_STATE = {
    "name": "api42",
    "status": "cache",
    "lines_read": 0,
-   "observed_at": "2026-12-04"
+   "observed_at": "2026-12-15"
   }
  ],
  "level42": {
@@ -2276,7 +2276,7 @@ window.SYSTEM_STATE = {
     "tier": "débutant",
     "at_least": "comprise",
     "progress": {
-     "value": 6,
+     "value": 7,
      "status": "observed",
      "reason_code": null
     },
@@ -2350,7 +2350,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 7,
+      "measured": 8,
       "total": 11
      },
      {
@@ -11706,11 +11706,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-15"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-15"
+    }
+   ]
   },
   "fonctionnel-fonctions-valeurs": {
    "label": "Fonctions comme valeurs, curryfication, application partielle",
@@ -12067,6 +12078,78 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "usage",
      "date": "2026-12-14"
+    }
+   ]
+  },
+  "fonctionnel-listes": {
+   "label": "Listes (construction, tête et queue)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-15",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-15"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "fonctionnel-egalite-physique": {
+   "label": "Égalité structurelle `=` et égalité physique `==` (même contenu contre même objet, `!=` pour la négation physique)",
+   "section": "Programmation fonctionnelle",
+   "card": null,
+   "last_practice": "2026-12-15",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-15"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-15"
+    }
+   ]
+  },
+  "fonctionnel-flottants": {
+   "label": "Flottants (`float_of_int`, opérateurs à point `+.` `*.` `/.`, `sqrt`, `**`, `hypot`, `abs_float`, aucun mélange automatique avec les entiers)",
+   "section": "Programmation fonctionnelle",
+   "card": null,
+   "last_practice": "2026-12-15",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-15"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-15"
     }
    ]
   },
@@ -17501,19 +17584,6 @@ window.SYSTEM_STATE = {
    "label": "Compilateur JIT",
    "section": null,
    "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-listes": {
-   "label": "Listes (construction, tête et queue)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
    "state": {
@@ -35344,6 +35414,54 @@ window.SYSTEM_STATE = {
      "status": "observed",
      "reason_code": null
     }
+   },
+   {
+    "id": "1816",
+    "name": "Worldbuilder",
+    "description": "You didn't just explore uncharted space: you put a new world on the map. Somewhere out there, testers are landing on something you built.",
+    "obtained_on": null,
+    "title": null,
+    "obtained": {
+     "value": false,
+     "status": "observed",
+     "reason_code": null
+    }
+   },
+   {
+    "id": "1818",
+    "name": "MDM 2026 Exhibitor",
+    "description": "Represented 42 Lyon as an exhibitor at the Mondial des Métiers 2026.",
+    "obtained_on": null,
+    "title": null,
+    "obtained": {
+     "value": false,
+     "status": "observed",
+     "reason_code": null
+    }
+   },
+   {
+    "id": "1819",
+    "name": "Holly Hutton",
+    "description": "Hai vinto il torneo di biliardino nel ruolo di attaccante ⚽",
+    "obtained_on": null,
+    "title": null,
+    "obtained": {
+     "value": false,
+     "status": "observed",
+     "reason_code": null
+    }
+   },
+   {
+    "id": "1820",
+    "name": "Benji Price",
+    "description": "Hai vinto il torneo di biliardino nel ruolo di portiere ⚽",
+    "obtained_on": null,
+    "title": null,
+    "obtained": {
+     "value": false,
+     "status": "observed",
+     "reason_code": null
+    }
    }
   ]
  },
@@ -35739,6 +35857,7 @@ window.SYSTEM_STATE = {
    "fonctionnel-unit-effets": "The `()` value (unit), functions with only effects, `let () = …`",
    "fonctionnel-references-mutables": "Side effects and mutability (`ref`, arrays, `mutable` fields)",
    "fonctionnel-concurrence-lwt": "Cooperative concurrency (Lwt promises and threads)",
+   "fonctionnel-listes": "Lists (construction, head and tail)",
    "web-televersement": "File uploads and storage",
    "web-routage": "Routing (URL to controller, route parameters)",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
@@ -36101,7 +36220,6 @@ window.SYSTEM_STATE = {
    "php-asynchrone": "Asynchronous programming (Fibers, event loop)",
    "php-deserialisation": "Unsafe deserialization and object injection",
    "php-jit": "JIT compiler",
-   "fonctionnel-listes": "Lists (construction, head and tail)",
    "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
    "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
    "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
