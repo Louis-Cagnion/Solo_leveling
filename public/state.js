@@ -30,7 +30,7 @@ window.SYSTEM_STATE = {
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 495,
+   "lines_read": 496,
    "observed_at": null
   },
   {
@@ -262,6 +262,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 7,
      "status": "observed",
@@ -367,6 +369,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 12,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 10,
      "status": "observed",
@@ -483,6 +487,8 @@ window.SYSTEM_STATE = {
     "rank": "C",
     "condition": "fait niveau « intermédiaire »",
     "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
      "value": null,
      "status": "insufficient",
@@ -730,6 +736,8 @@ window.SYSTEM_STATE = {
     "rank": "C",
     "condition": "fait niveau « intermédiaire »",
     "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
      "value": null,
      "status": "insufficient",
@@ -935,6 +943,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 7,
      "status": "observed",
@@ -1108,6 +1118,8 @@ window.SYSTEM_STATE = {
     "rank": "C",
     "condition": "fait niveau « intermédiaire »",
     "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
      "value": null,
      "status": "insufficient",
@@ -1230,6 +1242,8 @@ window.SYSTEM_STATE = {
     "rank": "C",
     "condition": "fait niveau « intermédiaire »",
     "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
      "value": null,
      "status": "insufficient",
@@ -1351,6 +1365,8 @@ window.SYSTEM_STATE = {
     "rank": "C",
     "condition": "fait niveau « intermédiaire »",
     "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
      "value": null,
      "status": "insufficient",
@@ -1537,6 +1553,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 13,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 12,
      "status": "observed",
@@ -1794,6 +1812,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 0,
      "status": "observed",
@@ -1910,6 +1930,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 9,
      "status": "observed",
@@ -2023,6 +2045,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 11,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 10,
      "status": "observed",
@@ -2138,6 +2162,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 5,
      "status": "observed",
@@ -2247,6 +2273,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 11,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 6,
      "status": "observed",
@@ -2356,6 +2384,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 14,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 12,
      "status": "observed",
@@ -2595,6 +2625,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 6,
      "status": "observed",
@@ -2699,6 +2731,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 10,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 4,
      "status": "observed",
@@ -2816,6 +2850,8 @@ window.SYSTEM_STATE = {
     "rank": "C",
     "condition": "fait niveau « intermédiaire »",
     "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
      "value": null,
      "status": "insufficient",
@@ -2938,6 +2974,8 @@ window.SYSTEM_STATE = {
     "rank": "D",
     "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
     "total": 8,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
      "value": 6,
      "status": "observed",
