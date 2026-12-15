@@ -204,8 +204,8 @@ const STRINGS_FR = {
   'section.rank_state': 'au moins « {state} »',
   'section.rank_none': 'Rang {rank} : palier non exigé',
   'section.tier_order': (
-    'Notions dans l\'ordre fixe de la carte : il ne change pas avec leur état, contrairement '
-    + 'à la vue du domaine, qui place les notions colorées d\'abord.'
+    'Notions classées dans l\'ordre d\'apprentissage prévu, des bases vers le plus '
+    + 'spécialisé, quel que soit leur état.'
   ),
   'section.pager': 'Pages du palier {tier}',
   'section.page_prev': 'Page précédente',

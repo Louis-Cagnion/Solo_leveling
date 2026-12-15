@@ -198,8 +198,8 @@ window.STRINGS_EN = {
   'section.rank_state': 'at least “{state}”',
   'section.rank_none': 'Rank {rank}: tier not required',
   'section.tier_order': (
-    'Concepts in the fixed order of the card: it does not change with their state, unlike '
-    + 'the domain view, which puts the coloured concepts first.'
+    'Concepts listed in the planned learning order, from the basics to the most '
+    + 'specialised, whatever their state.'
   ),
   'section.pager': 'Pages of the {tier} tier',
   'section.page_prev': 'Previous page',
