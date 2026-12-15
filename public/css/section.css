@@ -110,8 +110,17 @@
   align-items: start;
 }
 
+/* Rangées partagées avec les paliers voisins : les listes partent de la même hauteur. */
 .tier-window {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding: var(--s4);
+}
+
+.tier-window > :last-child {
+  grid-row: 3;
 }
 
 .notions {
@@ -178,8 +187,21 @@
   font-weight: 600;
 }
 
+.tier-count.is-none {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.tier-state {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
 .tier-more {
   display: inline-flex;
+  justify-self: end;
   align-items: center;
   gap: var(--s1);
   font-size: var(--fs-sm);

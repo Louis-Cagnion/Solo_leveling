@@ -136,7 +136,7 @@ const STRINGS_FR = {
   'wheel.gap.rules': 'les règles du suivi ne sont pas disponibles',
   'wheel.gap.unreadable_states': 'l’état des notions du suivi n’est pas mesurable',
   'wheel.next_rank.counted': 'Prochain rang : {rank}, avancement {value} / {total}',
-  'wheel.next_rank.unlock': 'Pour débloquer le rang {rank} : {condition} ({value} / {total})',
+  'wheel.next_rank.unlock': 'Pour débloquer le rang {rank} : {condition}',
   'wheel.next_rank.rank': 'Prochain rang : {rank}',
   'wheel.next_rank.action': 'Pour débloquer le rang {rank} : {condition}',
   'wheel.next_rank.first': (
@@ -159,7 +159,7 @@ const STRINGS_FR = {
   'wheel.next_rank.bench_ready': 'Banc accessible : les notions sont au niveau requis',
   'wheel.next_rank.bench_waiting': 'Avant le banc : {requirements}',
   'wheel.next_rank.bench_requirement': (
-    '{value} / {total} notions du palier {tier} au moins « {state} »'
+    'notions du palier {tier} au moins « {state} »'
   ),
   'wheel.next_rank.bench_empty': 'palier {tier} vide',
   'wheel.bench_level.C': 'intermédiaire',
@@ -199,6 +199,10 @@ const STRINGS_FR = {
   'section.notion_tip':
     '{label}.\nÉtat : {state}.',
   'section.detail': 'Détail',
+  'section.rank_count': 'Rang {rank} : {value}/{total}',
+  'section.rank_bench_count': 'Banc {rank} : {value}/{total}',
+  'section.rank_state': 'au moins « {state} »',
+  'section.rank_none': 'Rang {rank} : palier non exigé',
   'section.page_previous': 'Précédent',
   'section.page_next': 'Suivant',
   'section.page_range': '{from} à {to} sur {total}',

@@ -134,8 +134,85 @@ function benchText(next) {
   return `${head}. ${status}.`;
 }
 
+/**
+ * Exigence du rang suivant pour un palier : notions atteintes sur notions exigées.
+ *
+ * @param {Object} card carte adaptée (`nextRank` : rank, tier, at_least, total, progress,
+ *   bench)
+ * @param {{name: string}} tier palier de la carte
+ * @returns {{rank: string, state: string, value: number, total: number,
+ *   bench: boolean}|null} null pour un palier que le rang suivant ne compte pas
+ */
+function tierRankCount(card, tier) {
+  const next = card?.nextRank;
+  const need = next?.bench?.requirements?.find(item => item.tier === tier?.name);
+  if (need) {
+    if (!(need.total > 0)) return null;
+    return {
+      rank: next.rank,
+      state: need.at_least,
+      value: need.value,
+      total: need.total,
+      bench: true,
+    };
+  }
+  const value = next?.progress?.value;
+  if (next?.tier !== tier?.name || !Number.isInteger(value) || !(next.total > 0)) {
+    return null;
+  }
+  return {
+    rank: next.rank,
+    state: next.at_least,
+    value,
+    total: next.total,
+    bench: false,
+  };
+}
+
+/** Les deux moitiés « Rang D : 6/11 » et « au moins « comprise » » d'un compte. */
+function rankCountParts(count) {
+  const key = count.bench ? 'section.rank_bench_count' : 'section.rank_count';
+  return {
+    main: proofsI18n.t(key, {rank: count.rank, value: count.value, total: count.total}),
+    state: proofsI18n.t('section.rank_state', {
+      state: proofsIdentifierLabel(count.state),
+    }),
+  };
+}
+
+/** Texte « Rang D : 6/11 au moins « comprise » » d'un compte de tierRankCount. */
+function rankCountText(count) {
+  const {main, state} = rankCountParts(count);
+  return `${main} ${state}`;
+}
+
+/**
+ * Ligne du rang suivant d'un palier : son compte s'il est exigé, sinon « palier non exigé »
+ * quand le rang suivant compte d'autres paliers de la carte.
+ *
+ * @param {Object} card carte adaptée (`nextRank`, `tiers`)
+ * @param {{name: string}} tier palier de la carte
+ * @returns {{text: string, state: string|null, count: Object|null}|null} null si le rang
+ *   suivant ne compte aucun palier (rang E, Nation, carte au dernier rang)
+ */
+function tierRankLine(card, tier) {
+  const count = tierRankCount(card, tier);
+  if (count) {
+    const {main, state} = rankCountParts(count);
+    return {text: main, state, count};
+  }
+  const counted = Array.isArray(card?.tiers)
+    && card.tiers.some(other => tierRankCount(card, other));
+  if (!counted) return null;
+  const text = proofsI18n.t('section.rank_none', {rank: card.nextRank.rank});
+  return {text, state: null, count: null};
+}
+
 if (typeof module !== 'undefined') {
   module.exports = {
+    tierRankCount,
+    rankCountText,
+    tierRankLine,
     benchText,
     rankAssessmentText,
     proofSourceLabel,

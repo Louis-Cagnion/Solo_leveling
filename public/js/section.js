@@ -96,6 +96,14 @@ function notionRow(data, id) {
   );
 }
 
+/** Contenu du compteur de rang d'un palier : le compte, puis l'état exigé sur sa ligne. */
+function rankLineNodes(line) {
+  return [
+    el('span', {text: line.text}),
+    line.state && el('span', {className: 'tier-state', text: line.state}),
+  ];
+}
+
 /** Fenêtre d'un palier au niveau 2 : progression, lien vers le détail, notions. */
 function tierWindow(data, card, tier, order) {
   const ids = tierNotions(tier);
@@ -103,21 +111,23 @@ function tierWindow(data, card, tier, order) {
   const tone = tierTone(data, tier);
   const href = `#/c/${encodeURIComponent(card.id)}/${encodeURIComponent(tier.code)}`;
   const gap = countGap(data);
-  const progress = tierProgress(data, tier);
+  const line = tierRankLine(card, tier);
+  const counted = line?.count;
   const open = el(
     'a',
     {className: 'tier-open', attrs: {href}},
-    el('span', {
-      className: 'tier-count',
-      text: gap ? t('progress.unmeasurable') : progressText(progress),
-    }),
+    line && el(
+      'span',
+      {className: counted ? 'tier-count' : 'tier-count is-none'},
+      gap && counted ? t('progress.unmeasurable') : rankLineNodes(line),
+    ),
     el(
       'span',
       {className: 'tier-more'},
       el('span', {text: t('section.detail')}),
       icon('chevron'),
     ),
-    !gap && bar(progress.total ? progress.lit / progress.total : 0, tone),
+    counted && !gap && bar(counted.value / counted.total, tone),
   );
   let body = el('p', {className: 'empty', text: t('section.empty_tier')});
   if (unknown) {
@@ -284,7 +294,8 @@ function notionDetailRow(data, id) {
  * @param {Object} tier palier de la carte
  */
 function renderTier(root, data, card, tier) {
-  const progress = tierProgress(data, tier);
+  const line = tierRankLine(card, tier);
+  const counted = line?.count;
   const ids = tierNotions(tier);
   const tone = tierTone(data, tier);
   const name = card.name || card.id;
@@ -317,13 +328,14 @@ function renderTier(root, data, card, tier) {
         className: 'section-name',
         text: t('section.tier_heading', {name, tier: tier.label || tier.code}),
       }),
-      el('p', {
-        className: 'tier-count',
-        text: gap
+      line && el(
+        'p',
+        {className: counted ? 'tier-count' : 'tier-count is-none'},
+        gap && counted
           ? t('progress.unmeasurable_reason', {reason: gap})
-          : progressText(progress),
-      }),
-      !gap && bar(progress.total ? progress.lit / progress.total : 0, tone),
+          : rankLineNodes(line),
+      ),
+      counted && !gap && bar(counted.value / counted.total, tone),
     ),
     systemWindow(
       {title: t('section.tier_notions'), level: 'h3', className: 'table-window', tone},

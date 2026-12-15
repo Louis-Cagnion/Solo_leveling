@@ -131,7 +131,7 @@ window.STRINGS_EN = {
   'wheel.gap.rules': 'the tracking rules are unavailable',
   'wheel.gap.unreadable_states': 'the state of the tracked concepts is not measurable',
   'wheel.next_rank.counted': 'Next rank: {rank}, progress {value} / {total}',
-  'wheel.next_rank.unlock': 'To unlock rank {rank}: {condition} ({value} / {total})',
+  'wheel.next_rank.unlock': 'To unlock rank {rank}: {condition}',
   'wheel.next_rank.rank': 'Next rank: {rank}',
   'wheel.next_rank.action': 'To unlock rank {rank}: {condition}',
   'wheel.next_rank.first': 'To earn rank E: start learning at least one concept on this card.',
@@ -152,7 +152,7 @@ window.STRINGS_EN = {
   'wheel.next_rank.bench_ready': 'Assessment available: all required thresholds are met',
   'wheel.next_rank.bench_waiting': 'Before the assessment: {requirements}',
   'wheel.next_rank.bench_requirement': (
-    '{value} of {total} concepts in the {tier} tier at “{state}” or higher'
+    'concepts in the {tier} tier at “{state}” or higher'
   ),
   'wheel.next_rank.bench_empty': 'empty {tier} tier',
   'wheel.bench_level.C': 'intermediate',
@@ -193,6 +193,10 @@ window.STRINGS_EN = {
   'section.notion_tip':
     '{label}.\nState: {state}.',
   'section.detail': 'Details',
+  'section.rank_count': 'Rank {rank}: {value}/{total}',
+  'section.rank_bench_count': 'Bench {rank}: {value}/{total}',
+  'section.rank_state': 'at least “{state}”',
+  'section.rank_none': 'Rank {rank}: tier not required',
   'section.page_previous': 'Previous',
   'section.page_next': 'Next',
   'section.page_range': '{from} to {to} of {total}',

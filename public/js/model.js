@@ -158,7 +158,7 @@ function tierNotions(tier) {
 }
 
 /**
- * Progression d'un palier : notions allumées sur notions du palier.
+ * Progression d'un palier pour le rang : notions au seuil du rang D sur notions du palier.
  *
  * @param {Object} data données de la page
  * @param {{notions: string[]}} tier palier de carte
