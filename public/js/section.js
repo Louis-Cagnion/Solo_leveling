@@ -104,6 +104,80 @@ function rankLineNodes(line) {
   ];
 }
 
+/** Bouton précédent ou suivant du pager d'un palier, nommé par label. */
+function pagerButton(direction, label) {
+  return el(
+    'button',
+    {
+      className: `button pager-button is-${direction}`,
+      attrs: {type: 'button', 'aria-label': label},
+    },
+    icon('chevron'),
+  );
+}
+
+/** Compte « 10/17 » des notions affichées d'un palier, lu en toutes lettres aux lecteurs. */
+function pageCount(shown, total) {
+  const values = {shown, total};
+  return el(
+    'span',
+    {className: 'pager-count'},
+    el('span', {text: t('section.page_shown', values), attrs: {'aria-hidden': 'true'}}),
+    el('span', {className: 'visually-hidden', text: t('section.page_shown_label', values)}),
+  );
+}
+
+/**
+ * Notions d'un palier du niveau 2, en pages (cf. paginate) avec leur pager quand il y
+ * en a plusieurs, suivies du compte des notions affichées. Les pages partagent une même
+ * cellule, celle de la plus haute, pour que la page ne bouge pas quand on tourne ; seule
+ * la page courante se lit.
+ */
+function notionPages(data, ids, tier) {
+  const pages = paginate(ids);
+  const lists = pages.map(
+    page => el('ul', {className: 'notions'}, page.map(id => notionRow(data, id))),
+  );
+  if (lists.length === 1) {
+    const footer = el('div', {className: 'tier-pager'}, pageCount(ids.length, ids.length));
+    return el('div', {className: 'tier-body'}, lists[0], footer);
+  }
+  const status = el('span', {attrs: {'aria-live': 'polite'}});
+  const previous = pagerButton('prev', t('section.page_prev'));
+  const next = pagerButton('next', t('section.page_next'));
+  let current = 0;
+  const show = index => {
+    current = index;
+    lists.forEach((list, position) => {
+      list.classList.toggle('is-current', position === current);
+      list.inert = position !== current;
+    });
+    const shown = pages.slice(0, current + 1).flat().length;
+    status.replaceChildren(pageCount(shown, ids.length));
+    previous.disabled = current === 0;
+    next.disabled = current === lists.length - 1;
+    if (document.activeElement?.disabled) (previous.disabled ? next : previous).focus();
+  };
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  show(0);
+  return el(
+    'div',
+    {className: 'tier-body'},
+    el('div', {className: 'tier-pages'}, lists),
+    el(
+      'nav',
+      {
+        className: 'tier-pager',
+        attrs: {'aria-label': t('section.pager', {tier: tier.label || tier.code})},
+      },
+      previous,
+      status,
+      next,
+    ),
+  );
+}
+
 /** Fenêtre d'un palier au niveau 2 : progression, lien vers le détail, notions. */
 function tierWindow(data, card, tier, order) {
   const ids = tierNotions(tier);
@@ -133,7 +207,7 @@ function tierWindow(data, card, tier, order) {
   if (unknown) {
     body = el('p', {className: 'empty', text: t('section.notions_unavailable')});
   } else if (ids.length) {
-    body = el('ul', {className: 'notions'}, ids.map(id => notionRow(data, id)));
+    body = notionPages(data, ids, tier);
   }
   const win = systemWindow(
     {title: tier.label || tier.code, level: 'h3', className: 'tier-window', order, tone},

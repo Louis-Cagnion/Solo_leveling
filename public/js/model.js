@@ -157,6 +157,32 @@ function tierNotions(tier) {
   return Array.isArray(tier?.notions) ? tier.notions : [];
 }
 
+/** Notions affichées au plus par page dans un palier du niveau 2. */
+const TIER_PAGE_SIZE = 10;
+/** Notions au moins sur la dernière page d'un palier : la page d'avant lui en cède. */
+const TIER_PAGE_MIN = 3;
+
+/**
+ * Découpe ids en pages de size éléments, la dernière portant le reste : 17 notions donnent
+ * 10 puis 7. Un reste de moins de min éléments se complète sur la page d'avant : 11 notions
+ * donnent 8 puis 3, jamais 10 puis 1.
+ *
+ * @param {string[]} ids identifiants à répartir
+ * @param {number} size éléments au plus par page
+ * @param {number} min éléments au moins sur la dernière page d'une liste de plusieurs pages
+ * @returns {string[][]} les pages dans l'ordre, une page vide pour une liste vide
+ */
+function paginate(ids, size = TIER_PAGE_SIZE, min = TIER_PAGE_MIN) {
+  const count = Math.max(1, Math.ceil(ids.length / size));
+  const ends = Array.from(
+    {length: count},
+    (_, index) => Math.min(ids.length, (index + 1) * size),
+  );
+  const lastSize = ids.length - (count - 1) * size;
+  if (count > 1 && lastSize < min) ends[count - 2] -= min - lastSize;
+  return ends.map((end, index) => ids.slice(index ? ends[index - 1] : 0, end));
+}
+
 /**
  * Progression d'un palier pour le rang : notions au seuil du rang D sur notions du palier.
  *
@@ -637,6 +663,9 @@ if (typeof module !== 'undefined') {
     cardTiers,
     tierNotions,
     tierProgress,
+    paginate,
+    TIER_PAGE_SIZE,
+    TIER_PAGE_MIN,
     progressText,
     titleCount,
     findTitle,

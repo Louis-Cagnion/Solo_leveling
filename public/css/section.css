@@ -127,6 +127,56 @@
   position: relative;
 }
 
+.tier-pages {
+  display: grid;
+}
+
+.tier-pages > .notions {
+  grid-area: 1 / 1;
+}
+
+.tier-pages > .notions:not(.is-current) {
+  visibility: hidden;
+}
+
+.tier-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.tier-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+  box-sizing: content-box;
+  min-height: 40px;
+  margin-top: auto;
+  padding-top: var(--s3);
+}
+
+.pager-count {
+  min-width: 7ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.pager-button {
+  padding: var(--s2) var(--s3);
+}
+
+.pager-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pager-button.is-prev .icon {
+  transform: rotate(180deg);
+}
+
 .notion[hidden] {
   display: none;
 }
