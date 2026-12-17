@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 473,
+   "lines_read": 476,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3327,
+   "lines_read": 3377,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 505,
+   "lines_read": 516,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 473,
+   "lines_read": 476,
    "observed_at": null
   },
   {
@@ -2276,7 +2276,7 @@ window.SYSTEM_STATE = {
     "tier": "débutant",
     "at_least": "comprise",
     "progress": {
-     "value": 7,
+     "value": 9,
      "status": "observed",
      "reason_code": null
     },
@@ -2350,7 +2350,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 8,
+      "measured": 10,
       "total": 11
      },
      {
@@ -12153,6 +12153,73 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "fonctionnel-evenements-souris": {
+   "label": "Événements souris avec Lwt (`Lwt_js_events.mousedown`, `mouseup`, `mousemoves` ; une tâche d'attente lancée une fois par créature et relancée par récursion ; écoute du relâchement sur la page entière ; position par `clientX`, `clientY` convertie par `int_of_float (Js.to_float …)`)",
+   "section": "Programmation fonctionnelle",
+   "card": null,
+   "last_practice": "2026-12-16",
+   "measured": true,
+   "state": {
+    "value": "comprise",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  "fonctionnel-variants-records": {
+   "label": "Types somme (variants) et produit (enregistrements)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-17",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "usage",
+     "date": "2026-12-17"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  "fonctionnel-filtrage-motif": {
+   "label": "Filtrage par motif (`match`, exhaustivité)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-17",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "usage",
+     "date": "2026-12-17"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-17"
+    }
+   ]
+  },
   "web-televersement": {
    "label": "Téléversement et stockage de fichiers",
    "section": "Développement web (serveur)",
@@ -17584,32 +17651,6 @@ window.SYSTEM_STATE = {
    "label": "Compilateur JIT",
    "section": null,
    "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-filtrage-motif": {
-   "label": "Filtrage par motif (`match`, exhaustivité)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-variants-records": {
-   "label": "Types somme (variants) et produit (enregistrements)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
    "state": {
@@ -35858,6 +35899,8 @@ window.SYSTEM_STATE = {
    "fonctionnel-references-mutables": "Side effects and mutability (`ref`, arrays, `mutable` fields)",
    "fonctionnel-concurrence-lwt": "Cooperative concurrency (Lwt promises and threads)",
    "fonctionnel-listes": "Lists (construction, head and tail)",
+   "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
+   "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
    "web-televersement": "File uploads and storage",
    "web-routage": "Routing (URL to controller, route parameters)",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
@@ -36220,8 +36263,6 @@ window.SYSTEM_STATE = {
    "php-asynchrone": "Asynchronous programming (Fibers, event loop)",
    "php-deserialisation": "Unsafe deserialization and object injection",
    "php-jit": "JIT compiler",
-   "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
-   "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
    "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
    "fonctionnel-polymorphisme": "Parametric polymorphism (`'a`)",
    "fonctionnel-modules-signatures": "Modules and signatures (`.mli` interface, abstract type)",
