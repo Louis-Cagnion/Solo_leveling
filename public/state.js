@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3377,
+   "lines_read": 3386,
    "observed_at": null
   },
   {
@@ -2276,7 +2276,7 @@ window.SYSTEM_STATE = {
     "tier": "débutant",
     "at_least": "comprise",
     "progress": {
-     "value": 9,
+     "value": 10,
      "status": "observed",
      "reason_code": null
     },
@@ -11970,7 +11970,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-06",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -11979,6 +11979,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-12-06"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-17"
     }
    ]
   },
@@ -11989,7 +11994,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-06",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -11998,6 +12003,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-12-06"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-17"
     }
    ]
   },
@@ -12008,7 +12018,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-06",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -12017,6 +12027,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-12-06"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-17"
     }
    ]
   },
@@ -12027,11 +12042,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-06",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "usage",
+     "date": "2026-12-17"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-17"
+    }
+   ]
   },
   "fonctionnel-references-mutables": {
    "label": "Effets de bord et mutabilité (`ref`, tableaux, champs `mutable`)",
