@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 476,
+   "lines_read": 480,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3386,
+   "lines_read": 3416,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 516,
+   "lines_read": 526,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 476,
+   "lines_read": 480,
    "observed_at": null
   },
   {
@@ -1261,7 +1261,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "intermédiaire",
        "at_least": "appliquée",
-       "value": 8,
+       "value": 7,
        "total": 10
       }
      ]
@@ -2265,22 +2265,38 @@ window.SYSTEM_STATE = {
    "id": "programmation-fonctionnelle",
    "name": "Programmation fonctionnelle",
    "rank": {
-    "value": "E",
-    "status": "observed",
-    "reason_code": null
+    "value": "D",
+    "status": "estimated",
+    "reason_code": "tier_fallback"
    },
    "next_rank": {
-    "rank": "D",
-    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
-    "total": 11,
-    "tier": "débutant",
-    "at_least": "comprise",
+    "rank": "C",
+    "condition": "fait niveau « intermédiaire »",
+    "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
-     "value": 10,
-     "status": "observed",
-     "reason_code": null
+     "value": null,
+     "status": "insufficient",
+     "reason_code": "level_fact_missing"
     },
-    "bench": null
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 0,
+       "total": 11
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 8,
+       "total": 11
+      }
+     ]
+    }
    },
    "tiers": [
     {
@@ -2350,7 +2366,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 10,
+      "measured": 11,
       "total": 11
      },
      {
@@ -4250,6 +4266,19 @@ window.SYSTEM_STATE = {
      "date": "2026-12-02"
     }
    ]
+  },
+  "linux-tuyau-nomme": {
+   "label": "Tuyau nommé (mkfifo crée un fichier spécial ; Ocsigen le crée et le signale par un avertissement s'il manque ; créé à la construction de l'image)",
+   "section": "Linux (système)",
+   "card": null,
+   "last_practice": "2026-12-18",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
   },
   "linux-materiel-composants": {
    "label": "Composants d'un ordinateur (carte mère, processeur, RAM, stockage, BIOS)",
@@ -8172,7 +8201,7 @@ window.SYSTEM_STATE = {
    "label": "Entrées clavier et souris",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-11-27",
+   "last_practice": "2026-12-18",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -8209,25 +8238,14 @@ window.SYSTEM_STATE = {
    "label": "Pipeline OpenGL (shaders, VBO, EBO, VAO, boucle de rendu)",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-11-27",
+   "last_practice": "2026-12-18",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "en cours",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": [
-    {
-     "kind": "comprise",
-     "source": "projet",
-     "date": "2026-09-09"
-    },
-    {
-     "kind": "appliquee",
-     "source": "projet",
-     "date": "2026-09-09"
-    }
-   ]
+   "proofs": []
   },
   "c-eclairage-textures": {
    "label": "Éclairage par face et textures (coordonnées UV)",
@@ -9386,7 +9404,7 @@ window.SYSTEM_STATE = {
    "label": "Modules et paquets (import, chemins de recherche, `pip`, modules `math` et `random`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-10",
+   "last_practice": "2026-12-17",
    "measured": true,
    "state": {
     "value": "comprise",
@@ -11398,6 +11416,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "principes-etat-contre-evenement": {
+   "label": "État contre événement (un test d'événement, comme « vient de franchir » ou « est exactement sur le bord », ne voit pas une chose déjà dans l'état cherché ; un test d'état, « est dehors », la voit à chaque tour)",
+   "section": "Principes",
+   "card": null,
+   "last_practice": "2026-12-18",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "ml-supervise-principe": {
    "label": "Apprentissage supervisé (caractéristiques, étiquettes, entraînement, prédiction)",
    "section": "Apprentissage automatique",
@@ -12246,6 +12277,25 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "fonctionnel-option-result": {
+   "label": "Absence et erreur comme valeurs (`option`, `result`)",
+   "section": "Programmation fonctionnelle",
+   "card": "programmation-fonctionnelle",
+   "last_practice": "2026-12-18",
+   "measured": true,
+   "state": {
+    "value": "comprise",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-18"
+    }
+   ]
+  },
   "web-televersement": {
    "label": "Téléversement et stockage de fichiers",
    "section": "Développement web (serveur)",
@@ -12485,6 +12535,19 @@ window.SYSTEM_STATE = {
      "date": "2026-01-22"
     }
    ]
+  },
+  "web-ocsigen-configuration": {
+   "label": "Configuration d'Ocsigen (balise host, attribut defaulthostname validé comme nom d'hôte, hostfilter, balise commandpipe)",
+   "section": "Développement web (serveur)",
+   "card": null,
+   "last_practice": "2026-12-18",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
   },
   "js-fetch": {
    "label": "`fetch` et requêtes HTTP depuis le navigateur",
@@ -17677,19 +17740,6 @@ window.SYSTEM_STATE = {
    "label": "Compilateur JIT",
    "section": null,
    "card": "php",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "fonctionnel-option-result": {
-   "label": "Absence et erreur comme valeurs (`option`, `result`)",
-   "section": null,
-   "card": "programmation-fonctionnelle",
    "last_practice": null,
    "measured": false,
    "state": {
@@ -35927,6 +35977,7 @@ window.SYSTEM_STATE = {
    "fonctionnel-listes": "Lists (construction, head and tail)",
    "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
    "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
+   "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
    "web-televersement": "File uploads and storage",
    "web-routage": "Routing (URL to controller, route parameters)",
    "web-configuration": "Configuration and environments (environment variables, development vs production)",
@@ -36289,7 +36340,6 @@ window.SYSTEM_STATE = {
    "php-asynchrone": "Asynchronous programming (Fibers, event loop)",
    "php-deserialisation": "Unsafe deserialization and object injection",
    "php-jit": "JIT compiler",
-   "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
    "fonctionnel-polymorphisme": "Parametric polymorphism (`'a`)",
    "fonctionnel-modules-signatures": "Modules and signatures (`.mli` interface, abstract type)",
    "fonctionnel-json-parsing": "Parsing JSON into your own types",
