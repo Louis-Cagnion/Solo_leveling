@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3416,
+   "lines_read": 3426,
    "observed_at": null
   },
   {
@@ -8238,7 +8238,7 @@ window.SYSTEM_STATE = {
    "label": "Pipeline OpenGL (shaders, VBO, EBO, VAO, boucle de rendu)",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-12-18",
+   "last_practice": "2026-12-19",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -9930,7 +9930,7 @@ window.SYSTEM_STATE = {
    "label": "Valeurs absentes (`NULL`, `IS NULL`, fonctions de remplacement)",
    "section": "SQL",
    "card": "sql",
-   "last_practice": "2026-11-28",
+   "last_practice": "2026-12-19",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -10261,7 +10261,7 @@ window.SYSTEM_STATE = {
    "label": "Ajouter un service au compose",
    "section": "Docker",
    "card": "docker",
-   "last_practice": "2026-11-28",
+   "last_practice": "2026-12-19",
    "measured": true,
    "state": {
     "value": "appliquée",
