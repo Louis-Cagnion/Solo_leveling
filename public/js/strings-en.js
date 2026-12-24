@@ -339,6 +339,7 @@ window.STRINGS_EN = {
   'status_view.incomplete': 'Incomplete list: {reason}.',
   'status_view.school_title': '42 achievements',
   'status_view.school_empty': 'No 42 achievement listed.',
+  'status_view.school_show': 'Show the achievements',
   'status_view.achievements_title': 'Achievements',
   'status_view.achievements_rule':
     'One slice per rank over the progress of the “I AM THE ANSWER” titles, in equal '

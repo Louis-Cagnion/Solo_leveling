@@ -472,6 +472,21 @@ function dataTitles(data, school) {
 }
 
 /**
+ * Contenu replié sur téléphone, à déplier sous le texte label ; toujours ouvert et sans
+ * ce texte sur un écran plus large.
+ */
+function foldOnPhone(label, ...body) {
+  const fold = el('details', {className: 'phone-fold'}, el('summary', {text: label}), ...body);
+  const phone = globalThis.matchMedia?.('(max-width: 620px)');
+  const fit = () => {
+    fold.open = !phone?.matches;
+  };
+  fit();
+  phone?.addEventListener('change', fit);
+  return fold;
+}
+
+/**
  * Bloc « Achievements de 42 » : data.achievements, les obtenus d'abord ; liste vide, la
  * raison du pseudo-titre s'il existe.
  */
@@ -504,8 +519,11 @@ function schoolWindow(data) {
     options,
     el('p', {className: 'school-count', text: schoolCountText(states)}),
     note,
-    won.length > 0 && el('ul', {className: 'school'}, won.map(schoolRow)),
-    rest.length > 0 && schoolRest(rest),
+    foldOnPhone(
+      t('status_view.school_show'),
+      won.length > 0 && el('ul', {className: 'school'}, won.map(schoolRow)),
+      rest.length > 0 && schoolRest(rest),
+    ),
   );
 }
 

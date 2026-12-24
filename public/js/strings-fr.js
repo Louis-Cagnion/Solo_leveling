@@ -346,6 +346,7 @@ const STRINGS_FR = {
   'status_view.incomplete': 'Liste incomplète : {reason}.',
   'status_view.school_title': 'Succès de 42',
   'status_view.school_empty': 'Aucun succès de 42 listé.',
+  'status_view.school_show': 'Voir les succès',
   'status_view.achievements_title': 'Succès',
   'status_view.achievements_rule':
     'Une tranche par rang sur l’avancement des « I AM THE ANSWER », à parts égales.\n'
