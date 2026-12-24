@@ -194,7 +194,7 @@ window.STRINGS_EN = {
     '{label}.\nState: {state}.',
   'section.detail': 'Details',
   'section.rank_count': 'Rank {rank}: {value}/{total}',
-  'section.bench_summary': 'Bench {rank}: {first}/{total} first try · ≈ {time}',
+  'section.bench_summary': 'Bench {rank} passed: {first}/{total} first try · ≈ {time}',
   'section.bench_date': 'Taken on {date}',
   'section.bench_attempt': 'Attempts: {count} · {time} (estimated)',
   'section.rank_bench_count': 'Bench {rank}: {value}/{total}',

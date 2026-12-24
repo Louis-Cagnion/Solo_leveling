@@ -200,7 +200,7 @@ const STRINGS_FR = {
     '{label}.\nÉtat : {state}.',
   'section.detail': 'Détail',
   'section.rank_count': 'Rang {rank} : {value}/{total}',
-  'section.bench_summary': 'Banc {rank} : {first}/{total} du 1er coup · ≈ {time}',
+  'section.bench_summary': 'Banc {rank} validé : {first}/{total} du 1er coup · ≈ {time}',
   'section.bench_date': 'Passé le {date}',
   'section.bench_attempt': 'Essais : {count} · {time} (estimé)',
   'section.rank_bench_count': 'Banc {rank} : {value}/{total}',
