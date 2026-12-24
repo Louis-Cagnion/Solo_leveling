@@ -241,8 +241,7 @@ function benchReports(card) {
     const english = document.documentElement.lang === 'en';
     const [year, month, day] = bench.date.split('-');
     const summary = t('section.bench_summary', {
-      level: t(`wheel.bench_level.${BENCH_RANKS[bench.level]}`),
-      date: `${day}/${month}/${year}`,
+      rank: BENCH_RANKS[bench.level],
       first: bench.exercises.filter(item => item.attempts === 1).length,
       total: bench.exercises.length,
       time: benchTime(bench.exercises.reduce((sum, item) => sum + item.minutes, 0)),
@@ -270,6 +269,10 @@ function benchReports(card) {
       'details',
       {className: 'bench'},
       el('summary', {text: summary}),
+      el('p', {
+        className: 'bench-date',
+        text: t('section.bench_date', {date: `${day}/${month}/${year}`}),
+      }),
       el('ul', {}, rows),
     );
   });
@@ -325,7 +328,7 @@ function renderSection(root, data, card, origin, certId) {
     {className: `section-view${origin ? ' from-sector' : ''}`},
     backLink('#/', t('section.back_to_wheel')),
     head,
-    benchReports(card),
+    el('div', {className: 'benches'}, benchReports(card)),
     nextRankLine(card),
     tiers.length && !['notions', 'rules'].some(name => lacksSection(data, name))
       ? stateLegend(data)

@@ -77,8 +77,20 @@
   color: var(--text-dim);
 }
 
-.bench {
+.benches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s2) var(--s5);
   margin-bottom: var(--s4);
+}
+
+.benches:empty {
+  display: none;
+}
+
+.bench-date {
+  color: var(--text-dim);
 }
 
 .bench summary {
