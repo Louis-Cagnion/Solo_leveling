@@ -265,7 +265,7 @@ function benchReports(card) {
         )),
       );
     });
-    return el(
+    const report = el(
       'details',
       {
         className: 'window bench',
@@ -278,6 +278,9 @@ function benchReports(card) {
       }),
       el('ul', {}, rows),
     );
+    // Même son que les autres cartes, à l'ouverture et à la fermeture.
+    report.addEventListener('toggle', () => playSound(report.open ? 'open' : 'close'));
+    return report;
   });
 }
 
