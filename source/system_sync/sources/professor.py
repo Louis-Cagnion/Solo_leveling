@@ -125,6 +125,35 @@ CSV_SPECS = {
         checks=(Check("author", "auteur", AUTHORS, "unknown_author"),),
         flag_suspect=True,
     ),
+    "benches": CsvSpec(
+        name="benches",
+        columns={
+            "date": "date",
+            "domaine": "domain",
+            "niveau": "level",
+            "exercice": "name",
+            "exercice_en": "name_en",
+            "essais": "attempts",
+            "motif": "reason",
+            "motif_en": "reason_en",
+            "minutes": "minutes",
+        },
+        checks=(
+            Check(
+                key="attempts",
+                label="essais",
+                allowed=frozenset(str(count) for count in range(1, 100)),
+                kind="invalid_value",
+            ),
+            Check(
+                key="minutes",
+                label="minutes",
+                allowed=frozenset(str(count) for count in range(1, 1000)),
+                kind="invalid_value",
+            ),
+        ),
+        optional=True,
+    ),
     "projects": CsvSpec(
         name="projects",
         columns={
@@ -372,6 +401,7 @@ def read_professor(suivi_dir, history_csv):
         "events": read_events(suivi / "evenements.csv"),
         "history": read_history(history_csv),
         "projects": read_projects(suivi / "projets.csv"),
+        "benches": read_csv(CSV_SPECS["benches"], suivi / "bancs.csv"),
         "states": read_states(suivi / "etats.csv"),
         "attestations": read_attestations(suivi / "attestations.csv"),
     }

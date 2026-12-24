@@ -194,6 +194,7 @@ const adaptState = (() => {
       name: named(card.id, card.name),
       rank: adaptRank(card.rank),
       nextRank: card.next_rank,
+      benchReports: card.bench_reports ?? [],
       coverage: adaptCoverage(card.coverage),
       evaluated: card.evaluated === true,
       tiers: records(card.tiers).map(tier => ({

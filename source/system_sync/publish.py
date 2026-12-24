@@ -70,6 +70,14 @@ PUBLIC = {
             },
             "tiers": [_keep("name", "notions")],
             "has_certifications": KEEP,
+            "bench_reports": [
+                {
+                    **_keep("date", "level"),
+                    "exercises": [
+                        _keep("name", "name_en", "attempts", "reason", "reason_en", "minutes")
+                    ],
+                }
+            ],
             "certifications": [
                 {
                     **_keep("code", "notions", "obtained_on"),

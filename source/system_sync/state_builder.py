@@ -139,6 +139,26 @@ def _notions_entity(found, cards, rules, labels):
     }
 
 
+def _bench_reports(domain, records):
+    """Regroupe par banc (niveau, date) les exercices d'un domaine, le plus récent d'abord."""
+    benches = {}
+    for record in records:
+        if record["domain"] == domain:
+            key = (record["date"], record["level"])
+            benches.setdefault(key, []).append({
+                "name": record["name"],
+                "name_en": record["name_en"],
+                "attempts": int(record["attempts"]),
+                "reason": record["reason"] or None,
+                "reason_en": record["reason_en"] or None,
+                "minutes": int(record["minutes"]),
+            })
+    return [
+        {"date": day, "level": level, "exercises": exercises}
+        for (day, level), exercises in sorted(benches.items(), reverse=True)
+    ]
+
+
 def _card_entity(card, inputs, states, cards):
     """Construit une carte d'après les états d'`etats.csv` ; `states` en est la liste.
 
@@ -168,6 +188,7 @@ def _card_entity(card, inputs, states, cards):
         "certifications": certifications,
         "coverage": coverage.card_coverage(card, states),
         "evaluated": coverage.card_evaluated(card, states, facts),
+        "bench_reports": _bench_reports(card["name"], inputs.found["benches"].records),
     }
 
 

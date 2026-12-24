@@ -77,6 +77,39 @@
   color: var(--text-dim);
 }
 
+.bench {
+  margin-bottom: var(--s4);
+}
+
+.bench summary {
+  cursor: pointer;
+  color: var(--bright);
+}
+
+.bench ul {
+  max-width: 40rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bench li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  padding: var(--s2) 0;
+  border-top: 1px solid rgb(120 170 255 / 0.18);
+}
+
+.bench-tries,
+.bench-reason {
+  color: var(--text-dim);
+}
+
+.bench-reason {
+  flex-basis: 100%;
+}
+
 .section-next {
   margin-bottom: var(--s4);
   color: var(--text-dim);

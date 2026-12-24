@@ -40,6 +40,12 @@ window.SYSTEM_STATE = {
    "observed_at": null
   },
   {
+   "name": "benches",
+   "status": "ok",
+   "lines_read": 7,
+   "observed_at": null
+  },
+  {
    "name": "states",
    "status": "ok",
    "lines_read": 481,
@@ -330,6 +336,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -448,6 +455,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -592,6 +600,70 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": true,
+   "bench_reports": [
+    {
+     "date": "2026-12-24",
+     "level": "intermédiaire",
+     "exercises": [
+      {
+       "name": "Encodage par séries (écrire de zéro)",
+       "name_en": "Run-length encoding (written from scratch)",
+       "attempts": 3,
+       "reason": "1er lancement : format mal compris (séries sur des lignes séparées au lieu d’une ligne par argument) et ligne de débogage ; 2e lancement : la ligne de débogage restait",
+       "reason_en": "First run: misread output format (runs on separate lines instead of one line per argument) and a leftover debug line; Second run: the debug line was still there",
+       "minutes": 60
+      },
+      {
+       "name": "Makefile et bibliothèques",
+       "name_en": "Makefile and libraries",
+       "attempts": 1,
+       "reason": null,
+       "reason_en": null,
+       "minutes": 55
+      },
+      {
+       "name": "Débogage d’un programme",
+       "name_en": "Debugging a program",
+       "attempts": 1,
+       "reason": null,
+       "reason_en": null,
+       "minutes": 45
+      },
+      {
+       "name": "Lecture d’un fichier de configuration",
+       "name_en": "Parsing a configuration file",
+       "attempts": 1,
+       "reason": null,
+       "reason_en": null,
+       "minutes": 300
+      },
+      {
+       "name": "Tri, recherche et sommes",
+       "name_en": "Sorting, searching and sums",
+       "attempts": 1,
+       "reason": null,
+       "reason_en": null,
+       "minutes": 90
+      },
+      {
+       "name": "Threads et mutex",
+       "name_en": "Threads and mutex",
+       "attempts": 1,
+       "reason": null,
+       "reason_en": null,
+       "minutes": 30
+      },
+      {
+       "name": "Lecture de code (17 réponses justes sur 17)",
+       "name_en": "Code reading (17 correct answers out of 17)",
+       "attempts": 1,
+       "reason": null,
+       "reason_en": null,
+       "minutes": 30
+      }
+     ]
+    }
+   ],
    "certifications": [
     {
      "code": "CLA",
@@ -835,6 +907,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": true,
+   "bench_reports": [],
    "certifications": [
     {
      "code": "CPA",
@@ -1025,6 +1098,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": true,
+   "bench_reports": [],
    "certifications": [
     {
      "code": "SYMF",
@@ -1209,6 +1283,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -1332,6 +1407,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -1465,6 +1541,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": true,
+   "bench_reports": [],
    "certifications": [
     {
      "code": "JSE",
@@ -1650,6 +1727,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": true,
+   "bench_reports": [],
    "certifications": [
     {
      "code": "LPIC-1",
@@ -1897,6 +1975,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -2012,6 +2091,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": true,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -2129,6 +2209,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -2240,6 +2321,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -2367,6 +2449,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -2490,6 +2573,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": true,
+   "bench_reports": [],
    "certifications": [
     {
      "code": "PCEP",
@@ -2714,6 +2798,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -2833,6 +2918,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -2957,6 +3043,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [
@@ -3070,6 +3157,7 @@ window.SYSTEM_STATE = {
     }
    ],
    "has_certifications": false,
+   "bench_reports": [],
    "certifications": [],
    "coverage": {
     "tiers": [

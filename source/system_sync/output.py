@@ -160,6 +160,15 @@ _SOURCE = _obj(
 )
 _PROOF = _obj(kind="text", source=_enum(*PROOF_SOURCES), date=_nullable("date"))
 _COVERAGE = _obj(tiers=_list(_obj(name="text", measured="count", total="count")))
+_BENCH_EXERCISE = _obj(
+    name="text",
+    name_en="text",
+    attempts="count",
+    reason=_nullable("text"),
+    reason_en=_nullable("text"),
+    minutes="count",
+)
+_BENCH_REPORT = _obj(date="date", level="text", exercises=_list(_BENCH_EXERCISE))
 _CARD = _obj(
     id="text",
     name="text",
@@ -170,6 +179,7 @@ _CARD = _obj(
     certifications=_list(_CERTIFICATION),
     coverage=_COVERAGE,
     evaluated="bool",
+    bench_reports=_optional(_list(_BENCH_REPORT)),
 )
 _NOTION = _obj(
     label="text",

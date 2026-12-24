@@ -200,6 +200,8 @@ const STRINGS_FR = {
     '{label}.\nÉtat : {state}.',
   'section.detail': 'Détail',
   'section.rank_count': 'Rang {rank} : {value}/{total}',
+  'section.bench_summary': 'Banc {level} du {date} : {first} exercices sur {total} réussis au premier essai',
+  'section.bench_attempt': 'Essais : {count} · {time} (estimé)',
   'section.rank_bench_count': 'Banc {rank} : {value}/{total}',
   'section.rank_state': 'au moins « {state} »',
   'section.rank_none': 'Rang {rank} : palier non exigé',

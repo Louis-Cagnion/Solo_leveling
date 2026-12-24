@@ -224,6 +224,56 @@ function nextRankLine(card) {
   return text ? el('p', {className: 'section-next', text}) : null;
 }
 
+/** Rang que débloque le banc de chaque niveau. */
+const BENCH_RANKS = {'intermédiaire': 'C', 'avancé': 'A', 'transcendée': 'S'};
+
+/** Durée en minutes écrite « 55 min », « 1 h 30 » ou « 5 h ». */
+function benchTime(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (!hours) return `${rest} min`;
+  return rest ? `${hours} h ${rest}` : `${hours} h`;
+}
+
+/** Une ligne repliée par banc passé, son détail par exercice à déplier. */
+function benchReports(card) {
+  return (card.benchReports ?? []).map(bench => {
+    const english = document.documentElement.lang === 'en';
+    const [year, month, day] = bench.date.split('-');
+    const summary = t('section.bench_summary', {
+      level: t(`wheel.bench_level.${BENCH_RANKS[bench.level]}`),
+      date: `${day}/${month}/${year}`,
+      first: bench.exercises.filter(item => item.attempts === 1).length,
+      total: bench.exercises.length,
+    });
+    const rows = bench.exercises.map(item => {
+      // Un essai raté par ligne, séparés par un point-virgule dans les données.
+      const reason = english ? item.reason_en : item.reason;
+      return el(
+        'li',
+        {},
+        el('span', {text: english ? item.name_en : item.name}),
+        el('span', {
+          className: 'bench-tries',
+          text: t('section.bench_attempt', {
+            count: item.attempts,
+            time: benchTime(item.minutes),
+          }),
+        }),
+        (reason?.split(/\s*;\s*/) ?? []).map(line => (
+          el('span', {className: 'bench-reason', text: line})
+        )),
+      );
+    });
+    return el(
+      'details',
+      {className: 'bench'},
+      el('summary', {text: summary}),
+      el('ul', {}, rows),
+    );
+  });
+}
+
 /**
  * Affiche le niveau 2 : le domaine card et ses paliers.
  *
@@ -274,6 +324,7 @@ function renderSection(root, data, card, origin, certId) {
     {className: `section-view${origin ? ' from-sector' : ''}`},
     backLink('#/', t('section.back_to_wheel')),
     head,
+    benchReports(card),
     nextRankLine(card),
     tiers.length && !['notions', 'rules'].some(name => lacksSection(data, name))
       ? stateLegend(data)
