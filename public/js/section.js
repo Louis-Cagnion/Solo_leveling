@@ -371,21 +371,11 @@ function proofKindLabel(kind) {
   return Object.hasOwn(PROOF_KINDS, kind) ? PROOF_KINDS[kind] : String(kind ?? '');
 }
 
-/** Libellé d'une cellule, lu seulement quand le tableau se replie en cartes. */
-function cellLabel(key) {
-  return el('span', {className: 'cell-label', text: t(key)});
-}
-
 /** Cellule des preuves du niveau 3 : la plus récente en titre du repli des autres. */
 function proofsCell(notion) {
   const [latest, ...older] = orderProofs(notion?.proofs);
   if (!latest) {
-    return el(
-      'td',
-      {className: 'proof-cell proof-none'},
-      cellLabel('section.column.proofs'),
-      t('section.no_proof'),
-    );
+    return el('td', {className: 'proof-none', text: t('section.no_proof')});
   }
   const parts = proof => [
     el('span', {className: 'proof-kind', text: proofKindLabel(proof.kind)}),
@@ -396,24 +386,14 @@ function proofsCell(notion) {
   ];
   const line = proof => el('li', {}, ...parts(proof));
   if (!older.length) {
-    return el(
-      'td',
-      {className: 'proof-cell'},
-      cellLabel('section.column.proofs'),
-      el('ul', {className: 'proofs'}, line(latest)),
-    );
+    return el('td', {}, el('ul', {className: 'proofs'}, line(latest)));
   }
-  return el(
-    'td',
-    {className: 'proof-cell'},
-    cellLabel('section.column.proofs'),
-    el(
-      'details',
-      {className: 'proofs-older'},
-      el('summary', {}, ...parts(latest)),
-      el('ul', {className: 'proofs'}, older.map(line)),
-    ),
-  );
+  return el('td', {}, el(
+    'details',
+    {className: 'proofs-older'},
+    el('summary', {}, ...parts(latest)),
+    el('ul', {className: 'proofs'}, older.map(line)),
+  ));
 }
 
 /** Ligne du tableau du niveau 3 pour la notion id. */
@@ -431,11 +411,60 @@ function notionDetailRow(data, id) {
     el('th', {attrs: {scope: 'row'}}, richText(notion?.label || id)),
     stateCell(data, notion),
     proofsCell(notion),
+    el('td', {text: notion?.lastPractice || t('section.never')}),
+  );
+}
+
+/** Preuves d'une notion dans la liste du téléphone : la plus récente, puis les autres. */
+function proofTerms(notion) {
+  const [latest, ...older] = orderProofs(notion?.proofs);
+  if (!latest) return el('p', {className: 'proof-none', text: t('section.no_proof')});
+  const text = proof => [
+    proofKindLabel(proof.kind),
+    proofSourceLabel(proof.source),
+    proof.date,
+  ].filter(Boolean).join(', ');
+  return el(
+    'dl',
+    {},
+    el('dt', {text: t('section.proof_main')}),
+    el('dd', {text: text(latest)}),
+    older.length > 0 && el('dt', {text: t('section.proof_others')}),
+    older.map(proof => el('dd', {text: text(proof)})),
+  );
+}
+
+/** Ligne à déplier d'une notion, qui remplace la ligne du tableau sur petit écran. */
+function notionDetailItem(data, id) {
+  const notion = data.notions?.[id];
+  const state = notionState(notion);
+  const seen = notion?.lastPractice
+    ? t('section.seen_on', {date: notion.lastPractice})
+    : t('section.never');
+  return el(
+    'li',
+    {attrs: {'data-tone': stateLevel(data, state) || null}},
     el(
-      'td',
-      {className: 'practice-cell'},
-      cellLabel('section.column.last_practice'),
-      notion?.lastPractice || t('section.never'),
+      'details',
+      {},
+      el(
+        'summary',
+        {},
+        glyphOf(data, state),
+        el(
+          'span',
+          {className: 'notion-line'},
+          el('strong', {}, richText(notion?.label || id)),
+          el(
+            'span',
+            {className: 'notion-meta'},
+            el('em', {text: identifierLabel(state)}),
+            el('span', {text: ` · ${seen}`}),
+          ),
+        ),
+        icon('chevron'),
+      ),
+      proofTerms(notion),
     ),
   );
 }
@@ -495,7 +524,10 @@ function renderTier(root, data, card, tier) {
     ),
     systemWindow(
       {title: t('section.tier_notions'), level: 'h3', className: 'table-window', tone},
-      content ? el('p', {className: 'empty', text: content}) : table,
+      content ? el('p', {className: 'empty', text: content}) : [
+        table,
+        el('ul', {className: 'notion-list'}, ids.map(id => notionDetailItem(data, id))),
+      ],
     ),
   ));
 }

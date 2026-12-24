@@ -157,77 +157,94 @@
   }
 }
 
-/* Libellés des cellules : inutiles tant que les en-têtes de colonne sont visibles. */
-.cell-label {
+.notion-list {
   display: none;
 }
 
-/*
- * Fenêtre étroite : une carte par notion, son nom en tête, puis l'état et la dernière
- * pratique côte à côte, les preuves en dessous.
- */
+/* Fenêtre étroite : une liste fine remplace le tableau, les preuves se déplient. */
 @container (max-width: 640px) {
-  .notion-table,
-  .notion-table tbody {
-    display: block;
-  }
-
-  .notion-table thead {
+  .notion-table {
     display: none;
   }
 
-  .notion-table tr {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: var(--s2) var(--s3);
-    margin-bottom: var(--s3);
-    padding: var(--s3);
-    border: 1px solid var(--flux-faint);
-    border-left: 3px solid var(--tone, var(--flux-faint));
-    background: rgb(3 8 20 / 0.45);
-  }
-
-  .notion-table tr > th,
-  .notion-table tr > td,
-  .notion-table tr[data-tone] > *,
-  .notion-table tr[data-tone] > :last-child {
-    min-width: 0;
+  .notion-list {
+    display: block;
     padding: 0;
-    border: 0;
-    overflow-wrap: anywhere;
-    text-align: left;
-    background: none;
+    list-style: none;
   }
 
-  .notion-table tbody th {
-    grid-column: 1 / -1;
+  .notion-list li {
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--flux-faint);
+  }
+
+  .notion-list li:not([data-tone]) {
+    --tone: var(--text-faint);
+  }
+
+  .notion-list li:has(details[open]) {
+    border-left-color: var(--tone);
+    background: rgb(40 100 200 / 0.14);
+  }
+
+  .notion-list summary {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    padding: var(--s3) var(--s2);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .notion-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .notion-line {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .notion-line strong {
+    display: block;
     font-weight: 600;
     color: var(--bright);
   }
 
-  .notion-table .practice-cell {
-    grid-area: 2 / 2;
-    text-align: right;
-  }
-
-  .notion-table .proof-cell {
-    grid-column: 1 / -1;
-    padding-top: var(--s2);
-    border-top: 1px solid var(--flux-faint);
-  }
-
-  .cell-label {
-    display: block;
+  .notion-meta {
     font-size: var(--fs-xs);
     color: var(--text-dim);
   }
 
-  .proofs li {
-    justify-content: flex-start;
+  .notion-meta em {
+    font-style: normal;
+    color: var(--tone);
   }
 
-  .proofs-older summary {
-    white-space: normal;
+  .notion-list summary .icon {
+    flex: none;
+    color: var(--text-dim);
+  }
+
+  .notion-list details[open] summary .icon {
+    transform: rotate(90deg);
+  }
+
+  .notion-list dl,
+  .notion-list details > .proof-none {
+    margin: 0 var(--s5);
+    padding: var(--s3) 0;
+    border-top: 1px solid var(--flux-faint);
+    font-size: var(--fs-sm);
+  }
+
+  .notion-list dt {
+    color: var(--text-dim);
+  }
+
+  .notion-list dd {
+    margin: 0 0 var(--s2);
+    text-align: right;
   }
 }
