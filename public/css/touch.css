@@ -5,6 +5,18 @@
  */
 
 @media (pointer: coarse), (max-width: 900px) {
+  /* Deux touchers rapprochés n'agrandissent pas la page ; le pincement reste permis. */
+  html,
+  body,
+  a,
+  button,
+  summary,
+  label,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+
   .button,
   .project-pages .button {
     min-width: 44px;
