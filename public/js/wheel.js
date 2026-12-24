@@ -286,17 +286,35 @@ function buildHub(data) {
   );
 }
 
-/** Ligne du résumé pour un palier : nom, « n / N » et jauge. */
-function readoutTier(data, tier) {
-  if (countGap(data)) {
-    return el('li', {className: 'readout-tier'}, el('span', {text: tier.label || tier.code}));
+/**
+ * Ligne du résumé pour un palier : nom, puis la progression vers le rang suivant comme
+ * sur la page du domaine (compte et état exigé, ou « palier non exigé ») ; sans rang
+ * suivant qui compte des paliers, « n / N ».
+ */
+function readoutTier(data, card, tier) {
+  const name = el('span', {text: tier.label || tier.code});
+  if (countGap(data)) return el('li', {className: 'readout-tier'}, name);
+  const line = tierRankLine(card, tier);
+  if (line && !line.count) {
+    return el(
+      'li',
+      {className: 'readout-tier'},
+      name,
+      el('span', {className: 'readout-count', text: line.text}),
+    );
   }
-  const progress = tierProgress(data, tier);
+  const progress = line
+    ? {lit: line.count.value, total: line.count.total}
+    : tierProgress(data, tier);
   return el(
     'li',
     {className: 'readout-tier'},
-    el('span', {text: tier.label || tier.code}),
-    el('span', {className: 'readout-count', text: `${progress.lit} / ${progress.total}`}),
+    name,
+    el('span', {
+      className: 'readout-count',
+      text: line ? line.text : `${progress.lit} / ${progress.total}`,
+    }),
+    line?.state && el('span', {className: 'readout-state', text: line.state}),
     bar(progress.total ? progress.lit / progress.total : 0, tierTone(data, tier)),
   );
 }
@@ -324,7 +342,7 @@ function buildReadout(data, card) {
     el(
       'ul',
       {className: 'readout-tiers'},
-      cardTiers(card).map(tier => readoutTier(data, tier)),
+      cardTiers(card).map(tier => readoutTier(data, card, tier)),
     ),
     gap && el('p', {
       className: 'empty',
