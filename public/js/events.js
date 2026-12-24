@@ -66,7 +66,7 @@ function crossed(before, after, steps) {
 
 /** Adresse de la vue du domaine id. */
 function cardHref(id) {
-  return `#/c/${encodeURIComponent(id)}`;
+  return `#/domain/${encodeURIComponent(id)}`;
 }
 
 /** Texte d'un événement : key clé « events.* » du dictionnaire, params ses paramètres. */

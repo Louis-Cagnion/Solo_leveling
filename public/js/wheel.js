@@ -174,7 +174,7 @@ function buildSector(data, card, index, count) {
     'a',
     {
       class: 'sector',
-      href: `#/c/${encodeURIComponent(card.id)}`,
+      href: `#/domain/${encodeURIComponent(card.id)}`,
       'aria-label': [card.name, rankPhrase(card), evaluatedCoverage(card)]
         .filter(Boolean)
         .join(', '),
@@ -350,7 +350,7 @@ function buildDomainList(cards) {
     {},
     el(
       'a',
-      {className: 'domain-row', attrs: {href: `#/c/${encodeURIComponent(card.id)}`}},
+      {className: 'domain-row', attrs: {href: `#/domain/${encodeURIComponent(card.id)}`}},
       rankBadge(shownRank(card)),
       el('span', {className: 'domain-name', text: card.name || card.id}),
       el('span', {className: 'domain-rank', text: rankPhrase(card)}),

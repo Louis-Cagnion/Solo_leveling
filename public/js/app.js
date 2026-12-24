@@ -3,12 +3,12 @@
 /*
  * Maquette « Système » : routage par l'adresse et page de repli.
  *
- * L'état vit dans le fragment d'adresse : « #/ » la roue, « #/c/<carte> » un domaine,
- * « #/c/<carte>/<palier> » un palier, « #/status » la fenêtre de statut. Recharger,
+ * L'état vit dans le fragment d'adresse : « #/ » la roue, « #/domain/<carte> » un domaine,
+ * « #/domain/<carte>/<palier> » un palier, « #/status » la fenêtre de statut. Recharger,
  * partager ou revenir en arrière rend le même écran. Échap ferme l'infobulle ouverte,
  * sinon remonte d'un niveau. Descendre d'un niveau joue le son d'ouverture, remonter
  * celui de fermeture (sound.js). « #/status/<certification> » et
- * « #/c/<carte>/cert/<rang> » ouvrent la carte d'une certification au premier plan.
+ * « #/domain/<carte>/cert/<rang> » ouvrent la carte d'une certification au premier plan.
  * « ?demo » dans l'adresse charge les données fictives de demo.js, signalées dans la
  * barre du haut : « ?demo=over » y ajoute un niveau 42 au-delà de sa cible, « ?demo=red »
  * et « ?demo=red-all » des domaines aux notions toutes au moins rouges, « ?demo=events »
@@ -21,7 +21,7 @@ const ROUTE_DEPTHS = {wheel: 0, status: 1, section: 1, tier: 2, cert: 2};
 /**
  * Route décrite par un fragment d'adresse.
  *
- * parseRoute('#/c/linux/beginner') -> {name: 'tier', card: 'linux', tier: 'beginner'}
+ * parseRoute('#/domain/linux/beginner') -> {name: 'tier', card: 'linux', tier: 'beginner'}
  *
  * @param {string} hash fragment, avec ou sans « # »
  * @returns {{name: string, card?: string, tier?: string}} name : wheel, section, tier
@@ -36,17 +36,19 @@ function parseRoute(hash) {
     }
   });
   if (parts[0] === 'status') return {name: 'status', cert: parts[1]};
-  if (parts[0] === 'c' && parts[2] === 'cert' && parts[3]) {
+  // « c » : préfixe des anciens liens, encore acceptés.
+  const domain = parts[0] === 'domain' || parts[0] === 'c';
+  if (domain && parts[2] === 'cert' && parts[3]) {
     return {name: 'section', card: parts[1], cert: `${parts[1]}.${parts[3]}`};
   }
-  if (parts[0] === 'c' && parts[2]) return {name: 'tier', card: parts[1], tier: parts[2]};
-  if (parts[0] === 'c' && parts[1]) return {name: 'section', card: parts[1]};
+  if (domain && parts[2]) return {name: 'tier', card: parts[1], tier: parts[2]};
+  if (domain && parts[1]) return {name: 'section', card: parts[1]};
   return {name: 'wheel'};
 }
 
 /** Fragment du niveau au-dessus de route, ou null depuis la roue. */
 function parentHash(route) {
-  if (route.name === 'tier') return `#/c/${encodeURIComponent(route.card)}`;
+  if (route.name === 'tier') return `#/domain/${encodeURIComponent(route.card)}`;
   return route.name === 'wheel' ? null : '#/';
 }
 

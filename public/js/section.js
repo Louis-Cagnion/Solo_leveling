@@ -183,7 +183,7 @@ function tierWindow(data, card, tier, order) {
   const ids = tierNotions(tier);
   const unknown = lacksSection(data, 'notions');
   const tone = tierTone(data, tier);
-  const href = `#/c/${encodeURIComponent(card.id)}/${encodeURIComponent(tier.code)}`;
+  const href = `#/domain/${encodeURIComponent(card.id)}/${encodeURIComponent(tier.code)}`;
   const gap = countGap(data);
   const line = tierRankLine(card, tier);
   const counted = line?.count;
@@ -520,7 +520,7 @@ function renderTier(root, data, card, tier) {
   root.replaceChildren(el(
     'div',
     {className: 'tier-view'},
-    backLink(`#/c/${encodeURIComponent(card.id)}`, t('section.back_to', {name})),
+    backLink(`#/domain/${encodeURIComponent(card.id)}`, t('section.back_to', {name})),
     el(
       'header',
       {className: 'tier-head'},

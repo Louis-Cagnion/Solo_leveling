@@ -9,7 +9,7 @@
  * dépliables en notions, flèches (ou touches gauche et droite) vers la précédente et la
  * suivante. La couleur suit l'état (CERT_STATES de model.js). La carte s'ouvre sur la vue
  * d'où elle est appelée et vit dans l'adresse : « #/status/<certification> » ou
- * « #/c/<carte>/cert/<rang> ». Une notion compte à partir de l'état certThreshold (règle
+ * « #/domain/<carte>/cert/<rang> ». Une notion compte à partir de l'état certThreshold (règle
  * « Certification prête » de /professor). Chargé après section.js (notionRow).
  */
 
@@ -49,7 +49,7 @@ function certEntries(data) {
 /** Lien « Ouvrir le domaine » vers la vue de la carte card. */
 function domainLink(card) {
   return {
-    href: `#/c/${encodeURIComponent(card.id)}`,
+    href: `#/domain/${encodeURIComponent(card.id)}`,
     label: t('certs.open_domain', {name: card.name || card.id}),
   };
 }
@@ -81,7 +81,7 @@ function statusCertContext(data) {
 
 /** Contexte de la carte au premier plan sur la vue du domaine card : ses certifications. */
 function sectionCertContext(data, card) {
-  const base = `#/c/${encodeURIComponent(card.id)}`;
+  const base = `#/domain/${encodeURIComponent(card.id)}`;
   return {
     entries: certEntries(data).filter(entry => entry.card === card),
     base,
