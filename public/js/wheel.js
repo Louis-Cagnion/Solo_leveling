@@ -299,9 +299,16 @@ function buildReadout(data, card) {
   return frame;
 }
 
-/** Liste des domaines, variante de la roue pour un écran trop petit. */
+/**
+ * Liste des domaines, variante de la roue pour un écran trop petit : du plus haut rang au
+ * plus bas, l'ordre des cartes départageant deux rangs égaux.
+ */
 function buildDomainList(cards) {
-  return el('ul', {className: 'domain-list'}, cards.map(card => el(
+  const ladder = RANK_LADDER.map(step => step.rank);
+  const best = [...cards].sort(
+    (a, b) => ladder.indexOf(shownRank(b)) - ladder.indexOf(shownRank(a)),
+  );
+  return el('ul', {className: 'domain-list'}, best.map(card => el(
     'li',
     {},
     el(
