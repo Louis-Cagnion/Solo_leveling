@@ -234,17 +234,18 @@ function hubLevel(label, level, className) {
 
 /**
  * Anneau du centre sur petit écran : les barres de progression des domaines mises bout à
- * bout, une couleur de rang par domaine, sa longueur suivant ses notions acquises. Un
- * liseré rouge l'entoure dès qu'un domaine est maîtrisé.
+ * bout, une couleur de rang par domaine, sa longueur suivant ses notions acquises. Les
+ * domaines maîtrisés viennent d'abord, reliés par le fil rouge de la couronne.
  */
 function hubRing(data) {
   const lit = dataCards(data)
     .map(card => ({
       tone: rankTone(shownRank(card)),
+      crowned: isCrowned(data, card),
       count: cardTiers(card).reduce((sum, tier) => sum + tierProgress(data, tier).lit, 0),
     }))
     .filter(domain => domain.tone && domain.count)
-    .sort((a, b) => b.tone - a.tone);
+    .sort((a, b) => b.crowned - a.crowned || b.tone - a.tone);
   const total = lit.reduce((sum, domain) => sum + domain.count, 0);
   let angle = -90;
   const arcs = lit.map(domain => {
@@ -254,12 +255,16 @@ function hubRing(data) {
     const to = Math.min(angle, from + 359.9);
     return svgEl('path', {d: ringPath(100, 100, from, to), 'data-tone': String(domain.tone)});
   });
-  const crowned = dataCards(data).some(card => isCrowned(data, card));
+  const mastered = lit.reduce((sum, domain) => sum + (domain.crowned ? domain.count : 0), 0);
+  const end = -90 + Math.min((mastered / total) * 360, 359.9);
+  const thread = mastered > 0 && ['crown-line', 'crown-pulse'].map(
+    name => svgEl('path', {class: name, d: ringPath(108, 108, -90, end)}),
+  );
   return svgEl(
     'svg',
     {class: 'hub-ring', viewBox: '-108 -108 216 216', 'aria-hidden': 'true'},
     arcs,
-    crowned && svgEl('circle', {class: 'hub-crown', r: 106}),
+    thread,
   );
 }
 

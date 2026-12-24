@@ -446,11 +446,22 @@
     filter: drop-shadow(0 0 4px var(--tone));
   }
 
-  .hub-crown {
+  /* Fil rouge de la couronne (wheel-fx.css), à l'échelle de ce petit anneau. */
+  .hub-ring .crown-line,
+  .hub-ring .crown-pulse {
     fill: none;
-    stroke: var(--rarity-5);
-    stroke-width: 3;
-    filter: drop-shadow(0 0 6px var(--rarity-5));
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 4px var(--rarity-5));
+  }
+
+  .hub-ring .crown-line {
+    stroke: color-mix(in oklab, var(--rarity-5) 55%, transparent);
+  }
+
+  .hub-ring .crown-pulse {
+    stroke: color-mix(in oklab, var(--rarity-5) 30%, white);
+    stroke-width: 2.5;
+    stroke-dasharray: 16 25;
   }
 
   /* Reflet de lumière qui fait le tour de l'anneau. */
@@ -527,6 +538,16 @@
 @media (prefers-reduced-motion: no-preference) {
   .hub::after {
     animation: hub-rays 4s linear infinite;
+  }
+
+  .hub-ring .crown-pulse {
+    animation: hub-thread 1.6s linear infinite;
+  }
+
+  @keyframes hub-thread {
+    to {
+      stroke-dashoffset: -41;
+    }
   }
 
   @keyframes hub-rays {
