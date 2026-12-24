@@ -93,33 +93,52 @@
   color: var(--text-dim);
 }
 
+.bench {
+  width: min(100%, 40rem);
+  padding: var(--s3) var(--s4);
+}
+
 .bench summary {
   cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
   color: var(--bright);
 }
 
 .bench ul {
-  max-width: 40rem;
+  display: grid;
+  gap: var(--s2);
   padding: 0;
   list-style: none;
 }
 
+/* Un encadré par exercice : le nom, puis ses chiffres et ses essais ratés. */
 .bench li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s2) var(--s5);
-  padding: var(--s2) 0;
-  border-top: 1px solid rgb(120 170 255 / 0.18);
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s3);
+  border: 1px solid var(--flux-faint);
+  background: rgb(3 8 20 / 0.45);
+}
+
+.bench li > span:first-child {
+  font-weight: 600;
+  color: var(--bright);
 }
 
 .bench-tries,
-.bench-reason {
+.bench-reason,
+.bench-date {
   color: var(--text-dim);
 }
 
+.bench-date {
+  margin: var(--s2) 0;
+}
+
 .bench-reason {
-  flex-basis: 100%;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--flux-faint);
 }
 
 .section-next {

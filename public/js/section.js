@@ -267,7 +267,10 @@ function benchReports(card) {
     });
     return el(
       'details',
-      {className: 'bench'},
+      {
+        className: 'window bench',
+        attrs: {'data-tone': String(rankTone(BENCH_RANKS[bench.level]))},
+      },
       el('summary', {text: summary}),
       el('p', {
         className: 'bench-date',
