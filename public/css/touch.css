@@ -15,6 +15,7 @@
   .layout-mode,
   .legend-kind,
   .legend-status,
+  .tier-open,
   .connection,
   .skip-link {
     min-height: 44px;
@@ -37,6 +38,11 @@
     content: "";
     position: absolute;
     inset: -12px;
+  }
+
+  /* La zone élargie du « i » en bout de légende ne fait pas défiler le panneau. */
+  .legend-list .info {
+    margin-inline-end: var(--s1);
   }
 }
 

@@ -233,6 +233,8 @@
 .legend-kind,
 .legend-status {
   display: flex;
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex: 1;
   align-items: center;
   gap: var(--s3);
@@ -259,6 +261,7 @@
 .legend-status > span:nth-child(2),
 .legend-kind > span:nth-child(2) {
   flex: 1;
+  min-width: 0;
 }
 
 .legend-kind[aria-pressed="true"] {
