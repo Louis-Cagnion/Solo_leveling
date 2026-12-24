@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 480,
+   "lines_read": 481,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3426,
+   "lines_read": 3587,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 526,
+   "lines_read": 548,
    "observed_at": null
   },
   {
@@ -42,7 +42,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 480,
+   "lines_read": 481,
    "observed_at": null
   },
   {
@@ -1255,7 +1255,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "débutant",
        "at_least": "retenue",
-       "value": 3,
+       "value": 5,
        "total": 9
       },
       {
@@ -2403,7 +2403,7 @@ window.SYSTEM_STATE = {
     "tier": "débutant",
     "at_least": "comprise",
     "progress": {
-     "value": 12,
+     "value": 13,
      "status": "observed",
      "reason_code": null
     },
@@ -2879,7 +2879,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "débutant",
        "at_least": "retenue",
-       "value": 0,
+       "value": 1,
        "total": 8
       },
       {
@@ -3153,7 +3153,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-16",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -3161,12 +3161,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-12-28"
+     "date": "2025-01-31"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-12-28"
+     "date": "2025-01-31"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-15"
     }
    ]
   },
@@ -4864,7 +4869,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-12",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -4872,10 +4877,15 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-09-19"
+     "date": "2025-01-31"
     },
     {
      "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-01-31"
+    },
+    {
+     "kind": "retenue",
      "source": "projet",
      "date": "2026-09-19"
     }
@@ -5127,12 +5137,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-12-28"
+     "date": "2025-04-06"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-12-28"
+     "date": "2025-04-06"
     }
    ]
   },
@@ -5550,12 +5560,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-06-20"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-06-20"
     }
    ]
   },
@@ -5624,7 +5634,7 @@ window.SYSTEM_STATE = {
    "label": "Routage statique",
    "section": "Réseau",
    "card": "reseau",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-06-20",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -5635,12 +5645,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-06-20"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-06-20"
     }
    ]
   },
@@ -5648,7 +5658,7 @@ window.SYSTEM_STATE = {
    "label": "TLS et certificats (autorité, chaîne, `openssl`)",
    "section": "Réseau",
    "card": "reseau",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-12-28",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -5659,12 +5669,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-12-28"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-12-28"
     }
    ]
   },
@@ -5672,7 +5682,7 @@ window.SYSTEM_STATE = {
    "label": "Serveur web (nginx ou Apache, hôtes virtuels)",
    "section": "Réseau",
    "card": "reseau",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-01-22",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -5683,12 +5693,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-01-22"
+     "date": "2025-12-28"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-01-22"
+     "date": "2025-12-28"
     }
    ]
   },
@@ -5946,7 +5956,7 @@ window.SYSTEM_STATE = {
    "label": "Bibliothèque partagée contre statique",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-12",
+   "last_practice": "2026-12-20",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -6073,7 +6083,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-20",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6081,12 +6091,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-01-22"
+     "date": "2024-11-23"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-01-22"
+     "date": "2024-11-23"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -6395,12 +6410,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-01-16"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-01-16"
     }
    ]
   },
@@ -6419,17 +6434,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-16"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-16"
     },
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-09-11"
+     "date": "2026-01-22"
     }
    ]
   },
@@ -6512,7 +6527,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6520,10 +6535,15 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-01-16"
     },
     {
      "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-01-16"
+    },
+    {
+     "kind": "retenue",
      "source": "projet",
      "date": "2025-04-18"
     }
@@ -6610,7 +6630,7 @@ window.SYSTEM_STATE = {
    "label": "Création et jointure de threads POSIX",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-04-15",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -6621,12 +6641,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-04-15"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-04-15"
     }
    ]
   },
@@ -6634,7 +6654,7 @@ window.SYSTEM_STATE = {
    "label": "Mutex et sections critiques",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-04-10",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -6645,12 +6665,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-04-10"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-04-10"
     }
    ]
   },
@@ -6658,10 +6678,10 @@ window.SYSTEM_STATE = {
    "label": "Fonctions variadiques (`stdarg.h`, famille `vprintf`)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-02-19",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6669,10 +6689,15 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-28"
+     "date": "2024-11-23"
     },
     {
      "kind": "appliquee",
+     "source": "projet",
+     "date": "2024-11-23"
+    },
+    {
+     "kind": "retenue",
      "source": "projet",
      "date": "2025-04-28"
     }
@@ -6682,7 +6707,7 @@ window.SYSTEM_STATE = {
    "label": "Contrôle des descripteurs (`fcntl`, `dup`, modes non bloquants)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-03-05",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -6693,12 +6718,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-03-05"
+     "date": "2025-01-31"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-03-05"
+     "date": "2025-01-31"
     }
    ]
   },
@@ -6706,10 +6731,10 @@ window.SYSTEM_STATE = {
    "label": "Processus et threads (modèles Unix et Windows, `threads.h` de C11, sûreté des fonctions)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-04-15",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6717,12 +6742,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-02-19"
+     "date": "2025-01-31"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-02-19"
+     "date": "2025-01-31"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-10"
     }
    ]
   },
@@ -6730,10 +6760,10 @@ window.SYSTEM_STATE = {
    "label": "Tubes anonymes entre processus",
    "section": "C",
    "card": null,
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-04-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6741,12 +6771,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-01-16"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-01-16"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-03"
     }
    ]
   },
@@ -6778,7 +6813,7 @@ window.SYSTEM_STATE = {
    "label": "Ordre de prise des mutex",
    "section": "C",
    "card": null,
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-04-10",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -6789,12 +6824,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-04-10"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-04-10"
     }
    ]
   },
@@ -7515,12 +7550,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2025-09-14"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2025-09-14"
     }
    ]
   },
@@ -8204,7 +8239,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-18",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8212,12 +8247,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-16"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-16"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-09-07"
     }
    ]
   },
@@ -8238,7 +8278,7 @@ window.SYSTEM_STATE = {
    "label": "Pipeline OpenGL (shaders, VBO, EBO, VAO, boucle de rendu)",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-12-19",
+   "last_practice": "2026-12-23",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -8299,7 +8339,7 @@ window.SYSTEM_STATE = {
    "label": "Pixel, image, couleur RGBA et tampon d'image",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-10-07",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -8310,12 +8350,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-16"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-10-07"
+     "date": "2025-01-16"
     }
    ]
   },
@@ -8395,10 +8435,10 @@ window.SYSTEM_STATE = {
    "label": "Repères et coordonnées 2D et 3D",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-10-02",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8406,12 +8446,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-09-09"
+     "date": "2025-01-16"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-09-09"
+     "date": "2025-01-16"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-29"
     }
    ]
   },
@@ -8786,7 +8831,7 @@ window.SYSTEM_STATE = {
    "label": "Récursivité (cas de base, pile d'appels)",
    "section": "Algorithmique",
    "card": "algorithmique",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-06-26",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -8797,17 +8842,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-28"
+     "date": "2025-04-06"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-28"
+     "date": "2025-04-06"
     },
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-01-10"
+     "date": "2025-04-29"
     }
    ]
   },
@@ -9284,7 +9329,7 @@ window.SYSTEM_STATE = {
    "label": "Dictionnaires et ensembles",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-17",
+   "last_practice": "2026-12-23",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9308,7 +9353,7 @@ window.SYSTEM_STATE = {
    "label": "Chaînes (Unicode, UTF-8, immuabilité, méthodes, `f-strings`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-24",
+   "last_practice": "2026-12-23",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9332,7 +9377,7 @@ window.SYSTEM_STATE = {
    "label": "Fonctions (arguments par défaut, `*args`, `**kwargs`, portée)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-01",
+   "last_practice": "2026-12-22",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9356,7 +9401,7 @@ window.SYSTEM_STATE = {
    "label": "Exceptions (ordre des `except`, `else`, `finally`, exceptions personnalisées)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-17",
+   "last_practice": "2026-12-22",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9380,7 +9425,7 @@ window.SYSTEM_STATE = {
    "label": "Fichiers et flux texte ou binaires (`pathlib`, `bytearray`, module `csv`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-01",
+   "last_practice": "2026-12-22",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9476,14 +9521,25 @@ window.SYSTEM_STATE = {
    "label": "Environnements virtuels (`venv`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-17",
+   "last_practice": "2026-12-22",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-21"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-21"
+    }
+   ]
   },
   "python-developpement-collaboratif": {
    "label": "Développement collaboratif (dépôt, branche, revue, intégration continue, code assisté par IA validé à part)",
@@ -9572,11 +9628,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-24",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-23"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-23"
+    }
+   ]
   },
   "python-sous-processus": {
    "label": "Processus enfant (liste d'arguments : un argument par élément, la valeur propre à chaque enfant)",
@@ -9860,13 +9927,43 @@ window.SYSTEM_STATE = {
    "section": "Python",
    "card": null,
    "last_practice": "2026-12-10",
-   "measured": false,
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-21"
+    },
+    {
+     "kind": "appliquee",
+     "source": "mesure",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  "python-fausse-fonction-test": {
+   "label": "Fausse fonction dans un test (patch, return_value, side_effect, call_args)",
+   "section": "Python",
+   "card": null,
+   "last_practice": "2026-12-23",
+   "measured": true,
+   "state": {
+    "value": "comprise",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "mesure",
+     "date": "2026-12-23"
+    }
+   ]
   },
   "sql-select-from-where": {
    "label": "Lire des lignes (`SELECT`, `FROM`, `WHERE`)",
@@ -10218,13 +10315,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "mesure",
-     "date": "2026-11-02"
+     "source": "projet",
+     "date": "2025-12-28"
     },
     {
      "kind": "appliquee",
-     "source": "transfert",
-     "date": "2026-11-02"
+     "source": "projet",
+     "date": "2025-12-28"
     }
    ]
   },
@@ -10242,13 +10339,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "mesure",
-     "date": "2026-11-02"
+     "source": "projet",
+     "date": "2025-12-28"
     },
     {
      "kind": "appliquee",
-     "source": "transfert",
-     "date": "2026-11-02"
+     "source": "projet",
+     "date": "2025-12-28"
     },
     {
      "kind": "transfert",
@@ -10296,12 +10393,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-12-28"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-12-28"
     }
    ]
   },
@@ -10396,7 +10493,7 @@ window.SYSTEM_STATE = {
    "label": "Dockerfile (`FROM`, `RUN`, `COPY`, `CMD`, `ENTRYPOINT`)",
    "section": "Docker",
    "card": "docker",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-18",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -10420,7 +10517,7 @@ window.SYSTEM_STATE = {
    "label": "Dépendances et redémarrage dans le compose (`depends_on`, `restart`)",
    "section": "Docker",
    "card": "docker",
-   "last_practice": "2026-12-03",
+   "last_practice": "2025-12-28",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -10431,12 +10528,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-12-28"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2025-12-28"
     }
    ]
   },
@@ -12300,7 +12397,7 @@ window.SYSTEM_STATE = {
    "label": "Téléversement et stockage de fichiers",
    "section": "Développement web (serveur)",
    "card": "developpement-web",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-01-22",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -12311,12 +12408,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2026-01-22"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-11-22"
+     "date": "2026-01-22"
     }
    ]
   },
@@ -13185,7 +13282,7 @@ window.SYSTEM_STATE = {
    "label": "Interpolation et combinaison linéaires",
    "section": "Mathématiques pour l'IA",
    "card": "mathematiques-ia",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-10-02",
    "measured": true,
    "state": {
     "value": "appliquée",
