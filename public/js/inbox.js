@@ -358,5 +358,5 @@ function initInbox(parts, snapshot, store, sync = null) {
   } else if (visit.fresh.length) {
     dismiss = announce(parts, visit.fresh, snapshot);
   }
-  return {dismiss: () => dismiss(), isOpen: () => parts.panel.matches(':popover-open')};
+  return {dismiss: () => dismiss(), isOpen: () => isPopoverOpen(parts.panel)};
 }

@@ -73,6 +73,12 @@
   gap: var(--s2);
 }
 
+/* Règle à part : un navigateur sans popover rejette toute liste avec :popover-open. */
+.no-popover .window.topmenu.popover-open {
+  display: grid;
+  gap: var(--s2);
+}
+
 .topmenu .button {
   justify-content: center;
 }

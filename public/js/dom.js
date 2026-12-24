@@ -292,7 +292,7 @@ function initTips(tip) {
     owner.removeAttribute('aria-describedby');
     owner = null;
     tip.hidden = true;
-    if (tip.matches(':popover-open')) tip.hidePopover();
+    if (isPopoverOpen(tip)) tip.hidePopover();
   };
   const show = event => {
     const target = event.target.closest?.('[data-tip]');

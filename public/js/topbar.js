@@ -12,7 +12,7 @@ const MENU_ID = 'topmenu';
 
 /** true si le menu replié de la barre du haut est ouvert. */
 function isTopMenuOpen() {
-  return Boolean(document.getElementById(MENU_ID)?.matches(':popover-open'));
+  return isPopoverOpen(document.getElementById(MENU_ID));
 }
 
 const menuState = {items: [], menu: null, compact: false};

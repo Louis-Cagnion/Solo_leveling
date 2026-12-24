@@ -286,3 +286,17 @@ svg {
 #view:focus {
   outline: none;
 }
+
+/* Repli des popovers (popover-fallback.js) : Safari avant iOS 17. */
+.no-popover [popover]:not([popover="manual"], .popover-open) {
+  display: none;
+}
+
+.no-popover [popover].popover-open {
+  z-index: 30;
+}
+
+.no-popover .tip {
+  position: fixed;
+  z-index: 40;
+}
