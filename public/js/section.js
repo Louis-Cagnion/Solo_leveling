@@ -371,11 +371,21 @@ function proofKindLabel(kind) {
   return Object.hasOwn(PROOF_KINDS, kind) ? PROOF_KINDS[kind] : String(kind ?? '');
 }
 
+/** Libellé d'une cellule, lu seulement quand le tableau se replie en cartes. */
+function cellLabel(key) {
+  return el('span', {className: 'cell-label', text: t(key)});
+}
+
 /** Cellule des preuves du niveau 3 : la plus récente en titre du repli des autres. */
 function proofsCell(notion) {
   const [latest, ...older] = orderProofs(notion?.proofs);
   if (!latest) {
-    return el('td', {className: 'proof-none', text: t('section.no_proof')});
+    return el(
+      'td',
+      {className: 'proof-cell proof-none'},
+      cellLabel('section.column.proofs'),
+      t('section.no_proof'),
+    );
   }
   const parts = proof => [
     el('span', {className: 'proof-kind', text: proofKindLabel(proof.kind)}),
@@ -386,14 +396,24 @@ function proofsCell(notion) {
   ];
   const line = proof => el('li', {}, ...parts(proof));
   if (!older.length) {
-    return el('td', {}, el('ul', {className: 'proofs'}, line(latest)));
+    return el(
+      'td',
+      {className: 'proof-cell'},
+      cellLabel('section.column.proofs'),
+      el('ul', {className: 'proofs'}, line(latest)),
+    );
   }
-  return el('td', {}, el(
-    'details',
-    {className: 'proofs-older'},
-    el('summary', {}, ...parts(latest)),
-    el('ul', {className: 'proofs'}, older.map(line)),
-  ));
+  return el(
+    'td',
+    {className: 'proof-cell'},
+    cellLabel('section.column.proofs'),
+    el(
+      'details',
+      {className: 'proofs-older'},
+      el('summary', {}, ...parts(latest)),
+      el('ul', {className: 'proofs'}, older.map(line)),
+    ),
+  );
 }
 
 /** Ligne du tableau du niveau 3 pour la notion id. */
@@ -411,7 +431,12 @@ function notionDetailRow(data, id) {
     el('th', {attrs: {scope: 'row'}}, richText(notion?.label || id)),
     stateCell(data, notion),
     proofsCell(notion),
-    el('td', {text: notion?.lastPractice || t('section.never')}),
+    el(
+      'td',
+      {className: 'practice-cell'},
+      cellLabel('section.column.last_practice'),
+      notion?.lastPractice || t('section.never'),
+    ),
   );
 }
 

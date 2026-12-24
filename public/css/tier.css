@@ -157,6 +157,15 @@
   }
 }
 
+/* Libellés des cellules : inutiles tant que les en-têtes de colonne sont visibles. */
+.cell-label {
+  display: none;
+}
+
+/*
+ * Fenêtre étroite : une carte par notion, son nom en tête, puis l'état et la dernière
+ * pratique côte à côte, les preuves en dessous.
+ */
 @container (max-width: 640px) {
   .notion-table,
   .notion-table tbody {
@@ -168,36 +177,50 @@
   }
 
   .notion-table tr {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s1) var(--s4);
-    margin-bottom: var(--s1);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--s2) var(--s3);
+    margin-bottom: var(--s3);
     padding: var(--s3);
-    border-bottom: 1px solid var(--flux-faint);
+    border: 1px solid var(--flux-faint);
+    border-left: 3px solid var(--tone, var(--flux-faint));
+    background: rgb(3 8 20 / 0.45);
   }
 
-  .notion-table tr[data-tone] {
-    border-top: 1px solid color-mix(in oklab, var(--tone) 75%, transparent);
-    border-right: 1px solid color-mix(in oklab, var(--tone) 75%, transparent);
-    border-bottom-color: transparent;
-    background: color-mix(in oklab, var(--tone) 11%, transparent);
-  }
-
-  .notion-table tr[data-tone] > * {
-    background: none;
-  }
-
-  .notion-table tbody th,
-  .notion-table td {
+  .notion-table tr > th,
+  .notion-table tr > td,
+  .notion-table tr[data-tone] > *,
+  .notion-table tr[data-tone] > :last-child {
     min-width: 0;
     padding: 0;
     border: 0;
     overflow-wrap: anywhere;
     text-align: left;
+    background: none;
   }
 
   .notion-table tbody th {
-    flex: 1 1 100%;
+    grid-column: 1 / -1;
+    font-weight: 600;
+    color: var(--bright);
+  }
+
+  .notion-table .practice-cell {
+    grid-area: 2 / 2;
+    text-align: right;
+  }
+
+  .notion-table .proof-cell {
+    grid-column: 1 / -1;
+    padding-top: var(--s2);
+    border-top: 1px solid var(--flux-faint);
+  }
+
+  .cell-label {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
   }
 
   .proofs li {
