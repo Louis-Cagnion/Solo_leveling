@@ -58,6 +58,13 @@
   }
 }
 
+/* Écran tactile ou téléphone : pas de clavier, donc aucun rappel de touche. */
+@media (pointer: coarse), (max-width: 620px) {
+  .key {
+    display: none;
+  }
+}
+
 /* Texte agrandi sur petit écran : un titre ou un nom long se coupe au lieu de déborder. */
 @media (max-width: 620px) {
   .window-title,
