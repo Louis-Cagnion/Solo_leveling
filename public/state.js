@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 481,
+   "lines_read": 482,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3590,
+   "lines_read": 3631,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 550,
+   "lines_read": 551,
    "observed_at": null
   },
   {
@@ -48,7 +48,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 481,
+   "lines_read": 482,
    "observed_at": null
   },
   {
@@ -347,7 +347,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 8,
+      "measured": 9,
       "total": 11
      },
      {
@@ -8946,7 +8946,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2025-04-29"
+     "date": "2025-04-28"
     }
    ]
   },
@@ -8989,12 +8989,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-10-04"
+     "date": "2025-04-18"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-10-04"
+     "date": "2025-04-18"
     }
    ]
   },
@@ -9061,12 +9061,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-01-06"
+     "date": "2025-05-04"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-01-06"
+     "date": "2025-05-04"
     }
    ]
   },
@@ -9133,12 +9133,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2025-05-04"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2025-05-04"
     }
    ]
   },
@@ -9229,12 +9229,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2025-04-19"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2025-04-19"
     }
    ]
   },
@@ -9245,7 +9245,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9253,12 +9253,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-06-13"
+     "date": "2024-11-08"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-06-13"
+     "date": "2024-11-08"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-19"
     }
    ]
   },
@@ -9293,7 +9298,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9307,6 +9312,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-18"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-06"
     }
    ]
   },
@@ -9331,6 +9341,30 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-19"
+    }
+   ]
+  },
+  "algorithmique-diviser-regner": {
+   "label": "Diviser pour régner",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2025-04-18",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2025-04-18"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-04-18"
     }
    ]
   },
@@ -12000,7 +12034,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -12014,6 +12048,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2024-11-08"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-07-01"
     }
    ]
   },
@@ -12056,12 +12095,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-02-10"
+     "date": "2026-01-06"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-02-10"
+     "date": "2026-01-06"
     }
    ]
   },
@@ -12096,7 +12135,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-05",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -12110,6 +12149,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-10"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-04-25"
     }
    ]
   },
@@ -13931,7 +13975,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-05",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13945,6 +13989,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2024-11-11"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-19"
     }
    ]
   },
@@ -14120,19 +14169,6 @@ window.SYSTEM_STATE = {
   },
   "algorithmique-file-priorite": {
    "label": "Tas et file de priorité",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "algorithmique-diviser-regner": {
-   "label": "Diviser pour régner",
    "section": null,
    "card": "algorithmique",
    "last_practice": null,
@@ -36035,6 +36071,7 @@ window.SYSTEM_STATE = {
    "algorithmique-graphes-parcours": "Graphs and traversal (breadth-first, depth-first)",
    "algorithmique-retour-sur-trace": "Backtracking and pruning",
    "algorithmique-programmation-dynamique": "Dynamic programming",
+   "algorithmique-diviser-regner": "Divide and conquer",
    "python-types-variables": "Types, variables and references",
    "python-operateurs-entrees-sorties": "Program structure, operators and expressions, console input and output (`print`, `input`) and type conversions",
    "python-conditions-boucles": "Conditions and loops (loop `else`, `match`)",
@@ -36238,7 +36275,6 @@ window.SYSTEM_STATE = {
    "algorithmique-invariant-boucle": "Loop invariant",
    "algorithmique-table-hachage": "Hash table (collisions, load factor)",
    "algorithmique-file-priorite": "Heap and priority queue",
-   "algorithmique-diviser-regner": "Divide and conquer",
    "algorithmique-plus-courts-chemins": "Shortest paths (Dijkstra, A*)",
    "algorithmique-union-find": "Union-find and minimum spanning tree",
    "algorithmique-arbres-equilibres": "Balanced trees",
