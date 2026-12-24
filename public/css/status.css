@@ -336,16 +336,15 @@
   color: var(--text-faint);
 }
 
-/* Succès de 42 : repliés sur téléphone seulement (même seuil que foldOnPhone). */
-.phone-fold > summary {
+/* Succès de 42 : repliés quand la page tient sur une colonne (watchColumnFolds). */
+.column-fold > summary {
+  display: none;
+}
+
+.column-fold.is-foldable > summary {
+  display: list-item;
   cursor: pointer;
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--flux-bright);
-}
-
-@media (min-width: 621px) {
-  .phone-fold > summary {
-    display: none;
-  }
 }

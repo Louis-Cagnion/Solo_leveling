@@ -472,18 +472,27 @@ function dataTitles(data, school) {
 }
 
 /**
- * Contenu replié sur téléphone, à déplier sous le texte label ; toujours ouvert et sans
- * ce texte sur un écran plus large.
+ * Contenu à déplier sous le texte label quand la page tient sur une colonne ; ouvert et
+ * sans ce texte sinon (watchColumnFolds).
  */
-function foldOnPhone(label, ...body) {
-  const fold = el('details', {className: 'phone-fold'}, el('summary', {text: label}), ...body);
-  const phone = globalThis.matchMedia?.('(max-width: 620px)');
-  const fit = () => {
-    fold.open = !phone?.matches;
-  };
-  fit();
-  phone?.addEventListener('change', fit);
+function columnFold(label, ...body) {
+  const fold = el('details', {className: 'column-fold'}, el('summary', {text: label}), ...body);
+  fold.open = true;
   return fold;
+}
+
+/** Replie ou rouvre les columnFold de grid chaque fois qu'elle change de colonnes. */
+function watchColumnFolds(grid) {
+  let single = null;
+  new ResizeObserver(() => {
+    const now = getComputedStyle(grid).gridTemplateColumns.split(' ').length === 1;
+    if (now === single) return;
+    single = now;
+    for (const fold of grid.querySelectorAll('.column-fold')) {
+      fold.open = !single;
+      fold.classList.toggle('is-foldable', single);
+    }
+  }).observe(grid);
 }
 
 /**
@@ -519,7 +528,7 @@ function schoolWindow(data) {
     options,
     el('p', {className: 'school-count', text: schoolCountText(states)}),
     note,
-    foldOnPhone(
+    columnFold(
       t('status_view.school_show'),
       won.length > 0 && el('ul', {className: 'school'}, won.map(schoolRow)),
       rest.length > 0 && schoolRest(rest),
@@ -651,5 +660,7 @@ function renderStatus(root, data, certId) {
     sourcesLine(data),
     certDialog(),
   ));
+  const grid = root.querySelector('.status-grid');
+  if (grid && globalThis.ResizeObserver) watchColumnFolds(grid);
   syncCertDialog(root, data, context, certId);
 }
