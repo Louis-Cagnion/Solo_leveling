@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3633,
+   "lines_read": 3789,
    "observed_at": null
   },
   {
@@ -514,7 +514,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "intermédiaire",
        "at_least": "retenue",
-       "value": 9,
+       "value": 10,
        "total": 17
       },
       {
@@ -827,7 +827,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "débutant",
        "at_least": "retenue",
-       "value": 1,
+       "value": 3,
        "total": 10
       },
       {
@@ -1336,7 +1336,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "débutant",
        "at_least": "retenue",
-       "value": 5,
+       "value": 8,
        "total": 9
       },
       {
@@ -1460,7 +1460,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "débutant",
        "at_least": "retenue",
-       "value": 5,
+       "value": 9,
        "total": 12
       },
       {
@@ -2971,7 +2971,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "débutant",
        "at_least": "retenue",
-       "value": 1,
+       "value": 2,
        "total": 8
       },
       {
@@ -5231,12 +5231,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-06"
+     "date": "2025-02-19"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-06"
+     "date": "2025-02-19"
     }
    ]
   },
@@ -5271,7 +5271,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2025-04-28",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -5285,6 +5285,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-03-05"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-09-19"
     }
    ]
   },
@@ -5557,13 +5562,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "usage",
-     "date": "2026-12-04"
+     "source": "projet",
+     "date": "2025-02-06"
     },
     {
      "kind": "appliquee",
-     "source": "usage",
-     "date": "2026-12-04"
+     "source": "projet",
+     "date": "2025-02-06"
     }
    ]
   },
@@ -6018,7 +6023,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-03-05"
     }
    ]
   },
@@ -6456,7 +6461,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-02-18"
+     "date": "2025-04-03"
     }
    ]
   },
@@ -6538,7 +6543,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-01-22"
+     "date": "2025-04-03"
     }
    ]
   },
@@ -6658,12 +6663,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-02-10"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-18"
+     "date": "2025-02-10"
     }
    ]
   },
@@ -6703,7 +6708,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-01",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6717,6 +6722,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2024-11-08"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-29"
     }
    ]
   },
@@ -7447,12 +7457,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2026-01-22"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2026-01-22"
     }
    ]
   },
@@ -7487,7 +7497,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-21",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -7501,6 +7511,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-06-04"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -7862,7 +7877,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -7876,6 +7891,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-06-04"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -7886,7 +7906,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -7900,6 +7920,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-09-18"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -7934,7 +7959,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -7948,6 +7973,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-10-06"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-22"
     }
    ]
   },
@@ -8351,7 +8381,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-09-07"
+     "date": "2025-10-07"
     }
    ]
   },
@@ -8436,7 +8466,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2025-10-07",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8450,6 +8480,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-01-16"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-29"
     }
    ]
   },
@@ -8484,7 +8519,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8498,6 +8533,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-10-07"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-09-10"
     }
    ]
   },
@@ -8550,7 +8590,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2025-10-07"
     }
    ]
   },
@@ -8585,7 +8625,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-09-08",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8593,10 +8633,15 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-09-08"
+     "date": "2025-10-07"
     },
     {
      "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-10-07"
+    },
+    {
+     "kind": "retenue",
      "source": "projet",
      "date": "2026-09-08"
     }
@@ -8909,7 +8954,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8923,6 +8968,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-28"
     }
    ]
   },
@@ -8941,12 +8991,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-06"
+     "date": "2025-04-03"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-04-06"
+     "date": "2025-04-03"
     },
     {
      "kind": "retenue",
@@ -9106,7 +9156,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9120,6 +9170,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2025-04-28"
     }
    ]
   },
@@ -9226,7 +9281,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9234,10 +9289,15 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-04-19"
+     "date": "2025-02-19"
     },
     {
      "kind": "appliquee",
+     "source": "projet",
+     "date": "2025-02-19"
+    },
+    {
+     "kind": "retenue",
      "source": "projet",
      "date": "2025-04-19"
     }
@@ -9268,7 +9328,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2025-04-19"
+     "date": "2025-02-19"
     }
    ]
   },
@@ -11270,7 +11330,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -11278,10 +11338,15 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-06-11"
+     "date": "2026-05-03"
     },
     {
      "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-05-03"
+    },
+    {
+     "kind": "retenue",
      "source": "projet",
      "date": "2026-06-11"
     }
@@ -11674,12 +11739,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-02-19"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-02-19"
     }
    ]
   },
@@ -11698,12 +11763,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-02-10"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-02-10"
     }
    ]
   },
@@ -11746,12 +11811,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-02-11"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-18"
+     "date": "2026-02-11"
     }
    ]
   },
@@ -12057,7 +12122,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-07-01"
+     "date": "2026-04-28"
     }
    ]
   },
@@ -12392,13 +12457,13 @@ window.SYSTEM_STATE = {
    "proofs": [
     {
      "kind": "comprise",
-     "source": "mesure",
-     "date": "2026-12-15"
+     "source": "projet",
+     "date": "2026-05-16"
     },
     {
      "kind": "appliquee",
-     "source": "mesure",
-     "date": "2026-12-15"
+     "source": "projet",
+     "date": "2026-05-16"
     }
    ]
   },
@@ -12796,7 +12861,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-03",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -12804,10 +12869,15 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-06-11"
+     "date": "2026-05-03"
     },
     {
      "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-05-03"
+    },
+    {
+     "kind": "retenue",
      "source": "projet",
      "date": "2026-06-11"
     }
@@ -12828,17 +12898,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-26"
+     "date": "2026-01-29"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-26"
+     "date": "2026-01-29"
     },
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-06-21"
+     "date": "2026-04-26"
     }
    ]
   },
@@ -12891,7 +12961,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-06-27"
+     "date": "2026-05-16"
     }
    ]
   },
@@ -12920,7 +12990,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-06-26"
+     "date": "2026-05-10"
     }
    ]
   },
@@ -12931,7 +13001,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-06-26",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -12939,12 +13009,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2026-01-29"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-05-17"
     }
    ]
   },
@@ -12955,7 +13030,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-06-30",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -12969,6 +13044,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-04-25"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-06-07"
     }
    ]
   },
@@ -13016,17 +13096,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-26"
+     "date": "2026-01-29"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-26"
+     "date": "2026-01-29"
     },
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-07-06"
+     "date": "2026-04-26"
     }
    ]
   },
@@ -13037,7 +13117,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-07-05",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13051,6 +13131,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-04-25"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-07-05"
     }
    ]
   },
@@ -13061,7 +13146,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-06-21",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13075,6 +13160,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-04-25"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-06-21"
     }
    ]
   },
@@ -13109,7 +13199,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-04-25",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13123,6 +13213,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-04-25"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-06-28"
     }
    ]
   },
@@ -13133,7 +13228,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-06-21",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13147,6 +13242,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-04-25"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-06-07"
     }
    ]
   },
@@ -13157,7 +13257,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-04-25",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13165,12 +13265,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2026-01-29"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-04-25"
+     "date": "2026-01-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-04-28"
     }
    ]
   },
@@ -13223,7 +13328,7 @@ window.SYSTEM_STATE = {
     {
      "kind": "retenue",
      "source": "projet",
-     "date": "2026-08-12"
+     "date": "2026-05-17"
     }
    ]
   },
@@ -13234,7 +13339,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-06-26",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13248,6 +13353,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-04-25"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-06-26"
     }
    ]
   },
@@ -13428,7 +13538,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-10-02",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13442,6 +13552,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-01-03"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-09-30"
     }
    ]
   },
@@ -13452,7 +13567,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13466,6 +13581,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-05-04"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-09-10"
     }
    ]
   },
@@ -13476,7 +13596,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13490,6 +13610,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-01-16"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-09-10"
     }
    ]
   },
@@ -13500,7 +13625,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13508,12 +13633,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-09-10"
+     "date": "2025-10-07"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-09-10"
+     "date": "2025-10-07"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-01-29"
     }
    ]
   },
@@ -13740,7 +13870,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-05",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13748,12 +13878,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2025-01-16"
+     "date": "2024-12-31"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2025-01-16"
+     "date": "2024-12-31"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-04-25"
     }
    ]
   },
@@ -13764,7 +13899,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-05",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13772,12 +13907,17 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-02-02"
+     "date": "2025-04-29"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-02-02"
+     "date": "2025-04-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-02-01"
     }
    ]
   },
@@ -13860,7 +14000,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-05",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -13874,6 +14014,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-10-19"
     }
    ]
   },
