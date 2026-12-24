@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3587,
+   "lines_read": 3590,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 548,
+   "lines_read": 550,
    "observed_at": null
   },
   {
@@ -479,13 +479,13 @@ window.SYSTEM_STATE = {
    "id": "c",
    "name": "C",
    "rank": {
-    "value": "D",
+    "value": "B",
     "status": "estimated",
-    "reason_code": "tier_fallback"
+    "reason_code": "half_tier_rule"
    },
    "next_rank": {
-    "rank": "C",
-    "condition": "fait niveau « intermédiaire »",
+    "rank": "A",
+    "condition": "fait niveau « avancé »",
     "total": null,
     "tier": null,
     "at_least": null,
@@ -495,7 +495,7 @@ window.SYSTEM_STATE = {
      "reason_code": "level_fact_missing"
     },
     "bench": {
-     "ready": true,
+     "ready": false,
      "requirements": [
       {
        "tier": "débutant",
@@ -505,9 +505,15 @@ window.SYSTEM_STATE = {
       },
       {
        "tier": "intermédiaire",
-       "at_least": "appliquée",
-       "value": 17,
+       "at_least": "retenue",
+       "value": 9,
        "total": 17
+      },
+      {
+       "tier": "avancé",
+       "at_least": "appliquée",
+       "value": 11,
+       "total": 15
       }
      ]
     }
