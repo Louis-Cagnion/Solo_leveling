@@ -245,6 +245,7 @@ function benchReports(card) {
       date: `${day}/${month}/${year}`,
       first: bench.exercises.filter(item => item.attempts === 1).length,
       total: bench.exercises.length,
+      time: benchTime(bench.exercises.reduce((sum, item) => sum + item.minutes, 0)),
     });
     const rows = bench.exercises.map(item => {
       // Un essai raté par ligne, séparés par un point-virgule dans les données.
