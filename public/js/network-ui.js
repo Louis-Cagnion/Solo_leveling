@@ -425,7 +425,8 @@ function startNetwork({data, error}) {
     }
     parts.stage.querySelector('.stage-message')?.remove();
     try {
-      mounted.scene = createScene(parts.stage, data, network, layout, handlers);
+      const marked = {...layout, markedRoot: choice.root ? layout.root : null};
+      mounted.scene = createScene(parts.stage, data, network, marked, handlers);
     } catch (error) {
       showStageMessage(parts.stage, error.message);
     }
@@ -440,14 +441,17 @@ function startNetwork({data, error}) {
   const show = () => {
     const choice = readChoice(location.hash);
     mount(choice);
-    const view = buildView(network, choice, mounted.root);
+    // La racine choisie par défaut ne s'annonce pas : seule celle qu'on a voulue.
+    const view = buildView(network, choice, choice.root ? mounted.root : null);
     tips.hide();
     parts.layouts.replaceChildren(layoutSwitch(choice.layout));
-    parts.rootLine.textContent = mounted.root
-      ? frenchSpacing(t('network.root', {
+    parts.rootLine.textContent = '';
+    if (!mounted.root) parts.rootLine.textContent = t('network.no_root');
+    else if (choice.root) {
+      parts.rootLine.textContent = frenchSpacing(t('network.root', {
         name: shortLabel(network.byId.get(mounted.root).label),
-      }))
-      : t('network.no_root');
+      }));
+    }
     parts.center.hidden = !view.selected || !mounted.root || view.selected === mounted.root;
     parts.kinds.replaceChildren(
       ...relationsPanel(data, () => kindLegend(data, network, choice)),

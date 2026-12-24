@@ -493,7 +493,7 @@ function createScene(stage, data, network, layout, handlers) {
       for (const material of entry.materials) material.opacity = opacity;
     }
     placeHalo(selectHalo, view.selected);
-    placeHalo(rootHalo, layout.root);
+    placeHalo(rootHalo, layout.markedRoot);
     rootHalo.scale.multiplyScalar(1.5);
     if (state.hovered && !view.nodes.has(state.hovered)) hover(NOTHING);
     for (const label of labels.clusters) {
