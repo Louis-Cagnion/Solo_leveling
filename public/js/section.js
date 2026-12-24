@@ -281,6 +281,21 @@ function benchReports(card) {
   });
 }
 
+/** Titre « Bancs » et ses relevés, rien pour un domaine sans banc passé. */
+function benchSection(card) {
+  const reports = benchReports(card);
+  if (!reports.length) return null;
+  return el(
+    'section',
+    {},
+    el('h3', {
+      className: 'group-title',
+      text: t('section.benches_title'),
+    }),
+    el('div', {className: 'benches'}, reports),
+  );
+}
+
 /**
  * Affiche le niveau 2 : le domaine card et ses paliers.
  *
@@ -331,8 +346,9 @@ function renderSection(root, data, card, origin, certId) {
     {className: `section-view${origin ? ' from-sector' : ''}`},
     backLink('#/', t('section.back_to_wheel')),
     head,
-    el('div', {className: 'benches'}, benchReports(card)),
+    benchSection(card),
     nextRankLine(card),
+    el('h3', {className: 'group-title', text: t('section.notions_title')}),
     tiers.length && !['notions', 'rules'].some(name => lacksSection(data, name))
       ? stateLegend(data)
       : null,

@@ -206,6 +206,8 @@ const STRINGS_FR = {
   'section.seen_on': 'vu le {date}',
   'section.proof_main': 'Preuve',
   'section.proof_others': 'Autres preuves',
+  'section.notions_title': 'Notions',
+  'section.benches_title': 'Bancs',
   'section.rank_bench_count': 'Banc {rank} : {value}/{total}',
   'section.rank_state': 'au moins « {state} »',
   'section.rank_none': 'Rang {rank} : palier non exigé',

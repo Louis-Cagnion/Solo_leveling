@@ -200,6 +200,8 @@ window.STRINGS_EN = {
   'section.seen_on': 'seen on {date}',
   'section.proof_main': 'Proof',
   'section.proof_others': 'Other proofs',
+  'section.notions_title': 'Concepts',
+  'section.benches_title': 'Benches',
   'section.rank_bench_count': 'Bench {rank}: {value}/{total}',
   'section.rank_state': 'at least “{state}”',
   'section.rank_none': 'Rank {rank}: tier not required',

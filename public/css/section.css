@@ -85,10 +85,6 @@
   margin-bottom: var(--s4);
 }
 
-.benches:empty {
-  display: none;
-}
-
 .bench-date {
   color: var(--text-dim);
 }
