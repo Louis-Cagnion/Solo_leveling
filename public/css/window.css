@@ -12,11 +12,11 @@
   padding: var(--s5);
   border: 1px solid var(--flux-line);
   background:
-    repeating-linear-gradient(
+    linear-gradient(
       180deg,
       rgb(154 214 255 / 0.035) 0 1px,
-      transparent 1px 4px
-    ),
+      transparent 1px
+    ) 0 0 / 100% 4px,
     linear-gradient(180deg, var(--veil-top), var(--veil-bottom));
   box-shadow:
     0 18px 40px rgb(0 4 16 / 0.55),
@@ -108,11 +108,11 @@
 .window[data-tone] {
   border-color: color-mix(in oklab, var(--tone) 60%, transparent);
   background:
-    repeating-linear-gradient(
+    linear-gradient(
       180deg,
       color-mix(in oklab, var(--tone) 5%, transparent) 0 1px,
-      transparent 1px 4px
-    ),
+      transparent 1px
+    ) 0 0 / 100% 4px,
     linear-gradient(
       180deg,
       color-mix(in oklab, var(--tone) 16%, var(--veil-top)),

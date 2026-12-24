@@ -118,11 +118,11 @@
 .panel,
 .detail-window {
   background:
-    repeating-linear-gradient(
+    linear-gradient(
       180deg,
       rgb(154 214 255 / 0.035) 0 1px,
-      transparent 1px 4px
-    ),
+      transparent 1px
+    ) 0 0 / 100% 4px,
     linear-gradient(180deg, var(--veil-dense-top), var(--veil-dense-bottom));
 }
 
