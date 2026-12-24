@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3789,
+   "lines_read": 3791,
    "observed_at": null
   },
   {
@@ -12266,12 +12266,12 @@ window.SYSTEM_STATE = {
     {
      "kind": "comprise",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2026-01-11"
     },
     {
      "kind": "appliquee",
      "source": "projet",
-     "date": "2026-01-29"
+     "date": "2026-01-11"
     }
    ]
   },
