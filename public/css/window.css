@@ -105,12 +105,13 @@
   --tone: var(--gold);
 }
 
+/* Lignes de fond de la même couleur fixe : mêlée au ton, Safari les dessine de travers. */
 .window[data-tone] {
   border-color: color-mix(in oklab, var(--tone) 60%, transparent);
   background:
     linear-gradient(
       180deg,
-      color-mix(in oklab, var(--tone) 5%, transparent) 0 1px,
+      rgb(154 214 255 / 0.035) 0 1px,
       transparent 1px
     ) 0 0 / 100% 4px,
     linear-gradient(
