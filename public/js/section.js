@@ -342,8 +342,6 @@ function renderSection(root, data, card, origin, certId) {
   );
   view.dataset.card = card.id;
   root.replaceChildren(view);
-  const grid = view.querySelector('.tiers');
-  if (grid) watchTierWindows(grid, card.id);
   syncCertDialog(root, data, context, certId);
   if (origin) {
     const box = view.getBoundingClientRect();
