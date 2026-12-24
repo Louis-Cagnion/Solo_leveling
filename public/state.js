@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3631,
+   "lines_read": 3633,
    "observed_at": null
   },
   {
@@ -8825,7 +8825,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-28",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -8834,6 +8834,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-11-28"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-20"
     },
     {
      "kind": "retenue",
