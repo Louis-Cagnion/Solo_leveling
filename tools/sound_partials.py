@@ -62,18 +62,20 @@ FFMPEG_TIMEOUT = 60
 # Son de la maquette : fichier d'origine, début et fin (s, après rognage du silence ;
 # None : jusqu'au bout) et niveau relatif.
 SOUNDS = {
-    'unlock': ('solo_leveling_level_up_once.mp3', 0.0, None, 1.0),
+    'unlock': ('solo_leveling_level_up_once.mp3', 0.0, None, 0.35),
     'select': ('solo_leveling_level_up_once.mp3', 0.12, 0.42, 0.45),
     'open': ('window_open_and_text_update.mp3', 0.0, None, 1.0),
     'close': ('solo_leveling_menu_pop.mp3', 0.24, 0.8, 0.7),
     'notify': ('System-Notifikason-Solo-Leveling.mp3', 0.0, 2.2, 1.0),
-    'store': ('System-Notifikason-Solo-Leveling.mp3', 1.1, 1.9, 0.6),
+    'store': ('System-Notifikason-Solo-Leveling.mp3', 1.1, 2.6, 0.6),
 }
 # Fichier dont un bruit de fond se retire : début et fin (s, après rognage du silence) de
 # la section où ce bruit est seul ; ce qui la précède est gardé, débarrassé de ce bruit.
 BACKGROUNDS = {
     'window_open_and_text_update.mp3': (0.9, 2.1),
 }
+# Sons pris sur la source sans coupe de fin : leur résonance s'éteint d'elle-même.
+KEPT_TAILS = frozenset({'store'})
 
 
 @functools.lru_cache(maxsize=None)
@@ -141,8 +143,11 @@ def spectra(samples, size, hop):
     return frames
 
 
-def trimmed(samples):
-    """samples sans son silence de tête ni de queue, d'après son niveau par tranche."""
+def trimmed(samples, keep_tail=False):
+    """samples sans son silence de tête ni de queue, d'après son niveau par tranche.
+
+    keep_tail garde la fin telle quelle, pour un extrait qui laisse s'éteindre la résonance.
+    """
     step = TRIM_STEP
     peak = max((abs(value) for value in samples), default=0.0)
     if peak <= 0:
@@ -154,7 +159,7 @@ def trimmed(samples):
         levels.append(20 * math.log10(rms / peak + 1e-9))
     first = next(index for index, level in enumerate(levels) if level > TRIM_START_DB)
     last = max(index for index, level in enumerate(levels) if level > TRIM_END_DB)
-    return samples[max(0, first - 1) * step:(last + 2) * step]
+    return samples[max(0, first - 1) * step:None if keep_tail else (last + 2) * step]
 
 
 def decay_rate(powers, times):
@@ -552,12 +557,12 @@ def main():
     sounds = {}
     reference = {}
     for name, (file_name, start, end, gain) in SOUNDS.items():
-        if file_name not in sources:
-            sources[file_name] = trimmed(decode(SOURCE_DIR / file_name))
+        key = (file_name, name in KEPT_TAILS)
+        if key not in sources:
+            sources[key] = trimmed(decode(SOURCE_DIR / file_name), keep_tail=key[1])
             if file_name in BACKGROUNDS:
-                section = BACKGROUNDS[file_name]
-                sources[file_name] = without_background(sources[file_name], *section)
-        sounds[name], reference[name] = build(name, sources[file_name], start, end, gain)
+                sources[key] = without_background(sources[key], *BACKGROUNDS[file_name])
+        sounds[name], reference[name] = build(name, sources[key], start, end, gain)
     header = (
         "'use strict';\n\n"
         "/*\n"
