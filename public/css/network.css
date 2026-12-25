@@ -3,7 +3,8 @@
  *
  * La scène 3D occupe tout l'écran sous la barre du haut ; la légende (à gauche), la liste
  * des connexions (à droite) et le détail d'une connexion (en bas) flottent par-dessus.
- * Sous 900 px de large, les panneaux passent sous la scène.
+ * De 701 à 1199 px (tablette), les panneaux se replient en colonne à gauche de la scène ;
+ * sur téléphone, ils passent dessous.
  */
 
 .network-page {
@@ -536,9 +537,106 @@
   white-space: nowrap;
 }
 
-/* ───── Fenêtre étroite : la scène en haut, les panneaux dessous ───── */
+/* ───── Tablette : cartes repliables à gauche, scène sur tout le reste ───── */
 
-@media (max-width: 900px) {
+.panel-fold {
+  display: none;
+}
+
+/* Bornes au centième : avec un zoom d'écran, une largeur tombe entre deux pixels. */
+@media (min-width: 700.02px) and (max-width: 1199.98px) and (min-height: 500px) {
+  .network {
+    display: grid;
+    grid-template-columns: clamp(280px, 34%, 320px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s4);
+    padding: 0 var(--s4) var(--s4);
+  }
+
+  .network:has(.legend-panel.is-folded) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .network:has(.list-panel.is-folded) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .network:has(.legend-panel.is-folded):has(.list-panel.is-folded) {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .stage {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    min-height: calc(100dvh - var(--topbar) - var(--s4));
+  }
+
+  .stage-message {
+    padding: var(--s5);
+  }
+
+  .panel {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    width: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .panel.is-folded > :not(.window-head) {
+    display: none;
+  }
+
+  .panel.is-folded .window-head {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .panel .window-head {
+    position: relative;
+    min-height: 44px;
+  }
+
+  /* Tout l'en-tête replie ou déplie la carte. */
+  .panel-fold {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    border: 0;
+    color: var(--flux-bright);
+    background: none;
+    cursor: pointer;
+  }
+
+  .panel-fold .icon {
+    transform: rotate(90deg);
+    transition: transform var(--t-fast) var(--ease-out);
+  }
+
+  .panel.is-folded .panel-fold .icon {
+    transform: none;
+  }
+
+  .detail {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: end;
+  }
+}
+
+/* ───── Fenêtre étroite (téléphone) : la scène en haut, les panneaux dessous ───── */
+
+@media (max-width: 700px), (max-width: 900px) and (max-height: 499px) {
   .network-page {
     overflow: auto;
   }

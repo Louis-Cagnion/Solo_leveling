@@ -349,6 +349,35 @@ function focusSelector(node, shownLink) {
 }
 
 /**
+ * Pose sur l'en-tête de chaque panneau le bouton qui le replie ; la feuille de style ne le
+ * montre qu'à la largeur d'une tablette.
+ *
+ * @param {HTMLElement} page conteneur des panneaux « .panel »
+ */
+function initFolds(page) {
+  for (const panel of page.querySelectorAll('.panel')) {
+    const head = panel.querySelector('.window-head');
+    const button = el(
+      'button',
+      {
+        className: 'panel-fold',
+        attrs: {
+          type: 'button',
+          'aria-expanded': 'true',
+          'aria-label': head.textContent.trim(),
+        },
+      },
+      icon('chevron'),
+    );
+    button.addEventListener('click', () => {
+      const folded = panel.classList.toggle('is-folded');
+      button.setAttribute('aria-expanded', String(!folded));
+    });
+    head.append(button);
+  }
+}
+
+/**
  * Démarre la page du réseau : données, scène, panneaux et écouteurs.
  *
  * @param {{data: ?Object, error: ?Object}} loaded résultat de loadPageData
@@ -362,6 +391,7 @@ function startNetwork({data, error}) {
     page.replaceChildren(dataFailureWindow(error));
     return;
   }
+  initFolds(page);
   const missing = new Set(data.missingSections || []);
   const network = buildNetwork(data);
   const inbox = initInbox(

@@ -208,6 +208,8 @@
   color: var(--text);
 }
 
+/* Sur deux colonnes, les succès resteraient seuls à côté d'un vide. */
+.status-grid.has-two-columns > .achievements-window,
 .school-window,
 .titles-window {
   grid-column: 1 / -1;

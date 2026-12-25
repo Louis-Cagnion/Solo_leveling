@@ -475,7 +475,7 @@ function dataTitles(data, school) {
 
 /**
  * Contenu à déplier sous le texte label quand la page tient sur une colonne ; ouvert et
- * sans ce texte sinon (watchColumnFolds).
+ * sans ce texte sinon (watchColumns).
  */
 function columnFold(label, ...body) {
   const summary = el('summary', {text: label});
@@ -484,11 +484,16 @@ function columnFold(label, ...body) {
   return fold;
 }
 
-/** Replie ou rouvre les columnFold de grid chaque fois qu'elle change de colonnes. */
-function watchColumnFolds(grid) {
+/**
+ * À chaque changement de colonnes de grid : replie ou rouvre ses columnFold, et marque les
+ * deux colonnes, où le troisième bloc de niveau prend toute la ligne.
+ */
+function watchColumns(grid) {
   let single = null;
   const fold = () => {
-    const now = getComputedStyle(grid).gridTemplateColumns.split(' ').length === 1;
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    grid.classList.toggle('has-two-columns', columns === 2);
+    const now = columns === 1;
     if (now === single) return;
     single = now;
     for (const column of grid.querySelectorAll('.column-fold')) {
@@ -669,6 +674,6 @@ function renderStatus(root, data, certId) {
     certDialog(),
   ));
   const grid = root.querySelector('.status-grid');
-  if (grid && globalThis.ResizeObserver) watchColumnFolds(grid);
+  if (grid && globalThis.ResizeObserver) watchColumns(grid);
   syncCertDialog(root, data, context, certId);
 }
