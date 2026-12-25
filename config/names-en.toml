@@ -1165,6 +1165,49 @@
 "infographie-camera-orbitale" = "Orbital camera"
 "algorithmique-prediction-trajectoire" = "Trajectory prediction with bounces"
 "web-cookies-sessions-http" = "HTTP cookies and sessions"
+"linux-tuyau-nomme" = """\
+  Named pipe (mkfifo creates a special file; Ocsigen creates it and warns when it is \
+  missing; created when the image is built)"""
+"shell-commandes-make" = "Basic commands in a Makefile (`mkdir -p`, `rm -rf`)"
+"shell-raccourcis-ligne" = """\
+  Command line editing shortcuts (zsh: `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+U`, `Ctrl+Y`, \
+  `Ctrl+R`, `Ctrl+L`, `Alt+.`, `sudo !!`)"""
+"c-memmove-chevauchement" = """\
+  Copying overlapping memory (`memmove`, choosing the copy direction)"""
+"c-liaison-interne-static" = "Internal linkage: non exported `static` functions"
+"c-bibliotheque-statique" = "Static library (`ar`, `.a` archive)"
+"c-edition-liens-bibliotheques" = "Linking against libraries (`-l`, `-L`, static and dynamic)"
+"cpp-heritage-virtuel-losange" = "Virtual inheritance and the diamond problem"
+"infographie-gradient-couleurs" = """\
+  Color gradient (piecewise linear interpolation between stops)"""
+"algorithmique-ford-johnson" = "Ford-Johnson sort (binary insertion on sequence containers)"
+"algorithmique-machine-registres" = """\
+  Register machine (interpreter for `mov`, `inc`, `dec`, `jnz` instructions)"""
+"python-reflexion-inspect" = "Reflection on a module (`inspect`, `getattr`, `__all__`)"
+"python-requete-http" = """\
+  HTTP request from Python (urllib.request: address, headers, body, status code, HTTPError)"""
+"python-fausse-fonction-test" = """\
+  Fake function in a test (patch, return_value, side_effect, call_args)"""
+"web-types-mime" = """\
+  MIME type of a resource (`Content-Type` from the extension, filtering object types)"""
+"web-echappement-html" = "Manual HTML escaping of outputs (`<` and `>` as `&lt;` and `&gt;`)"
+"web-placement-css" = """\
+  CSS positioning (`relative` reference, `absolute` element, height in `vh`)"""
+"principes-etat-contre-evenement" = """\
+  State versus event (an event test misses what is already in the sought state; a state test \
+  sees it on every turn)"""
+"fonctionnel-egalite-physique" = """\
+  Structural equality `=` and physical equality `==` (same content versus same object, `!=` \
+  for physical difference)"""
+"fonctionnel-flottants" = """\
+  Floats (`float_of_int`, dotted operators `+.` `*.` `/.`, `sqrt`, `**`, `hypot`, \
+  `abs_float`, no implicit mixing with integers)"""
+"fonctionnel-evenements-souris" = """\
+  Mouse events with Lwt (`Lwt_js_events` mousedown, mouseup, mousemoves; one waiting task \
+  per creature, restarted by recursion)"""
+"web-ocsigen-configuration" = """\
+  Ocsigen configuration (host tag, defaulthostname checked as a host name, hostfilter, \
+  commandpipe tag)"""
 
 [cards]
 "algorithmique" = "Algorithms"
