@@ -165,7 +165,8 @@
 
 .tiers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  /* En rem : avec un texte agrandi, les colonnes s'élargissent et passent à la ligne. */
+  grid-template-columns: repeat(auto-fit, minmax(min(15.625rem, 100%), 1fr));
   gap: var(--s6) var(--s5);
   align-items: start;
 }
