@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : routage par l'adresse et page de repli.
+ * Système : routage par l'adresse et page de repli.
  *
  * L'état vit dans le fragment d'adresse : « #/ » la roue, « #/domain/<carte> » un domaine,
  * « #/domain/<carte>/<palier> » un palier, « #/status » la fenêtre de statut. Recharger,

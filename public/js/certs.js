@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : certifications.
+ * Système : certifications.
  *
  * Section « Certification(s) » d'un domaine (une carte par certification), bloc « Titres »
  * de la fenêtre de statut (« Obtenues », de la plus proche à la plus lointaine, « Non

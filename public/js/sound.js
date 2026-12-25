@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : sons de l'interface, synthétisés par l'API Web Audio.
+ * Système : sons de l'interface, synthétisés par l'API Web Audio.
  *
  * Aucun enregistrement n'est joué. Les sons d'ouverture, de fermeture, de clic, d'annonce
  * et de rangement sont resynthétisés d'après SOUND_PARTIALS (sound-data.js) : la mesure

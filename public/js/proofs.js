@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : textes des preuves d'une notion et de la couverture d'une carte,
+ * Système : textes des preuves d'une notion et de la couverture d'une carte,
  * sans DOM. Exporté pour Node par module.exports ; dans la page, fonctions globales du
  * script classique, chargé après model.js et avant section.js.
  */

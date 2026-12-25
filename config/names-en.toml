@@ -1230,6 +1230,10 @@
 "shell" = "Shell"
 "sql" = "SQL"
 
+[sections]
+"Principes" = "Principles"
+"Développement web" = "Web development"
+
 [tiers]
 "d\u00e9butant" = "Beginner"
 "interm\u00e9diaire" = "Intermediate"

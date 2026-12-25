@@ -1,5 +1,5 @@
 /*
- * Maquette « Système » : page du réseau des notions.
+ * Système : page du réseau des notions.
  *
  * La scène 3D occupe tout l'écran sous la barre du haut ; la légende (à gauche), la liste
  * des connexions (à droite) et le détail d'une connexion (en bas) flottent par-dessus.
@@ -84,6 +84,11 @@
 
 .scene-label.is-dim {
   opacity: 0.35;
+}
+
+/* Les règles de média rétabliraient l'affichage d'une aide masquée. */
+.panel-hint[hidden] {
+  display: none;
 }
 
 .hint-touch {

@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : calculs purs sur les données des pages, sans DOM.
+ * Système : calculs purs sur les données des pages, sans DOM.
  *
  * Valeur statuée : {value, status, reason}, status parmi observed, estimated,
  * insufficient (des conditions existent et ne sont pas remplies) et unmeasurable (aucune
@@ -575,8 +575,8 @@ function rankedCertifications(data) {
 }
 
 /**
- * Titre seul d'une notion : le libellé avant sa première parenthèse, son premier
- * deux-points ou son premier point-virgule, sans accents graves de code.
+ * Titre seul d'une notion : le libellé avant sa première parenthèse ou son premier
+ * deux-points, sans accents graves de code ; un point-virgule fait partie du titre.
  *
  * shortLabel('Flux (`std::cout`, `std::cin`)') -> 'Flux'
  *
@@ -585,7 +585,7 @@ function rankedCertifications(data) {
  */
 function shortLabel(label) {
   const text = String(label).replace(/`/g, '');
-  const head = text.match(/^(.*?)(?:\s\(|\s?:\s|\s;\s)/);
+  const head = text.match(/^(.*?)(?:\s\(|\s?:\s)/);
   return (head && head[1].length >= 3 ? head[1] : text).trim();
 }
 

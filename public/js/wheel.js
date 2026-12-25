@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : niveau 1, la roue des domaines.
+ * Système : niveau 1, la roue des domaines.
  *
  * Chaque carte est un secteur cliquable : son titre à l'intérieur, son rang à
  * l'extérieur, et sur le bord quatre arcs, un par palier, remplis selon ses notions

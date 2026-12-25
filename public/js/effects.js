@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : insigne et éclairs de rang, dépassement du niveau maximal.
+ * Système : insigne et éclairs de rang, dépassement du niveau maximal.
  *
  * rankBadge crée l'insigne et l'électrise ; chargeWindow électrise les filets d'une
  * fenêtre qui porte un rang. Les éclairs se tracent dans un calque SVG décoratif puis

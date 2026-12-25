@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : ondes de courant des secteurs de la roue.
+ * Système : ondes de courant des secteurs de la roue.
  *
  * Dans chaque secteur de rang D ou plus, une onde part du centre vers le bord : un front
  * net, suivi d'une traîne de courant qui s'estompe derrière lui. Elle revient d'autant

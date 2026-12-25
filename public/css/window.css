@@ -1,5 +1,5 @@
 /*
- * Maquette « Système » : composants partagés par toutes les vues.
+ * Système : composants partagés par toutes les vues.
  *
  * Fenêtre du Système (.window) : voile bleu translucide, filets lumineux en haut et en
  * bas qui débordent du cadre, titre centré en en-tête, teintée par un ton de rareté
@@ -290,10 +290,6 @@
 .info:hover,
 .info:focus-visible {
   color: var(--rail);
-}
-
-.nowrap {
-  white-space: nowrap;
 }
 
 /* ───── Jauge ───── */

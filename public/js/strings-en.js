@@ -322,7 +322,7 @@ window.STRINGS_EN = {
   'status_view.limit_exceeded': 'System limit exceeded',
   'status_view.total_xp': 'Total XP',
   'status_view.obtention_unknown': 'unknown whether obtained',
-  'status_view.title_of_scope': '{name} for {scope}',
+  'status_view.title_of_scope': '{name} ({scope})',
   'status_view.obtained_on': 'obtained on {date}',
   'status_view.obtained_undated': 'obtained, date unknown',
   'status_view.estimated_state': '{state} (estimated)',

@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : niveau 2 (un domaine et ses quatre paliers) et niveau 3 (le
+ * Système : niveau 2 (un domaine et ses quatre paliers) et niveau 3 (le
  * détail des notions d'un palier).
  *
  * Niveau 2 : chaque notion est un signe d'état, à la couleur de rareté de son état,

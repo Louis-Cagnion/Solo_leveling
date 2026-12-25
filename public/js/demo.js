@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : données fictives de « ?demo », pour juger les couleurs et les
+ * Système : données fictives de « ?demo », pour juger les couleurs et les
  * états que les données réelles n'atteignent pas encore.
  *
  * Rangs à tour de rôle sur les cartes, premiers paliers portés à un même état,

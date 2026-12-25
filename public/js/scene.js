@@ -41,6 +41,8 @@ const DIM_LINK = 0.08;
 const PULSE_MS = 2400;
 const CLICK_SLOP = 5;
 const AUTO_ROTATE_SPEED = 0.5;
+/* Durée d'une image à 60 images par seconde, en millisecondes. */
+const FRAME_MS = 1000 / 60;
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** Clé de NODE_LOOKS et de texture d'un nœud : son rendu d'état, sinon unknown. */
@@ -180,6 +182,21 @@ function overlaps(a, b, gap = 4) {
     && a.top < b.bottom + gap && b.top < a.bottom + gap;
 }
 
+/** Rectangles des panneaux posés sur le canevas, dans ses coordonnées. */
+function panelRects(canvas) {
+  const origin = canvas.getBoundingClientRect();
+  const panels = canvas.parentElement.parentElement.querySelectorAll('.panel');
+  return [...panels].map(panel => {
+    const box = panel.getBoundingClientRect();
+    return {
+      left: box.left - origin.left,
+      right: box.right - origin.left,
+      top: box.top - origin.top,
+      bottom: box.bottom - origin.top,
+    };
+  });
+}
+
 /** Rectangle écran de l'étiquette en (x, y), taille mesurée une fois et gardée. */
 function labelRect(label, x, y) {
   const {element} = label;
@@ -237,7 +254,8 @@ function createScene(stage, data, network, layout, handlers) {
   try {
     renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
   } catch (error) {
-    throw new Error(t('scene.no_webgl', {message: error.message}));
+    // Sans point final : la phrase qui le cite met le sien.
+    throw new Error(t('scene.no_webgl', {message: error.message.replace(/\.$/, '')}));
   }
   const canvas = renderer.domElement;
   canvas.className = 'scene-canvas';
@@ -324,7 +342,11 @@ function createScene(stage, data, network, layout, handlers) {
       label.element.style.transform = `translate(${x}px, ${y}px)`;
       shown.push({label, depth: point.z, rect: labelRect(label, x, y)});
     }
-    const taken = shown.filter(entry => !entry.label.ids).map(entry => entry.rect);
+    // Un nom d'amas ne passe pas sous un panneau : les panneaux occupent d'avance.
+    const taken = [
+      ...panelRects(canvas),
+      ...shown.filter(entry => !entry.label.ids).map(entry => entry.rect),
+    ];
     const clusters = shown.filter(entry => entry.label.ids);
     for (const {label, rect} of clusters.sort((a, b) => a.depth - b.depth)) {
       const clash = taken.some(other => overlaps(rect, other));
@@ -349,6 +371,10 @@ function createScene(stage, data, network, layout, handlers) {
   const drawFrame = now => {
     loop.handle = 0;
     if (!state.framed) return;
+    // OrbitControls tourne d'un pas par image : le pas suit le temps écoulé (60 i/s = 1).
+    const frames = loop.last ? Math.min(3, (now - loop.last) / FRAME_MS) : 1;
+    loop.last = now;
+    controls.autoRotateSpeed = AUTO_ROTATE_SPEED * frames;
     controls.update();
     const distance = camera.position.distanceTo(controls.target);
     scene.fog.near = Math.max(0, distance - state.radius * 0.4);

@@ -1,5 +1,5 @@
 /*
- * Maquette « Système » : boîte d'événements de la barre du haut et annonce au retour.
+ * Système : boîte d'événements de la barre du haut et annonce au retour.
  *
  * Le bouton « Événements » porte une pastille rouge qui compte les nouveautés ; son
  * panneau (popover) liste les événements, chacun teinté par son ton de rareté. L'annonce

@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : fenêtre de statut.
+ * Système : fenêtre de statut.
  *
  * Deux blocs de niveau (42 et Système) avec leur jauge vers la cible, leur total d'XP et
  * la liste déroulante de l'XP par projet ; le bloc « Achievements » avec tous les titres ;
@@ -127,6 +127,8 @@ function projectPages(projects, rows, block, requested) {
       current = sliceOf(target());
       writePage(block.pageParam, current.page);
       show();
+      // Le haut de la liste revient à l'écran s'il en était sorti.
+      rows.scrollIntoView({block: 'nearest'});
       // Un bouton désactivé perd le focus : la page courante le reprend.
       if (node.disabled) numbers[current.page - 1].focus();
     });
@@ -485,15 +487,17 @@ function columnFold(label, ...body) {
 /** Replie ou rouvre les columnFold de grid chaque fois qu'elle change de colonnes. */
 function watchColumnFolds(grid) {
   let single = null;
-  new ResizeObserver(() => {
+  const fold = () => {
     const now = getComputedStyle(grid).gridTemplateColumns.split(' ').length === 1;
     if (now === single) return;
     single = now;
-    for (const fold of grid.querySelectorAll('.column-fold')) {
-      fold.open = !single;
-      fold.classList.toggle('is-foldable', single);
+    for (const column of grid.querySelectorAll('.column-fold')) {
+      column.open = !single;
+      column.classList.toggle('is-foldable', single);
     }
-  }).observe(grid);
+  };
+  // Au rendu suivant : déplier change la taille observée et l'observateur s'en plaindrait.
+  new ResizeObserver(() => requestAnimationFrame(fold)).observe(grid);
 }
 
 /**
@@ -583,7 +587,10 @@ function sourcesLine(data) {
   const sources = Array.isArray(data.sources) ? data.sources : [];
   if (!sources.length) return null;
   const words = source => {
-    const read = !UNREAD_SOURCES.includes(source.status) && Number.isFinite(source.read);
+    // Un cache relu ne compte aucune ligne : rien à annoncer plutôt que « 0 ligne ».
+    const read = !UNREAD_SOURCES.includes(source.status)
+      && Number.isFinite(source.read)
+      && !(source.status === 'cache' && source.read === 0);
     const details = [
       SOURCE_STATES[source.status] || t('status_view.source_unknown'),
       read && tn('status_view.lines', source.read),

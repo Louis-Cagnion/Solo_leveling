@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : page du réseau des notions, autour de la scène 3D.
+ * Système : page du réseau des notions, autour de la scène 3D.
  *
  * Premier écran : le réseau seul, en arbre autour de sa notion racine. À gauche, le choix
  * de la disposition et la légende des types et des statuts de lien ; cliquer un type
@@ -421,6 +421,13 @@ function startNetwork({data, error}) {
     const layout = layoutFor(network, choice.layout, choice.root);
     mounted.root = layout.root;
     const absent = ['notions', 'relations'].filter(section => missing.has(section));
+    // Les gestes de la scène ne s'annoncent que si elle existe.
+    const showHints = shown => {
+      for (const hint of document.querySelectorAll('.hint-pointer, .hint-touch')) {
+        hint.hidden = !shown;
+      }
+    };
+    showHints(false);
     if (data.empty || absent.length) {
       const text = data.empty
         ? EMPTY_STATE_TEXT
@@ -437,6 +444,7 @@ function startNetwork({data, error}) {
     try {
       const marked = {...layout, markedRoot: choice.root ? layout.root : null};
       mounted.scene = createScene(parts.stage, data, network, marked, handlers);
+      showHints(true);
     } catch (error) {
       showStageMessage(parts.stage, error.message);
     }

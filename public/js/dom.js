@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : primitives DOM, composants partagés et infobulle.
+ * Système : primitives DOM, composants partagés et infobulle.
  *
  * Tout texte passe par textContent. Une valeur statuée montre toujours son statut en
  * toutes lettres ; sa raison s'ouvre en infobulle au survol et au focus (attribut

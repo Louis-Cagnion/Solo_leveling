@@ -89,6 +89,21 @@
   }
 
   /**
+   * Ajoute « ?lang= » aux liens vers une autre page quand l'adresse le porte, pour que la
+   * langue d'un lien partagé ne se perde pas au premier changement de page.
+   *
+   * @param {ParentNode} root document ou élément dont les liens « .html » sont complétés
+   * @param {string} search partie « ?... » de l'adresse courante
+   */
+  function carryLanguage(root, search) {
+    const asked = new URLSearchParams(search).get('lang');
+    if (!LANGUAGES.includes(asked)) return;
+    for (const link of root.querySelectorAll('a[href$=".html"]')) {
+      link.setAttribute('href', `${link.getAttribute('href')}?lang=${asked}`);
+    }
+  }
+
+  /**
    * Montre le choix de langue et branche ses boutons data-lang : la langue cliquée est
    * mémorisée puis, si elle diffère, la même adresse est rechargée avec son « ?lang= ».
    *
@@ -120,7 +135,7 @@
   }
 
   if (typeof module !== 'undefined') {
-    module.exports = {chooseLanguage, createTranslator, translatePage};
+    module.exports = {carryLanguage, chooseLanguage, createTranslator, translatePage};
   }
 
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
@@ -134,6 +149,7 @@
     window.tn = translator.tn;
     document.documentElement.lang = language;
     translatePage(document, translator);
+    carryLanguage(document, location.search);
     const group = document.querySelector('.lang-switch');
     if (group) initLanguageSwitch(group, language);
   }

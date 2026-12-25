@@ -1,8 +1,9 @@
 """Table des noms anglais (T14, A27) : lecture de `names-en.toml` et entité `names`.
 
-Le fichier TOML compte quatre tables optionnelles : `notions`, `cards`, `tiers` et
-`certifications`. Un fichier absent, illisible ou invalide donne un résultat `unavailable`
-et une seule anomalie : la synchronisation continue, la page affiche le français.
+Le fichier TOML compte cinq tables optionnelles : `notions`, `cards`, `sections`, `tiers`
+et `certifications` ; une section hors carte sans libellé reste en français, sans anomalie.
+Un fichier absent, illisible ou invalide donne un résultat `unavailable` et une seule
+anomalie : la synchronisation continue, la page affiche le français.
 Aucune fonction publique ne lève.
 """
 
@@ -25,14 +26,14 @@ LOGGER = logging.getLogger(__name__)
 FILE = "config/names-en.toml"
 MAX_BYTES = 1_048_576
 MAX_LABEL = 200
-TABLES = ("notions", "cards", "tiers", "certifications")
+TABLES = ("notions", "cards", "sections", "tiers", "certifications")
 EM_DASH = chr(0x2014)
 # Catégories Unicode sans glyphe : contrôle, format invisible, saut de ligne ou de bloc.
 UNPRINTED = ("Cc", "Cf", "Zl", "Zp")
 LABELS = {
     "notions": "notion",
     "cards": "carte",
-    "tiers": "palier",
+        "tiers": "palier",
     "certifications": "certification",
 }
 
@@ -144,6 +145,13 @@ def _day_identifiers(notions, cards):
     """Dictionnaire identifiant vers genre, à la première apparition (ordre de l'entité)."""
     found = [(note_id, "notions") for note_id in notions]
     found += [(card["id"], "cards") for card in cards]
+    named = {card.get("name") for card in cards}
+    found += [
+        (note["section"], "sections")
+        for note in notions.values()
+        if note.get("section")
+        if note["section"] not in named
+    ]
     found += [(tier["name"], "tiers") for card in cards for tier in card["tiers"]]
     found += [
         (cert["code"], "certifications")
@@ -173,7 +181,7 @@ def names_entity(result, notions, cards):
     for identifier, kind in _day_identifiers(notions, cards).items():
         if identifier in result.table:
             english[identifier] = result.table[identifier]
-        else:
+        elif kind != "sections":
             detail = f"{LABELS[kind]} {identifier} sans libellé anglais"
             anomalies.append(Anomaly(FILE, 1, "missing_translation", detail))
     ignored = len(set(result.table) - set(english))

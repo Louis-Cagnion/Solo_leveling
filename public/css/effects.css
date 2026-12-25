@@ -1,5 +1,5 @@
 /*
- * Maquette « Système » : éclairs de rang, courant du rang Nation et dépassement du niveau
+ * Système : éclairs de rang, courant du rang Nation et dépassement du niveau
  * maximal.
  *
  * Les éclairs sont tracés par effects.js dans un calque .sparks, sous le texte. Le rang

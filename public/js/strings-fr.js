@@ -329,7 +329,7 @@ const STRINGS_FR = {
   'status_view.limit_exceeded': 'Limite du Système dépassée',
   'status_view.total_xp': 'Total d’XP',
   'status_view.obtention_unknown': 'obtention inconnue',
-  'status_view.title_of_scope': '{name} de {scope}',
+  'status_view.title_of_scope': '{name} ({scope})',
   'status_view.obtained_on': 'obtenu le {date}',
   'status_view.obtained_undated': 'obtenu, date inconnue',
   'status_view.estimated_state': '{state} (estimé)',

@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : partiels et bandes de bruit des sons de l'interface,
+ * Système : partiels et bandes de bruit des sons de l'interface,
  * générés par tools/sound_partials.py d'après la mesure des bruits d'origine.
  * Ne pas modifier à la main. Par son : durée (s), partiels [fréquence de départ,
  * d'arrivée (Hz), [temps (s), niveau, ...]] et bandes de bruit [fréquence centrale

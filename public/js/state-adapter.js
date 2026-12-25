@@ -210,7 +210,10 @@ const adaptState = (() => {
     }));
   }
 
-  /** Une section au nom d'une carte suit sa traduction : le réseau les apparie. */
+  /*
+   * Une section au nom d'une carte suit sa traduction (le réseau les apparie), une section
+   * hors carte la sienne.
+   */
   function adaptNotions(notions, cards, named) {
     const sections = new Map(
       records(cards).map(card => [card.name, named(card.id, card.name)]),
@@ -220,7 +223,7 @@ const adaptState = (() => {
       ([id, notion]) => [id, {
         ...notion,
         label: named(id, notion.label),
-        section: sections.get(notion.section) ?? notion.section,
+        section: sections.get(notion.section) ?? named(notion.section, notion.section),
         state: notion.state?.value,
         statedState: notion.state,
         lastPractice: displayDate(notion.last_practice),

@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : boîte d'événements de la barre du haut et annonce au retour.
+ * Système : boîte d'événements de la barre du haut et annonce au retour.
  *
  * À chaque visite, l'état mesurable (events.js) se compare à celui de la visite
  * précédente, gardé dans le stockage du navigateur. Ce qui a progressé s'annonce dans une

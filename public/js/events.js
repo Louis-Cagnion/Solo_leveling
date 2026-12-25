@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Maquette « Système » : événements débloqués entre deux visites, calculs purs sans DOM.
+ * Système : événements débloqués entre deux visites, calculs purs sans DOM.
  *
  * snapshotOf réduit les données de la page à l'état mesurable d'une visite (niveaux, rangs,
  * paliers, états atteints, certifications, titres) ; detectEvents compare deux états et

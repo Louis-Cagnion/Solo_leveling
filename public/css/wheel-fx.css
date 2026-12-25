@@ -1,5 +1,5 @@
 /*
- * Maquette « Système » : ondes de courant des secteurs de la roue (wheel-fx.js).
+ * Système : ondes de courant des secteurs de la roue (wheel-fx.js).
  *
  * Une onde est un front net (.wave-front) et sa traîne (.wave-trail), un dégradé qui
  * s'éteint vers le centre. Elle grandit du bord intérieur du secteur (rayon 186) à son
