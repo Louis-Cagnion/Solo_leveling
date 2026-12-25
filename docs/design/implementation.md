@@ -201,8 +201,8 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
 
 | # | Critère | Commande exacte | Résultat attendu | Source |
 |---|---|---|---|---|
-| 2 | Délai sur chaque appel | `grep -nE "urlopen\(\|HTTPS?Connection\(" source/system_sync/sources/api42.py` | chaque ligne contient `timeout` | bp:190 |
-| 3 | TLS non contourné | `grep -nE "_create_unverified_context\|CERT_NONE\|check_hostname *= *False" source/system_sync/sources/api42.py` | aucune ligne (code 1) | bp:180 |
+| 2 | Délai sur chaque appel | `grep -nE "urlopen\(\|HTTPS?Connection\(" source/system_sync/sources/api42*.py` | chaque ligne contient `timeout` | bp:190 |
+| 3 | TLS non contourné | `grep -nE "_create_unverified_context\|CERT_NONE\|check_hostname *= *False" source/system_sync/sources/api42*.py` | aucune ligne (code 1) | bp:180 |
 | 6 | Réel (consentement dans le navigateur) | non vérifiable par un agent (clic de Louis, jeton de Louis) | à faire au P5 par Louis et le moniteur : `sources[]` api42 = `ok`, niveau 12,44 | c:158 |
 
 - **Pré-mortem** : `localhost` résolu en `::1` alors que le serveur n'écoute qu'en 127.0.0.1 ; redirection 3xx vers un autre hôte (ne pas la suivre) ; `Retry-After` au format date HTTP ; BOM dans le JSON ; jeton expiré en cours de synchronisation (2 h) ; navigateur introuvable (afficher l'URL à copier) ; variables `HTTP_PROXY` ; magasin de certificats absent (échec explicite) ; cache d'un autre compte ; le journal par défaut de `http.server` écrit la ligne de requête, donc `code` et `state` ; traceback d'`urllib` qui contient l'URL avec `code=` ; quota de 1 200 par heure ; navigateur qui rejoue le callback (favicon, double onglet).
@@ -539,6 +539,8 @@ Ordre (A31) : la vitrine (W0 à W13), puis T1, T2, T3, T4, T5, T6, T9, T7, T8, T
   - **`data-source.js`** : `dataScriptFor` rend `../data/state.js` en local (`file:`, `localhost`, `127.0.0.1`, `[::1]`) et `state.js` ailleurs ; `loadPageData` insère dans les deux cas le script, attend son chargement ou son échec, puis appelle `start(adaptState(window.SYSTEM_STATE))` ; `pageData` et la lecture de `window.SYSTEME` disparaissent ; les deux pages ne chargent plus `data.js`. Politique de sécurité inchangée.
   - **`model.js`** : `reasonText` rend en français `reason` s'il existe, sinon la phrase de `reason_code`, comme en anglais ; sans code connu, « raison non fournie ».
   - **Procédure** (section « Publication » du `README.md`, sur demande de Louis seulement) : synchroniser ; `publish` ; critères 3 et 4 ; relire les textes nouveaux du diff de `public/state.js` ; contrôle au navigateur (critère 11) ; commit de `public/state.js` seul (« Publication : données du JJ/MM/AAAA ») ; push ; critère 14. La première publication emporte aussi les commits locaux des pages et attend l'accord de Louis sur le rendu.
+- **Contrôles plus stricts que la fiche** (retenus à la revue du 30/11/2026) : noms de fichiers contrôlés par `publish` ; références et étiquettes annotées contrôlées par `--push` ; références de suivi prises en compte seulement s'il n'y a qu'un distant ; objet imbriqué refusé ; numérotation des seuls projets pro livrés ; masque lu en `utf-8-sig`.
+- **Limites acceptées** : chaîne en UTF-16, Latin-1 ou forme décomposée non vue ; référence de suivi périmée ou push vers une URL directe ; deux chaînes qui se chevauchent peuvent laisser un fragment ; un mot courant dans le masque abîme les messages de refus.
 - **Fichiers**
   - Créés : `source/system_sync/publish.py`, `source/system_sync/mask.py`, `public/state.js` (par la commande, moniteur).
   - Modifiés : `source/system_sync/__main__.py`, `public/js/data-source.js`, `public/js/model.js`, `public/js/dom.js` (commentaire qui cite l'instantané), `public/index.html`, `public/network.html`, `README.md` (aucune ligne ajoutée ni retirée avant la ligne 40), `EXTERNAL.md` (section « GitHub Pages »), `docs/design/vitrine.md`, `docs/design/conception.md` (même nombre de lignes).
