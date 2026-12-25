@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 483,
+   "lines_read": 485,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3826,
+   "lines_read": 3844,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 553,
+   "lines_read": 562,
    "observed_at": null
   },
   {
@@ -48,7 +48,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 483,
+   "lines_read": 485,
    "observed_at": null
   },
   {
@@ -100,7 +100,7 @@ window.SYSTEM_STATE = {
    {
     "name": "scop",
     "xp": {
-     "value": 11812,
+     "value": 11813,
      "status": "estimated",
      "reason_code": "third_party_table"
     }
@@ -220,7 +220,7 @@ window.SYSTEM_STATE = {
    {
     "name": "get_next_line",
     "xp": {
-     "value": 1102,
+     "value": 1103,
      "status": "estimated",
      "reason_code": "third_party_table"
     }
@@ -228,7 +228,7 @@ window.SYSTEM_STATE = {
    {
     "name": "ft_printf",
     "xp": {
-     "value": 1102,
+     "value": 1103,
      "status": "estimated",
      "reason_code": "third_party_table"
     }
@@ -260,22 +260,38 @@ window.SYSTEM_STATE = {
    "id": "algorithmique",
    "name": "Algorithmique",
    "rank": {
-    "value": "E",
+    "value": "D",
     "status": "observed",
     "reason_code": null
    },
    "next_rank": {
-    "rank": "D",
-    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
-    "total": 8,
-    "tier": "débutant",
-    "at_least": "comprise",
+    "rank": "C",
+    "condition": "fait niveau « intermédiaire »",
+    "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
-     "value": 7,
-     "status": "observed",
-     "reason_code": null
+     "value": null,
+     "status": "insufficient",
+     "reason_code": "level_fact_missing"
     },
-    "bench": null
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 5,
+       "total": 8
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 9,
+       "total": 11
+      }
+     ]
+    }
    },
    "tiers": [
     {
@@ -342,7 +358,7 @@ window.SYSTEM_STATE = {
     "tiers": [
      {
       "name": "débutant",
-      "measured": 7,
+      "measured": 8,
       "total": 8
      },
      {
@@ -514,7 +530,7 @@ window.SYSTEM_STATE = {
       {
        "tier": "intermédiaire",
        "at_least": "retenue",
-       "value": 10,
+       "value": 14,
        "total": 17
       },
       {
@@ -1867,7 +1883,7 @@ window.SYSTEM_STATE = {
      },
      {
       "name": "intermédiaire",
-      "measured": 10,
+      "measured": 11,
       "total": 16
      },
      {
@@ -4369,6 +4385,30 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "linux-umask-bits-speciaux": {
+   "label": "Droits par défaut (`umask`) et bits spéciaux (setgid sur dossier, sticky bit)",
+   "section": "Linux (système)",
+   "card": "linux-systeme",
+   "last_practice": "2026-12-20",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-20"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-20"
+    }
+   ]
+  },
   "linux-materiel-composants": {
    "label": "Composants d'un ordinateur (carte mère, processeur, RAM, stockage, BIOS)",
    "section": "Noyau et assembleur",
@@ -6044,10 +6084,10 @@ window.SYSTEM_STATE = {
    "label": "Parseur de fichiers et rejet des entrées mal formées",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-11-27",
+   "last_practice": "2026-12-20",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6061,6 +6101,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-20"
     }
    ]
   },
@@ -6511,10 +6556,10 @@ window.SYSTEM_STATE = {
    "label": "Entrées-sorties (`stdio` : `printf` et ses formats, `fopen`, `fprintf`, `fscanf` ; appels `open`, `read`, `write` ; interfaces POSIX, API, ABI et WINAPI)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-20",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6528,6 +6573,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-01-16"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-20"
     }
    ]
   },
@@ -6747,10 +6797,10 @@ window.SYSTEM_STATE = {
    "label": "Création et jointure de threads POSIX",
    "section": "C",
    "card": "c",
-   "last_practice": "2025-04-15",
+   "last_practice": "2026-12-24",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6764,6 +6814,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-15"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-24"
     }
    ]
   },
@@ -6771,10 +6826,10 @@ window.SYSTEM_STATE = {
    "label": "Mutex et sections critiques",
    "section": "C",
    "card": "c",
-   "last_practice": "2025-04-10",
+   "last_practice": "2026-12-24",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -6788,6 +6843,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2025-04-10"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-24"
     }
    ]
   },
@@ -7267,7 +7327,7 @@ window.SYSTEM_STATE = {
    "label": "Outils de débogage (`gdb`, Valgrind, sanitizers)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-19",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -7291,7 +7351,7 @@ window.SYSTEM_STATE = {
    "label": "Fonctions de chaînes et de mémoire, `qsort` et `bsearch`",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-24",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9104,7 +9164,7 @@ window.SYSTEM_STATE = {
    "label": "Complexité (notation O, meilleur et pire cas)",
    "section": "Algorithmique",
    "card": "algorithmique",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-24",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9458,6 +9518,30 @@ window.SYSTEM_STATE = {
      "kind": "retenue",
      "source": "projet",
      "date": "2025-11-09"
+    }
+   ]
+  },
+  "algorithmique-invariant-boucle": {
+   "label": "Invariant de boucle",
+   "section": "Algorithmique",
+   "card": "algorithmique",
+   "last_practice": "2026-12-24",
+   "measured": true,
+   "state": {
+    "value": "appliquée",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-24"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-24"
     }
    ]
   },
@@ -14329,19 +14413,6 @@ window.SYSTEM_STATE = {
     }
    ]
   },
-  "algorithmique-invariant-boucle": {
-   "label": "Invariant de boucle",
-   "section": null,
-   "card": "algorithmique",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
   "algorithmique-table-hachage": {
    "label": "Table de hachage (collisions, facteur de charge)",
    "section": null,
@@ -16281,19 +16352,6 @@ window.SYSTEM_STATE = {
   },
   "linux-editeur-texte": {
    "label": "Éditer un fichier en console (`vi`)",
-   "section": null,
-   "card": "linux-systeme",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "linux-umask-bits-speciaux": {
-   "label": "Droits par défaut (`umask`) et bits spéciaux (setgid sur dossier, sticky bit)",
    "section": null,
    "card": "linux-systeme",
    "last_practice": null,
@@ -36061,6 +36119,8 @@ window.SYSTEM_STATE = {
    "linux-journaux-systeme": "System logs (`journalctl`, persistent journal, syslog, `dmesg`)",
    "linux-localisation": "Localization (locale, time zone, encoding)",
    "linux-peripheriques-detection": "Detected hardware (`lspci`, `lsusb`, `lsmod`, `/proc`, `/sys`)",
+   "linux-tuyau-nomme": "Named pipe (mkfifo creates a special file; Ocsigen creates it and warns when it is missing; created when the image is built)",
+   "linux-umask-bits-speciaux": "Default permissions (`umask`) and special bits (setgid on directory, sticky bit)",
    "linux-materiel-composants": "Computer components (motherboard, processor, RAM, storage, BIOS)",
    "linux-chaine-disque-reseau": "From disk to network (bits, bytes, RAM, network card)",
    "linux-modules-noyau": "Built-in or loadable module (`y`, `m`, `.ko` file)",
@@ -36112,9 +36172,11 @@ window.SYSTEM_STATE = {
    "shell-fonctions": "Functions (`$1`, `$@`, `local`, `return`)",
    "shell-here-doc-sous-shell": "Here-doc, subshell `( )` versus command group `{ }`",
    "shell-sed-avance": "Advanced `sed` (hold space, multiline, `-i`)",
+   "shell-commandes-make": "Basic commands in a Makefile (`mkdir -p`, `rm -rf`)",
    "shell-commandes-base": "Working with files from the command line (`cd`, `ls`, `cp`, `mv`, `rm`, `mkdir`, `cat`)",
    "shell-controle-taches": "Job control (`&`, `jobs`, `fg`, `bg`, `nohup`)",
    "shell-environnement-alias": "Shell environment (aliases, `~/.bashrc`, `/etc/profile`)",
+   "shell-raccourcis-ligne": "Command line editing shortcuts (zsh: `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+U`, `Ctrl+Y`, `Ctrl+R`, `Ctrl+L`, `Alt+.`, `sudo !!`)",
    "linux-ssh-serveur": "SSH (server and client, keys, `scp` and `sftp` transfer, port forwarding)",
    "reseau-adresses-ip": "IPv4 and IPv6 addresses, masks and subnets",
    "reseau-dns-resolution": "Name resolution (DNS, `/etc/hosts`, `nsswitch.conf`)",
@@ -36176,6 +36238,10 @@ window.SYSTEM_STATE = {
    "c-precision-arbitraire": "Arbitrary-precision arithmetic",
    "c-comportement-indefini": "Undefined, unspecified and implementation-defined behavior",
    "c-optimiseur": "What the optimizer assumes (undefined behavior exploited, inlining, LTO)",
+   "c-memmove-chevauchement": "Copying overlapping memory (`memmove`, choosing the copy direction)",
+   "c-liaison-interne-static": "Internal linkage: non exported `static` functions",
+   "c-bibliotheque-statique": "Static library (`ar`, `.a` archive)",
+   "c-edition-liens-bibliotheques": "Linking against libraries (`-l`, `-L`, static and dynamic)",
    "c-debogage-outils": "Debugging tools (`gdb`, Valgrind, sanitizers)",
    "c-tri-recherche-stdlib": "String and memory functions, `qsort` and `bsearch`",
    "c-macros-avancees": "Advanced macros (`#`, `##`, variadic, double evaluation)",
@@ -36213,6 +36279,7 @@ window.SYSTEM_STATE = {
    "cpp-odr-liaison": "One Definition Rule and template linkage",
    "cpp-complexite-invalidation": "Container complexity and iterator invalidation",
    "cpp-modele-objet": "Object model (vtable, memory layout, cost of virtual)",
+   "cpp-heritage-virtuel-losange": "Virtual inheritance and the diamond problem",
    "cpp-algorithmes-fusion-tas": "STL merging, set operations, heaps, minimum and maximum",
    "cpp-foncteurs-adaptateurs": "Function objects and function adapters",
    "cpp-semantique-deplacement": "Move semantics",
@@ -36239,6 +36306,7 @@ window.SYSTEM_STATE = {
    "infographie-phong": "Phong and Blinn lighting (ambient, diffuse, specular)",
    "infographie-gamma": "Color spaces and gamma correction",
    "infographie-images-cles": "Keyframe animation and interpolation",
+   "infographie-gradient-couleurs": "Color gradient (piecewise linear interpolation between stops)",
    "algorithmique-lois-de-morgan": "De Morgan's laws",
    "algorithmique-sat-clause-litteral": "Variable, literal, clause and satisfiability (SAT)",
    "algorithmique-sat-au-plus-un": "Forbidding a combination with a clause (\"at most one\")",
@@ -36247,6 +36315,7 @@ window.SYSTEM_STATE = {
    "algorithmique-recursivite": "Recursion (base case, call stack)",
    "algorithmique-prediction-trajectoire": "Trajectory prediction with bounces",
    "algorithmique-tris-simples": "Simple sorts (selection, insertion)",
+   "algorithmique-ford-johnson": "Ford-Johnson sort (binary insertion on sequence containers)",
    "algorithmique-complexite": "Complexity (O notation, best and worst cases)",
    "algorithmique-contraintes": "Constraint satisfaction (propagation, MRV heuristic)",
    "algorithmique-glouton": "Greedy algorithms",
@@ -36254,12 +36323,14 @@ window.SYSTEM_STATE = {
    "algorithmique-masques-bits": "Bit masks",
    "algorithmique-tris-efficaces": "Efficient sorts (merge, quick, heap)",
    "algorithmique-analyse-amortie": "Amortized analysis",
+   "algorithmique-machine-registres": "Register machine (interpreter for `mov`, `inc`, `dec`, `jnz` instructions)",
    "algorithmique-recherches": "Linear and binary search",
    "algorithmique-structures-lineaires": "Array, linked list, stack, queue",
    "algorithmique-graphes-parcours": "Graphs and traversal (breadth-first, depth-first)",
    "algorithmique-retour-sur-trace": "Backtracking and pruning",
    "algorithmique-programmation-dynamique": "Dynamic programming",
    "algorithmique-diviser-regner": "Divide and conquer",
+   "algorithmique-invariant-boucle": "Loop invariant",
    "python-types-variables": "Types, variables and references",
    "python-operateurs-entrees-sorties": "Program structure, operators and expressions, console input and output (`print`, `input`) and type conversions",
    "python-conditions-boucles": "Conditions and loops (loop `else`, `match`)",
@@ -36285,10 +36356,13 @@ window.SYSTEM_STATE = {
    "python-conventions-qualite": "Conventions and code quality (PEP 8, 20, 257; Ruff, Pylint, Black; coverage)",
    "python-architecture-modules": "Module architecture (lazy imports, explicit public API)",
    "python-ast-metaprogrammation": "AST metaprogramming and `inspect`",
+   "python-reflexion-inspect": "Reflection on a module (`inspect`, `getattr`, `__all__`)",
    "python-methodes-speciales": "Special methods and extending built-in types",
    "python-dataclasses-annotations": "Type annotations and `dataclasses`",
    "python-serialisation": "Identity, copying and serialization (JSON, CSV, XML, `pickle`)",
    "python-generateurs-pipelines": "Generators and processing pipelines (`yield from`, `itertools`, `functools`)",
+   "python-requete-http": "HTTP request from Python (urllib.request: address, headers, body, status code, HTTPError)",
+   "python-fausse-fonction-test": "Fake function in a test (patch, return_value, side_effect, call_args)",
    "sql-select-from-where": "Reading rows (`SELECT`, `FROM`, `WHERE`)",
    "sql-order-by-top": "Sorting and limiting results (`ORDER BY`, `TOP`, `FETCH FIRST`)",
    "sql-valeurs-absentes": "Missing values (`NULL`, `IS NULL`, replacement functions)",
@@ -36350,6 +36424,9 @@ window.SYSTEM_STATE = {
    "web-formulaires-validation": "Forms and server-side validation",
    "web-architecture-distribuee": "Distributed architecture (services, message queues)",
    "web-client-serveur": "Web application: server-side request cycle, processing and response",
+   "web-types-mime": "MIME type of a resource (`Content-Type` from the extension, filtering object types)",
+   "web-echappement-html": "Manual HTML escaping of outputs (`<` and `>` as `&lt;` and `&gt;`)",
+   "web-placement-css": "CSS positioning (`relative` reference, `absolute` element, height in `vh`)",
    "principes-cycle-jusqu-a-arret": "Repeating a cycle until a stop condition (main loop, recursion)",
    "principes-ordre-non-garanti": "An order does not exist until it is requested or built explicitly (relying on arrival order is an unguaranteed assumption)",
    "principes-localiser-panne-chaine": "Locating a fault in a processing chain (check each link by counting, from upstream to downstream; isolate one condition at a time)",
@@ -36360,6 +36437,7 @@ window.SYSTEM_STATE = {
    "principes-separer-etat-processus": "Separating state from processes (the program is disposable, the data has its own durable storage)",
    "principes-idempotence": "Idempotence (rerunning an operation gives the same final result as a single run)",
    "principes-outil-construction-sur-build": "A build-time tool runs on the build machine (`build`), not the destination machine (`host`): a program compiled for `host` cannot run there, so a native version is built first (`tic` of Ncurses)",
+   "principes-etat-contre-evenement": "State versus event (an event test misses what is already in the sought state; a state test sees it on every turn)",
    "ml-supervise-principe": "Supervised learning (features, labels, training, prediction)",
    "ml-numpy-vectorisation": "NumPy arrays and vectorized computation",
    "ml-fonction-cout": "Cost function",
@@ -36391,6 +36469,9 @@ window.SYSTEM_STATE = {
    "fonctionnel-references-mutables": "Side effects and mutability (`ref`, arrays, `mutable` fields)",
    "fonctionnel-concurrence-lwt": "Cooperative concurrency (Lwt promises and threads)",
    "fonctionnel-listes": "Lists (construction, head and tail)",
+   "fonctionnel-egalite-physique": "Structural equality `=` and physical equality `==` (same content versus same object, `!=` for physical difference)",
+   "fonctionnel-flottants": "Floats (`float_of_int`, dotted operators `+.` `*.` `/.`, `sqrt`, `**`, `hypot`, `abs_float`, no implicit mixing with integers)",
+   "fonctionnel-evenements-souris": "Mouse events with Lwt (`Lwt_js_events` mousedown, mouseup, mousemoves; one waiting task per creature, restarted by recursion)",
    "fonctionnel-variants-records": "Sum types (variants) and product types (records)",
    "fonctionnel-filtrage-motif": "Pattern matching (`match`, exhaustiveness)",
    "fonctionnel-option-result": "Absence and errors as values (`option`, `result`)",
@@ -36404,6 +36485,7 @@ window.SYSTEM_STATE = {
    "web-rendu-serveur-spa": "Server-side rendering vs single-page applications (SPA)",
    "web-sessions-authentification": "Session or token-based authentication",
    "web-securite-owasp": "Application security (injection, XSS, CSRF; the OWASP Top 10)",
+   "web-ocsigen-configuration": "Ocsigen configuration (host tag, defaulthostname checked as a host name, hostfilter, commandpipe tag)",
    "js-fetch": "`fetch` and HTTP requests from the browser",
    "js-types-valeurs": "Primitive types, objects and values (`typeof`, `null`, `undefined`)",
    "js-portee-declarations": "`let`, `const`, `var`, block scope and hoisting",
@@ -36460,7 +36542,6 @@ window.SYSTEM_STATE = {
    "secu-injection-commande": "Command injection (unvalidated input passed to a shell, hijacked `PATH`)",
    "secu-off-by-one": "One-byte overflow (off-by-one)",
    "secu-use-after-free": "Use-after-free",
-   "algorithmique-invariant-boucle": "Loop invariant",
    "algorithmique-table-hachage": "Hash table (collisions, load factor)",
    "algorithmique-file-priorite": "Heap and priority queue",
    "algorithmique-plus-courts-chemins": "Shortest paths (Dijkstra, A*)",
@@ -36611,7 +36692,6 @@ window.SYSTEM_STATE = {
    "ts-compilateur": "TypeScript: compiler API and transformations",
    "js-webassembly": "WebAssembly from JavaScript",
    "linux-editeur-texte": "Editing a file in the console (`vi`)",
-   "linux-umask-bits-speciaux": "Default permissions (`umask`) and special bits (setgid on directory, sticky bit)",
    "linux-tables-partitions": "Partition tables MBR and GPT (`fdisk`, `gdisk`, `parted`)",
    "linux-systemes-fichiers": "File systems (ext4, XFS, vfat; inode, block, journal; `mkfs`, `fsck`, `df`, `du`)",
    "linux-swap": "Swap space (partition or file, `mkswap`, `swapon`)",
@@ -36925,6 +37005,8 @@ window.SYSTEM_STATE = {
    "securite-binaire": "Binary security",
    "shell": "Shell",
    "sql": "SQL",
+   "Développement web": "Web development",
+   "Principes": "Principles",
    "débutant": "Beginner",
    "intermédiaire": "Intermediate",
    "avancé": "Advanced",
