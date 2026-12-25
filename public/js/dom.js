@@ -312,7 +312,11 @@ function initTips(tip) {
   document.addEventListener('focusin', show);
   document.addEventListener('pointerout', leave);
   document.addEventListener('focusout', leave);
-  document.addEventListener('scroll', hide, {capture: true, passive: true});
+  const scrolled = () => {
+    if (owner?.matches(':focus-visible')) placeTip(tip, owner);
+    else hide();
+  };
+  document.addEventListener('scroll', scrolled, {capture: true, passive: true});
   addEventListener('resize', hide);
   return {hide, isOpen: () => Boolean(owner)};
 }

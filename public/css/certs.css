@@ -139,7 +139,6 @@
 
 .cert-tier summary .icon {
   color: var(--flux-bright);
-  transition: rotate var(--t-fast) var(--ease-out);
 }
 
 .cert-tier[open] summary .icon {
@@ -250,6 +249,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cert-tier summary .icon {
+    transition: rotate var(--t-fast) var(--ease-out);
+  }
+
   .cert-dialog[open] {
     animation: dialog-in var(--t-panel) var(--ease-out);
   }

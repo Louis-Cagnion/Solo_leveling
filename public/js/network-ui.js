@@ -339,6 +339,16 @@ function relationsPanel(data, build) {
 }
 
 /**
+ * Sélecteur qui retrouve un bouton après un nouveau rendu : le même choix, ou pour la
+ * fermeture de la fiche la connexion shownLink ; chaîne sans effet sinon.
+ */
+function focusSelector(node, shownLink) {
+  if (node.classList.contains('detail-close')) return `[data-link="${shownLink}"]`;
+  const name = ['data-layout', 'data-link', 'data-kind'].find(key => node.hasAttribute(key));
+  return name ? `button[${name}="${CSS.escape(node.getAttribute(name))}"]` : ':not(*)';
+}
+
+/**
  * Démarre la page du réseau : données, scène, panneaux et écouteurs.
  *
  * @param {{data: ?Object, error: ?Object}} loaded résultat de loadPageData
@@ -440,6 +450,8 @@ function startNetwork({data, error}) {
 
   const show = () => {
     const choice = readChoice(location.hash);
+    const focused = document.activeElement;
+    const again = focusSelector(focused, shownLink);
     mount(choice);
     // La racine choisie par défaut ne s'annonce pas : seule celle qu'on a voulue.
     const view = buildView(network, choice, choice.root ? mounted.root : null);
@@ -469,6 +481,8 @@ function startNetwork({data, error}) {
     if (linkIndex !== shownLink) playSound(view.link ? 'open' : 'close');
     shownLink = linkIndex;
     mounted.scene?.applyView(view);
+    const lost = focused !== document.body && (!focused.isConnected || focused.hidden);
+    if (lost) (document.querySelector(again) || parts.list).focus();
   };
   parts.layouts.addEventListener('click', event => {
     const button = event.target.closest('[data-layout]');

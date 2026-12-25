@@ -476,7 +476,8 @@ function dataTitles(data, school) {
  * sans ce texte sinon (watchColumnFolds).
  */
 function columnFold(label, ...body) {
-  const fold = el('details', {className: 'column-fold'}, el('summary', {text: label}), ...body);
+  const summary = el('summary', {text: label});
+  const fold = el('details', {className: 'column-fold'}, summary, ...body);
   fold.open = true;
   return fold;
 }

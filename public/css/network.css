@@ -359,7 +359,12 @@
 
 .connection-group summary .icon {
   color: var(--flux-bright);
-  transition: rotate var(--t-fast) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connection-group summary .icon {
+    transition: rotate var(--t-fast) var(--ease-out);
+  }
 }
 
 .connection-group[open] summary .icon {

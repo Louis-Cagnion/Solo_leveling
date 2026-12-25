@@ -60,4 +60,25 @@ function initTopbar() {
   });
 }
 
+/** Le lien d'évitement donne le focus sans écrire dans l'adresse, lue par le routage. */
+function initSkipLink() {
+  const link = document.querySelector('.skip-link');
+  link?.addEventListener('click', event => {
+    event.preventDefault();
+    document.querySelector(link.getAttribute('href'))?.focus();
+  });
+}
+
+/** Ferme le menu ou les événements quand le focus en sort : ils masqueraient sa cible. */
+function initPanelFocus() {
+  document.addEventListener('focusin', ({target}) => {
+    for (const panel of document.querySelectorAll('.topmenu, .inbox')) {
+      if (!isPopoverOpen(panel) || panel.contains(target)) continue;
+      if (!target.closest(`[popovertarget="${panel.id}"]`)) panel.hidePopover();
+    }
+  });
+}
+
 initTopbar();
+initSkipLink();
+initPanelFocus();

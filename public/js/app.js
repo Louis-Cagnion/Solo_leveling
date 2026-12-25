@@ -52,6 +52,13 @@ function parentHash(route) {
   return route.name === 'wheel' ? null : '#/';
 }
 
+/** Premier lien affiché de root qui mène au fragment hash, ou undefined. */
+function linkTo(root, hash) {
+  return [...root.querySelectorAll('a')].find(
+    link => link.getAttribute('href') === hash && link.getClientRects().length,
+  );
+}
+
 /** Affiche la vue de la route courante dans root ; renvoie le titre de l'onglet. */
 function renderRoute(root, data, route, session) {
   const card = dataCards(data).find(entry => entry?.id === route.card);
@@ -150,8 +157,10 @@ function startApp({data: source, error}) {
   );
   const session = {origin: null, introPlayed: false, started: false, depth: 0, view: null};
   const statusLink = byId('nav-status');
-  const show = () => {
+  const show = event => {
     const route = parseRoute(location.hash);
+    // Lu avant le rendu, qui peut retirer l'élément : vrai si le retour vient du clavier.
+    const keyboard = document.activeElement?.matches(':focus-visible');
     tips.hide();
     const title = renderRoute(root, data, route, session);
     document.title = title ? `${title}, ${PAGE_TITLE}` : PAGE_TITLE;
@@ -162,7 +171,10 @@ function startApp({data: source, error}) {
     session.view = view;
     const depth = ROUTE_DEPTHS[route.cert ? 'cert' : route.name];
     if (session.started) {
-      root.focus({preventScroll: true});
+      const back = keyboard && depth < session.depth;
+      const opener = back && linkTo(root, new URL(event.oldURL).hash);
+      if (opener) opener.focus();
+      else root.focus({preventScroll: true});
       playSound(depth > session.depth ? 'open' : 'close');
     }
     session.depth = depth;
