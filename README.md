@@ -62,7 +62,7 @@ Python 3.12 avec la bibliothèque standard seulement ; pages en HTML, CSS et Jav
 ```
 config/
   rules.toml           états, rangs, taux d'IA, calibration, titres, fichiers épinglés
-  names-en.toml        noms anglais des domaines, paliers, notions et certifications
+  names-en.toml        noms anglais des domaines, sections, paliers, notions et certifications
 source/system_sync/
   __main__.py          point d'entrée de `python3 -m system_sync`
   sync.py              commande `sync` : lectures, écritures, journal
@@ -82,7 +82,7 @@ public/                site publié par GitHub Pages
   *.html               index, network, 404
   state.js             données publiées, écrites par `publish`
   js/, css/            scripts et styles ; textes dans js/strings-fr.js et strings-en.js
-                       succès de 42 en français dans js/achievements-fr.js (généré)
+                       succès de 42 en français dans js/achievements-fr*.js (générés)
   fonts/, vendor/      polices et three.js, avec leurs licences
   favicon.svg
 worker/                Worker Cloudflare de la mémoire des visites (src/index.js), config du déploiement
@@ -181,7 +181,7 @@ La clôture d'une session `/professor` qui écrit le suivi lance `sync --no-api`
 
 La page s'affiche en français par défaut ou en anglais, au choix par le bouton « FR / EN » ou par `?lang=fr` et `?lang=en` dans l'adresse ; le navigateur mémorise le choix du bouton.
 
-En anglais, les noms de domaines, de paliers, de notions et de certifications viennent de `config/names-en.toml`, exportés par `sync` et publiés ; un nom sans traduction reste en français. La raison d'une mesure absente est traduite d'après son code seul. Les textes libres de `/professor`, les événements déjà enregistrés en français et les données de `?demo` restent en français.
+En anglais, les noms de domaines, de sections, de paliers, de notions et de certifications viennent de `config/names-en.toml`, exportés par `sync` et publiés ; un nom sans traduction reste en français. La raison d'une mesure absente est traduite d'après son code seul. Les textes libres de `/professor`, les événements déjà enregistrés en français et les données de `?demo` restent en français.
 
 ## Publication
 
