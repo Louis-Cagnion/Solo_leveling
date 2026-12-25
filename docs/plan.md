@@ -74,7 +74,7 @@ Plan du projet décrit dans `docs/specification.md`, en suivant la chaîne en 8 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Reprise (moniteur Sonnet/high au moins, jamais Fable ; consigne de Louis du 15/11/2026) : activer `/best-practice`, lire `todo.md` puis cet arbre, et reprendre à « Prochaine feuille prête ». Feuilles à garder en Opus/high, revue comprise : T4 (OAuth), T7 (calibration), T11 (page), W8 (revue de la vitrine).
 Ordre (Louis, 21/11/2026) : W (vitrine, close), puis P5 à partir de T2.a2, puis PM (pré-mortem). Louis, 22/11/2026 : objectif du jour, la connexion de ses données : T2, puis T3 (lecteurs de `/professor`), puis T4 (API 42, achievements), avant T5 ; la connexion réelle de T4 (consentement et `.env`) reste à faire par lui.
-Prochaine feuille prête : PM (T15.9, T15.10 et T15.11 faites le 03/12/2026). 1 agent à la fois. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
+Prochaine feuille prête : aucune (pré-mortem fait le 25/12/2026). Restes qui demandent Louis : `todo.md`. Choix de Louis du 30/11/2026 : publication quand la V1 est terminée ; projets perso et pro comptés seulement s'ils sont codés sans IA, hors école, sans donnée sensible ni interne ; aucune certification à ce jour.
 Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défaut de la session (aucun réglage pour ce modèle dans `settings.json`), session choisie par Louis ; plan de la vitrine : opus 5.5/high ; à partir de W1 : sonnet 5.5/high recommandé ; agents en sonnet ou opus seulement
 
 - W [nœud] : vitrine sur GitHub Pages, en ligne depuis le 21/11/2026 (`docs/design/vitrine.md`) ; point de contrôle W12 validé : 15 lignes de « Restrictions et secours » tenues sur 15 (9 rejouées, 6 relevées du moniteur)
@@ -208,11 +208,11 @@ Moniteur : opus 5.5/high jusqu'à P3 ; depuis P4.7 : fable 5.2, effort par défa
     - [x] T20.1 builder (fait par six haiku/medium) : 1 168 descriptions traduites, `achievements-fr.js` généré par le moniteur pour les 1 238 achievements
     - [x] T20.2 tester (fait par sonnet/low) : tests rouges de l'adaptateur et de l'intitulé (les paramètres `{achievement}` des textes restent)
     - [x] T20.3 builder (fait par sonnet/low avec T21.4) : adaptateur, intitulé « Succès », exemptions ; un faux positif du contrôle du français (« Pearson VUE ») corrigé dans le test par le moniteur ; 133 tests JavaScript et 747 tests Python verts
-  - [~] T23 : refonte de la notation des notions (Louis, 30/11/2026), avant l'accord de T15.9 ; cadrage et plan dans `references/projects/professor-notation/` du dépôt des commandes ; publiée le 03/12/2026, restent N15, la livraison 2 et les classes d'objectif de ce plan
+  - [x] T23 : refonte de la notation des notions (Louis, 30/11/2026) ; cadrage et plan dans `references/projects/professor-notation/` du dépôt des commandes ; publiée le 03/12/2026, reste du plan fait le 25/12/2026 (la relecture des listes de notions par Louis est au `todo.md`)
   - T22 [nœud] : pagination de « XP par projet » (Louis, 30/11/2026), avant l'accord de T15.9 ; fiche « T22 » de `implementation.md`
     - [x] T22.1 tester (fait par sonnet/low) : 19 tests rouges de `pageSlice`
     - [x] T22.2 builder (fait par sonnet/low) : liste paginée par 5, page dans l'adresse ; 152 tests JavaScript et 747 tests Python verts
-- PM [nœud] : pré-mortem, après T15 : une feuille en lecture seule par axe de « Phases d'un projet destiné à un public » (`~/.claude/references/best-practice/arborescence-taches.md`), ordinateur seulement, puis les constats de `todo.md` triés en arbre de correction
+- [x] PM [nœud] : pré-mortem, après T15 : constats des revues vérifiés un par un et corrigés, puis les axes d'un site (largeurs de 320 à 2 560 px, texte à 200 %, Firefox, sécurité, états dégradés, clavier, console, poids), fait le 25/12/2026 sans agent
 
 ### P0 Recherche (feuilles validées 4/4) et P1 Décisions (points tranchés 9/9)
 
