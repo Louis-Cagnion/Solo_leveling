@@ -491,6 +491,11 @@
   overflow: visible;
 }
 
+/* Ouverte au clic, la bulle reçoit ses propres clics pour ne pas se fermer. */
+.tip.is-pinned {
+  pointer-events: auto;
+}
+
 .tip[hidden] {
   display: none;
 }

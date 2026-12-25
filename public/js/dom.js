@@ -279,41 +279,73 @@ function placeTip(tip, target) {
 
 /**
  * Branche l'infobulle unique tip sur tout élément [data-tip] du document : ouverte au
- * survol et au focus, fermée à la sortie, au défilement et au redimensionnement. Avec
- * l'attribut popover, elle passe au-dessus d'une carte ouverte au premier plan.
+ * survol et au focus, fermée à la sortie, au défilement et au redimensionnement. Sur un
+ * élément [data-tip-click], elle s'ouvre au clic (ou à Entrée et Espace) et reste jusqu'à
+ * un nouveau clic sur lui ou hors de la bulle. Avec l'attribut popover, elle passe
+ * au-dessus d'une carte ouverte au premier plan.
  *
  * @param {HTMLElement} tip élément role="tooltip" de la page
  * @returns {{hide: function(), isOpen: function(): boolean}} pour la touche Échap
  */
 function initTips(tip) {
   let owner = null;
+  let pinned = false;
   const hide = () => {
     if (!owner) return;
     owner.removeAttribute('aria-describedby');
     owner = null;
+    pinned = false;
+    tip.classList.remove('is-pinned');
     tip.hidden = true;
     if (isPopoverOpen(tip)) tip.hidePopover();
+    // Hors de la carte ouverte : un nouveau rendu ne doit pas emporter la bulle.
+    document.body.append(tip);
   };
-  const show = event => {
-    const target = event.target.closest?.('[data-tip]');
-    if (!target || target === owner) return;
+  const open = target => {
     hide();
     owner = target;
     tip.textContent = target.getAttribute('data-tip');
+    // Hors d'une carte au premier plan, la bulle est inerte et peut passer derrière elle.
+    (target.closest('dialog') || document.body).append(tip);
     tip.hidden = false;
     if (tip.popover) tip.showPopover();
     owner.setAttribute('aria-describedby', tip.id);
     placeTip(tip, target);
   };
+  const show = event => {
+    const target = event.target.closest?.('[data-tip]');
+    if (!target || target === owner || pinned || target.matches('[data-tip-click]')) return;
+    open(target);
+  };
   const leave = event => {
-    if (owner && !owner.contains(event.relatedTarget)) hide();
+    if (owner && !pinned && !owner.contains(event.relatedTarget)) hide();
   };
   document.addEventListener('pointerover', show);
   document.addEventListener('focusin', show);
   document.addEventListener('pointerout', leave);
   document.addEventListener('focusout', leave);
+  document.addEventListener('click', event => {
+    const target = event.target.closest?.('[data-tip-click]');
+    if (!target) {
+      if (pinned && !tip.contains(event.target)) hide();
+      return;
+    }
+    if (pinned && target === owner) {
+      hide();
+      return;
+    }
+    open(target);
+    pinned = true;
+    tip.classList.add('is-pinned');
+  });
+  document.addEventListener('keydown', event => {
+    if (!['Enter', ' '].includes(event.key)) return;
+    if (!event.target.matches?.('[data-tip-click]')) return;
+    event.preventDefault();
+    event.target.click();
+  });
   const scrolled = () => {
-    if (owner?.matches(':focus-visible')) placeTip(tip, owner);
+    if (pinned || owner?.matches(':focus-visible')) placeTip(tip, owner);
     else hide();
   };
   document.addEventListener('scroll', scrolled, {capture: true, passive: true});

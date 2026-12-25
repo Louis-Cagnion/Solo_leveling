@@ -182,11 +182,14 @@ function startApp({data: source, error}) {
   };
   addEventListener('hashchange', show);
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    if (event.key !== 'Escape') return;
+    // La bulle se ferme d'abord, y compris dans une carte ouverte, qui reste alors ouverte.
     if (tips.isOpen()) {
+      event.preventDefault();
       tips.hide();
       return;
     }
+    if (document.querySelector('dialog[open]')) return;
     if (inbox.isOpen() || isTopMenuOpen() || inbox.dismiss()) return;
     const parent = parentHash(parseRoute(location.hash));
     if (parent) location.hash = parent;

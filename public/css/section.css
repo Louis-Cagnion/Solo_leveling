@@ -294,6 +294,10 @@
   color: var(--text-faint);
 }
 
+.notion {
+  cursor: pointer;
+}
+
 .notion .glyph {
   margin-top: 3px;
 }

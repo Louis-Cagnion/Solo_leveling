@@ -87,7 +87,8 @@ function notionRow(data, id) {
       className: 'notion',
       attrs: {
         'data-group': group,
-        'data-tip': frenchSpacing(tip),
+        ...tipAttrs(frenchSpacing(tip)),
+        'data-tip-click': '',
       },
     },
     stateGlyph(group, stateLevel(data, state)),
@@ -265,7 +266,7 @@ function benchReports(card) {
         )),
       );
     });
-    const report = el(
+    return el(
       'details',
       {
         className: 'window bench',
@@ -278,9 +279,6 @@ function benchReports(card) {
       }),
       el('ul', {}, rows),
     );
-    // Même son que les autres cartes, à l'ouverture et à la fermeture.
-    report.addEventListener('toggle', () => playSound(report.open ? 'open' : 'close'));
-    return report;
   });
 }
 
