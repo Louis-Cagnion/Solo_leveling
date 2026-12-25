@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 482,
+   "lines_read": 483,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3818,
+   "lines_read": 3826,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 552,
+   "lines_read": 553,
    "observed_at": null
   },
   {
@@ -48,7 +48,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 482,
+   "lines_read": 483,
    "observed_at": null
   },
   {
@@ -2950,38 +2950,22 @@ window.SYSTEM_STATE = {
    "id": "shell",
    "name": "Shell",
    "rank": {
-    "value": "D",
-    "status": "estimated",
-    "reason_code": "tier_fallback"
+    "value": "E",
+    "status": "observed",
+    "reason_code": null
    },
    "next_rank": {
-    "rank": "C",
-    "condition": "fait niveau « intermédiaire »",
-    "total": null,
-    "tier": null,
-    "at_least": null,
+    "rank": "D",
+    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
+    "total": 9,
+    "tier": "débutant",
+    "at_least": "comprise",
     "progress": {
-     "value": null,
-     "status": "insufficient",
-     "reason_code": "level_fact_missing"
+     "value": 8,
+     "status": "observed",
+     "reason_code": null
     },
-    "bench": {
-     "ready": false,
-     "requirements": [
-      {
-       "tier": "débutant",
-       "at_least": "retenue",
-       "value": 3,
-       "total": 8
-      },
-      {
-       "tier": "intermédiaire",
-       "at_least": "appliquée",
-       "value": 12,
-       "total": 13
-      }
-     ]
-    }
+    "bench": null
    },
    "tiers": [
     {
@@ -2994,7 +2978,8 @@ window.SYSTEM_STATE = {
       "shell-code-retour",
       "shell-variables-guillemets",
       "shell-jokers",
-      "linux-script-shell"
+      "linux-script-shell",
+      "shell-raccourcis-ligne"
      ]
     },
     {
@@ -3050,7 +3035,7 @@ window.SYSTEM_STATE = {
      {
       "name": "débutant",
       "measured": 8,
-      "total": 8
+      "total": 9
      },
      {
       "name": "intermédiaire",
@@ -5630,6 +5615,19 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "shell-raccourcis-ligne": {
+   "label": "Raccourcis d’édition de la ligne de commande (zsh : `Ctrl+A` début, `Ctrl+E` fin, `Ctrl+W` efface le mot précédent, `Ctrl+U` efface la ligne, `Ctrl+Y` recolle, `Ctrl+R` cherche dans l’historique, `Ctrl+L` nettoie l’écran en gardant la ligne, `Alt+.` dernier mot de la commande précédente, `sudo !!` relance la précédente avec `sudo`)",
+   "section": "Shell",
+   "card": "shell",
+   "last_practice": "2026-12-25",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "linux-ssh-serveur": {
    "label": "SSH (serveur et client, clés, transfert `scp` et `sftp`, redirection de port)",
    "section": "Réseau",
@@ -5988,7 +5986,7 @@ window.SYSTEM_STATE = {
    "label": "Compilation et édition de liens (source, objet, exécutable)",
    "section": "C",
    "card": "c",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-25",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9624,7 +9622,7 @@ window.SYSTEM_STATE = {
    "label": "Exceptions (ordre des `except`, `else`, `finally`, exceptions personnalisées)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-22",
+   "last_practice": "2026-12-25",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -12434,7 +12432,7 @@ window.SYSTEM_STATE = {
    "label": "Effets de bord et mutabilité (`ref`, tableaux, champs `mutable`)",
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
-   "last_practice": "2026-12-14",
+   "last_practice": "2026-12-25",
    "measured": true,
    "state": {
     "value": "appliquée",
