@@ -5,19 +5,18 @@ bibliothèque. Un objet y est fermé : toute clé absente du schéma est refusé
 tient lieu de liste blanche (aucun champ personnel de l'API 42, aucune « Solidité »).
 """
 
-import contextlib
 import json
 import math
 import os
 import re
-import tempfile
 from datetime import datetime
 
 from . import model
+from .model import RELATION_STATUSES
+from .sources.atomic_file import write_atomic
 
 PREFIX = "window.SYSTEM_STATE = "
 RANKS = ("E", "D", "C", "B", "A", "S", "Nation", "none")
-RELATION_STATUSES = ("theorique", "reconnue", "demontree")
 PROJECT_SETTINGS = ("perso", "pro")
 PROJECT_STATUSES = ("en cours", "livré", "abandonné")
 TITLE_SCOPES = ("42", "Système")
@@ -44,10 +43,12 @@ class OutputError(Exception):
 
 
 def _is_int(value):
+    """Dit si `value` est un entier, booléens exclus."""
     return isinstance(value, int) and not isinstance(value, bool)
 
 
 def _is_number(value):
+    """Dit si `value` est un nombre, booléens exclus."""
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
@@ -101,30 +102,37 @@ LEAVES = {
 
 
 def _obj(**fields):
+    """Nœud d'un objet fermé : un champ par nœud donné."""
     return ("object", fields)
 
 
 def _list(item, unique=None):
+    """Nœud d'une liste d'éléments, sans doublon du champ `unique`."""
     return ("list", item, unique)
 
 
 def _map(item):
+    """Nœud d'un objet à clés libres."""
     return ("map", item)
 
 
 def _enum(*values):
+    """Nœud d'une valeur prise dans `values`."""
     return ("enum", values)
 
 
 def _nullable(node):
+    """Nœud qui admet aussi `null`."""
     return ("nullable", node)
 
 
 def _stated(value_node="json"):
+    """Nœud d'une valeur statuée."""
     return ("stated", value_node)
 
 
 def _optional(node):
+    """Nœud d'un champ qui peut manquer."""
     return ("optional", node)
 
 
@@ -205,7 +213,7 @@ _PROJECT = _obj(
     setting=_enum(*PROJECT_SETTINGS),
     name="text",
     status=_enum(*PROJECT_STATUSES),
-    date="text",
+    date=_nullable("text"),
     equivalent_42="text",
     ia_factor=_stated("nonneg"),
     xp=_stated("nonneg"),
@@ -260,8 +268,8 @@ SCHEMA = _obj(
     cards=_list(_CARD, unique="id"),
     notions=_map(_NOTION),
     relations=_list(_RELATION),
-    projects=_list(_PROJECT),
-    titles=_list(_TITLE),
+    projects=_list(_PROJECT, unique="id"),
+    titles=_list(_TITLE, unique="id"),
     anomalies=_list(_obj(file="text", line="count", kind="text", detail="text")),
     rules=_obj(
         proof_order=_list("text"),
@@ -279,10 +287,12 @@ SCHEMA = _obj(
 
 
 def _child(path, key):
+    """Chemin pointé d'un enfant."""
     return f"{path}.{key}" if path else str(key)
 
 
 def _type_problem(path, value, expected):
+    """Problème d'un nœud du mauvais type."""
     cause = f"type {type(value).__name__}, attendu {expected}"
     return (path or "$", cause)
 
@@ -304,17 +314,19 @@ def _check_json(path, value, problems):
             else:
                 problems.append((path, f"clé {key!r} qui n'est pas du texte"))
     elif not _is_json_scalar(value):
-        cause = f"valeur {value!r} de type {type(value).__name__}, attendu valeur JSON finie"
+        kind = type(value).__name__
+        cause = f"valeur {value!r:.80} de type {kind}, attendu valeur JSON finie"
         problems.append((path or "$", cause))
 
 
 def _check_leaf(path, value, node, problems):
+    """Contrôle une feuille du schéma."""
     if node == "json":
         _check_json(path, value, problems)
         return
     predicate, expected = LEAVES[node]
     if not predicate(value):
-        cause = f"valeur {value!r} de type {type(value).__name__}, attendu {expected}"
+        cause = f"valeur {value!r:.80} de type {type(value).__name__}, attendu {expected}"
         problems.append((path or "$", cause))
 
 
@@ -324,6 +336,7 @@ def _is_optional(node):
 
 
 def _check_object(path, value, node, problems):
+    """Contrôle un objet fermé."""
     fields = node[1]
     if not isinstance(value, dict):
         problems.append(_type_problem(path, value, "objet"))
@@ -339,6 +352,7 @@ def _check_object(path, value, node, problems):
 
 
 def _check_list(path, value, node, problems):
+    """Contrôle une liste et ses doublons."""
     _, item_node, unique = node
     if not isinstance(value, list):
         problems.append(_type_problem(path, value, "liste"))
@@ -354,6 +368,7 @@ def _check_list(path, value, node, problems):
 
 
 def _check_map(path, value, node, problems):
+    """Contrôle un objet à clés libres."""
     if not isinstance(value, dict):
         problems.append(_type_problem(path, value, "objet"))
         return
@@ -365,17 +380,20 @@ def _check_map(path, value, node, problems):
 
 
 def _check_enum(path, value, node, problems):
+    """Contrôle une valeur d'énumération."""
     allowed = node[1]
     if not any(type(value) is type(item) and value == item for item in allowed):
-        problems.append((path, f"valeur {value!r} hors de {allowed}"))
+        problems.append((path, f"valeur {value!r:.80} hors de {allowed}"))
 
 
 def _check_nullable(path, value, node, problems):
+    """Contrôle un nœud qui admet `null`."""
     if value is not None:
         _check(path, value, node[1], problems)
 
 
 def _check_optional(path, value, node, problems):
+    """Contrôle un champ facultatif présent."""
     _check(path, value, node[1], problems)
 
 
@@ -415,6 +433,7 @@ CHECKERS = {
 
 
 def _check(path, value, node, problems):
+    """Aiguille vers le contrôle du genre de nœud."""
     if isinstance(node, str):
         _check_leaf(path, value, node, problems)
     else:
@@ -463,18 +482,6 @@ def write(state, path):
     if problems:
         raise OutputError("\n".join(f"{where} : {cause}" for where, cause in problems))
     path = os.fspath(path)
-    data = _render(state, path)
-    directory = os.path.dirname(path) or "."
-    temporary = None
-    try:
-        os.makedirs(directory, exist_ok=True)
-        descriptor, temporary = tempfile.mkstemp(dir=directory, suffix=".tmp")
-        with os.fdopen(descriptor, "wb") as handle:
-            handle.write(data)
-        os.replace(temporary, path)
-    except OSError as error:
-        raise OutputError(f"{path} : {error.strerror or error}") from error
-    finally:
-        if temporary is not None:
-            with contextlib.suppress(FileNotFoundError):
-                os.unlink(temporary)
+    problem = write_atomic(path, _render(state, path))
+    if problem:
+        raise OutputError(problem)

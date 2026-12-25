@@ -65,6 +65,9 @@ def _progress(current, target):
     if not target > 0:
         raise ValueError(f"cible {target!r} : un nombre strictement positif est attendu")
     percent = round(min(current, target) / target * 100, 2)
+    # 100 % ne s'affiche que la cible atteinte.
+    if current < target:
+        percent = min(percent, 99.99)
     return {"current": current, "target": target, "percent": percent}
 
 

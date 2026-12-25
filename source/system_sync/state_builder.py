@@ -45,7 +45,8 @@ class Inputs:
 
     @property
     def day(self):
-        return self.now.date()
+        """Jour local de la synchronisation (`now` est en UTC)."""
+        return self.now.astimezone().date()
 
 
 def _plain(value):
@@ -60,6 +61,7 @@ def _plain(value):
 
 
 def _facts(found):
+    """Faits des événements, ou `None` si la source n'a pas été lue."""
     events = found["events"]
     return events.facts if events.status == "ok" else None
 
@@ -193,6 +195,7 @@ def _card_entity(card, inputs, states, cards):
 
 
 def _relations_entity(kept):
+    """Relations gardées, aux clés du schéma."""
     return [
         {
             "source": relation["source"],
@@ -216,6 +219,7 @@ def _title_progress(obtained, progress):
 
 
 def _titles_entity(inputs, level, card_ranks):
+    """Titres configurés, avec leur obtention et leur progression."""
     configured = inputs.rules["titles"]
     found = titles.school_titles(level, card_ranks, _facts(inputs.found), inputs.rules)
     entity = []
@@ -265,6 +269,7 @@ def _project_inputs(found):
 
 
 def _rules_entity(rules):
+    """Règles que la page affiche : ordre des états, seuils et cible."""
     states = rules["states"]
     excluded = states.get("excluded", [])
     order = [name for name in states["order"][1:] if name not in excluded]
@@ -288,6 +293,7 @@ def _rule(rules, *keys):
 
 
 def _sources_entity(inputs):
+    """Statut et volumes de chaque source, API 42 en dernier."""
     entity = [
         {
             "name": name,
@@ -360,7 +366,18 @@ def _attestation_anomalies(found):
     if attestations.status != "ok":
         return []
     last = {record["notion"]: record for record in attestations.records}
-    return [
+    unheld = [
+        Anomaly(
+            "attestations.csv",
+            record["line"],
+            "attestation_mismatch",
+            f"notion {note_id!r} absente d'etats.csv",
+        )
+        for note_id, record in last.items()
+        if record["status"] in ACTIVE_ATTESTATIONS
+        if held and note_id not in held
+    ]
+    return unheld + [
         Anomaly(
             "attestations.csv",
             record["line"],
@@ -400,7 +417,10 @@ def _anomalies(inputs, label_anomalies, names_anomalies):
         _stale_anomalies(found),
         _attestation_anomalies(found),
         ranks.rank_anomalies(cards, notions, facts, rules),
-        network.network_anomalies(
+        # Sans notions lisibles, chaque extrémité de relation paraîtrait inconnue.
+        ()
+        if found["notions"].status == "unavailable"
+        else network.network_anomalies(
             relations,
             _with_states(notions, _held(found)),
             cards,

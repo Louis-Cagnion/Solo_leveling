@@ -28,6 +28,13 @@ def never_raises(fallback):
     return decorate
 
 
+def dicts(items):
+    """Garde les dictionnaires d'une liste ou d'un tuple, sinon renvoie une liste vide."""
+    if not isinstance(items, (list, tuple)):
+        return []
+    return [item for item in items if isinstance(item, dict)]
+
+
 def empty(error):
     """Valeur de repli `()`."""
     return ()

@@ -1,20 +1,24 @@
 """Moteur de lecture des CSV de `/professor` (T3.d) : en-têtes, dates, enregistrements.
 
-Lecture seule, sans réseau. Le moteur ne lève que `SourceError`, que
-`professor.guarded` rend en `SourceResult` indisponible. Les lecteurs publics et le
-tableau des sources vivent dans `professor.py`.
+Lecture seule, sans réseau. Le moteur ne lève que `SourceError`, que `guarded` rend en
+`SourceResult` indisponible. Les lecteurs publics et le tableau des sources vivent dans
+`professor.py` et `professor_etats.py`.
 """
 
 import csv
 import io
+import os
 import re
+import stat
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from operator import attrgetter
+from pathlib import Path
 
 from system_sync.model import Anomaly
+from system_sync.values import DATE_MIN
 
-DATE_MIN = date(2020, 1, 1)
 DATE_PATTERN = re.compile(r"(?:([0-9]{2})/)?([0-9]{2})/([0-9]{4})")
 
 
@@ -91,6 +95,34 @@ class CsvSpec:
     fact_metrics: frozenset = frozenset()
     optional: bool = False
     ordered: bool = True
+
+
+@dataclass(frozen=True)
+class SourceResult:
+    """Résultat de lecture d'une source.
+
+    Args:
+        name: `cards`, `notions`, `relations`, `events`, `history`, `projects`, `states`
+            ou `attestations`.
+        path: `Path` du fichier ou du dossier lu.
+        status: `ok`, `unavailable`, ou `absent` pour `projets.csv` et `attestations.csv`.
+        error: `None` si `ok`, sinon texte avec le chemin et la cause.
+        records: tuple de dicts, un par ligne ou carte gardée.
+        facts: tuple des événements `niveau`, `certification` et `titre`.
+        anomalies: tuple de `model.Anomaly`.
+        read: nombre de lignes de données ou de cartes lues.
+        rejected: nombre de lignes ou cartes rejetées, hors dates suspectes.
+    """
+
+    name: str
+    path: Path
+    status: str
+    error: str | None = None
+    records: tuple = ()
+    facts: tuple = ()
+    anomalies: tuple = ()
+    read: int = 0
+    rejected: int = 0
 
 
 def parse_date(text, allow_month=True, latest=None):
@@ -230,6 +262,30 @@ def make_record(spec, keys, row, line):
     return record, notes
 
 
+def read_table(spec, path, text):
+    """Découpe un CSV et contrôle son en-tête.
+
+    Args:
+        spec: `CsvSpec` de la source.
+        path: `Path` du fichier.
+        text: contenu du fichier.
+
+    Returns:
+        Couple (clés d'enregistrement dans l'ordre du fichier, lignes de données).
+
+    Raises:
+        SourceError: CSV illisible, sans ligne, ou dont l'en-tête n'est pas celui attendu.
+    """
+    rows = csv_rows(path, text)
+    if not rows:
+        raise SourceError("header", f"{path} : aucune ligne, en-tête absent")
+    (head_line, header), data = rows[0], rows[1:]
+    problem = header_problem(spec, header)
+    if problem:
+        raise SourceError("header", f"{path}:{head_line} : en-tête illisible, {problem}")
+    return [spec.columns[name] for name in header], data
+
+
 def parse_csv(spec, path, text):
     """Lit un CSV à en-tête : enregistrements, faits, anomalies et compteurs.
 
@@ -245,14 +301,7 @@ def parse_csv(spec, path, text):
     Raises:
         SourceError: CSV illisible, sans ligne, ou dont l'en-tête n'est pas celui attendu.
     """
-    rows = csv_rows(path, text)
-    if not rows:
-        raise SourceError("header", f"{path} : aucune ligne, en-tête absent")
-    (head_line, header), data = rows[0], rows[1:]
-    problem = header_problem(spec, header)
-    if problem:
-        raise SourceError("header", f"{path}:{head_line} : en-tête illisible, {problem}")
-    keys = [spec.columns[name] for name in header]
+    keys, data = read_table(spec, path, text)
     items = [(line, *make_record(spec, keys, row, line)) for line, row in data]
     parsed = tally(path.name, items)
     records = parsed["records"]
@@ -261,3 +310,73 @@ def parse_csv(spec, path, text):
         records = tuple(latest.values())
     facts = tuple(r for r in records if r.get("metric") in spec.fact_metrics)
     return {**parsed, "records": records, "facts": facts}
+
+
+def load_text(path):
+    """Lit un fichier ordinaire en UTF-8, sans jamais bloquer sur une FIFO.
+
+    Args:
+        path: `Path` attendu vers un fichier ordinaire non vide.
+
+    Returns:
+        Le texte, sans BOM initial.
+
+    Raises:
+        SourceError: fichier absent, dossier, non ordinaire, illisible, vide ou
+            non UTF-8 (l'offset du premier octet fautif est nommé).
+    """
+    try:
+        mode = os.stat(path).st_mode
+        if stat.S_ISDIR(mode):
+            raise SourceError("os", f"{path} : dossier au lieu d'un fichier")
+        if not stat.S_ISREG(mode):
+            raise SourceError("os", f"{path} : ni fichier ordinaire ni dossier")
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK), "rb") as handle:
+            data = handle.read()
+    except FileNotFoundError as error:
+        raise SourceError("absent", f"{path} : absent") from error
+    except OSError as error:
+        raise SourceError("os", f"{path} : {error.strerror}") from error
+    if not data:
+        raise SourceError("empty", f"{path} : vide")
+    try:
+        return data.decode("utf-8").removeprefix("﻿")
+    except UnicodeDecodeError as error:
+        raise SourceError(
+            "encoding",
+            f"{path} : octet non UTF-8 à l'offset {error.start}",
+        ) from error
+
+
+def guarded(name, path, parse, optional=False):
+    """Lit `path`, applique `parse` et rend un `SourceResult` sans jamais lever.
+
+    Args:
+        name: nom du résultat.
+        path: chemin du fichier, texte ou `Path`.
+        parse: fonction (chemin, texte) vers un dict de champs de `SourceResult`.
+        optional: `True` si l'absence du fichier donne le statut `absent`.
+
+    Returns:
+        Le résultat `ok`, ou indisponible (`absent` si facultatif et absent).
+    """
+    path = Path(path)
+    try:
+        parsed = parse(path, load_text(path))
+    except SourceError as error:
+        status = "absent" if optional and error.code == "absent" else "unavailable"
+        return SourceResult(name=name, path=path, status=status, error=str(error))
+    return SourceResult(name=name, path=path, status="ok", **parsed)
+
+
+def read_csv(spec, path):
+    """Lit un CSV de `/professor` décrit par `spec`.
+
+    Args:
+        spec: `CsvSpec` de la source.
+        path: chemin du fichier CSV.
+
+    Returns:
+        Le `SourceResult` de la source.
+    """
+    return guarded(spec.name, path, partial(parse_csv, spec), spec.optional)

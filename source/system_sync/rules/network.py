@@ -6,12 +6,11 @@ inutilisable est ignorée, et des règles inutilisables donnent `()`. Aucune ré
 chaînes de prérequis : le repérage des cycles parcourt le graphe en boucle.
 """
 
-from system_sync.model import Anomaly
-from system_sync.rules.guard import empty, never_raises
+from system_sync.model import RELATION_STATUSES, Anomaly
+from system_sync.rules.guard import dicts, empty, never_raises
 
 RELATIONS_FILE = "relations.csv"
 PREREQUISITE = "prerequis"
-RELATION_STATUSES = ("theorique", "reconnue", "demontree")
 # État sous lequel un prérequis est fragile, et état au moins requis de sa cible.
 FRAGILE_BELOW = "comprise"
 # Champs d'une relation de `read_relations(...).records` et type attendu.
@@ -65,18 +64,11 @@ def _nothing(error):
     return ((), ())
 
 
-def _dicts(items):
-    """Garde les dictionnaires d'une liste ou d'un tuple, sinon renvoie une liste vide."""
-    if not isinstance(items, (list, tuple)):
-        return []
-    return [item for item in items if isinstance(item, dict)]
-
-
 def _usable(relations):
     """Garde les relations dont chaque champ de `RELATION_FIELDS` a le type attendu."""
     return [
         relation
-        for relation in _dicts(relations)
+        for relation in dicts(relations)
         if all(isinstance(relation.get(key), kind) for key, kind in RELATION_FIELDS.items())
     ]
 
@@ -88,8 +80,8 @@ def _triplet(relation):
 
 def _known_ids(notions, cards):
     """Renvoie les identifiants connus : notions suivies et identifiants des cartes."""
-    found = {note.get("id") for note in _dicts(notions)}
-    for card in _dicts(cards):
+    found = {note.get("id") for note in dicts(notions)}
+    for card in dicts(cards):
         ids = card.get("ids")
         found.update(ids if isinstance(ids, (list, tuple)) else ())
     return found
@@ -272,7 +264,7 @@ def _fragile_anomalies(kept, notions, cards, rules):
     """
     order, excluded = _read_order(rules)
     threshold = order.index(FRAGILE_BELOW)
-    states = {note.get("id"): note.get("state") for note in _dicts(notions)}
+    states = {note.get("id"): note.get("state") for note in dicts(notions)}
     known = _known_ids(notions, cards)
     found = []
     for item in kept:

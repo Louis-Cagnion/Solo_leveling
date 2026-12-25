@@ -9,9 +9,11 @@ import hashlib
 import math
 import re
 import tomllib
+from datetime import date
 from pathlib import Path
 
 from system_sync.output import TITLE_SCOPES
+from system_sync.rules.titles import TITLE_TYPES
 
 ENV_VARIABLES = (
     "PROFESSOR_SUIVI_DIR",
@@ -23,8 +25,8 @@ ENV_VARIABLES = (
 REQUIRED_PATHS = ("PROFESSOR_SUIVI_DIR", "IA_HISTORY_CSV")
 IA_RATES = ("louis", "mixte", "ia")
 PINNED_SECTIONS = ("xp_table", "projects_catalogue")
-# Types de titre jugés : leur table porte `scope` et `condition`.
-JUDGED_TITLES = ("level_at_least", "rank_on_all_cards")
+# Nombres obligatoires d'un point d'ancrage de la calibration.
+ANCHOR_NUMBERS = ("xp_system", "level", "xp_42")
 PORTS = range(1024, 65536)
 MAX_INT_DIGITS = 4300
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40}")
@@ -179,8 +181,12 @@ class _Rules:
                 if rank not in self.data["ranks"]:
                     self.fail(section, "rank", "doit nommer un rang de `ranks`", rank)
         for name, entry in self.data["titles"].items():
-            if entry["type"] in JUDGED_TITLES:
+            if entry["type"] in TITLE_TYPES:
                 self.check_title_texts(f"titles.{name}", entry)
+            if entry["type"] == "level_at_least":
+                value = self.number(f"titles.{name}", "value", entry)
+                if value <= 0:
+                    self.fail(f"titles.{name}", "value", "doit être positif", value)
 
     def check_title_texts(self, section, entry):
         """Contrôle `scope` (portée connue) et `condition` (gabarit des clés du titre)."""
@@ -228,6 +234,27 @@ class _Rules:
         initial = self.number("calibration", "r_initial", calibration)
         if initial < 0:
             self.fail("calibration", "r_initial", "ne peut pas être négatif", initial)
+        self.check_anchors(calibration.get("anchors", []))
+
+    def check_anchors(self, anchors):
+        """Contrôle les points d'ancrage : date ISO et nombres finis positifs ou nuls."""
+        if not isinstance(anchors, list):
+            self.fail("calibration", "anchors", "doit être une liste de tables", anchors)
+        for index, point in enumerate(anchors):
+            section = f"calibration.anchors[{index}]"
+            if not isinstance(point, dict):
+                self.fail("calibration", f"anchors[{index}]", "doit être une table", point)
+            self.check_anchor_date(section, self.text(section, "date", point))
+            for key in ANCHOR_NUMBERS + (("r",) if "r" in point else ()):
+                if self.number(section, key, point) < 0:
+                    self.fail(section, key, "ne peut pas être négatif", point[key])
+
+    def check_anchor_date(self, section, text):
+        """Exige une date `AAAA-MM-JJ`."""
+        try:
+            date.fromisoformat(text)
+        except ValueError:
+            self.fail(section, "date", "doit être une date AAAA-MM-JJ", text)
 
 
 def _toml_error(path, error):

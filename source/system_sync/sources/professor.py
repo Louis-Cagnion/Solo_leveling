@@ -8,23 +8,24 @@ devient un `SourceResult` indisponible, une ligne ou une carte rejetée devient 
 """
 
 import os
-import stat
-from dataclasses import dataclass
-from functools import partial
 from pathlib import Path
 
-from system_sync.model import Anomaly
+from system_sync.model import RELATION_STATUSES, Anomaly
 from system_sync.sources.professor_csv import (
     Check,
     CsvSpec,
     SourceError,
-    parse_csv,
+    SourceResult,
+    guarded,
+    load_text,
+    read_csv,
 )
 from system_sync.sources.professor_markdown import (
     NOTION_STATES,
     parse_card,
     parse_notions,
 )
+from system_sync.sources.professor_etats import read_attestations, read_states
 
 __all__ = [
     "NOTION_STATES",
@@ -40,42 +41,18 @@ __all__ = [
 ]
 
 AUTHORS = frozenset({"ia", "louis", "mixte", "lecture"})
-RELATION_STATUSES = frozenset({"theorique", "reconnue", "demontree"})
 FACT_LEVELS = frozenset({"débutant", "intermédiaire", "avancé", "transcendée"})
 FACT_METRICS = frozenset({"niveau", "certification", "titre"})
 PROJECT_FRAMES = frozenset({"perso", "pro"})
 PROJECT_STATUSES = frozenset({"en cours", "livré", "abandonné"})
 # Échecs de lecture d'une carte rangés en anomalie ; tout autre échec rend la source
 # indisponible.
-CARD_FAILURES = {"encoding": "bad_encoding", "empty": "missing_title"}
-
-
-@dataclass(frozen=True)
-class SourceResult:
-    """Résultat de lecture d'une source.
-
-    Args:
-        name: `cards`, `notions`, `relations`, `events`, `history`, `projects`, `states`
-            ou `attestations`.
-        path: `Path` du fichier ou du dossier lu.
-        status: `ok`, `unavailable`, ou `absent` pour `projets.csv` et `attestations.csv`.
-        error: `None` si `ok`, sinon texte avec le chemin et la cause.
-        records: tuple de dicts, un par ligne ou carte gardée.
-        facts: tuple des événements `niveau`, `certification` et `titre`.
-        anomalies: tuple de `model.Anomaly`.
-        read: nombre de lignes de données ou de cartes lues.
-        rejected: nombre de lignes ou cartes rejetées, hors dates suspectes.
-    """
-
-    name: str
-    path: Path
-    status: str
-    error: str | None = None
-    records: tuple = ()
-    facts: tuple = ()
-    anomalies: tuple = ()
-    read: int = 0
-    rejected: int = 0
+CARD_FAILURES = {
+    "encoding": "bad_encoding",
+    "empty": "missing_title",
+    "os": "unreadable",
+    "absent": "unreadable",
+}
 
 
 CSV_SPECS = {
@@ -90,7 +67,7 @@ CSV_SPECS = {
             "limite": "limit",
             "preuve": "proof",
         },
-        checks=(Check("status", "statut", RELATION_STATUSES, "unknown_status"),),
+        checks=(Check("status", "statut", frozenset(RELATION_STATUSES), "unknown_status"),),
         unique=("source", "relation", "target"),
     ),
     "events": CsvSpec(
@@ -174,76 +151,6 @@ CSV_SPECS = {
 }
 
 
-def load_text(path):
-    """Lit un fichier ordinaire en UTF-8, sans jamais bloquer sur une FIFO.
-
-    Args:
-        path: `Path` attendu vers un fichier ordinaire non vide.
-
-    Returns:
-        Le texte, sans BOM initial.
-
-    Raises:
-        SourceError: fichier absent, dossier, non ordinaire, illisible, vide ou
-            non UTF-8 (l'offset du premier octet fautif est nommé).
-    """
-    try:
-        mode = os.stat(path).st_mode
-        if stat.S_ISDIR(mode):
-            raise SourceError("os", f"{path} : dossier au lieu d'un fichier")
-        if not stat.S_ISREG(mode):
-            raise SourceError("os", f"{path} : ni fichier ordinaire ni dossier")
-        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK), "rb") as handle:
-            data = handle.read()
-    except FileNotFoundError as error:
-        raise SourceError("absent", f"{path} : absent") from error
-    except OSError as error:
-        raise SourceError("os", f"{path} : {error.strerror}") from error
-    if not data:
-        raise SourceError("empty", f"{path} : vide")
-    try:
-        return data.decode("utf-8").removeprefix("﻿")
-    except UnicodeDecodeError as error:
-        raise SourceError(
-            "encoding",
-            f"{path} : octet non UTF-8 à l'offset {error.start}",
-        ) from error
-
-
-def guarded(name, path, parse, optional=False):
-    """Lit `path`, applique `parse` et rend un `SourceResult` sans jamais lever.
-
-    Args:
-        name: nom du résultat.
-        path: chemin du fichier, texte ou `Path`.
-        parse: fonction (chemin, texte) vers un dict de champs de `SourceResult`.
-        optional: `True` si l'absence du fichier donne le statut `absent`.
-
-    Returns:
-        Le résultat `ok`, ou indisponible (`absent` si facultatif et absent).
-    """
-    path = Path(path)
-    try:
-        parsed = parse(path, load_text(path))
-    except SourceError as error:
-        status = "absent" if optional and error.code == "absent" else "unavailable"
-        return SourceResult(name=name, path=path, status=status, error=str(error))
-    return SourceResult(name=name, path=path, status="ok", **parsed)
-
-
-def read_csv(spec, path):
-    """Lit un CSV de `/professor` décrit par `spec`.
-
-    Args:
-        spec: `CsvSpec` de la source.
-        path: chemin du fichier CSV.
-
-    Returns:
-        Le `SourceResult` de la source.
-    """
-    return guarded(spec.name, path, partial(parse_csv, spec), spec.optional)
-
-
 def read_relations(path):
     """Lit `relations.csv` (7 champs).
 
@@ -323,7 +230,7 @@ def list_cards(directory):
             files = sorted(
                 Path(entry.path)
                 for entry in entries
-                if entry.name.endswith(".md") and entry.is_file()
+                if entry.name.endswith(".md") and not entry.is_dir()
             )
     except FileNotFoundError as error:
         raise SourceError("absent", f"{directory} : absent") from error
@@ -390,9 +297,6 @@ def read_professor(suivi_dir, history_csv):
         Dict de huit `SourceResult`, clés `cards`, `notions`, `relations`, `events`,
         `history`, `projects`, `states` et `attestations`.
     """
-    # Import différé : `professor_etats` importe ce module pour `guarded` et `read_csv`.
-    from system_sync.sources.professor_etats import read_attestations, read_states
-
     suivi = Path(suivi_dir)
     return {
         "cards": read_cards(suivi / "cartes"),

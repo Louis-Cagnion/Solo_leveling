@@ -45,6 +45,7 @@ const STRINGS_FR = {
     'Calibration provisoire : pas encore assez de projets livrés ou de recul.',
   'reason.pace_invalid': 'Rythme de calibration incalculable : point d’ancrage inchangé.',
   'reason.no_anchor': 'Aucun point d’ancrage utilisable.',
+  'reason.events_unreadable': 'Événements illisibles : obtention inconnue.',
   'status.observed': 'observé',
   'status.estimated': 'estimé',
   'status.insufficient': 'insuffisant',

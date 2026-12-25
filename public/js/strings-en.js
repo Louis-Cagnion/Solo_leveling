@@ -42,6 +42,7 @@ window.STRINGS_EN = {
     'Provisional calibration: not enough delivered projects or elapsed time yet.',
   'reason.pace_invalid': 'Calibration pace cannot be computed: anchor point unchanged.',
   'reason.no_anchor': 'No usable anchor point.',
+  'reason.events_unreadable': 'Events unreadable: whether it was obtained is unknown.',
   'status.observed': 'observed',
   'status.estimated': 'estimated',
   'status.insufficient': 'insufficient',

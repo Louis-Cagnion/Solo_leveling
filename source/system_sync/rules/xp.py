@@ -21,6 +21,7 @@ from system_sync.model import (
 )
 from system_sync.output import PROJECT_SETTINGS, PROJECT_STATUSES
 from system_sync.rules.guard import empty, never_raises
+from system_sync.values import DATE_MIN, is_number
 
 PROJECTS_FILE = "projets.csv"
 HISTORY_FILE = "historique-ia.csv"
@@ -37,8 +38,6 @@ UNMEASURABLE = "unmeasurable"
 MEASURED = ("observed", ESTIMATED)
 # Origines de l'XP Système, dans l'ordre de `system.origins`.
 ORIGINS = ("42", *PROJECT_SETTINGS)
-# Plus ancienne date de projet plausible (fiche T7).
-EARLIEST_DATE = date(2020, 1, 1)
 # Ajouté avant `math.floor` : arrondi à l'entier, moitié vers le haut (A6).
 HALF = 0.5
 NO_PROJECT = "aucun projet perso ou pro enregistré"
@@ -68,19 +67,6 @@ class _Context:
     bases: object
     validated: frozenset
     today: date
-
-
-def is_number(value):
-    """Dit si `value` est un nombre non booléen, fini et représentable en flottant."""
-    if (
-        isinstance(value, bool)
-        or not isinstance(value, (int, float))
-    ):
-        return False
-    try:
-        return math.isfinite(value)
-    except OverflowError:
-        return False
 
 
 def is_nonnegative(value):
@@ -292,8 +278,8 @@ def _date_problem(text, today):
         day = date.fromisoformat(text)
     except (TypeError, ValueError):
         return f"date de projet {text!r} illisible : XP non comptée"
-    if day < EARLIEST_DATE:
-        return f"date de projet {day} antérieure au {EARLIEST_DATE} : XP non comptée"
+    if day < DATE_MIN:
+        return f"date de projet {day} antérieure au {DATE_MIN} : XP non comptée"
     if day > today:
         return f"date de projet {day} postérieure au jour de synchronisation {today}"
     return None
@@ -592,7 +578,9 @@ def _origin(entries, counted, setting):
         for entry in entries
         if entry["setting"] == setting and entry["xp"].status == UNMEASURABLE
     ]
-    if missing and not any(entry["setting"] == setting for entry in counted):
+    if (missing
+            and not any(entry["setting"] == setting
+                        for entry in counted)):
         return unmeasurable(missing[0].reason, missing[0].reason_code)
     return estimated(_setting_total(counted, setting), (PROJECTS_SOURCE,))
 

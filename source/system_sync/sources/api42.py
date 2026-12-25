@@ -394,6 +394,9 @@ class Api42Client:
             return Fetch(error=f"{path} : réponse non terminée en {self.timeout} s"), None
         except (OSError, http.client.HTTPException) as error:
             return Fetch(error=f"{path} : réponse interrompue ({type(error).__name__})"), None
+        except ValueError as error:
+            cause = f"requête impossible ({type(error).__name__}), proxy ou adresse invalide"
+            return Fetch(error=f"{path} : {cause}"), None
 
     def _pause(self, retry_after):
         """Renvoie l'attente avant reprise : `Retry-After` en secondes, plafonné.
@@ -481,19 +484,22 @@ def consent(env, open_browser, consent_timeout):
     if error is not None:
         return Callback(error=error)
     LOGGER.info("API 42 : serveur de retour à l'écoute sur %s:%s", HOST, port)
+    # Le port se referme sur tout chemin de sortie, erreur imprévue comprise.
     try:
-        opened = open_browser(url)
-    except (webbrowser.Error, OSError) as failure:
-        opened = False
-        LOGGER.warning(
-            "API 42 : ouverture du navigateur en échec (%s)",
-            type(failure).__name__,
-        )
-    if not opened:
+        try:
+            opened = open_browser(url)
+        except (webbrowser.Error, OSError) as failure:
+            opened = False
+            LOGGER.warning(
+                "API 42 : ouverture du navigateur en échec (%s)",
+                type(failure).__name__,
+            )
+        if not opened:
+            return Callback(error="aucun navigateur n'a pu ouvrir la page de consentement")
+        LOGGER.info("API 42 : consentement attendu au plus %s s", consent_timeout)
+        return server.wait()
+    finally:
         server.close()
-        return Callback(error="aucun navigateur n'a pu ouvrir la page de consentement")
-    LOGGER.info("API 42 : consentement attendu au plus %s s", consent_timeout)
-    return server.wait()
 
 
 def read_cached(cache_path):
@@ -505,7 +511,7 @@ def read_cached(cache_path):
     Returns:
         `Api42Result` `cache` ou `unavailable`.
     """
-    return fall_back(cache_path, "API 42 non consultée")
+    return fall_back(cache_path, "API 42 non consultée", level=logging.INFO)
 
 
 def read_api42(
@@ -562,7 +568,8 @@ def read_api42(
         return fall_back(cache_path, error)
     result = build_result(me.data, client.fetch_achievements())
     LOGGER.info(
-        "API 42 : %d éléments lus, %d écartés, %d projets validés, %d achievements",
+        "API 42 : %d éléments lus, %d écartés, %d projets validés du cursus 21, "
+        "%d achievements",
         result.read,
         result.rejected,
         len(result.projects),

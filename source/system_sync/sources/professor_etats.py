@@ -10,14 +10,13 @@ from datetime import date
 from pathlib import Path
 
 from system_sync.model import Anomaly
-from system_sync.sources.professor import guarded, read_csv
 from system_sync.sources.professor_csv import (
     Check,
     CsvSpec,
-    SourceError,
-    csv_rows,
-    header_problem,
+    guarded,
     parse_date,
+    read_csv,
+    read_table,
     tally,
 )
 from system_sync.sources.professor_markdown import NOTION_STATES
@@ -29,6 +28,7 @@ PROOF_SOURCES = frozenset(
     {"mesure", "usage", "transfert", "reprise", "diagnostic", "projet", "attestation"}
 )
 MEASURED = {"oui": True, "non": False}
+REQUIRED_TRANSFERS = frozenset({"moyenne", "proche", "sans objet"})
 ATTESTATION_SCOPES = frozenset({"proche seul", "aucun"})
 ATTESTATION_MOTIVES = frozenset({"impossible", "improbable"})
 ATTESTATION_STATUSES = frozenset({"posée", "contestée", "maintenue", "retirée"})
@@ -135,6 +135,9 @@ def build_record(fields, seen):
         raise RowRejected("unknown_state", f"état {state!r} inconnu")
     if measured not in MEASURED:
         raise RowRejected("unknown_measured", f"mesuree {measured!r} inconnue, oui ou non")
+    if fields["transfer_required"] not in REQUIRED_TRANSFERS:
+        received = fields["transfer_required"]
+        raise RowRejected("unknown_transfer", f"transfert_requis {received!r} inconnu")
     if note_id in seen:
         raise RowRejected("duplicate_id", f"identifiant {note_id!r} en double")
     proofs, notes = {}, []
@@ -191,14 +194,7 @@ def parse_states(path, text):
     Raises:
         SourceError: CSV illisible, sans ligne, ou dont l'en-tête n'est pas celui attendu.
     """
-    rows = csv_rows(path, text)
-    if not rows:
-        raise SourceError("header", f"{path} : aucune ligne, en-tête absent")
-    (head_line, header), data = rows[0], rows[1:]
-    problem = header_problem(STATES_SPEC, header)
-    if problem:
-        raise SourceError("header", f"{path}:{head_line} : en-tête illisible, {problem}")
-    keys = [STATES_SPEC.columns[name] for name in header]
+    keys, data = read_table(STATES_SPEC, path, text)
     seen = set()
     return tally(
         path.name,

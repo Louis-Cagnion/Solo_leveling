@@ -53,7 +53,9 @@ DATE_SHAPED = re.compile(r"[0-9]+(?:[/.\-][0-9]+)*")
 UNESCAPED_BAR = re.compile(r"(?<!\\)\|")
 SEPARATOR_CELL = re.compile(r":?-+:?")
 CARD_TITLE = re.compile(r"# Carte : (.+)")
-CARD_DECLARED = re.compile(r"- \*\*Notions\*\* : ([0-9]+)(?:, dont ([0-9]+) déjà)?")
+CARD_DECLARED = re.compile(
+    r"- \*\*Notions\*\* : ([0-9]{1,6})(?![0-9])(?:, dont ([0-9]{1,6}) déjà)?"
+)
 
 
 def split_cells(line):
@@ -115,6 +117,23 @@ def markdown_rows(lines):
             yield index + 1, heading, cells, None
         elif header:
             yield index + 1, heading, header, cells
+
+
+def unclosed_fence(label, lines):
+    """Signale un bloc de code jamais fermé, qui masque la fin du document.
+
+    Args:
+        label: nom de fichier porté par l'anomalie.
+        lines: liste des lignes du document.
+
+    Returns:
+        Liste vide, ou l'`Anomaly` `unclosed_fence` à la ligne qui ouvre le bloc.
+    """
+    fences = [number for number, line in enumerate(lines, 1) if line.startswith("```")]
+    if len(fences) % 2 == 0:
+        return []
+    detail = "bloc de code non fermé : la suite du fichier n'est pas lue"
+    return [Anomaly(label, fences[-1], "unclosed_fence", detail)]
 
 
 def cell_of(header, cells, name):
@@ -201,8 +220,9 @@ def parse_notions(path, text):
         SourceError: un tableau à `Id` n'a pas l'une des colonnes de `NOTION_COLUMNS`,
             ou le fichier n'a aucun tableau à colonne `Id`.
     """
-    seen, items, stray, tables = set(), [], [], 0
-    for number, section, header, cells in markdown_rows(text.split("\n")):
+    lines = text.split("\n")
+    seen, items, stray, tables = set(), [], unclosed_fence(path.name, lines), 0
+    for number, section, header, cells in markdown_rows(lines):
         if cells is not None:
             items.append((number, *notion_record(header, cells, number, section, seen)))
         elif "Id" not in header:
@@ -346,6 +366,7 @@ def parse_card(label, text, taken):
     if rejection:
         return None, [rejection]
     parts, owners, anomalies = read_tier_rows(label, rows, taken)
+    anomalies += unclosed_fence(label, lines)
     ids = [note_id for tier in TIERS for note_id in parts["tiers"][tier]]
     found = declared_notions(lines)
     number, declared, followed = found or (0, 0, 0)

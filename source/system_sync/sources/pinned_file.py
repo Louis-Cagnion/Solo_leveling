@@ -111,7 +111,8 @@ def _download(url, timeout, max_bytes):
     except (OSError, http.client.HTTPException) as error:
         cause = f"réponse interrompue ({type(error).__name__})"
     except (ValueError, TypeError) as error:
-        cause = f"URL {preview(url)} inutilisable ({type(error).__name__})"
+        refused = f"URL {preview(url)} ou délai {preview(timeout)}"
+        cause = f"{refused} inutilisable ({type(error).__name__})"
     raise PinnedError(f"{url} : {cause}")
 
 

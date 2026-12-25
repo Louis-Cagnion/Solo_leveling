@@ -361,7 +361,8 @@ def _calibration(sync, points):
             sync.levels,
             sync.rules,
         )
-    value = _value(point, pace, settings, point is not last)
+    # Recalibrage refusé : le rythme affiché reste celui de la courbe en usage.
+    value = _value(point, point["r"], settings, point is not last)
     return estimated(value, (PROJECTS_SOURCE, API_SOURCE)), point
 
 

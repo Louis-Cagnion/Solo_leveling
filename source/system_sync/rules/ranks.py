@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from system_sync.model import Anomaly, estimated, insufficient, observed, unmeasurable
-from system_sync.rules.guard import empty, never_raises
+from system_sync.rules.guard import dicts, empty, never_raises
 
 EVENTS = "events"
 NOTIONS = "notions"
@@ -87,6 +87,7 @@ class _Context:
         facts: faits (dict) reçus.
         level_index: plus haut niveau valide d'un fait de la carte, ou -1.
         obtained: faits `certification` regroupés par code.
+        unread: True sans source des événements (`facts` à `None`).
     """
 
     card: dict
@@ -95,6 +96,7 @@ class _Context:
     facts: list
     level_index: int
     obtained: dict
+    unread: bool
 
     def position(self, state):
         """Renvoie le rang d'un état dans `states.order` ; refuse un état inconnu."""
@@ -130,13 +132,6 @@ class _Context:
         """Renvoie `{id, state}` pour chaque identifiant, `states.order[0]` si absent."""
         lowest = self.rules.order[0]
         return [{"id": note_id, "state": self.states.get(note_id, lowest)} for note_id in ids]
-
-
-def _records(items):
-    """Garde les dictionnaires d'une liste ou d'un tuple, sinon renvoie une liste vide."""
-    if not isinstance(items, (list, tuple)):
-        return []
-    return [item for item in items if isinstance(item, dict)]
 
 
 def _check_bench(name, bench, order):
@@ -223,14 +218,15 @@ def _build(card, notions, facts, rules):
     """Prépare le contexte d'évaluation ; lève `_Unusable` si carte ou règles sont fautives."""
     parsed = _read_rules(rules)
     card = _read_card(card)
-    records = _records(facts)
+    records = dicts(facts)
     return _Context(
         card=card,
         rules=parsed,
-        states={note.get("id"): note.get("state") for note in _records(notions)},
+        states={note.get("id"): note.get("state") for note in dicts(notions)},
         facts=records,
         level_index=_level_index(card, records, parsed.levels),
         obtained=_group_certifications(records),
+        unread=facts is None,
     )
 
 
@@ -540,7 +536,7 @@ def _citing_notions(cards, code):
     """Renvoie les identifiants des notions dont une cellule cite `code`, toutes cartes."""
     found = [
         note_id
-        for record in _records(cards)
+        for record in dicts(cards)
         if isinstance(record.get("certifications"), dict)
         for note_id, text in record["certifications"].items()
         if code in CODE_PATTERN.findall(text)
@@ -559,6 +555,14 @@ def _accessible(ctx, ids):
     return estimated(ready, (NOTIONS,))
 
 
+def _obtention(ctx, found):
+    """Obtention d'un code : inconnue sans source des événements, jamais « non obtenue »."""
+    if ctx.unread:
+        reason = "evenements.csv illisible : obtention inconnue"
+        return unmeasurable(reason, "events_unreadable")
+    return observed(bool(found), (EVENTS,))
+
+
 def _certification_entry(ctx, cards, code):
     """Construit l'entrée de `certifications[]` d'un code (A21)."""
     ids = _citing_notions(cards, code)
@@ -569,7 +573,7 @@ def _certification_entry(ctx, cards, code):
         "detail": None,
         "notions": ids,
         "conditions": None,
-        "obtained": observed(bool(found), (EVENTS,)),
+        "obtained": _obtention(ctx, found),
         "obtained_on": min(dates, default=None),
         "accessible": _accessible(ctx, ids),
     }
@@ -610,7 +614,7 @@ def _state_anomalies(notions, order):
             "unknown_state",
             f"notion {note.get('id')!r} : état {note.get('state')!r} inconnu",
         )
-        for note in _records(notions)
+        for note in dicts(notions)
         if note.get("state") not in order
     ]
 
@@ -641,7 +645,7 @@ def _fact_problems(fact, names, codes, levels):
 def _unreadable_anomalies(cards):
     """Une anomalie `unreadable_certification` par carte à cellule illisible."""
     found = []
-    for record in _records(cards):
+    for record in dicts(cards):
         texts = _unreadable_texts(record)
         if texts:
             detail = f"carte {record.get('name')!r} : cellule illisible « {'; '.join(texts)} »"
@@ -665,11 +669,11 @@ def rank_anomalies(cards, notions, facts, rules):
         `()` si les règles sont inutilisables.
     """
     parsed = _read_rules(rules)
-    names = {card.get("name") for card in _records(cards)}
-    codes = {code for card in _records(cards) for code in _card_codes(card)}
+    names = {card.get("name") for card in dicts(cards)}
+    codes = {code for card in dicts(cards) for code in _card_codes(card)}
     found = _state_anomalies(notions, parsed.order)
     found.extend(_unreadable_anomalies(cards))
-    for fact in _records(facts):
+    for fact in dicts(facts):
         if fact.get("metric") not in (LEVEL_METRIC, CERT_METRIC):
             continue
         found.extend(

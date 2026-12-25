@@ -145,17 +145,18 @@ def _load_cache(path):
         raise _CacheError(f"cache {path} de forme inattendue : {cause}") from None
 
 
-def fall_back(cache_path, cause):
+def fall_back(cache_path, cause, level=logging.WARNING):
     """Rend le cache relu après un échec, ou le résultat `unavailable`.
 
     Args:
         cache_path: `Path` du cache, jamais réécrit ici.
         cause: texte de l'échec, sans aucun secret.
+        level: niveau de journal, `INFO` pour un cache relu à la demande.
 
     Returns:
         `Api42Result` `cache` ou `unavailable` ; `error` dit la cause puis l'issue du cache.
     """
-    LOGGER.warning("API 42 : %s", cause)
+    LOGGER.log(level, "API 42 : %s", cause)
     try:
         cached = _load_cache(cache_path)
     except _CacheError as error:

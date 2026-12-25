@@ -264,7 +264,8 @@ def _pushed_references(lines):
     references = []
     for number, line in enumerate(lines.splitlines(), start=1):
         fields = line.split()
-        if len(fields) != 4 or not all(map(OBJECT_ID.fullmatch, fields[1::2])):
+        if (len(fields) != 4
+                or not all(map(OBJECT_ID.fullmatch, fields[1::2]))):
             raise GuardError(f"entrée de pre-push inattendue à la ligne {number}")
         _, local, reference, remote = fields
         if local.strip("0"):

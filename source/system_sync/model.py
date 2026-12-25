@@ -8,6 +8,8 @@ et `output.py` réutilise la même règle (`stated_problems`) pour valider un é
 from dataclasses import dataclass
 
 STATUSES = ("observed", "estimated", "insufficient", "unmeasurable")
+# Statuts d'une relation entre notions, du plus faible au plus fort.
+RELATION_STATUSES = ("theorique", "reconnue", "demontree")
 
 # Statuts qui exigent une raison non vide (A17).
 REASON_REQUIRED = ("insufficient", "unmeasurable")
@@ -50,6 +52,7 @@ REASON_CODES = frozenset(
         "calibration_provisional",
         "pace_invalid",
         "no_anchor",
+        "events_unreadable",
     }
 )
 
@@ -92,8 +95,8 @@ def stated_problems(value, status, sources, reason, reason_code):
     if not sources_valid:
         cause = f"sources {sources!r} : liste ou tuple de chaînes non vides attendu"
         found.append(("sources", cause))
-    if status == "observed" and value is None:
-        found.append(("value", "valeur null pour un statut observed"))
+    if status in ("observed", "estimated") and value is None:
+        found.append(("value", f"valeur null pour un statut {status}"))
     if status == "observed" and sources_valid and not sources:
         found.append(("sources", f"sources {sources!r} vides pour un statut observed"))
     if status == "unmeasurable" and value is not None:

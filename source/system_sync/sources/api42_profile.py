@@ -6,12 +6,12 @@ dont `file` est le chemin d'API. Aucune fonction publique ne lève.
 """
 
 import logging
-import math
 import re
 from dataclasses import dataclass
 from datetime import date
 
 from system_sync import model
+from system_sync.values import is_number
 
 SOURCE = "api42"
 CURSUS_ID = 21
@@ -25,23 +25,6 @@ MALFORMED_DETAIL = "champ absent ou de type inattendu"
 # Surrogate isolé (`"\ud800"` reçu en JSON) : l'écriture UTF-8 du cache le refuserait.
 SURROGATE = re.compile("[\ud800-\udfff]")
 LOGGER = logging.getLogger(__name__)
-
-
-def is_number(value):
-    """Dit si une valeur JSON est un nombre fini, booléens exclus.
-
-    Args:
-        value: valeur de n'importe quel type.
-
-    Returns:
-        True pour un `int` ou un `float` fini qui n'est pas un `bool`.
-    """
-    if not isinstance(value, (int, float)) or isinstance(value, bool):
-        return False
-    try:
-        return math.isfinite(value)
-    except OverflowError:  # entier trop grand pour un float
-        return False
 
 
 def is_integer(value):
