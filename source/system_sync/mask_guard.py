@@ -5,9 +5,9 @@ références que reçoit le hook `pre-push`. Un contrôle impossible (masque, `g
 inattendue) vaut refus. Les refus nomment `fichier:ligne` ou le commit, jamais la chaîne.
 
 Pour une référence poussée, sont contrôlés : son nom distant, les étiquettes annotées, puis
-le message, les noms et les contenus de chaque commit absent du distant. Sont tenus pour
-présents sur le distant les objets annoncés par le hook et, quand le dépôt n'a qu'un seul
-distant, ceux de ses références de suivi.
+les identités, le message, les noms et les contenus de chaque commit absent du distant. Sont
+tenus pour présents sur le distant les objets annoncés par le hook et, quand le dépôt n'a
+qu'un seul distant, ceux de ses références de suivi.
 """
 
 import argparse
@@ -25,6 +25,9 @@ PROG = "python3 -m system_sync check-mask"
 OBJECT_ID = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 GITLINK = "160000"
 ABSENT = "000000"
+# En-têtes faits d'empreintes, et date en fin d'identité : des chiffres sans identité.
+HASH_HEADERS = (b"tree ", b"parent ", b"object ")
+IDENTITY_DATE = re.compile(rb"^((?:author|committer|tagger) .*>) \d+ [+-]\d{4}$")
 # Options communes aux deux comparaisons : une entrée par chemin, sans renommage.
 RAW = ("-r", "-z", "--raw", "--no-renames", "--no-abbrev")
 
@@ -191,9 +194,15 @@ def _check_message(path, pattern):
     return [f"{path}:{line}" for line in mask.find_lines(data, pattern)]
 
 
-def _message(data):
-    """Message d'un objet commit ou étiquette : tout ce qui suit ses en-têtes."""
-    return data.partition(b"\n\n")[2]
+def _written_text(data):
+    """Ce qu'une personne a écrit dans un objet commit ou étiquette : identités, message."""
+    headers, separator, message = data.partition(b"\n\n")
+    kept = [
+        IDENTITY_DATE.sub(rb"\1", line)
+        for line in headers.split(b"\n")
+        if not line.startswith(HASH_HEADERS)
+    ]
+    return b"\n".join(kept) + separator + message
 
 
 def _check_commit(root, commit, pattern):
@@ -201,8 +210,8 @@ def _check_commit(root, commit, pattern):
     label = f"commit {commit[:12]}"
     [(_, data)] = _read_objects(root, [commit])
     found = []
-    if mask.find_lines(_message(data), pattern):
-        found.append(f"{label} : message")
+    if mask.find_lines(_written_text(data), pattern):
+        found.append(f"{label} : identité ou message")
     # `-c` : pour une fusion, seuls les fichiers qui diffèrent de tous les parents.
     output = run_git(root, "diff-tree", "--root", "--no-commit-id", "-c", *RAW, commit)
     return found + _scan_changes(root, _changes(output), pattern, f"{label} : ")
@@ -222,8 +231,8 @@ def _check_tip(root, identifier, pattern):
     found = []
     [(kind, data)] = _read_objects(root, [identifier])
     while kind == "tag":
-        if mask.find_lines(_message(data), pattern):
-            found.append(f"étiquette {identifier[:12]} : message")
+        if mask.find_lines(_written_text(data), pattern):
+            found.append(f"étiquette {identifier[:12]} : identité ou message")
         identifier = data.split()[1].decode()
         [(kind, data)] = _read_objects(root, [identifier])
     if kind == "commit":

@@ -9,6 +9,7 @@ garantir la même chose pour leurs propres messages.
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 MASK_FILE = Path("tools") / "snapshot-mask.txt"
@@ -30,7 +31,7 @@ def read_mask(path):
 
     Raises:
         MaskError: fichier absent ou spécial, illisible, hors UTF-8, sans aucune chaîne,
-            ou chaîne avec un guillemet ou une barre oblique inverse.
+            ou chaîne avec guillemet, barre oblique inverse ou caractère de contrôle.
     """
     try:
         if not path.is_file():
@@ -48,6 +49,9 @@ def read_mask(path):
             continue
         if '"' in text or "\\" in text:
             raise MaskError(f"{path} : ligne {number}, guillemet ou barre oblique inverse")
+        # Échappé dans le JSON de sortie, il y resterait sans être reconnu.
+        if any(unicodedata.category(char) == "Cc" for char in text):
+            raise MaskError(f"{path} : ligne {number}, caractère de contrôle")
         strings.append(text)
     if not strings:
         raise MaskError(f"{path} : masque sans aucune chaîne")

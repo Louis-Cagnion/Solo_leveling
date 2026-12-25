@@ -27,6 +27,8 @@ MAX_BYTES = 1_048_576
 MAX_LABEL = 200
 TABLES = ("notions", "cards", "tiers", "certifications")
 EM_DASH = chr(0x2014)
+# Catégories Unicode sans glyphe : contrôle, format invisible, saut de ligne ou de bloc.
+UNPRINTED = ("Cc", "Cf", "Zl", "Zp")
 LABELS = {
     "notions": "notion",
     "cards": "carte",
@@ -61,8 +63,9 @@ def _read_text(path):
             raise NamesError("n'est pas un fichier ordinaire")
         with path.open("rb") as handle:
             raw = handle.read(MAX_BYTES + 1)
-    except OSError as error:
-        raise NamesError(error.strerror or str(error)) from error
+    except (OSError, ValueError) as error:
+        cause = getattr(error, "strerror", None) or str(error)
+        raise NamesError(cause) from error
     if len(raw) > MAX_BYTES:
         raise NamesError(f"plus de {MAX_BYTES} octets")
     try:
@@ -81,8 +84,8 @@ def _value_problem(value):
         return f"libellé de {len(value)} caractères, plafond {MAX_LABEL}"
     if EM_DASH in value:
         return "libellé avec un tiret cadratin"
-    if any(unicodedata.category(char) == "Cc" for char in value):
-        return "libellé avec un retour à la ligne ou un caractère de contrôle"
+    if any(unicodedata.category(char) in UNPRINTED for char in value):
+        return "libellé avec un retour à la ligne, un caractère de contrôle ou invisible"
     return None
 
 
@@ -110,6 +113,8 @@ def _parse(path):
         data = tomllib.loads(_read_text(path))
     except tomllib.TOMLDecodeError as error:
         raise NamesError(f"TOML invalide, {error}") from error
+    except RecursionError as error:
+        raise NamesError("TOML trop imbriqué pour être lu") from error
     table, owner = {}, {}
     for name, entries in data.items():
         _check_table(name, entries, table, owner)

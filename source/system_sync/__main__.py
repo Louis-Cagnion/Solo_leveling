@@ -29,8 +29,8 @@ def main(argv):
         Le code de sortie de la commande, ou 2 sans commande ou avec une inconnue.
     """
     if not argv or argv[0] not in COMMANDS:
-        known = f" (reçue : {argv[0]!r})" if argv else ""
-        print(f"commande absente ou inconnue{known}\n{USAGE}", file=sys.stderr)
+        # L'argument reçu n'est pas recopié : il peut porter une chaîne masquée.
+        print(f"commande absente ou inconnue\n{USAGE}", file=sys.stderr)
         return 2
     return COMMANDS[argv[0]](argv[1:])
 
