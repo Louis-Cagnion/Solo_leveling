@@ -103,7 +103,8 @@ def decode(path):
         message = f'ffmpeg n\'a pas fini en {FFMPEG_TIMEOUT} s sur {path.name}.'
         raise SystemExit(message) from None
     if result.returncode != 0 or not result.stdout:
-        raise SystemExit(f'ffmpeg a échoué sur {path.name} : {result.stderr.decode().strip()}')
+        cause = result.stderr.decode(errors='replace').strip() or 'aucune donnée produite'
+        raise SystemExit(f'ffmpeg a échoué sur {path.name} : {cause}')
     samples = array.array('f')
     samples.frombytes(result.stdout[:len(result.stdout) // 4 * 4])
     return samples
@@ -534,6 +535,17 @@ def build(name, source, start, end, gain):
     return description, levels
 
 
+def write_text(path, text):
+    """Écrit text en UTF-8 sans laisser de fichier à moitié écrit ; sort avec la cause."""
+    temporary = path.with_name(f'.{path.name}.tmp')
+    try:
+        temporary.write_text(text, encoding='utf-8')
+        temporary.replace(path)
+    except OSError as error:
+        temporary.unlink(missing_ok=True)
+        raise SystemExit(f'{path} non écrit : {error.strerror}') from None
+
+
 def main():
     """Écrit OUTPUT d'après SOURCE_DIR, et les niveaux d'origine si un chemin est donné."""
     sources = {}
@@ -549,7 +561,7 @@ def main():
     header = (
         "'use strict';\n\n"
         "/*\n"
-        " * Maquette « Système » : partiels et bandes de bruit des sons de l'interface,\n"
+        " * Système : partiels et bandes de bruit des sons de l'interface,\n"
         " * générés par tools/sound_partials.py d'après la mesure des bruits d'origine.\n"
         " * Ne pas modifier à la main. Par son : durée (s), partiels [fréquence de départ,\n"
         " * d'arrivée (Hz), [temps (s), niveau, ...]] et bandes de bruit [fréquence centrale\n"
@@ -559,7 +571,7 @@ def main():
         f"const SOUND_NOISE_STAGES = {NOISE_STAGES};\n"
     )
     body = json.dumps(sounds, separators=(',', ':'))
-    OUTPUT.write_text(f'{header}const SOUND_PARTIALS = {body};\n', encoding='utf-8')
+    write_text(OUTPUT, f'{header}const SOUND_PARTIALS = {body};\n')
     print(f'Écrit : {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size} octets)')
     if len(sys.argv) > 1:
         rounded = {
@@ -570,7 +582,7 @@ def main():
             for name, levels in reference.items()
         }
         text = json.dumps(rounded, separators=(',', ':'))
-        Path(sys.argv[1]).write_text(text, encoding='utf-8')
+        write_text(Path(sys.argv[1]), text)
         print(f'Écrit : {sys.argv[1]}')
 
 
