@@ -32,6 +32,7 @@ READING_AUTHOR = "lecture"
 PERSONAL = "perso"
 DELIVERED = "livré"
 ESTIMATED = "estimated"
+UNMEASURABLE = "unmeasurable"
 # Statuts d'une valeur qui porte une mesure exploitable.
 MEASURED = ("observed", ESTIMATED)
 # Origines de l'XP Système, dans l'ordre de `system.origins`.
@@ -463,7 +464,7 @@ def _earned_xp(base, mark):
     if type(mark) is not int or mark < 0:
         reason = f"note finale {mark!r} : entier positif ou nul attendu"
         return unmeasurable(reason, XP_INVALID_CODE)
-    value = round(base.value * mark / 100)
+    value = math.floor(base.value * mark / 100 + HALF)
     reason = "XP de base du catalogue tiers des projets 42 multipliée par la note finale"
     sources = (API_SOURCE, CATALOGUE_SOURCE)
     return estimated(value, sources, reason, THIRD_PARTY_CODE)
@@ -576,15 +577,24 @@ def _project_origins(entries):
 
     Returns:
         Un tuple de valeurs `estimated` ; `unmeasurable` (`no_personal_project`) sans
-        `projets.csv`.
+        `projets.csv`, ou pour un cadre sans projet compté et avec un projet non mesurable.
     """
     if entries is None:
         return (unmeasurable(NO_PROJECT, NO_PROJECT_CODE),) * len(PROJECT_SETTINGS)
     counted = [entry for entry in entries if is_counted(entry)]
-    return tuple(
-        estimated(_setting_total(counted, setting), (PROJECTS_SOURCE,))
-        for setting in PROJECT_SETTINGS
-    )
+    return tuple(_origin(entries, counted, setting) for setting in PROJECT_SETTINGS)
+
+
+def _origin(entries, counted, setting):
+    """XP d'un cadre ; sans projet compté, la cause du premier projet non mesurable."""
+    missing = [
+        entry["xp"]
+        for entry in entries
+        if entry["setting"] == setting and entry["xp"].status == UNMEASURABLE
+    ]
+    if missing and not any(entry["setting"] == setting for entry in counted):
+        return unmeasurable(missing[0].reason, missing[0].reason_code)
+    return estimated(_setting_total(counted, setting), (PROJECTS_SOURCE,))
 
 
 def _system(total, origins):

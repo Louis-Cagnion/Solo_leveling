@@ -91,6 +91,9 @@ def _download(url, timeout, max_bytes):
     Raises:
         PinnedError: statut HTTP d'échec, réseau coupé, délai dépassé ou corps trop gros.
     """
+    # `build_opener` sait aussi lire `file://` : seul le web est admis.
+    if not url.startswith(("https://", "http://")):
+        raise PinnedError(f"{url} : adresse hors du web refusée")
     opener = build_opener(HTTPSHandler(context=ssl.create_default_context()), NoRedirect)
     try:
         with opener.open(Request(url), timeout=timeout) as response:
@@ -240,6 +243,6 @@ def load_pinned(
     try:
         value = _decode(body, sha256, build)
     except PinnedError as error:
-        cause = f"{url} : {error}"
+        cause = f"{noun} {url} : {error}"
         return _fall_back(noun, cause, cache_path, sha256, build, max_bytes)
     return Pinned("ok", _write_cache(cache_path, body), value)

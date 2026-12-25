@@ -34,7 +34,7 @@ def _read_dates(path):
         LOGGER.warning("%s : pas un fichier ordinaire, dates ignorées", path)
         return {}
     try:
-        entries = json.loads(path.read_text(encoding="utf-8"))["items"]
+        entries = json.loads(path.read_text(encoding="utf-8-sig"))["items"]
         if not isinstance(entries, list):
             raise TypeError("« items » n'est pas une liste")
     except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
