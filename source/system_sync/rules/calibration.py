@@ -338,10 +338,11 @@ def _calibration(sync, points):
         len(delivered) < settings["min_projects"]
         or elapsed < settings["min_days"]
     ):
+        plural = "s" if len(delivered) > 1 else ""
         reason = (
-            f"calibration provisoire : {len(delivered)} projets livrés (au moins "
-            f"{settings['min_projects']}) et {elapsed} jours depuis le premier point "
-            f"(au moins {settings['min_days']})"
+            f"calibration provisoire : {len(delivered)} projet{plural} "
+            f"livré{plural} (au moins {settings['min_projects']}) et {elapsed} jours "
+            f"depuis le premier point (au moins {settings['min_days']})"
         )
         return _unchanged(reason, "calibration_provisional", last, settings)
     total = sum(entry["xp"].value for entry in delivered)

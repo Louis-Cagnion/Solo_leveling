@@ -149,12 +149,9 @@ def _rank_title(spec, inputs):
         name: _standing(state, inputs.order, required)
         for name, state in cards.items()
     }
-    lacking = [
-        f"{name!r} ({cards[name]!r})"
-        for name, found in standings.items()
-        if found is None
-    ]
+    lacking = [str(name) for name, found in standings.items() if found is None]
     if lacking:
+        # Affichée sur la page : les noms seuls, le détail d'un rang est à sa carte.
         reason = f"rang inutilisable pour les cartes : {', '.join(lacking)}"
         return unmeasurable(reason, "card_rank_missing"), None
     sources = {source for state in cards.values() for source in state.sources}

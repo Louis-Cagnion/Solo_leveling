@@ -631,11 +631,6 @@ function statusSummary(data, links) {
   }));
 }
 
-/** Texte « n mots / N », au singulier pour 0 ou 1. */
-function countText(count, total, singular, plural) {
-  return `${count} ${count > 1 ? plural : singular} / ${total}`;
-}
-
 if (typeof module !== 'undefined') {
   module.exports = {
     TRANSFER_KIND,
@@ -657,6 +652,5 @@ if (typeof module !== 'undefined') {
     nodeLinks,
     kindSummary,
     statusSummary,
-    countText,
   };
 }
