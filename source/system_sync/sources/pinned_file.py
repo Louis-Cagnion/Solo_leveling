@@ -21,6 +21,7 @@ from urllib.request import HTTPSHandler, Request, build_opener
 from system_sync.sources.api42 import NoRedirect, digits, http_error
 from system_sync.sources.api42_profile import preview
 from system_sync.sources.atomic_file import write_atomic
+from system_sync.sources.bounded import read_bounded
 
 __all__ = [
     "DEFAULT_MAX_BYTES",
@@ -71,7 +72,7 @@ def _read_body(response, url, max_bytes):
     declared = digits(response.headers.get("Content-Length"))
     if declared is not None and declared > max_bytes:
         raise PinnedError(f"{url} : corps annoncé de {declared} octets, plafond {max_bytes}")
-    body = response.read(max_bytes + 1)
+    body = read_bounded(response, max_bytes)
     if len(body) > max_bytes:
         raise PinnedError(f"{url} : corps de plus de {max_bytes} octets")
     return body

@@ -172,7 +172,9 @@ def _spellings(history):
         return None
     groups = {}
     for line in history:
-        spelling = line["project"]
+        spelling = line.get("project")
+        if not isinstance(spelling, str):
+            continue
         groups.setdefault(spelling.casefold(), {}).setdefault(spelling, []).append(line)
     return groups
 
@@ -213,7 +215,8 @@ def _ia_factor(project_id, groups, rates):
     if len(spellings) > 1:
         return insufficient(_ambiguity(project_id, spellings), AMBIGUOUS_CODE)
     lines = next(iter(spellings.values()))
-    rated = [rates[line["author"]] for line in lines if line["author"] in rates]
+    authors = [line.get("author") for line in lines]
+    rated = [rates[author] for author in authors if author in rates]
     if not rated:
         reason = f"projet {project_id!r} : aucune de ses {len(lines)} lignes n'est notée"
         return insufficient(reason, "ia_no_rated_line")
@@ -375,10 +378,10 @@ def _author_anomalies(history, rates):
             HISTORY_FILE,
             line["line"],
             "unknown_author",
-            f"auteur {line['author']!r} absent de rules[ia] : ligne ignorée",
+            f"auteur {line.get('author')!r} absent de rules[ia] : ligne ignorée",
         )
         for line in history
-        if line["author"] not in known
+        if line.get("author") not in known
     ]
 
 
@@ -461,7 +464,7 @@ def _validated_project(item, bases):
     base = _base_xp(item["slug"], bases)
     return {
         "id": item["slug"],
-        "name": item["name"],
+        "name": item.get("name", item["slug"]),
         "base_xp": base,
         "xp": _earned_xp(base, item.get("final_mark")),
     }

@@ -103,7 +103,8 @@ def stated_problems(value, status, sources, reason, reason_code):
         found.append(("value", f"valeur {value!r} pour un statut unmeasurable"))
     if status in REASON_REQUIRED and is_blank(reason):
         found.append(("reason", f"raison {reason!r} vide pour un statut {status}"))
-    if reason_code is not None and reason_code not in REASON_CODES:
+    known = isinstance(reason_code, str) and reason_code in REASON_CODES
+    if reason_code is not None and not known:
         found.append(("reason_code", f"code {reason_code!r} hors du vocabulaire"))
     if reason_code is None and not is_blank(reason):
         found.append(("reason_code", f"code manquant pour la raison {reason!r}"))

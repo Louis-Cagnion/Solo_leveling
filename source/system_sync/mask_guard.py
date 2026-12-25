@@ -5,9 +5,9 @@ références que reçoit le hook `pre-push`. Un contrôle impossible (masque, `g
 inattendue) vaut refus. Les refus nomment `fichier:ligne` ou le commit, jamais la chaîne.
 
 Pour une référence poussée, sont contrôlés : son nom distant, les étiquettes annotées, puis
-les identités, le message, les noms et les contenus de chaque commit absent du distant. Sont
-tenus pour présents sur le distant les objets annoncés par le hook et, quand le dépôt n'a
-qu'un seul distant, ceux de ses références de suivi.
+les identités, le message, les noms et les contenus de chaque commit absent du distant. Seuls
+les objets annoncés par le hook sont tenus pour présents sur le distant : une référence de
+suivi peut être périmée ou parler d'un autre dépôt.
 """
 
 import argparse
@@ -301,10 +301,6 @@ def _check_push(root, lines, pattern):
     if not commits:
         return found
     excluded = _known_objects(root, [remote for _, _, remote in references])
-    remotes = run_git(root, "remote").decode().split()
-    # Avec plusieurs distants, leurs références ne disent rien de celui qui reçoit.
-    if len(remotes) == 1:
-        excluded.append(f"--remotes={remotes[0]}")
     output = run_git(root, "rev-list", *commits, "--not", *excluded, "--")
     for commit in output.decode().split():
         found += _check_commit(root, commit, pattern)

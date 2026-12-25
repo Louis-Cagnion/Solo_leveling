@@ -25,6 +25,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 from system_sync.config import PORTS
+from system_sync.sources.bounded import read_bounded
 from system_sync.sources.api42_cache import cache_payload, fall_back, write_cache
 from system_sync.sources.api42_profile import (
     ACHIEVEMENTS_PATH,
@@ -177,10 +178,12 @@ class Fetch:
     Args:
         data: JSON décodé (pages fusionnées en liste), ou `None` en cas d'erreur.
         error: `None`, ou la cause avec le chemin et, s'il y en a un, le code HTTP.
+        total: nombre d'éléments annoncé par l'en-tête `X-Total`, ou `None`.
     """
 
     data: object = None
     error: str | None = None
+    total: int | None = None
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -307,7 +310,7 @@ class Api42Client:
         Returns:
             `Fetch` de la liste fusionnée, ou erreur au-delà de `max_pages` pages.
         """
-        items = []
+        items, total = [], 0
         for number in range(1, self.max_pages + 1):
             fetch = self._request(ACHIEVEMENTS_PATH, {"per_page": PAGE_SIZE, "page": number})
             if fetch.error is not None:
@@ -317,7 +320,12 @@ class Api42Client:
                 cause = f"page {number} en {kind}, liste attendue"
                 return Fetch(error=f"{ACHIEVEMENTS_PATH} : {cause}")
             items.extend(fetch.data)
+            total = max(total, fetch.total or 0)
             if len(fetch.data) < PAGE_SIZE:
+                # Une page plus courte que demandé peut venir d'un plafond côté serveur.
+                if len(items) < total:
+                    cause = f"{len(items)} éléments lus sur {total} annoncés"
+                    return Fetch(error=f"{ACHIEVEMENTS_PATH} : {cause}")
                 LOGGER.info(
                     "API 42 : %s lu, %d éléments sur %d pages",
                     ACHIEVEMENTS_PATH,
@@ -425,14 +433,15 @@ class Api42Client:
         if declared is not None and declared > self.max_bytes:
             cause = f"corps annoncé de {declared} octets, plafond {self.max_bytes}"
             return Fetch(error=f"{path} : {cause}")
-        body = response.read(self.max_bytes + 1)
+        body = read_bounded(response, self.max_bytes)
         if len(body) > self.max_bytes:
             return Fetch(error=f"{path} : corps de plus de {self.max_bytes} octets")
         kind = response.headers.get("Content-Type")
         if kind is not None and "json" not in kind.lower():
             return Fetch(error=f"{path} : type {preview(kind)} reçu, JSON attendu")
         try:
-            return Fetch(data=json.loads(body.decode("utf-8-sig")))
+            data = json.loads(body.decode("utf-8-sig"))
+            return Fetch(data=data, total=digits(response.headers.get("X-Total")))
         except UnicodeDecodeError as error:
             return Fetch(error=f"{path} : octet non UTF-8 à l'offset {error.start}")
         except json.JSONDecodeError as error:
@@ -477,6 +486,9 @@ def consent(env, open_browser, consent_timeout):
     Returns:
         `Callback` avec le code, ou avec la cause de l'échec.
     """
+    # Contrôlé avant d'ouvrir le navigateur : un délai faux le laisserait sans réponse.
+    if not is_number(consent_timeout) or consent_timeout <= 0:
+        return Callback(error=f"délai de consentement {preview(consent_timeout)} invalide")
     port = env[PORT_VARIABLE]
     url, state = authorization_url(env["API42_CLIENT_ID"], port)
     server = CallbackServer(port, state, consent_timeout)

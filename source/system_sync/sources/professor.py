@@ -236,6 +236,8 @@ def list_cards(directory):
         raise SourceError("absent", f"{directory} : absent") from error
     except OSError as error:
         raise SourceError("os", f"{directory} : {error.strerror}") from error
+    except ValueError as error:
+        raise SourceError("os", f"{str(directory)!r} : chemin invalide") from error
     if not files:
         raise SourceError("empty", f"{directory} : aucune carte .md")
     return files
@@ -251,7 +253,7 @@ def read_cards(directory):
         Le `SourceResult` `cards` (`id` d'une carte : son fichier sans `.md`) ;
         une carte rejetée est comptée et signalée.
     """
-    directory = Path(directory)
+    directory = Path(str(directory))
     records, anomalies, taken = [], [], {}
     try:
         files = list_cards(directory)

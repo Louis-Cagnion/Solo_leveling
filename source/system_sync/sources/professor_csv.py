@@ -337,6 +337,8 @@ def load_text(path):
         raise SourceError("absent", f"{path} : absent") from error
     except OSError as error:
         raise SourceError("os", f"{path} : {error.strerror}") from error
+    except ValueError as error:
+        raise SourceError("os", f"{str(path)!r} : chemin invalide") from error
     if not data:
         raise SourceError("empty", f"{path} : vide")
     try:
@@ -360,7 +362,8 @@ def guarded(name, path, parse, optional=False):
     Returns:
         Le résultat `ok`, ou indisponible (`absent` si facultatif et absent).
     """
-    path = Path(path)
+    # Un chemin absurde (`None`) devient un fichier absent, sans lever.
+    path = Path(str(path))
     try:
         parsed = parse(path, load_text(path))
     except SourceError as error:

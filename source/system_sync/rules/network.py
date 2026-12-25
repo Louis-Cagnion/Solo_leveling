@@ -80,7 +80,7 @@ def _triplet(relation):
 
 def _known_ids(notions, cards):
     """Renvoie les identifiants connus : notions suivies et identifiants des cartes."""
-    found = {note.get("id") for note in dicts(notions)}
+    found = {note.get("id") for note in dicts(notions) if isinstance(note.get("id"), str)}
     for card in dicts(cards):
         ids = card.get("ids")
         found.update(ids if isinstance(ids, (list, tuple)) else ())
@@ -264,7 +264,12 @@ def _fragile_anomalies(kept, notions, cards, rules):
     """
     order, excluded = _read_order(rules)
     threshold = order.index(FRAGILE_BELOW)
-    states = {note.get("id"): note.get("state") for note in dicts(notions)}
+    # Un identifiant ou un état d'un autre type écarte sa seule notion, pas le lot.
+    states = {
+        note["id"]: note["state"]
+        for note in dicts(notions)
+        if isinstance(note.get("id"), str) and isinstance(note.get("state"), str)
+    }
     known = _known_ids(notions, cards)
     found = []
     for item in kept:

@@ -6,6 +6,7 @@ cite une chaîne du masque ; `report` et `parse_options` servent aux commandes q
 garantir la même chose pour leurs propres messages.
 """
 
+import codecs
 import json
 import re
 import sys
@@ -44,7 +45,7 @@ def read_mask(path):
         raise MaskError(f"{path} : masque illisible ({error.strerror})") from error
     strings = []
     for number, line in enumerate(lines, start=1):
-        text = line.strip()
+        text = unicodedata.normalize("NFC", line.strip())
         if not text or text.startswith("#"):
             continue
         if '"' in text or "\\" in text:
@@ -59,7 +60,7 @@ def read_mask(path):
 
 
 def compile_mask(strings):
-    """Motif qui trouve les chaînes, casse ignorée, les plus longues d'abord.
+    """Motif qui trouve les chaînes, casse ignorée, à chaque position (chevauchements vus).
 
     Args:
         strings: liste non vide de chaînes.
@@ -68,7 +69,56 @@ def compile_mask(strings):
         Motif compilé.
     """
     ordered = sorted(strings, key=len, reverse=True)
-    return re.compile("|".join(map(re.escape, ordered)), re.IGNORECASE)
+    return re.compile(f"(?=({'|'.join(map(re.escape, ordered))}))", re.IGNORECASE)
+
+
+def mask_text(text, pattern):
+    """Remplace par [masqué] chaque occurrence, les chaînes qui se chevauchent ensemble.
+
+    Args:
+        text: texte à masquer.
+        pattern: motif de `compile_mask`.
+
+    Returns:
+        (texte masqué, nombre de passages masqués).
+    """
+    spans = []
+    for found in pattern.finditer(text):
+        start, end = found.start(1), found.end(1)
+        if spans and start < spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], end)
+        else:
+            spans.append([start, end])
+    parts, last = [], 0
+    for start, end in spans:
+        parts += [text[last:start], MASKED]
+        last = end
+    return "".join([*parts, text[last:]]), len(spans)
+
+
+def readings(data):
+    """Lectures possibles d'un contenu : UTF-8, UTF-16 et Latin-1, formes composées.
+
+    Args:
+        data: texte, ou octets d'un fichier ou d'un objet Git.
+
+    Returns:
+        Liste de textes en forme NFC.
+    """
+    if isinstance(data, str):
+        texts = [data]
+    else:
+        texts = [data.decode("utf-8", errors="replace")]
+        if data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+            texts.append(data.decode("utf-16", errors="replace"))
+        elif b"\0" in data:
+            texts += [
+                data.decode(code, errors="replace")
+                for code in ("utf-16-le", "utf-16-be")
+            ]
+        if "\ufffd" in texts[0]:
+            texts.append(data.decode("latin-1"))
+    return [unicodedata.normalize("NFC", text) for text in texts]
 
 
 def find_lines(data, pattern):
@@ -81,11 +131,13 @@ def find_lines(data, pattern):
     Returns:
         Liste croissante de numéros de ligne.
     """
-    text = data.decode("utf-8", errors="replace") if isinstance(data, bytes) else data
-    if not pattern.search(text):
-        return []
-    lines = enumerate(text.split("\n"), start=1)
-    return [number for number, line in lines if pattern.search(line)]
+    found = set()
+    for text in readings(data):
+        if not pattern.search(text):
+            continue
+        lines = enumerate(text.split("\n"), start=1)
+        found.update(number for number, line in lines if pattern.search(line))
+    return sorted(found)
 
 
 def mask_payload(payload, strings):
@@ -101,7 +153,8 @@ def mask_payload(payload, strings):
     Raises:
         MaskError: le texte masqué n'est plus du JSON.
     """
-    masked, count = compile_mask(strings).subn(MASKED, payload)
+    composed = unicodedata.normalize("NFC", payload)
+    masked, count = mask_text(composed, compile_mask(strings))
     try:
         json.loads(masked)
     except ValueError as error:
@@ -118,7 +171,7 @@ def report(message, pattern=None, stream=None):
         stream: flux de sortie, l'erreur standard par défaut.
     """
     if pattern is not None:
-        message = pattern.sub(MASKED, message)
+        message, _ = mask_text(unicodedata.normalize("NFC", message), pattern)
     # Un nom de fichier hors UTF-8 porte des substituts, que le flux refuserait.
     printable = message.encode("utf-8", errors="backslashreplace").decode("utf-8")
     print(printable, file=stream or sys.stderr)

@@ -15,6 +15,7 @@ import contextlib
 import json
 import logging
 import math
+import os
 import sys
 import webbrowser
 from dataclasses import dataclass, replace
@@ -53,6 +54,7 @@ CATALOGUE_CACHE = "project_catalogue.json"
 INTERRUPTED = 130
 TRAJECTORY_FILE = "trajectory.jsonl"
 DATES_FILE = "achievement_dates.json"
+LOCK_FILE = ".sync.lock"
 TRAJECTORY_KEYS = frozenset({"date", "level42", "system_level"})
 # Options de `sync` : nom, puis arguments de `ArgumentParser.add_argument`.
 OPTIONS = {
@@ -304,6 +306,33 @@ def _prepare_output(run):
     return True
 
 
+@contextlib.contextmanager
+def output_lock(output_file):
+    """Réserve le dossier de sortie à une seule synchronisation.
+
+    Args:
+        output_file: `Path` du fichier d'état, dont le dossier existe.
+
+    Yields:
+        True si le verrou est pris, False s'il est tenu par un autre lancement.
+    """
+    with open(output_file.parent / LOCK_FILE, "a+b") as handle:
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False
+            return
+        # La fermeture du fichier libère le verrou.
+        yield True
+
+
 def _synchronise(run, redactor):
     """Déroule une synchronisation complète ; rend le code de sortie."""
     rules = load_rules(run.rules_path)
@@ -318,6 +347,15 @@ def _synchronise(run, redactor):
     )
     if not _prepare_output(run):
         return 1
+    with output_lock(run.output) as held:
+        if not held:
+            LOGGER.error("%s : une synchronisation est déjà en cours", run.output.parent)
+            return 1
+        return _write_state(run, rules, fingerprint, env)
+
+
+def _write_state(run, rules, fingerprint, env):
+    """Lit les sources, écrit l'état puis la trajectoire ; rend le code de sortie."""
     found = _read_professor(env)
     api = _read_api(run, env)
     dates_file = run.output.parent / DATES_FILE

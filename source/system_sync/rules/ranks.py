@@ -610,7 +610,7 @@ def _state_anomalies(notions, order):
     return [
         Anomaly(
             NOTIONS_FILE,
-            note["line"],
+            note.get("line", 1),
             "unknown_state",
             f"notion {note.get('id')!r} : état {note.get('state')!r} inconnu",
         )
@@ -677,7 +677,7 @@ def rank_anomalies(cards, notions, facts, rules):
         if fact.get("metric") not in (LEVEL_METRIC, CERT_METRIC):
             continue
         found.extend(
-            Anomaly(EVENTS_FILE, fact["line"], kind, detail)
+            Anomaly(EVENTS_FILE, fact.get("line", 1), kind, detail)
             for kind, detail in _fact_problems(fact, names, codes, parsed.levels)
         )
     return tuple(found)
