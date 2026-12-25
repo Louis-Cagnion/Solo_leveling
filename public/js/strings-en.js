@@ -517,6 +517,7 @@ window.STRINGS_EN = {
     'The WebGL context was lost (graphics driver reset or graphics memory full).',
   'scene.missing_token': 'CSS token {token} missing: css/base.css is not loaded.',
   'scene.no_canvas': 'The 2D canvas is unavailable to draw the nodes.',
+  'page.loading': 'Loading…',
   'page.skip_content': 'Skip to content',
   'page.main_nav': 'Main navigation',
   'page.menu': 'Menu',

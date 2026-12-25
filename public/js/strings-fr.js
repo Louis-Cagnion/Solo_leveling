@@ -530,6 +530,7 @@ const STRINGS_FR = {
       + 'saturée).',
   'scene.missing_token': 'Jeton CSS {token} absent : css/base.css n’est pas chargé.',
   'scene.no_canvas': 'Le canevas 2D est indisponible pour dessiner les nœuds.',
+  'page.loading': 'Chargement…',
   'page.skip_content': 'Aller au contenu',
   'page.main_nav': 'Navigation principale',
   'page.menu': 'Menu',
