@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 485,
+   "lines_read": 488,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3853,
+   "lines_read": 3878,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 569,
+   "lines_read": 579,
    "observed_at": null
   },
   {
@@ -48,7 +48,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 485,
+   "lines_read": 488,
    "observed_at": null
   },
   {
@@ -7419,6 +7419,45 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "c-processus-attente": {
+   "label": "Processus enfant et attente (fork, execvp, waitpid, état de fin lu par WIFEXITED, WEXITSTATUS, WIFSIGNALED, WTERMSIG, code 127)",
+   "section": "C",
+   "card": null,
+   "last_practice": "2026-12-26",
+   "measured": true,
+   "state": {
+    "value": "en cours",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "c-signaux-reveil": {
+   "label": "Réveil et interception d’un signal (alarm, SIGALRM, sigaction, appel bloquant coupé avec EINTR)",
+   "section": "C",
+   "card": null,
+   "last_practice": "2026-12-26",
+   "measured": true,
+   "state": {
+    "value": "en cours",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "c-groupes-processus": {
+   "label": "Groupes de processus (PGID hérité, setpgid, kill avec un nombre négatif)",
+   "section": "C",
+   "card": null,
+   "last_practice": "2026-12-26",
+   "measured": true,
+   "state": {
+    "value": "en cours",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "cpp-constexpr-portee": {
    "label": "`constexpr`, portée, espaces de noms et `::`",
    "section": "C++",
@@ -9773,7 +9812,7 @@ window.SYSTEM_STATE = {
    "label": "Compréhensions",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-17",
+   "last_practice": "2026-12-26",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -12133,7 +12172,7 @@ window.SYSTEM_STATE = {
    "label": "Application client-serveur avec Ocsigen et Eliom",
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-26",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -12146,7 +12185,7 @@ window.SYSTEM_STATE = {
    "label": "Compilation vers JavaScript et DOM typé (js_of_ocaml, TyXML)",
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
-   "last_practice": "2026-12-04",
+   "last_practice": "2026-12-26",
    "measured": true,
    "state": {
     "value": "appliquée",
