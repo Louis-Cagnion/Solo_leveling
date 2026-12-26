@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3844,
+   "lines_read": 3853,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 562,
+   "lines_read": 569,
    "observed_at": null
   },
   {
@@ -8485,7 +8485,7 @@ window.SYSTEM_STATE = {
    "label": "Pipeline OpenGL (shaders, VBO, EBO, VAO, boucle de rendu)",
    "section": "Infographie 3D",
    "card": "infographie-3d",
-   "last_practice": "2026-12-23",
+   "last_practice": "2026-12-26",
    "measured": true,
    "state": {
     "value": "en cours",
@@ -9610,7 +9610,7 @@ window.SYSTEM_STATE = {
    "label": "Listes et tuples",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-17",
+   "last_practice": "2026-12-26",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -12540,7 +12540,7 @@ window.SYSTEM_STATE = {
    "label": "Concurrence coopérative (promesses et threads de Lwt)",
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
-   "last_practice": "2026-12-14",
+   "last_practice": "2026-12-26",
    "measured": true,
    "state": {
     "value": "appliquée",
