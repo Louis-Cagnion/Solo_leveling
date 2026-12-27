@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 488,
+   "lines_read": 490,
    "observed_at": null
   },
   {
@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3886,
+   "lines_read": 3901,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 588,
+   "lines_read": 598,
    "observed_at": null
   },
   {
@@ -48,7 +48,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 488,
+   "lines_read": 490,
    "observed_at": null
   },
   {
@@ -245,12 +245,12 @@ window.SYSTEM_STATE = {
  },
  "system": {
   "xp": {
-   "value": 162414,
+   "value": 160944,
    "status": "estimated",
    "reason_code": null
   },
   "level": {
-   "value": 13.688689320972307,
+   "value": 13.62781974063021,
    "status": "estimated",
    "reason_code": "third_party_table"
   }
@@ -7458,6 +7458,19 @@ window.SYSTEM_STATE = {
    },
    "proofs": []
   },
+  "c-arguments-par-defaut": {
+   "label": "Pas d'argument par défaut en C (permis en C++) : seconde fonction ou macro à arguments variables",
+   "section": "C",
+   "card": null,
+   "last_practice": "2026-12-27",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "cpp-constexpr-portee": {
    "label": "`constexpr`, portée, espaces de noms et `::`",
    "section": "C++",
@@ -8985,6 +8998,19 @@ window.SYSTEM_STATE = {
     }
    ]
   },
+  "c-angles-radians": {
+   "label": "Angles en radians (arc sur un cercle de rayon 1, demi-tour = π, M_PI et M_PI_2, cos attend des radians)",
+   "section": "Infographie 3D",
+   "card": null,
+   "last_practice": "2026-12-27",
+   "measured": true,
+   "state": {
+    "value": "en cours",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
   "algorithmique-lois-de-morgan": {
    "label": "Lois de De Morgan",
    "section": "Algorithmique",
@@ -9614,7 +9640,7 @@ window.SYSTEM_STATE = {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-24",
+   "last_practice": "2026-12-27",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9897,7 +9923,7 @@ window.SYSTEM_STATE = {
    "label": "Classes et objets (attributs, `__init__`, introspection, noms brouillés)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-21",
+   "last_practice": "2026-12-27",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -10019,7 +10045,7 @@ window.SYSTEM_STATE = {
    "label": "Gestionnaires de contexte (`with`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-01-29",
+   "last_practice": "2026-12-27",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -21077,7 +21103,7 @@ window.SYSTEM_STATE = {
    "name": "ultimate-libft",
    "status": "livré",
    "xp": {
-    "value": 5880.0,
+    "value": 4410.0,
     "status": "estimated",
     "reason_code": "third_party_table"
    }
