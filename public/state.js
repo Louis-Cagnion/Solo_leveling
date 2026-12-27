@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3878,
+   "lines_read": 3886,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 579,
+   "lines_read": 588,
    "observed_at": null
   },
   {
@@ -2508,7 +2508,7 @@ window.SYSTEM_STATE = {
     "tier": "débutant",
     "at_least": "comprise",
     "progress": {
-     "value": 13,
+     "value": 12,
      "status": "observed",
      "reason_code": null
     },
@@ -9601,25 +9601,14 @@ window.SYSTEM_STATE = {
    "label": "Structure d'un programme, opérateurs et expressions, entrées-sorties console (`print`, `input`) et conversions de types",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-11-17",
+   "last_practice": "2026-12-27",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "en cours",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": [
-    {
-     "kind": "comprise",
-     "source": "projet",
-     "date": "2026-01-21"
-    },
-    {
-     "kind": "appliquee",
-     "source": "projet",
-     "date": "2026-01-21"
-    }
-   ]
+   "proofs": []
   },
   "python-conditions-boucles": {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
@@ -12185,7 +12174,7 @@ window.SYSTEM_STATE = {
    "label": "Compilation vers JavaScript et DOM typé (js_of_ocaml, TyXML)",
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
-   "last_practice": "2026-12-26",
+   "last_practice": "2026-12-27",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -12579,7 +12568,7 @@ window.SYSTEM_STATE = {
    "label": "Concurrence coopérative (promesses et threads de Lwt)",
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
-   "last_practice": "2026-12-26",
+   "last_practice": "2026-12-27",
    "measured": true,
    "state": {
     "value": "appliquée",
