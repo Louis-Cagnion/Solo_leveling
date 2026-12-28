@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3908,
+   "lines_read": 3931,
    "observed_at": null
   },
   {
@@ -2497,22 +2497,38 @@ window.SYSTEM_STATE = {
    "id": "python",
    "name": "Python",
    "rank": {
-    "value": "E",
-    "status": "observed",
-    "reason_code": null
+    "value": "D",
+    "status": "estimated",
+    "reason_code": "tier_fallback"
    },
    "next_rank": {
-    "rank": "D",
-    "condition": "toutes les notions du palier débutant au moins à l'état « comprise »",
-    "total": 14,
-    "tier": "débutant",
-    "at_least": "comprise",
+    "rank": "C",
+    "condition": "fait niveau « intermédiaire »",
+    "total": null,
+    "tier": null,
+    "at_least": null,
     "progress": {
-     "value": 12,
-     "status": "observed",
-     "reason_code": null
+     "value": null,
+     "status": "insufficient",
+     "reason_code": "level_fact_missing"
     },
-    "bench": null
+    "bench": {
+     "ready": false,
+     "requirements": [
+      {
+       "tier": "débutant",
+       "at_least": "retenue",
+       "value": 5,
+       "total": 14
+      },
+      {
+       "tier": "intermédiaire",
+       "at_least": "appliquée",
+       "value": 9,
+       "total": 15
+      }
+     ]
+    }
    },
    "tiers": [
     {
@@ -9617,11 +9633,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-11-17",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-12-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-12-22"
+    }
+   ]
   },
   "python-operateurs-entrees-sorties": {
    "label": "Structure d'un programme, opérateurs et expressions, entrées-sorties console (`print`, `input`) et conversions de types",
@@ -9630,11 +9657,22 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-27",
    "measured": true,
    "state": {
-    "value": "en cours",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "projet",
+     "date": "2026-02-19"
+    },
+    {
+     "kind": "appliquee",
+     "source": "projet",
+     "date": "2026-02-19"
+    }
+   ]
   },
   "python-conditions-boucles": {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
@@ -9643,7 +9681,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-28",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9657,6 +9695,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-06"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-22"
     }
    ]
   },
@@ -9688,10 +9731,10 @@ window.SYSTEM_STATE = {
    "label": "Dictionnaires et ensembles",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-23",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9705,6 +9748,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-02-11"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-22"
     }
    ]
   },
@@ -9712,10 +9760,10 @@ window.SYSTEM_STATE = {
    "label": "Chaînes (Unicode, UTF-8, immuabilité, méthodes, `f-strings`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-23",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9729,6 +9777,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-06"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-23"
     }
    ]
   },
@@ -9760,10 +9813,10 @@ window.SYSTEM_STATE = {
    "label": "Exceptions (ordre des `except`, `else`, `finally`, exceptions personnalisées)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-25",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -9777,6 +9830,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-10"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-22"
     }
    ]
   },
@@ -9808,7 +9866,7 @@ window.SYSTEM_STATE = {
    "label": "Modules et paquets (import, chemins de recherche, `pip`, modules `math` et `random`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-17",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
     "value": "comprise",
@@ -9827,7 +9885,7 @@ window.SYSTEM_STATE = {
    "label": "Compréhensions",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-26",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -10240,7 +10298,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-04",
    "measured": true,
    "state": {
-    "value": "appliquée",
+    "value": "retenue",
     "status": "observed",
     "reason_code": null
    },
@@ -10254,6 +10312,11 @@ window.SYSTEM_STATE = {
      "kind": "appliquee",
      "source": "projet",
      "date": "2026-01-29"
+    },
+    {
+     "kind": "retenue",
+     "source": "projet",
+     "date": "2026-12-21"
     }
    ]
   },
