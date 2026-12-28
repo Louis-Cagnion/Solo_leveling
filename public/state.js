@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3901,
+   "lines_read": 3902,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 598,
+   "lines_read": 604,
    "observed_at": null
   },
   {
