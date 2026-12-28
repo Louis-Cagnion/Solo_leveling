@@ -12,7 +12,7 @@ window.SYSTEM_STATE = {
   {
    "name": "notions",
    "status": "ok",
-   "lines_read": 490,
+   "lines_read": 493,
    "observed_at": null
   },
   {
@@ -24,7 +24,7 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3902,
+   "lines_read": 3908,
    "observed_at": null
   },
   {
@@ -48,7 +48,7 @@ window.SYSTEM_STATE = {
   {
    "name": "states",
    "status": "ok",
-   "lines_read": 490,
+   "lines_read": 493,
    "observed_at": null
   },
   {
@@ -9640,7 +9640,7 @@ window.SYSTEM_STATE = {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-27",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9664,7 +9664,7 @@ window.SYSTEM_STATE = {
    "label": "Listes et tuples",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-26",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9736,7 +9736,7 @@ window.SYSTEM_STATE = {
    "label": "Fonctions (arguments par défaut, `*args`, `**kwargs`, portée)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-22",
+   "last_practice": "2026-12-28",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -10323,6 +10323,45 @@ window.SYSTEM_STATE = {
      "date": "2026-12-23"
     }
    ]
+  },
+  "python-threads-processus": {
+   "label": "Threads, processus, files et réservoirs de travailleurs (GIL, calcul contre entrées-sorties)",
+   "section": "Python",
+   "card": "python",
+   "last_practice": "2026-12-28",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "python-dates": {
+   "label": "Dates et heures (`datetime`, `strftime`)",
+   "section": "Python",
+   "card": null,
+   "last_practice": "2026-12-28",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
+  },
+  "python-tkinter": {
+   "label": "Fenêtre `tkinter` (fonction passée sans parenthèses, tâche de fond)",
+   "section": "Python",
+   "card": null,
+   "last_practice": "2026-12-28",
+   "measured": false,
+   "state": {
+    "value": "découverte",
+    "status": "observed",
+    "reason_code": null
+   },
+   "proofs": []
   },
   "sql-select-from-where": {
    "label": "Lire des lignes (`SELECT`, `FROM`, `WHERE`)",
@@ -18668,19 +18707,6 @@ window.SYSTEM_STATE = {
   },
   "python-slots-modele-donnees": {
    "label": "`__slots__`, `__format__`, `__bytes__` et disposition mémoire",
-   "section": null,
-   "card": "python",
-   "last_practice": null,
-   "measured": false,
-   "state": {
-    "value": "non rencontrée",
-    "status": "observed",
-    "reason_code": null
-   },
-   "proofs": []
-  },
-  "python-threads-processus": {
-   "label": "Threads, processus, files et réservoirs de travailleurs (GIL, calcul contre entrées-sorties)",
    "section": null,
    "card": "python",
    "last_practice": null,
@@ -36417,6 +36443,7 @@ window.SYSTEM_STATE = {
    "python-generateurs-pipelines": "Generators and processing pipelines (`yield from`, `itertools`, `functools`)",
    "python-requete-http": "HTTP request from Python (urllib.request: address, headers, body, status code, HTTPError)",
    "python-fausse-fonction-test": "Fake function in a test (patch, return_value, side_effect, call_args)",
+   "python-threads-processus": "Threads, processes, queues and worker pools (GIL, CPU-bound versus I/O-bound)",
    "sql-select-from-where": "Reading rows (`SELECT`, `FROM`, `WHERE`)",
    "sql-order-by-top": "Sorting and limiting results (`ORDER BY`, `TOP`, `FETCH FIRST`)",
    "sql-valeurs-absentes": "Missing values (`NULL`, `IS NULL`, replacement functions)",
@@ -36920,7 +36947,6 @@ window.SYSTEM_STATE = {
    "python-packaging": "Building and distributing (wheels, `pyproject.toml`, Poetry, `uv`, lock files, Conda)",
    "python-profilage": "Debugging and profiling (`pdb`, post-mortem, `cProfile`, `tracemalloc`)",
    "python-slots-modele-donnees": "`__slots__`, `__format__`, `__bytes__` and memory layout",
-   "python-threads-processus": "Threads, processes, queues and worker pools (GIL, CPU-bound versus I/O-bound)",
    "python-asyncio": "`asyncio` (event loop, tasks)",
    "python-securite": "Security (deserialization, SQL injection, constant-time comparison, passwords, Bandit)",
    "python-fastapi-pydantic": "Web services (WSGI, ASGI, middleware, FastAPI, Pydantic)",
