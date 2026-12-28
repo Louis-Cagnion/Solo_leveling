@@ -30,13 +30,13 @@ window.SYSTEM_STATE = {
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 605,
+   "lines_read": 608,
    "observed_at": null
   },
   {
    "name": "projects",
    "status": "ok",
-   "lines_read": 5,
+   "lines_read": 6,
    "observed_at": null
   },
   {
@@ -245,12 +245,12 @@ window.SYSTEM_STATE = {
  },
  "system": {
   "xp": {
-   "value": 160944,
+   "value": 161944,
    "status": "estimated",
    "reason_code": null
   },
   "level": {
-   "value": 13.62781974063021,
+   "value": 13.66922761841395,
    "status": "estimated",
    "reason_code": "third_party_table"
   }
@@ -21229,6 +21229,15 @@ window.SYSTEM_STATE = {
    "status": "livré",
    "xp": {
     "value": 945.0,
+    "status": "estimated",
+    "reason_code": "third_party_table"
+   }
+  },
+  {
+   "name": "libftpython",
+   "status": "livré",
+   "xp": {
+    "value": 1000.0,
     "status": "estimated",
     "reason_code": "third_party_table"
    }
