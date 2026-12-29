@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3932,
+   "lines_read": 3936,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 608,
+   "lines_read": 611,
    "observed_at": null
   },
   {
@@ -9678,7 +9678,7 @@ window.SYSTEM_STATE = {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-28",
+   "last_practice": "2026-12-29",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9707,7 +9707,7 @@ window.SYSTEM_STATE = {
    "label": "Listes et tuples",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-28",
+   "last_practice": "2026-12-29",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9760,7 +9760,7 @@ window.SYSTEM_STATE = {
    "label": "Chaînes (Unicode, UTF-8, immuabilité, méthodes, `f-strings`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-28",
+   "last_practice": "2026-12-29",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9885,7 +9885,7 @@ window.SYSTEM_STATE = {
    "label": "Compréhensions",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-28",
+   "last_practice": "2026-12-29",
    "measured": true,
    "state": {
     "value": "retenue",
