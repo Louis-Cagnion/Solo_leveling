@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3936,
+   "lines_read": 3957,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 611,
+   "lines_read": 623,
    "observed_at": null
   },
   {
@@ -5778,7 +5778,7 @@ window.SYSTEM_STATE = {
    "label": "HTTP (requête, réponse, méthodes, codes d'état, en-têtes)",
    "section": "Réseau",
    "card": "reseau",
-   "last_practice": "2026-12-03",
+   "last_practice": "2026-12-29",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9654,7 +9654,7 @@ window.SYSTEM_STATE = {
    "label": "Structure d'un programme, opérateurs et expressions, entrées-sorties console (`print`, `input`) et conversions de types",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-27",
+   "last_practice": "2026-12-29",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9678,7 +9678,7 @@ window.SYSTEM_STATE = {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-29",
+   "last_practice": "2026-12-30",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9707,7 +9707,7 @@ window.SYSTEM_STATE = {
    "label": "Listes et tuples",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-29",
+   "last_practice": "2026-12-30",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9731,7 +9731,7 @@ window.SYSTEM_STATE = {
    "label": "Dictionnaires et ensembles",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-28",
+   "last_practice": "2026-12-30",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9760,7 +9760,7 @@ window.SYSTEM_STATE = {
    "label": "Chaînes (Unicode, UTF-8, immuabilité, méthodes, `f-strings`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-29",
+   "last_practice": "2026-12-30",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9789,7 +9789,7 @@ window.SYSTEM_STATE = {
    "label": "Fonctions (arguments par défaut, `*args`, `**kwargs`, portée)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-28",
+   "last_practice": "2026-12-30",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -9885,7 +9885,7 @@ window.SYSTEM_STATE = {
    "label": "Compréhensions",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-29",
+   "last_practice": "2026-12-30",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -10127,7 +10127,7 @@ window.SYSTEM_STATE = {
    "label": "Formatage des chaînes et risques d'interpolation",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-01-29",
+   "last_practice": "2026-12-29",
    "measured": true,
    "state": {
     "value": "appliquée",
