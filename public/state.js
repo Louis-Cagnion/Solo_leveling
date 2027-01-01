@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3971,
+   "lines_read": 3978,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 626,
+   "lines_read": 632,
    "observed_at": null
   },
   {
@@ -9731,7 +9731,7 @@ window.SYSTEM_STATE = {
    "label": "Dictionnaires et ensembles",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-30",
+   "last_practice": "2027-01-01",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9813,7 +9813,7 @@ window.SYSTEM_STATE = {
    "label": "Exceptions (ordre des `except`, `else`, `finally`, exceptions personnalisées)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-28",
+   "last_practice": "2027-01-01",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -12688,7 +12688,7 @@ window.SYSTEM_STATE = {
    "label": "Effets de bord et mutabilité (`ref`, tableaux, champs `mutable`)",
    "section": "Programmation fonctionnelle",
    "card": "programmation-fonctionnelle",
-   "last_practice": "2026-12-25",
+   "last_practice": "2027-01-01",
    "measured": true,
    "state": {
     "value": "appliquée",
