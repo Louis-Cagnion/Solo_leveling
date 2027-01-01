@@ -24,13 +24,13 @@ window.SYSTEM_STATE = {
   {
    "name": "events",
    "status": "ok",
-   "lines_read": 3957,
+   "lines_read": 3971,
    "observed_at": null
   },
   {
    "name": "history",
    "status": "ok",
-   "lines_read": 623,
+   "lines_read": 626,
    "observed_at": null
   },
   {
@@ -9678,7 +9678,7 @@ window.SYSTEM_STATE = {
    "label": "Conditions et boucles (`else` de boucle, `match`)",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-30",
+   "last_practice": "2026-12-31",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -9869,7 +9869,7 @@ window.SYSTEM_STATE = {
    "last_practice": "2026-12-28",
    "measured": true,
    "state": {
-    "value": "comprise",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
@@ -9878,6 +9878,11 @@ window.SYSTEM_STATE = {
      "kind": "comprise",
      "source": "mesure",
      "date": "2026-11-22"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-28"
     }
    ]
   },
@@ -9885,7 +9890,7 @@ window.SYSTEM_STATE = {
    "label": "Compréhensions",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-30",
+   "last_practice": "2026-12-31",
    "measured": true,
    "state": {
     "value": "retenue",
@@ -10127,7 +10132,7 @@ window.SYSTEM_STATE = {
    "label": "Formatage des chaînes et risques d'interpolation",
    "section": "Python",
    "card": "python",
-   "last_practice": "2026-12-29",
+   "last_practice": "2026-12-31",
    "measured": true,
    "state": {
     "value": "appliquée",
@@ -10404,14 +10409,25 @@ window.SYSTEM_STATE = {
    "label": "Dates et heures (`datetime`, `strftime`)",
    "section": "Python",
    "card": null,
-   "last_practice": "2026-12-28",
-   "measured": false,
+   "last_practice": "2026-12-29",
+   "measured": true,
    "state": {
-    "value": "découverte",
+    "value": "appliquée",
     "status": "observed",
     "reason_code": null
    },
-   "proofs": []
+   "proofs": [
+    {
+     "kind": "comprise",
+     "source": "usage",
+     "date": "2026-12-29"
+    },
+    {
+     "kind": "appliquee",
+     "source": "usage",
+     "date": "2026-12-29"
+    }
+   ]
   },
   "python-tkinter": {
    "label": "Fenêtre `tkinter` (fonction passée sans parenthèses, tâche de fond)",
